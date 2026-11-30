@@ -103,3 +103,13 @@ people (frontier reasons, GEDCOM notes).
 Plugin items are appended after core lanes. A `rank` or lane-order hint in the
 frontier item would let a genealogy lane say "weakest link nearest the proband
 first" across notebooks in a beat.
+
+## 10. Profile minimums do not expand a kind's file globs
+
+A plugin kind's `entity = "files"` contract entries become profile `requires`
+through `profiles.load_profile`, and `doctor._check_profile` tests them with
+`(root / rel).exists()`. A glob such as `genealogy/people/*.toml` therefore
+always reports `missing-required … create it`, even with 21 person files
+present, while the kind's own gap manifest (which globs) counts them correctly.
+
+*Proposal.* Glob in `_check_profile` the way `kinds._count` does.

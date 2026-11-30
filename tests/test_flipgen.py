@@ -23,6 +23,30 @@ sys.path.insert(0, str(REPO))
 from flipgen import checks, edtf, exports, gps, importer, model, tomlw  # noqa: E402
 
 FIXTURE = REPO / "examples" / "fixture-notebook"
+
+
+def gedcom_problems(text: str) -> list[str]:
+    """Structural GEDCOM 7 checks: level steps, defined and used pointers, HEAD/TRLR."""
+    import re
+    problems, prev, defined, used = [], -1, set(), set()
+    lines = text.rstrip("\n").split("\n")
+    if lines[0] != "0 HEAD" or lines[-1] != "0 TRLR":
+        problems.append("missing HEAD or TRLR")
+    for n, line in enumerate(lines, 1):
+        m = re.match(r"^(\d+) (?:(@[^@]+@) )?([A-Z_][A-Z0-9_]*)(?: (.*))?$", line)
+        if not m:
+            problems.append(f"line {n}: malformed {line!r}")
+            continue
+        level = int(m.group(1))
+        if level > prev + 1:
+            problems.append(f"line {n}: level jumps from {prev} to {level}")
+        prev = level
+        if m.group(2):
+            defined.add(m.group(2))
+        if m.group(4) and re.fullmatch(r"@[^@]+@", m.group(4)):
+            used.add(m.group(4))
+    problems += [f"undefined pointer {p}" for p in sorted(used - defined)]
+    return problems
 EXPECTED = REPO / "examples" / "fixtures" / "expected"
 HAVE_FLIP = shutil.which("flip") is not None
 
@@ -252,6 +276,10 @@ class ExportTests(unittest.TestCase):
         self.assertNotIn("Camille", text)
         self.assertIn("2 QUAY", text)
         self.assertIn("Camille", exports.gedcom(self.nb, include_living=True))
+
+    def test_gedcom_structure(self):
+        text = exports.gedcom(self.nb, include_living=True, today=dt.date(2026, 11, 30))
+        self.assertEqual(gedcom_problems(text), [])
 
     def test_gedcom_dates(self):
         self.assertEqual(exports.gedcom_date("1708-02-29"), ("29 FEB 1708", None))

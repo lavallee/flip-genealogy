@@ -74,6 +74,17 @@ reviewable fragment for `build_canvas.py`, not as a replacement for slots.json.
 
 ## Not mapped yet
 
+* flip's own support tuple (`flip grade`). GPS classification lives in the
+  sidecar; the flip letter grade stays `?`, so doctor reports `ungraded-cited`
+  on every cited source and the lineage corroboration count stays 0. Mapping
+  is a decision for the owner, because flip's `independence: derivative`
+  ("republishes another source, a lead") would make every index-backed claim
+  uncorroborated in flip's terms, while the archive treats those indexes as
+  documentation. A candidate mapping: original → independent + official-record;
+  derivative index or abstract → derivative + official-record with
+  `flip source origin --ref <the original's locator>`; authored → independent +
+  synthesis.
+
 * `see` entries (a parent already carded on another line): one notebook per
   line means a person on two lines exists twice; a beat-level identity record
   or a shared person registry is needed before migrating crossing lines.
