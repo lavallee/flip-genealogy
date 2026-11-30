@@ -1,0 +1,35 @@
+id = "family-line-pass"
+version = "0.1"
+summary = "One research pass over a family line: capture, classify, assert, test, select the next record."
+entry = "capture"
+applies_to = ["family-line"]
+
+[[phase]]
+id = "capture"
+guide = "Capture each record a link will rest on with `flipgen import-files` (archive files) or `flip add-source`. Extract text from HTML/PDF through `flip extract` and pin the words that name the relationship with `flip source passage pin`."
+produces = ["references-with-origin", "pinned-passages"]
+next = "classify"
+
+[[phase]]
+id = "classify"
+guide = "Record GPS fields on every source you cite: `flipgen source gps <id> --class original|derivative|authored --information primary|secondary|undetermined`. Read before you classify; `flip source read <id>`."
+produces = ["gps-sidecars"]
+next = "assert"
+
+[[phase]]
+id = "assert"
+guide = "Add people and events, then each parent link with `flipgen rel add`, citing passages with evidence type. Any identification across records gets an identity record first (`flipgen identity add`) with agreeing facts, conflicting facts and what would break it."
+produces = ["person-records", "relationship-claims", "identity-claims"]
+next = "test"
+
+[[phase]]
+id = "test"
+guide = "Run `flipgen check` (or `flip doctor` with the plugin enabled). Record conflicts as rival claims (`flip claim rival`), searches that found nothing with `flip pass`, and fix or acknowledge every finding with a reason."
+produces = ["check-clean-or-acknowledged", "rivals-and-passes"]
+next = "select"
+
+[[phase]]
+id = "select"
+guide = "Run `flip next`; open a `flip question add ... --resolves-via <locator>` for each next record worth reading, weakest link nearest the proband first. Stop when the remaining items need records out of reach."
+produces = ["next-record-questions"]
+next = "capture"

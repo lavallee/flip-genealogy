@@ -1,0 +1,160 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR flipgen
+2 VERS 0.1.0
+2 NAME flipgen (flip-genealogy)
+1 DATE 30 NOV 2026
+1 NOTE Projection of the flip notebook 'fixture-notebook'. Living persons are omitted. Parent-link grades follow the genealogical-proof rule; see each FAMC NOTE.
+0 @I1@ INDI
+1 NAME Adèle /Gagnon/
+2 GIVN Adèle
+2 SURN Gagnon
+1 SEX F
+1 FAMS @F1@
+1 REFN adele-gagnon
+2 TYPE flipgen-person
+0 @I2@ INDI
+1 NAME François /Brissette/
+2 GIVN François
+2 SURN Brissette
+1 SEX M
+1 FAMS @F3@
+1 REFN francois-brissette
+2 TYPE flipgen-person
+0 @I3@ INDI
+1 NAME Jean /Brissette/
+2 GIVN Jean
+2 SURN Brissette
+1 SEX M
+1 BAPM
+2 DATE 12 MAR 1880
+2 PLAC Sainte-Claire
+2 SOUR @S1@
+3 PAGE F2§jean-1880
+2 NOTE Attributed through identity jean-1880-is-1905-groom (probable)
+1 FAMC @F1@
+2 PEDI BIRTH
+2 NOTE father link probable (jean-brissette--father, claim C5); mother link documented (jean-brissette--mother, claim C6)
+1 FAMS @F2@
+1 SOUR @S2@
+2 PAGE F3§groom-parents
+2 QUAY 2
+2 NOTE Evidence for the father link (jean-brissette--father): direct evidence, primary information
+1 SOUR @S1@
+2 PAGE F2§jean-1880
+2 QUAY 2
+2 NOTE Evidence for the father link (jean-brissette--father): direct evidence, primary information
+1 SOUR @S2@
+2 PAGE F3§groom-parents
+2 QUAY 2
+2 NOTE Evidence for the mother link (jean-brissette--mother): direct evidence, primary information
+1 REFN jean-brissette
+2 TYPE flipgen-person
+0 @I4@ INDI
+1 NAME Joseph /Brissette/
+2 GIVN Joseph
+2 SURN Brissette
+1 SEX M
+1 BIRT
+2 DATE 1 MAY 1921
+2 PLAC Sainte-Claire
+2 SOUR @S3@
+3 PAGE F4§joseph-1921
+1 BAPM
+2 DATE 2 MAY 1921
+2 PLAC Sainte-Claire
+2 SOUR @S3@
+3 PAGE F4§joseph-1921
+1 FAMC @F2@
+2 PEDI BIRTH
+2 STAT PROVEN
+2 NOTE father link documented (joseph-brissette--father, claim C3); mother link documented (joseph-brissette--mother, claim C4)
+1 SOUR @S3@
+2 PAGE F4§joseph-1921
+2 QUAY 2
+2 NOTE Evidence for the father link (joseph-brissette--father): direct evidence, primary information
+1 SOUR @S3@
+2 PAGE F4§joseph-1921
+2 QUAY 2
+2 NOTE Evidence for the mother link (joseph-brissette--mother): direct evidence, primary information
+1 REFN joseph-brissette
+2 TYPE flipgen-person
+0 @I5@ INDI
+1 NAME Pierre /Brissette/
+2 GIVN Pierre
+2 SURN Brissette
+1 SEX M
+1 BIRT
+2 DATE ABT 1850
+2 SOUR @S4@
+3 PAGE F5§pierre-father
+2 NOTE about 1850 per the compiled genealogy
+1 FAMC @F3@
+2 PEDI BIRTH
+2 NOTE father link compiled-only (pierre-brissette--father, claim C7)
+1 FAMS @F1@
+1 SOUR @S4@
+2 PAGE F5§pierre-father
+2 QUAY 1
+2 NOTE Evidence for the father link (pierre-brissette--father): direct evidence, secondary information
+1 NOTE Negative search: [pierre-brissette] baptism of Pierre, son of François, at Saint-Ours 1845-1855 — index searched under Brissette, Brisset, Brissete: no entry
+1 REFN pierre-brissette
+2 TYPE flipgen-person
+0 @I6@ INDI
+1 NAME Rose /Ladouceur/
+2 GIVN Rose
+2 SURN Ladouceur
+1 SEX F
+1 FAMS @F2@
+1 REFN rose-ladouceur
+2 TYPE flipgen-person
+0 @F1@ FAM
+1 HUSB @I5@
+1 WIFE @I1@
+1 CHIL @I3@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I6@
+1 MARR
+2 DATE 9 JAN 1905
+2 PLAC Sainte-Claire
+2 SOUR @S2@
+3 PAGE F3§groom-parents
+1 CHIL @I4@
+0 @F3@ FAM
+1 HUSB @I2@
+1 CHIL @I5@
+0 @S1@ SOUR
+1 TITL Sainte-Claire baptisms 1880 (transcription)
+1 NOTE flip source F2
+2 CONT GPS: derivative source, primary information
+2 CONT parish register transcription
+2 CONT archive_path: examples/raw-sources/sainte-claire-1880-baptisms.txt
+1 REFN F2
+2 TYPE flip-source-id
+0 @S2@ SOUR
+1 TITL Sainte-Claire marriages 1905 (transcription)
+1 NOTE flip source F3
+2 CONT GPS: derivative source, primary information
+2 CONT parish register transcription
+2 CONT archive_path: examples/raw-sources/sainte-claire-1905-marriages.txt
+1 REFN F3
+2 TYPE flip-source-id
+0 @S3@ SOUR
+1 TITL Sainte-Claire baptisms 1921 (transcription)
+1 NOTE flip source F4
+2 CONT GPS: derivative source, primary information
+2 CONT parish register transcription
+2 CONT archive_path: examples/raw-sources/sainte-claire-1921-baptisms.txt
+1 REFN F4
+2 TYPE flip-source-id
+0 @S4@ SOUR
+1 TITL The Brissette Family (compiled, 1972)
+1 NOTE flip source F5
+2 CONT GPS: authored source, secondary information
+2 CONT compiled genealogy
+2 CONT archive_path: examples/raw-sources/brissette-compiled-family.txt
+1 REFN F5
+2 TYPE flip-source-id
+0 TRLR

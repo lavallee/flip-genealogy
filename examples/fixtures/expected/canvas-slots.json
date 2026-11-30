@@ -1,0 +1,58 @@
+{
+ "flipgen:joseph-brissette": {
+  "name": "Joseph Brissette †",
+  "side": "paternal",
+  "path": ""
+ },
+ "flipgen:jean-brissette": {
+  "name": "Jean Brissette †",
+  "side": "paternal",
+  "path": "0",
+  "link": "documented",
+  "card": [
+   "probable baptism 12 Mar 1880 · Sainte-Claire",
+   "married 9 Jan 1905 · Sainte-Claire to Rose Ladouceur"
+  ],
+  "evidence": "flip claim C3",
+  "refs": []
+ },
+ "flipgen:rose-ladouceur": {
+  "name": "Rose Ladouceur †",
+  "side": "paternal",
+  "path": "1",
+  "link": "documented",
+  "card": [],
+  "evidence": "flip claim C4",
+  "refs": []
+ },
+ "flipgen:pierre-brissette": {
+  "name": "Pierre Brissette †",
+  "side": "paternal",
+  "path": "00",
+  "link": "probable",
+  "card": [
+   "born about 1850"
+  ],
+  "evidence": "flip claim C5",
+  "refs": []
+ },
+ "flipgen:adele-gagnon": {
+  "name": "Adèle Gagnon †",
+  "side": "paternal",
+  "path": "01",
+  "link": "documented",
+  "card": [],
+  "evidence": "flip claim C6",
+  "refs": []
+ },
+ "flipgen:francois-brissette": {
+  "name": "François Brissette †",
+  "side": "paternal",
+  "path": "000",
+  "link": "probable",
+  "card": [],
+  "evidence": "flip claim C7",
+  "refs": [],
+  "note": "compiled-only link drawn as probable, as the canvas draws compiled-tree links"
+ }
+}

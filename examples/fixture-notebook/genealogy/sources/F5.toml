@@ -1,0 +1,12 @@
+source = "F5"
+title = "The Brissette Family (compiled, 1972)"
+source_class = "authored"
+information = "secondary"
+record_type = "compiled genealogy"
+
+[origin]
+archive_path = "examples/raw-sources/brissette-compiled-family.txt"
+kind = "archive"
+file_sha256 = "ac83f3d5c74cc9592ee31be42d2e001e621bebac5954ee649f1d502159d91ede"
+custody_sha256 = "ac83f3d5c74cc9592ee31be42d2e001e621bebac5954ee649f1d502159d91ede"
+custody_matches_file = true

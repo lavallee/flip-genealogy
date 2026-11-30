@@ -1,0 +1,14 @@
+id = "joseph-brissette--mother"
+type = "parent"
+child = "joseph-brissette"
+parent = "rose-ladouceur"
+role = "mother"
+claim = "C4"
+grade = "documented"
+conflicts = "none"
+
+[[citation]]
+source = "F4"
+evidence = "direct"
+passage = "F4§joseph-1921"
+information = "primary"

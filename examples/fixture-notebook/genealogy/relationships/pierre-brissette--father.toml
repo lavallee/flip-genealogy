@@ -1,0 +1,14 @@
+id = "pierre-brissette--father"
+type = "parent"
+child = "pierre-brissette"
+parent = "francois-brissette"
+role = "father"
+claim = "C7"
+grade = "compiled-only"
+conflicts = "none"
+
+[[citation]]
+source = "F5"
+evidence = "direct"
+passage = "F5§pierre-father"
+information = "secondary"

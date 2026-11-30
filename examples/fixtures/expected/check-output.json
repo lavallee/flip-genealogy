@@ -1,0 +1,20 @@
+{
+ "protocol": "flip-filter/1",
+ "findings": [
+  {
+   "level": "WARN",
+   "code": "secondary-only",
+   "message": "pierre-brissette--father: every direct citation is secondary or undetermined information",
+   "path": "genealogy/relationships/pierre-brissette--father.toml"
+  }
+ ],
+ "summary": {
+  "people": 7,
+  "relationships": 6,
+  "identities": 1,
+  "classified_sources": 5,
+  "errors": 0,
+  "warnings": 1,
+  "acknowledged": 0
+ }
+}

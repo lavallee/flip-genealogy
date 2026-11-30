@@ -1,0 +1,13 @@
+source = "F1"
+title = "Family statement on Camille"
+source_class = "original"
+information = "primary"
+record_type = "family statement"
+
+[origin]
+archive_path = "examples/raw-sources/camille-family-statement.txt"
+reference = "fixture"
+kind = "archive"
+file_sha256 = "15cc33ee6f51fb05b4ee4e44a1d76a51ce7e4b4d906b34fff6013b8e513205d8"
+custody_sha256 = "15cc33ee6f51fb05b4ee4e44a1d76a51ce7e4b4d906b34fff6013b8e513205d8"
+custody_matches_file = true

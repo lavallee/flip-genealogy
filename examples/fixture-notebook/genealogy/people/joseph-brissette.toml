@@ -1,0 +1,19 @@
+id = "joseph-brissette"
+sex = "M"
+living = false
+
+[name]
+given = "Joseph"
+surname = "Brissette"
+
+[[event]]
+type = "birth"
+date = "1921-05-01"
+place = "Sainte-Claire"
+sources = ["F4§joseph-1921"]
+
+[[event]]
+type = "baptism"
+date = "1921-05-02"
+place = "Sainte-Claire"
+sources = ["F4§joseph-1921"]

@@ -1,0 +1,8 @@
+id = "adele-gagnon"
+sex = "F"
+living = false
+parents_out_of_scope = "her line is another notebook"
+
+[name]
+given = "Adèle"
+surname = "Gagnon"

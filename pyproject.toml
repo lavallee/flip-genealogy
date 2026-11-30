@@ -1,0 +1,17 @@
+[project]
+name = "flipgen"
+version = "0.1.0"
+description = "Companion CLI for family-line flip notebooks (flip-genealogy plugin bundle)"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+flipgen = "flipgen.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["flipgen"]

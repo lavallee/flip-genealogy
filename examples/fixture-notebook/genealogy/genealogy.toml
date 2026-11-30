@@ -1,0 +1,5 @@
+format = "flipgen/1"
+proband = "camille-brissette"
+
+[canvas]
+paternal_root = "joseph-brissette"

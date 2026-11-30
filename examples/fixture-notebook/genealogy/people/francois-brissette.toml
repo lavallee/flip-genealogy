@@ -1,0 +1,7 @@
+id = "francois-brissette"
+sex = "M"
+living = false
+
+[name]
+given = "François"
+surname = "Brissette"

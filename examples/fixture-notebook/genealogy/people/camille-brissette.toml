@@ -1,0 +1,8 @@
+id = "camille-brissette"
+sex = "U"
+living = true
+private = true
+
+[name]
+given = "Camille"
+surname = "Brissette"

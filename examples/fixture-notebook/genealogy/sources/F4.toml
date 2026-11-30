@@ -1,0 +1,12 @@
+source = "F4"
+title = "Sainte-Claire baptisms 1921 (transcription)"
+source_class = "derivative"
+information = "primary"
+record_type = "parish register transcription"
+
+[origin]
+archive_path = "examples/raw-sources/sainte-claire-1921-baptisms.txt"
+kind = "archive"
+file_sha256 = "13a66a64a1850cf9ae0c8ae6151bce5cba5ff4d8d6e5decc3df6c8ffb8d64ecf"
+custody_sha256 = "13a66a64a1850cf9ae0c8ae6151bce5cba5ff4d8d6e5decc3df6c8ffb8d64ecf"
+custody_matches_file = true

@@ -1,0 +1,13 @@
+id = "pierre-brissette"
+sex = "M"
+living = false
+
+[name]
+given = "Pierre"
+surname = "Brissette"
+
+[[event]]
+type = "birth"
+date = "1850~"
+note = "about 1850 per the compiled genealogy"
+sources = ["F5§pierre-father"]

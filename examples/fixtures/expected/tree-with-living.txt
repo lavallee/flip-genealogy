@@ -1,0 +1,7 @@
+Camille Brissette
+└── Father · Joseph Brissette (born 1 May 1921 · Sainte-Claire; baptized 2 May 1921 · Sainte-Claire)
+    ├── Father · Jean Brissette (probable baptism 12 Mar 1880 · Sainte-Claire; married 9 Jan 1905 · Sainte-Claire to Rose Ladouceur)
+    │   ├── Probable father · Pierre Brissette (born about 1850)
+    │   │   └── Compiled father · François Brissette
+    │   └── Mother · Adèle Gagnon
+    └── Mother · Rose Ladouceur

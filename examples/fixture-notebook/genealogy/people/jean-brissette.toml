@@ -1,0 +1,21 @@
+id = "jean-brissette"
+sex = "M"
+living = false
+
+[name]
+given = "Jean"
+surname = "Brissette"
+
+[[event]]
+type = "baptism"
+date = "1880-03-12"
+place = "Sainte-Claire"
+sources = ["F2§jean-1880"]
+identity = ["jean-1880-is-1905-groom"]
+
+[[event]]
+type = "marriage"
+date = "1905-01-09"
+place = "Sainte-Claire"
+spouse = "rose-ladouceur"
+sources = ["F3§groom-parents"]

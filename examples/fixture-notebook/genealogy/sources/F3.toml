@@ -1,0 +1,12 @@
+source = "F3"
+title = "Sainte-Claire marriages 1905 (transcription)"
+source_class = "derivative"
+information = "primary"
+record_type = "parish register transcription"
+
+[origin]
+archive_path = "examples/raw-sources/sainte-claire-1905-marriages.txt"
+kind = "archive"
+file_sha256 = "0173d2ceac4c40c74d34c8061ab839c5c22738188bb8608898c539c7bcfc45c8"
+custody_sha256 = "0173d2ceac4c40c74d34c8061ab839c5c22738188bb8608898c539c7bcfc45c8"
+custody_matches_file = true

@@ -1,0 +1,14 @@
+id = "camille-brissette--father"
+type = "parent"
+child = "camille-brissette"
+parent = "joseph-brissette"
+role = "father"
+claim = "C2"
+grade = "documented"
+conflicts = "none"
+
+[[citation]]
+source = "F1"
+evidence = "direct"
+passage = "F1§camille-parent"
+information = "primary"

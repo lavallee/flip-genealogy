@@ -1,0 +1,12 @@
+source = "F2"
+title = "Sainte-Claire baptisms 1880 (transcription)"
+source_class = "derivative"
+information = "primary"
+record_type = "parish register transcription"
+
+[origin]
+archive_path = "examples/raw-sources/sainte-claire-1880-baptisms.txt"
+kind = "archive"
+file_sha256 = "fe3eaee375bf5b93dc83644a8d529f279235267e34b46d1a78cfb9c439145bcb"
+custody_sha256 = "fe3eaee375bf5b93dc83644a8d529f279235267e34b46d1a78cfb9c439145bcb"
+custody_matches_file = true

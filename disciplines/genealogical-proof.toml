@@ -1,0 +1,84 @@
+# genealogical-proof — the Genealogical Proof Standard as a flip discipline.
+#
+# The standard owns six policy areas. Five are GPS judgments recorded on
+# flipgen's own files (genealogy/sources/*.toml and genealogy/relationships/*.toml);
+# the sixth, link-grade, is the derived letter. flip validates discipline gates
+# against its own check-code registry, so these gates name `extension-check`,
+# the stable code under which flip reports the lyra/genealogy check handler's
+# findings. The handler's local codes (inside each message) are the real gates:
+#
+#   source-classification  source-unclassified (WARN), bad-enum (ERROR)
+#   information            secondary-only (WARN), bad-enum (ERROR)
+#   evidence               parent-link-unsourced, citation-not-on-claim, unknown-source (ERROR)
+#   identity-resolution    identity-missing (ERROR), identity-untestable, duplicate-person (WARN)
+#   conflict-resolution    conflict-without-rival, age-date-tension, date-contradiction,
+#                          implausible-parent-age (WARN)
+#   link-grade             grade-inconsistent, grade-underivable (ERROR), grade-understated (WARN)
+#
+# Derivation rule (docs/gps-grading.md, flipgen/gps.py):
+#   direct evidence from a record: identity n/a|resolved -> documented,
+#     probable -> probable, candidate -> candidate;
+#   else indirect evidence from a record -> inferred (candidate if identity candidate);
+#   else authored works only -> compiled-only;
+#   an unresolved conflict caps any result at candidate; no usable citation -> no grade.
+
+id      = "genealogical-proof"
+version = "0.1"
+kind    = "regime"
+aka     = ["GPS", "genealogical proof standard", "proof standard", "genealogy standard"]
+summary = """
+Work held to the Genealogical Proof Standard can show, for every parent link,
+which sources were used and how each was classified (original, derivative or
+authored; primary, secondary or undetermined information; direct, indirect or
+negative evidence), which identifications across records it rests on, how
+conflicts were resolved, and why its grade follows from those judgments.
+"""
+governs    = ["sources", "claims"]
+depends_on = ["lineage@1"]
+
+[[slot]]
+id = "source-classification"
+[[slot]]
+id = "information"
+[[slot]]
+id = "evidence"
+[[slot]]
+id = "identity-resolution"
+[[slot]]
+id = "conflict-resolution"
+[[slot]]
+id = "link-grade"
+
+[[gate]]
+id    = "grade-follows-gps"
+slot  = "link-grade"
+kind  = "enforced"
+check = "extension-check"
+
+[[gate]]
+id    = "sources-cited-and-classified"
+slot  = "evidence"
+kind  = "enforced"
+check = "extension-check"
+
+# Advisory: lineage's own custody checks matter here too.
+[[check]]
+check = "thin-capture"
+
+[[check]]
+check = "ungraded-cited"
+
+# A next-record question should say where it resolves.
+[[check]]
+id       = "next-record-locator"
+class    = "questions"
+field    = "resolves_via"
+requires = "present"
+message  = "each next-record question names the archive, film or cote where it resolves"
+
+[vocabulary]
+"genealogical-proof:documented"    = "direct evidence from an original or derivative record, with any identification across records resolved and no unresolved conflict"
+"genealogical-proof:probable"      = "direct evidence from a record, resting on a probable identification across records"
+"genealogical-proof:inferred"      = "indirect evidence only: the relationship follows from combining records none of which states it"
+"genealogical-proof:compiled-only" = "stated only in authored works (compiled genealogies, histories, published trees)"
+"genealogical-proof:candidate"     = "a possible link: the identification is a candidate, or a conflict is unresolved"

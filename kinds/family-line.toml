@@ -1,0 +1,84 @@
+# family-line — a flip kind: "I am making a family tree for one line of descent"
+#
+# Defends against the two classic failures of a pedigree: links copied from
+# compiled trees without evidence, and identifications across records made
+# silently (the baptized child "is" the groom because the name matches).
+# Records live in genealogy/ (written by the flipgen companion CLI); every
+# parent link is also a flip claim citing captured sources.
+
+id      = "family-line"
+version = "0.1"
+aka     = ["family tree", "pedigree", "ancestry line", "family line", "lineage", "genealogy", "direct line"]
+summary = """
+A defensible line of descent: people and their events, and every parent link
+as a sourced claim whose grade follows from Genealogical Proof Standard
+judgments (source, information, evidence, identity, conflicts). Identifications
+across records are explicit, conflicts are recorded as rival claims, searches
+that found nothing are recorded, and the next records to read are listed.
+"""
+
+# Living people may be in the notebook: it starts private.
+[defaults]
+visibility = "private"
+
+requires = [{slot = "link-grade", default = "genealogical-proof@0.1"}]
+
+[[contract.require]]
+id           = "people"
+what         = "Person records (names, variants, dit names, sex, living/private flag, dated events) for the line."
+entity       = "files"
+path         = "genealogy/people/*.toml"
+min          = 2
+assembled_by = "flipgen export tree (one node per person) and export gedcom (INDI records)"
+
+[[contract.require]]
+id           = "parent-links"
+what         = "Structured parent links naming child, parent, role, flip claim, grade and citations."
+entity       = "files"
+path         = "genealogy/relationships/*.toml"
+min          = 1
+assembled_by = "flipgen export gedcom (FAM/FAMC with STAT and grade NOTE) and export tree (Probable/Candidate labels)"
+
+[[contract.require]]
+id           = "sourced-claims"
+what         = "Each parent link is a flip claim citing at least one captured source."
+entity       = "claims"
+field        = "sources"
+min          = 1
+assembled_by = "flipgen export gedcom (SOUR citations with QUAY on each link)"
+
+[[contract.require]]
+id           = "classified-sources"
+what         = "Captured sources carry GPS classification (original/derivative/authored; information) and origin."
+entity       = "files"
+path         = "genealogy/sources/*.toml"
+min          = 1
+assembled_by = "flipgen export gedcom (QUAY values and SOUR record notes)"
+
+[[contract.require]]
+id           = "explicit-identities"
+what         = "Identifications across records (this baptized child is that groom) recorded with agreeing and conflicting facts and what would break them."
+entity       = "files"
+path         = "genealogy/identities/*.toml"
+min          = 1
+assembled_by = "flipgen export tree ('probable' event and link labels) and export gedcom (identity NOTEs)"
+
+[[contract.require]]
+id           = "negative-searches"
+what         = "Searches that found nothing, recorded with `flip pass` and the surfaces checked."
+entity       = "files"
+path         = "log/passed.jsonl"
+min          = 1
+assembled_by = "flipgen export gedcom (Negative search NOTE on the person tagged [person-id] in the pass)"
+
+[[contract.require]]
+id           = "next-records"
+what         = "Open questions naming the next record to read and where it resolves."
+entity       = "questions"
+field        = "resolves_via"
+min          = 1
+assembled_by = "flip next (open-question lane) beside the genealogy frontier lanes"
+
+[versioning]
+mode = "living"
+note = "A family line is never finished: new records move grades. Re-run `flipgen check` and `flip next` after each capture round."

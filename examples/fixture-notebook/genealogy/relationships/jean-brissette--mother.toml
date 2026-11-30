@@ -1,0 +1,14 @@
+id = "jean-brissette--mother"
+type = "parent"
+child = "jean-brissette"
+parent = "adele-gagnon"
+role = "mother"
+claim = "C6"
+grade = "documented"
+conflicts = "none"
+
+[[citation]]
+source = "F3"
+evidence = "direct"
+passage = "F3§groom-parents"
+information = "primary"

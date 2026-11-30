@@ -1,0 +1,8 @@
+id = "rose-ladouceur"
+sex = "F"
+living = false
+parents_out_of_scope = "her line is another notebook"
+
+[name]
+given = "Rose"
+surname = "Ladouceur"

@@ -1,0 +1,17 @@
+id = "jean-1880-is-1905-groom"
+subject = "jean-brissette"
+claim = "C1"
+conclusion = "probable"
+statement = "The Jean baptized at Sainte-Claire on 12 Mar 1880 is the Jean Brissette who married Rose Ladouceur there on 9 Jan 1905"
+agreeing = ["both records name Pierre Brissette and Adèle Gagnon as parents", "the groom is 'of age', consistent with an 1880 birth"]
+conflicting = ["none recorded"]
+would_break = ["a second Jean born to Pierre and Adèle, or an 1880s burial of the baptized child"]
+would_close = ["the 1905 banns or civil copy giving the groom's age"]
+
+[[record]]
+label = "1880 baptism"
+sources = ["F2§jean-1880"]
+
+[[record]]
+label = "1905 marriage"
+sources = ["F3§groom-parents"]
