@@ -55,7 +55,7 @@ def _parent_links(nb: Notebook, child: str) -> list[dict]:
 def event_phrase(nb: Notebook, ev: dict) -> str:
     words = {"birth": "born", "baptism": "baptized", "marriage": "married",
              "marriage-contract": "marriage agreement", "death": "died", "burial": "buried",
-             "census": "recorded", "residence": "living", "will": "will", "probate": "probate",
+             "census": "census", "residence": "present", "will": "will", "probate": "probate",
              "land": "land record", "military": "military record", "other": "recorded"}
     text = words.get(ev.get("type"), ev.get("type", ""))
     probable = any((nb.identities.get(i) or {}).get("conclusion") in ("probable", "candidate")
@@ -485,9 +485,11 @@ def compare_tree(nb: Notebook, tree_text: str, root: str | None = None) -> list[
                 ndays.add(d.lo.isoformat())
             nyears.update(_YEAR.findall(str(ev["date"])))
         for day in sorted(tdays - ndays):
-            rows.append({"person": pid, "path": where, "line": node["line"], "kind": "date-only-in-tree", "tree": day})
+            kind = "more-precise-in-tree" if day[:4] in nyears else "date-only-in-tree"
+            rows.append({"person": pid, "path": where, "line": node["line"], "kind": kind, "tree": day})
         for day in sorted(ndays - tdays):
-            rows.append({"person": pid, "path": where, "line": node["line"], "kind": "date-only-in-notebook", "notebook": day})
+            kind = "more-precise-in-notebook" if day[:4] in tyears else "date-only-in-notebook"
+            rows.append({"person": pid, "path": where, "line": node["line"], "kind": kind, "notebook": day})
         tyears_free = tyears - {d[:4] for d in tdays}
         for y in sorted(tyears_free - nyears):
             rows.append({"person": pid, "path": where, "line": node["line"], "kind": "year-only-in-tree", "tree": y})

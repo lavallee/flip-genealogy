@@ -1,1 +1,172 @@
-# data-model
+# Data model
+
+A family-line notebook is an ordinary flip notebook (kind `family-line`) plus
+a `genealogy/` directory that only flipgen writes. Canonical flip entities
+carry the evidence; the genealogy files carry structure.
+
+| What | Where | Written by |
+| --- | --- | --- |
+| captured records (bytes, hash, custody) | `references/`, `sources/raw/`, `sources/_provenance.jsonl` | `flip add-source` (via `flipgen import-files`) |
+| quoted words | passages on the source page | `flip source passage pin` |
+| assertions: each parent link, each identity, each rival | `claims/` | `flip claim add` (via `flipgen rel add` / `identity add`), `flip claim rival`, `flip claim supersede` |
+| searches that found nothing | `log/passed.jsonl` | `flip pass` (tag the person: `[person-id]` in the text) |
+| next records | `questions/` with `resolves_via` | `flip question add` |
+| people, links, identities, GPS fields | `genealogy/**.toml` | `flipgen` |
+
+## genealogy/genealogy.toml
+
+```toml
+format = "flipgen/1"
+proband = "marc-lavallee"           # root of the line; ancestors are "on the line"
+
+[canvas]                            # only for `export canvas-slots`
+paternal_root = "richard-marc-lavallee"
+maternal_root = "linda-brinkman-lavallee"
+mother_upper = ["richard-marc-lavallee"]   # children whose mother is drawn upper
+```
+
+## genealogy/people/<id>.toml
+
+```toml
+id = "jean-lavallee-1674"           # lowercase slug; never a flip id (P/A/F/C/... prefixes)
+sex = "M"                           # M | F | U
+living = false
+private = true                      # required when living = true
+canvas_key = "person-109"           # optional: the heritage canvas key
+parents_out_of_scope = "reason"     # optional: suppress missing-parent frontier items
+
+[name]
+given = "Jean"
+surname = "Lavallée"
+dit = ["Petit-Jean"]                # dit names (rendered "Jean Lavallée dit Petit-Jean")
+display = "…"                       # optional override
+variants = ["Jean de la Vallée", "jean la vallée"]
+
+[[event]]
+type = "baptism"                    # birth baptism marriage marriage-contract death burial census residence will probate land military other
+date = "1674-02-14"                 # EDTF subset: 1674, 1674-02, 1674-02-14, 1652~, 1896?, ../1696, 1700/.., [1669..1676]
+place = "Sorel, Québec"
+age = 74                            # stated age in whole years at the event
+spouse = "jeanne-catherine-hus"     # marriage and marriage-contract
+sources = ["F47§rows", "F48"]       # flip source ids or pinned passage refs
+identity = ["jean-1674-is-1702-groom"]   # the identification that attaches this record to this person
+note = "…"
+
+[[ack]]                             # acknowledge a WARN with a reason (ERRORs cannot be acknowledged)
+code = "age-date-tension"
+reason = "…"
+```
+
+Precision is carried by the EDTF form itself (day, month, year, approximate
+`~`, uncertain `?`, interval). A stated age becomes a birth window
+(event − (age+1) years, event − age years], widened by one year of slack when
+compared with a recorded birth or baptism.
+
+## genealogy/relationships/<id>.toml
+
+```toml
+id = "jean-lavallee-1674--father"   # default: <child>--<role>
+type = "parent"
+child = "jean-lavallee-1674"
+parent = "jean-lavallee-dit-petit-jean"
+role = "father"                     # father | mother | parent
+claim = "C28"                       # the flip claim asserting the link (must cite every record source below)
+grade = "probable"                  # documented | probable | inferred | compiled-only | candidate
+conflicts = "resolved"              # none | resolved | unresolved
+conflict_note = "…"
+rivals = ["C27"]                    # rival claims (also declared with `flip claim rival`)
+identity = ["jean-1674-is-1702-groom"]
+note = "…"
+
+[[citation]]
+source = "F47"
+passage = "F47§rows"                # optional pinned passage
+evidence = "direct"                 # direct | indirect | negative
+information = "undetermined"        # optional; defaults to the source sidecar
+```
+
+## genealogy/identities/<id>.toml
+
+```toml
+id = "jean-1674-is-1702-groom"
+subject = "jean-lavallee-1674"
+claim = "C1"
+conclusion = "probable"             # resolved | probable | candidate | rejected
+statement = "The Jean baptized … is the Jean … who married …"
+agreeing = ["…"]
+conflicting = ["…"]
+would_break = ["…"]                 # what finding would overturn it
+would_close = ["…"]                 # the next record that would settle it (feeds flip next)
+
+[[record]]
+label = "1674 baptism"
+sources = ["F47§rows", "F48"]
+```
+
+## genealogy/sources/<SOURCE-ID>.toml (GPS sidecar)
+
+```toml
+source = "F42"
+title = "…"
+source_class = "original"           # original | derivative | authored
+information = "primary"             # primary | secondary | undetermined (default for citations)
+record_type = "parish register original"
+
+[origin]
+kind = "familysearch"               # url | familysearch | banq | archive
+url = "…"                           # from a Trawler receipt (held*.json, *receipts*.tsv) or --url
+dgs = "005471035"                   # FamilySearch, from the file name or --dgs
+image = 618                         # image number (FamilySearch or BAnQ)
+film = "1018081"
+ark = "…"
+cote = "CN401,S72"                  # BAnQ, from names like 04T_CN401S72P_1618
+reference = "LAC reel C-7203, frame 130"
+archive_path = "sources/lavallee-dusson/1746-sorel-detail.jpg"
+file_sha256 = "…"                   # hash of the file as imported
+archive_sha256 = "…"                # the packet's SHA256SUMS line
+archive_sha256_match = true
+receipt_resource_id = "…"           # Trawler resource id, when a receipt exists
+receipt_content_hash = "…"
+receipt_hash_match = true
+custody_sha256 = "…"                # what flip recorded in sources/_provenance.jsonl
+custody_matches_file = true
+```
+
+`import-files` refuses a file whose hash differs from its SHA256SUMS line
+unless `--allow-hash-mismatch`, and skips a file already imported (same
+archive path).
+
+Why a sidecar and not the source page: flip round-trips unknown frontmatter
+keys (verified on 0.27: a `gps:` block survived `flip grade`, `source read`,
+`source retitle` and `source origin`, and doctor was silent), but `flip
+snapshot` does not expose them, so a stdlib-only check could read them only by
+parsing YAML itself; and the plugin boundary says flipgen edits only its own
+files. See proposed-flip-changes.md for the core change that would let the
+fields move onto the page.
+
+## Exports
+
+* `flipgen export tree` — the heritage archive's ASCII style:
+  `├── Probable father · Name (born … · place; married …; buried …, aged 74)`.
+  Grade words: documented → "Father"/"Mother", otherwise "Probable/Inferred/Candidate/Compiled father".
+* `flipgen export gedcom` — GEDCOM 7.0: INDI (NAME with GIVN/SURN, dit names as
+  `TYPE OTHER` + `PHRASE dit name`, variants as `TYPE AKA`), events with DATE
+  (EDTF → `ABT`/`BET … AND`/`BEF`/`AFT`, uncertainty as `PHRASE`), AGE, PLAC and
+  SOUR/PAGE; FAMC with `PEDI BIRTH`, `STAT PROVEN` only when every visible
+  parent link is documented (`CHALLENGED` for an unresolved conflict) and a
+  NOTE with each link's grade, claim and id; each link's citations as INDI
+  `SOUR` with `PAGE`, `QUAY` and a NOTE naming the evidence type; FAM with
+  MARR/MARC; SOUR records with the origin and hashes; negative searches tagged
+  `[person-id]` as NOTEs.
+* `flipgen export canvas-slots` — entries in the shape of
+  `sources/canvas-layout/slots.json` (`name`, `side`, `path`, `link`, `card`,
+  `evidence`, `refs`), keyed by `canvas_key` or `flipgen:<id>`. A fragment to
+  review, not a write to slots.json. `compiled-only` is drawn as `probable`, as
+  the canvas already draws compiled-tree links.
+* `flipgen compare-tree FILE` — aligns an existing ASCII tree with the notebook
+  by role path from the proband and lists name, grade-label and date
+  differences (`more-precise-in-…` when only the precision differs).
+
+Living persons are excluded unless `--include-living`: the GEDCOM omits their
+INDI records; the tree and canvas keep a "Private (living)" placeholder with no
+data so the ancestors above stay connected.

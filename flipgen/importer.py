@@ -68,6 +68,31 @@ def receipt(path: Path) -> dict | None:
         for row in rows if isinstance(rows, list) else []:
             if isinstance(row, dict) and Path(str(row.get("file") or row.get("path") or "")).name == path.name:
                 return {"receipt_file": cand.name, **row}
+    for cand in sorted(path.parent.glob("*.tsv")):
+        if not ("receipt" in cand.name or "url" in cand.name):
+            continue
+        lines = cand.read_text(encoding="utf-8", errors="replace").splitlines()
+        if not lines:
+            continue
+        header = [h.strip().lower() for h in lines[0].split("\t")]
+        if "file" not in header:
+            continue
+        for line in lines[1:]:
+            cells = dict(zip(header, line.split("\t")))
+            name = Path(cells.get("file", "")).name
+            stem_match = Path(name).stem == path.stem and name != path.name
+            if name == path.name or stem_match:
+                row = {"receipt_file": cand.name,
+                       "url": cells.get("source") or cells.get("url") or ""}
+                rid = cells.get("resource id") or cells.get("resource_id")
+                if rid and name == path.name:
+                    row["resource_id"] = rid
+                digest = cells.get("sha-256") or cells.get("sha256")
+                if digest and len(digest) == 64 and name == path.name:
+                    row["content_hash"] = digest
+                if stem_match:
+                    row["note"] = f"url recorded for {name}, a sibling format of this file"
+                return row
     return None
 
 
@@ -86,6 +111,8 @@ def detect(path: Path, overrides: dict) -> dict:
         if rec.get("content_hash"):
             origin["receipt_content_hash"] = rec["content_hash"]
         origin["receipt_file"] = rec["receipt_file"]
+        if rec.get("note"):
+            origin["receipt_note"] = rec["note"]
     m = DGS.search(path.name)
     if m:
         origin["dgs"], origin["image"] = m.group(1).zfill(9), int(m.group(2))

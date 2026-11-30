@@ -270,7 +270,7 @@ class ExportTests(unittest.TestCase):
         edited = text.replace("Probable father · Pierre", "Father · Pierre").replace("1 May 1921", "2 May 1921")
         kinds = {r["kind"] for r in exports.compare_tree(self.nb, edited)}
         self.assertIn("grade", kinds)
-        self.assertIn("date-only-in-notebook", kinds)
+        self.assertIn("more-precise-in-notebook", kinds)
 
 
 @unittest.skipUnless(HAVE_FLIP, "flip CLI not on PATH")

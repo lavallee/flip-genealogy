@@ -50,6 +50,9 @@ ERROR_CODES = {
 }
 MOTHER_MAX, PARENT_MAX, PARENT_MIN = 52, 60, 12
 POSTHUMOUS_DAYS = 300
+# Stated ages in parish and census records are often a year off; a stated age
+# only raises age-date-tension when it misses the recorded birth by more.
+AGE_SLACK_YEARS = 1
 
 
 def _finding(code: str, message: str, path: str) -> dict:
@@ -248,7 +251,12 @@ def _check_own_dates(pid: str, events, path: str) -> list[dict]:
     elif by_type.get("baptism"):
         b = by_type["baptism"][0][1]
         anchor = (edtf._shift_years(b.lo, -1), b.hi, f"baptism {b.text}")
-    aged = [(ev, d, edtf.birth_range_from_age(d, ev["age"])) for ev, d in dated
+    def slack(rng):
+        lo, hi = rng
+        return (edtf._shift_years(lo, -AGE_SLACK_YEARS) if lo else None,
+                edtf._shift_years(hi, AGE_SLACK_YEARS) if hi else None)
+
+    aged = [(ev, d, slack(edtf.birth_range_from_age(d, ev["age"]))) for ev, d in dated
             if isinstance(ev.get("age"), int) and ev.get("type") not in ("birth", "baptism")]
     for ev, d, rng in aged:
         if anchor and _empty(_intersect((anchor[0], anchor[1]), rng)):
@@ -256,7 +264,8 @@ def _check_own_dates(pid: str, events, path: str) -> list[dict]:
             out.append(_finding(
                 "age-date-tension",
                 f"{pid}: aged {ev['age']} at {ev.get('type')} {d.text} implies birth "
-                f"{edtf.fmt_range(*rng)}, about {years:.1f} years from {anchor[2]}", path))
+                f"{edtf.fmt_range(*rng)} (with {AGE_SLACK_YEARS} year's slack), "
+                f"{years:.1f} years beyond {anchor[2]}", path))
     for i, (ev_a, d_a, ra) in enumerate(aged):
         for ev_b, d_b, rb in aged[i + 1:]:
             if _empty(_intersect(ra, rb)):
