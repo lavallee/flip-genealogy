@@ -1,106 +1,162 @@
 # flip-genealogy (`lyra/genealogy`)
 
-A flip plugin bundle and companion CLI for **family-line notebooks held to the
-Genealogical Proof Standard**: people, parent links and identifications as
-structured records, every link a sourced flip claim whose grade follows from
-recorded GPS judgments.
+**Every link in your family tree carries its proof — not just a green leaf.**
 
-**Is this my problem?** You keep a family tree with evidence (registers,
-indexes, notarial acts, compiled genealogies) and want each parent link to say
-what it rests on, which identification across records it depends on, what
-conflicts were weighed, what was searched without success, and what to read
-next — checkable by a machine, exportable to GEDCOM.
+[![Live Interactive Demo](https://img.shields.io/badge/demo-lavallee.github.io%2Fflip--genealogy-c2266f.svg)](https://lavallee.github.io/flip-genealogy/)
+[![Plugin: flip-plugin](https://img.shields.io/badge/flip--plugin-lyra%2Fgenealogy-0f2a4a.svg)](https://lavallee.github.io/flip/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-## What is in the bundle
+Most family-tree software stores names, dates, and loose source attachments — so a
+link backed by two original parish registers looks identical to one copied from an
+unsourced online tree. **`flip-genealogy`** is a [`flip`](https://github.com/lavallee/flip)
+plugin bundle and companion CLI (`flipgen`) that holds a family-line notebook to the
+**Genealogical Proof Standard (GPS)**. Every parent link is a sourced `flip` claim
+whose grade (`documented`, `probable`, `inferred`, `compiled-only`, `candidate`) is
+**derived by rule** from your recorded source classifications, identity resolutions,
+and conflict judgments — checkable by a machine, exportable to GEDCOM 7.0 or a
+single-file interactive HTML viewer, and inspectable by both humans and coding agents.
 
-| Export | Path | What it does |
-| --- | --- | --- |
-| kind `family-line` (aka family tree, pedigree, ancestry line) | `kinds/family-line.toml` | contract: people, parent links, sourced claims, classified sources, identity records, `flip pass` entries, next-record questions; private by default |
-| discipline `genealogical-proof@0.1` | `disciplines/genealogical-proof.toml` | slots: source-classification, information, evidence, identity-resolution, conflict-resolution, link-grade |
-| workflow `family-line-pass` | `workflows/family-line-pass.toml` | capture → classify → assert → test → select |
-| skill `genealogy-notebook` | `skills/genealogy-notebook/SKILL.md` | when and how an agent uses the kind and flipgen |
-| filter `gps-check` (`check.provide@1`) | `python3 -m flipgen.hooks check` | validates the genealogy records (codes below) |
-| filter `line-frontier` (`frontier.provide@1`) | `python3 -m flipgen.hooks frontier` | weak links, open identities, missing parents, each with a reason |
-| docs | `docs/` | data model, GPS grading rule, archive mapping, proposed flip core changes |
-| example | `examples/fixture-notebook`, `examples/fixtures` | a fictional, public-clean notebook, hook inputs and expected outputs |
+👉 **[Explore the live interactive Brissette demo tree →](https://lavallee.github.io/flip-genealogy/demo-tree.html)** (pedigree tree, 240° radial fan chart, kinship pathfinder, and GPS evidence drawer — zero server, single HTML file).
 
-Both handlers are stdlib-only Python (3.11+), read the notebook directory and
-`flip snapshot`, need no network or credentials, and write nothing.
+---
 
-## The companion CLI
+## 60-Second Quickstart
 
-`flipgen` writes only `genealogy/` inside a notebook and calls `flip` for every
-canonical write. Install with `uv tool install -e .` or run
-`PYTHONPATH=/path/to/flip-genealogy python3 -m flipgen`.
-
-```
-flipgen init --proband ID [--paternal-root ID --maternal-root ID --mother-upper ID…]
-flipgen import-files PATH… --title … --class original|derivative|authored --information … --record-type … [--url --dgs --film --image --ark --cote --reference]
-flipgen source gps SOURCE --class … --information …
-flipgen person add ID --given … --surname … [--dit …] [--variant …] --sex M|F|U [--living] [--private]
-flipgen person show ID
-flipgen event add ID --type baptism --date 1674-02-14 --place … [--age N] --source F3§label [--identity ID]
-flipgen identity add ID --subject ID --statement … --conclusion resolved|probable|candidate|rejected --record "label=F3,F4" --agree … --conflict … --would-break … --would-close …
-flipgen rel add --child ID --parent ID --role father|mother --cite "F3§label:direct:primary" [--identity ID] [--conflicts none|resolved|unresolved --rival C#]
-flipgen ack person|rel ID --code WARN-CODE --reason …
-flipgen check | grade [--rule] | frontier
-flipgen export gedcom|tree|canvas-slots [-o FILE] [--include-living]
-flipgen compare-tree family-tree.md
-```
-
-`rel add` creates the flip claim (`flip claim add … --source …`) and writes the
-grade the GPS rule derives (docs/gps-grading.md). Living people are excluded
-from exports unless `--include-living`.
-
-## Check codes (inside flip's `extension-check`)
-
-ERROR: `bad-record`, `bad-date`, `bad-enum`, `dangling-person`,
-`relationship-claim-missing`, `parent-link-unsourced`, `unknown-source`,
-`citation-not-on-claim`, `identity-missing`, `grade-inconsistent`,
-`grade-underivable`, `living-not-private`.
-WARN: `grade-understated`, `source-unclassified`, `secondary-only`,
-`conflict-without-rival`, `implausible-parent-age` (parent under 12 or over 60,
-mother over 52), `date-contradiction`, `age-date-tension`, `duplicate-person`,
-`duplicate-parent-link`, `role-sex-mismatch`, `identity-untestable`,
-`no-negative-search`, `no-proband`, `unsourced-event`. A WARN can be
-acknowledged on its person or link with a reason (`flipgen ack`).
-
-## Use it
+Install `flipgen` (Python 3.11+, zero required dependencies; add `[images]` for Pillow
+paleography tools):
 
 ```bash
-flip plugin doctor /path/to/flip-genealogy      # valid?
-flip plugin link /path/to/flip-genealogy        # linked: definitions visible, nothing runs
-flip filter test lyra/genealogy/gps-check --fixture examples/fixtures/check-input.json   # exercised on the fixture
-cd <your family-line notebook>
-flip plugin enable lyra/genealogy               # enabled at this notebook only; handlers now run in doctor/next
+uv tool install git+https://github.com/lavallee/flip-genealogy
+# With paleography & film-mapping image tools (Pillow):
+uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"
+```
+
+Clone the repo and run `flipgen` against the bundled, public-clean fictional
+`examples/fixture-notebook` (no API keys or network required):
+
+```bash
+git clone https://github.com/lavallee/flip-genealogy
+cd flip-genealogy
+
+# 1. Print the ASCII pedigree with GPS-derived link grades
+flipgen --notebook examples/fixture-notebook export tree
+
+# 2. Trace kinship between two people — every hop shows its proof grade
+flipgen --notebook examples/fixture-notebook relate camille-brissette francois-brissette
+
+# 3. See exactly why every link got its grade, and what to research next
+flipgen --notebook examples/fixture-notebook grade --rule
+flipgen --notebook examples/fixture-notebook frontier
+
+# 4. Generate the self-contained interactive HTML viewer
+flipgen --notebook examples/fixture-notebook export html -o /tmp/tree.html
+```
+
+Example output from `relate`:
+
+```text
+François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0 marriage(s))
+  Camille Brissette [camille-brissette]
+ --[parent:documented]--> Joseph Brissette [joseph-brissette]
+ --[parent:documented]--> Jean Brissette [jean-brissette]
+ --[parent:probable]--> Pierre Brissette [pierre-brissette]
+ --[parent:compiled-only]--> François Brissette [francois-brissette]
+```
+
+And from `frontier` — concrete, evidence-driven next steps instead of vague to-dos:
+
+```text
+[genealogy-weak-link] jean-brissette--father: Strengthen: Pierre Brissette as father of Jean Brissette (C5)
+    why: probable link, generation 3 above the proband; rests on identity jean-1880-is-1905-groom;
+         would close with: the 1905 banns or civil copy giving the groom's age
+[genealogy-missing-parent] pierre-brissette:mother: Find the mother of Pierre Brissette
+    why: generation 3 on the proband's line has no mother link; 1 recorded search(es) found nothing,
+         latest: [pierre-brissette] baptism of Pierre, son of François, at Saint-Ours 1845-1855
+```
+
+See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough of starting your own notebook and enabling the `flip` plugin.
+
+---
+
+## What's Inside (v0.2.0)
+
+| Capability | Commands | What it gives you |
+| --- | --- | --- |
+| **GPS-derived proof engine** | `flipgen check`, `grade [--rule]`, `frontier`, `ack` | 6 deterministic GPS grading rules, 26 check codes (`ERROR` + acknowledgeable `WARN`), explicit `identity` records, negative-search tracking, and automatic living-person privacy. |
+| **Interactive HTML viewer** | `flipgen export html` | Single-file, zero-dependency HTML app: pedigree tree, 240° radial fan chart (empty wedges for missing parents), "How are they related?" pathfinder, and GPS evidence & proof drawer. |
+| **Kinship & GEDCOM 5.5.1 / 7.0** | `flipgen relate`, `import-gedcom`, `validate-gedcom`, `export gedcom` | Shortest blood/marriage path with per-hop grades; import `.ged`/`.zip` trees as `compiled-only` leads (with `--diff`); structural GEDCOM 7.0 validator; living people excluded unless `--include-living`. |
+| **Paleography & film tools** | `flipgen img split\|crop\|lines\|compare\|tables\|heads` | Pure-Pillow (`[images]` extra) split/crop/line-slice/side-by-side comparison for microfilms and parish registers, with normalized `[x0, y0, x1, y1]` entry-box provenance. |
+| **Localhost Document Reviewer** | `flipgen review serve\|ask\|view\|show\|wait` | Browser-based dark-mode LUT image enhancer (levels, gamma, channels, invert) with live agent↔human SSE highlights for inspecting hard handwriting together. |
+| **Polite archive expediters** | `flipgen archive sites\|parse\|iiif\|search` | 17 archive locators & playbooks (`skills/genealogy-notebook/archives/`), IIIF 2.x/3.0 downloader with automatic `SHA256SUMS` + receipt custody, Chronicling America, Open Archives, and Internet Archive. |
+| **Research ledger & reader eval** | `flipgen coverage`, `register-map`, `names`, `readertest` | Track read / not-read / not-online registers, calibrate microfilm image numbers to years/folios, query a local name index, and run blind handwriting transcription accuracy benchmarks. |
+
+---
+
+## How `flip-genealogy` Compares
+
+| Feature | `flip-genealogy` | Ancestry / FamilySearch | Gramps | Flat markdown / agentree |
+| --- | --- | --- | --- | --- |
+| **Link grades derived by GPS rule** | Yes — machine-checked from source class, identity & conflicts | No — all links look equal | Manual confidence only | No |
+| **Explicit identity resolution records** | Yes — `resolved` / `probable` / `candidate` / `rejected` with falsifiers | No | Notes only | No |
+| **Negative searches & coverage matrix** | First-class (`flip pass` + `flipgen coverage`) | No | Manual notes | Ad-hoc |
+| **Local-first plain-text + SHA-256 custody** | Yes — Git-friendly TOML/Markdown + `flip` receipts | Cloud-hosted | Local SQLite/XML | Plain text, no custody |
+| **Single-file shareable HTML tree** | Yes (`flipgen export html`, living excluded by default) | Account / login gated | Static multi-file export | No |
+| **Agent-native skills & Document Reviewer** | Yes — `genealogy-notebook` skill + live SSE reviewer | No | No | Prompt-only |
+
+---
+
+## Using as a `flip` Plugin Bundle
+
+`flip-genealogy` ships a complete `flip` plugin bundle (`flip-plugin.toml`): kind
+`family-line`, discipline `genealogical-proof@0.1`, workflow `family-line-pass`,
+skill `genealogy-notebook`, and two stdlib-only handlers (`gps-check` and `line-frontier`).
+
+```bash
+flip plugin doctor /path/to/flip-genealogy
+flip plugin link /path/to/flip-genealogy
+flip filter test lyra/genealogy/gps-check --fixture examples/fixtures/check-input.json
+
+# Enable per notebook (never globally — handlers run with your OS permissions):
+cd <your-family-line-notebook>
+flip plugin enable lyra/genealogy
 flip doctor && flip next
 ```
 
-Executable handlers run with your operating-system permissions; flip's
-transport is not a sandbox. Enable per notebook, not globally. Editing any file
-in the bundle changes its hash, so re-run `flip plugin enable` afterwards.
+> **Security & privacy note:** Executable handlers run with your OS permissions; enable
+> `lyra/genealogy` per notebook rather than globally. Editing bundle files changes its
+> hash — re-run `flip plugin enable` afterwards. Living people are marked private and
+> excluded from all exports unless you pass `--include-living`.
 
-## Verify
+---
+
+## Non-Goals
+
+- **Not a cloud tree host or DNA matching service.** Everything stays in your local
+  Git-friendly notebook and exported static files.
+- **Not a scraper for paywalled archives.** Built-in CLI downloaders target open IIIF
+  and public APIs with polite rate-limiting; subscription archives use browser-tab
+  playbooks and manual custody capture (`flipgen import-files`).
+- **Not an automatic "AI fills your tree" generator.** Compiled trees imported via
+  `import-gedcom` are explicitly tagged `compiled-only` until backed by primary records.
+
+---
+
+## Verify & Develop
 
 ```bash
-python3 -m unittest -v                 # needs `flip` on PATH for notebook tests
-sh scripts/build_fixture.sh && python3 scripts/refresh_expected.py   # rebuild the fixture, then review the diff
+python3 -m unittest -v                        # 44 unit + CLI + viewer + GEDCOM tests
+flip plugin doctor .                          # verify bundle manifest and handlers
+uv build                                      # verify wheel & sdist build
+sh scripts/build_fixture.sh && python3 scripts/refresh_expected.py
 ```
 
-## What was verified, and what was not
+### Documentation & Machine Entrypoints
 
-Verified on flip 0.27.0 (macOS, Python 3.15 for handlers): the unit tests;
-`flip plugin doctor`; `flip filter test` of both handlers on the fixture; and a
-pilot notebook of 21 people and 20 parent links built from a real archive, with
-the bundle enabled at that notebook only, `flip doctor` and `flip next`
-exercising both handlers. Passing the fixture does not show that the grading
-rule suits every archive, that the exports import cleanly into every GEDCOM 7
-reader (no third-party validator was run), or that the frontier ranking is
-the order a researcher would choose.
+- [Live showcase & interactive demo](https://lavallee.github.io/flip-genealogy/) ([demo-tree.html](https://lavallee.github.io/flip-genealogy/demo-tree.html))
+- [Getting Started Guide](./docs/getting-started.md)
+- [Data Model](./docs/data-model.md) · [GPS Grading Rules](./docs/gps-grading.md) · [Archive Mapping](./docs/heritage-mapping.md) · [Proposed `flip` Changes](./docs/proposed-flip-changes.md)
+- [Changelog](./CHANGELOG.md) · [`llms.txt`](./llms.txt)
 
-## Limits
+## License
 
-See docs/proposed-flip-changes.md: discipline gates cannot name plugin codes,
-GPS fields live in a sidecar because `flip snapshot` hides extra frontmatter,
-image readings cannot be pinned, HTML pins need an extractor lane the owner
-configures, and passes cannot point at a person except by a `[person-id]` tag.
+MIT — see [`LICENSE`](./LICENSE).

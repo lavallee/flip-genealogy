@@ -1,0 +1,49 @@
+# flip-genealogy (flipgen)
+
+> A `flip` plugin bundle (`lyra/genealogy`) and companion CLI (`flipgen`) for family-line research notebooks held to the Genealogical Proof Standard (GPS). Every parent link is a sourced `flip` claim whose grade is derived deterministically from recorded source classifications, identity resolutions, and conflict judgments.
+
+- Repository: https://github.com/lavallee/flip-genealogy
+- Live showcase & interactive demo: https://lavallee.github.io/flip-genealogy/
+- Single-file demo viewer: https://lavallee.github.io/flip-genealogy/demo-tree.html
+- Version: 0.2.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
+
+## Core Concepts
+
+- **GPS-derived grades (`documented`, `probable`, `inferred`, `compiled-only`, `candidate`):** Never manually inflated; derived by 6 deterministic rules (`flipgen grade --rule`) from source class (`original`/`derivative`/`authored`), evidence directness, identity conclusion (`resolved`/`probable`/`candidate`/`rejected`), and unresolved conflicts.
+- **Explicit identity records (`flipgen identity`):** Track whether two record mentions are the same person, with agreements, conflicts, `would-break`, and `would-close` falsifiers.
+- **Canonical custody via `flip`:** `flipgen` writes only `genealogy/` files and calls `flip` for every source, claim, rival, and `flip pass` (negative search) write.
+- **Privacy by default:** Living people are excluded from GEDCOM, tree, and HTML exports unless `--include-living` is passed.
+
+## Install
+
+```bash
+uv tool install git+https://github.com/lavallee/flip-genealogy
+uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"
+```
+
+## Key CLI Commands
+
+```bash
+flipgen --notebook examples/fixture-notebook export tree
+flipgen --notebook examples/fixture-notebook export html -o tree.html
+flipgen --notebook examples/fixture-notebook relate <person-a> <person-b>
+flipgen --notebook examples/fixture-notebook grade --rule
+flipgen --notebook examples/fixture-notebook check
+flipgen --notebook examples/fixture-notebook frontier
+flipgen import-gedcom tree.ged --diff
+flipgen validate-gedcom export.ged
+flipgen img split|crop|lines|compare|tables|heads
+flipgen review serve
+flipgen archive sites|parse|iiif|search
+flipgen coverage|register-map|names|readertest
+```
+
+## Key Files
+
+- `flip-plugin.toml`: Flip plugin manifest (`lyra/genealogy`, kind `family-line`, discipline `genealogical-proof@0.1`, workflow `family-line-pass`, hooks `gps-check` & `line-frontier`).
+- `skills/genealogy-notebook/SKILL.md`: Agent operating skill + `archives/` site playbooks.
+- `docs/getting-started.md`: 5-minute walkthrough.
+- `docs/data-model.md`: TOML/Markdown record schemas.
+- `docs/gps-grading.md`: 6-rule GPS grading specification and QUAY mapping.
+- `examples/fixture-notebook/`: Fictional, public-clean Brissette family-line notebook for offline testing.
+- `examples/demo-tree.html`: Generated single-file interactive HTML viewer.

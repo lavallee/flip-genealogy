@@ -21,7 +21,7 @@ images = ["pillow>=10.0"]
 dev = ["pytest>=8.0", "pillow>=10.0"]
 
 [project.urls]
-Homepage = "https://github.com/lavallee/flip-genealogy"
+Homepage = "https://lavallee.github.io/flip-genealogy/"
 Repository = "https://github.com/lavallee/flip-genealogy"
 Issues = "https://github.com/lavallee/flip-genealogy/issues"
 

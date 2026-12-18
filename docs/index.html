@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>flip-genealogy · Genealogical Proof Standard notebooks &amp; interactive tree viewer</title>
+<meta name="description" content="A flip plugin and flipgen CLI for family-line notebooks held to the Genealogical Proof Standard (GPS): rule-derived link grades, explicit identity records, single-file interactive HTML viewer, GEDCOM 7.0, paleography tools, and polite archive expediters.">
+<meta property="og:title" content="flip-genealogy · Every link in your family tree carries its proof">
+<meta property="og:description" content="Rule-derived GPS link grades, explicit identity resolution, negative searches, and a zero-dependency interactive HTML viewer — built on flip.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="./">
+      <span class="mark">flip-genealogy</span>
+      <span class="mark-sub">v0.2.0 · lyra/genealogy</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#demo">live tree demo</a>
+      <a href="#gps">GPS grading</a>
+      <a href="#tools">v0.2.0 toolkit</a>
+      <a href="#compare">compare</a>
+      <a href="#quickstart">quickstart</a>
+      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Lyra Forge · Flip Plugin &amp; CLI</p>
+      <div class="hero-grid">
+        <div>
+          <h1>Every link in your family tree carries its proof — not just a green leaf.</h1>
+          <p class="lede">
+            Most tree tools make a parent link backed by two original parish registers look
+            identical to one copied from an unsourced online tree.
+          </p>
+          <p class="lede">
+            <strong>flip-genealogy</strong> (<code>flipgen</code>) holds a local-first family-line
+            notebook to the <strong>Genealogical Proof Standard</strong>: rule-derived link grades,
+            explicit identity records, negative-search tracking, SHA-256 archive custody, and a
+            single-file interactive HTML viewer.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="demo-tree.html" target="_blank" rel="noopener">Open full-screen interactive tree ↗</a>
+            <a class="btn-secondary" href="#quickstart">60-second quickstart</a>
+            <a class="btn-secondary" href="https://github.com/lavallee/flip-genealogy" rel="noopener">View source</a>
+          </div>
+        </div>
+        <div class="install" aria-label="Install">
+<pre class="code"><span class="c"># Install flipgen (Python 3.11+, zero deps)</span>
+<span class="prompt">$</span> uv tool install git+https://github.com/lavallee/flip-genealogy
+
+<span class="c"># Optional: add Pillow for paleography tools</span>
+<span class="prompt">$</span> uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"
+
+<span class="c"># Export a single-file interactive tree</span>
+<span class="prompt">$</span> flipgen export html -o tree.html</pre>
+          <p class="note">Living people are excluded from all exports by default. MIT license.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section">
+    <div class="wrap">
+      <h2>Live interactive viewer (`flipgen export html`)</h2>
+      <p class="section-lede">
+        Generated straight from the fictional, public-clean <code>examples/fixture-notebook</code>
+        (38 KB single HTML file, zero external dependencies). Switch between the
+        <strong>Pedigree Tree</strong>, <strong>240° Radial Fan Chart</strong>, and
+        <strong>Kinship Pathfinder</strong>, and click any person or graded link to inspect the
+        GPS proof drawer.
+      </p>
+
+      <div class="demo-frame-wrap">
+        <div class="demo-frame-bar">
+          <span>examples/demo-tree.html · Brissette Line (fictional public fixture)</span>
+          <a href="demo-tree.html" target="_blank" rel="noopener">Open full screen ↗</a>
+        </div>
+        <iframe class="demo-iframe" src="demo-tree.html" title="Brissette Line — flip-genealogy interactive HTML viewer"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="gps" class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Grades derived by rule, never guessed</h2>
+        <p class="section-lede">
+          <code>flipgen grade --rule</code> derives every parent link’s grade from recorded source
+          classifications, identity conclusions, and conflicts—and flags overstated or unsourced
+          links automatically inside <code>flip doctor</code>.
+        </p>
+        <div class="grade-pills" aria-label="GPS link grades">
+          <span class="pill pill-doc">documented</span>
+          <span class="pill pill-prob">probable</span>
+          <span class="pill pill-inf">inferred</span>
+          <span class="pill pill-comp">compiled-only</span>
+          <span class="pill pill-cand">candidate</span>
+        </div>
+        <ol class="rules">
+          <li><strong>No citation</strong> (other than negative evidence) → no grade.</li>
+          <li><strong>Rejected identity</strong> → no grade.</li>
+          <li><strong>Direct evidence from a record</strong> (original or derivative) → <code>documented</code> (resolved), <code>probable</code>, or <code>candidate</code>.</li>
+          <li><strong>Indirect evidence from a record</strong> → <code>inferred</code> (or <code>candidate</code> if identity is candidate).</li>
+          <li><strong>Authored works only</strong> (compiled genealogies, imported GEDCOMs) → <code>compiled-only</code>.</li>
+          <li><strong>Unresolved conflict</strong> caps the link at <code>candidate</code>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Kinship pathfinder with per-hop grades</h3>
+<pre class="code"><span class="prompt">$</span> flipgen relate camille-brissette francois-brissette
+François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0 marriage(s))
+  Camille Brissette [camille-brissette]
+ --[parent:documented]--&gt; Joseph Brissette [joseph-brissette]
+ --[parent:documented]--&gt; Jean Brissette [jean-brissette]
+ --[parent:probable]--&gt; Pierre Brissette [pierre-brissette]
+ --[parent:compiled-only]--&gt; François Brissette [francois-brissette]</pre>
+        <h3>Evidence-driven research frontier</h3>
+<pre class="code"><span class="prompt">$</span> flipgen frontier
+[genealogy-weak-link] jean-brissette--father
+  why: probable link, gen 3; rests on identity jean-1880-is-1905-groom;
+       would close with: the 1905 banns or civil copy giving the groom's age
+[genealogy-missing-parent] pierre-brissette:mother
+  why: gen 3 has no mother link; 1 recorded search found nothing</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="section">
+    <div class="wrap">
+      <h2>The v0.2.0 research toolkit</h2>
+      <p class="section-lede">
+        Everything runs locally over plain-text TOML and Markdown inside a <code>flip</code>
+        notebook, keeping canonical SHA-256 receipts for every scan and citation.
+      </p>
+      <table class="ledger">
+        <thead>
+          <tr><th>Area</th><th>Commands</th><th>What it solves</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Single-file HTML viewer</th>
+            <td><code>flipgen export html</code></td>
+            <td>Share a pedigree tree, 240° radial fan chart (with empty wedges for missing parents), kinship pathfinder, and GPS proof drawer in one offline file.</td>
+          </tr>
+          <tr>
+            <th scope="row">GEDCOM 5.5.1 / 7.0</th>
+            <td><code>import-gedcom</code> · <code>validate-gedcom</code> · <code>export gedcom</code></td>
+            <td>Import existing <code>.ged</code>/<code>.zip</code> trees safely as <code>compiled-only</code> leads (with <code>--diff</code> preview), export clean GEDCOM 7.0, and validate structure.</td>
+          </tr>
+          <tr>
+            <th scope="row">Paleography &amp; film tools</th>
+            <td><code>flipgen img split|crop|lines|compare|tables|heads</code></td>
+            <td>Pure-Pillow image utilities for double-page registers and microfilms, with normalized <code>[x0, y0, x1, y1]</code> entry-box provenance.</td>
+          </tr>
+          <tr>
+            <th scope="row">Document Reviewer</th>
+            <td><code>flipgen review serve|ask|view|show|wait</code></td>
+            <td>Localhost browser viewer with dark-mode LUT image enhancement (levels, gamma, channels, invert) and live agent↔human SSE highlights.</td>
+          </tr>
+          <tr>
+            <th scope="row">Polite archive expediters</th>
+            <td><code>flipgen archive sites|parse|iiif|search</code></td>
+            <td>17 archive locators &amp; playbooks, IIIF 2.x/3.0 downloader with automatic <code>SHA256SUMS</code> custody, Chronicling America, Open Archives, and Internet Archive.</td>
+          </tr>
+          <tr>
+            <th scope="row">Coverage &amp; reader eval</th>
+            <td><code>coverage</code> · <code>register-map</code> · <code>names</code> · <code>readertest</code></td>
+            <td>Track read / not-read / not-online registers, calibrate film images to years/folios, search a local name index, and benchmark handwriting transcription accuracy.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="compare" class="section">
+    <div class="wrap">
+      <h2>How flip-genealogy compares</h2>
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>flip-genealogy</th>
+            <th>Ancestry / FamilySearch</th>
+            <th>Gramps</th>
+            <th>Flat Markdown / agentree</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Rule-derived GPS link grades</th>
+            <td>Yes — machine-checked on every run</td>
+            <td>No — all links look equal</td>
+            <td>Manual confidence only</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Explicit identity records</th>
+            <td>Yes — with <code>would-break</code> &amp; <code>would-close</code></td>
+            <td>No</td>
+            <td>Free-text notes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Negative searches &amp; coverage</th>
+            <td>First-class (<code>flip pass</code> + <code>coverage</code>)</td>
+            <td>No</td>
+            <td>Manual notes</td>
+            <td>Ad-hoc</td>
+          </tr>
+          <tr>
+            <th scope="row">Local Git + SHA-256 custody</th>
+            <td>Yes — plain TOML/Markdown + <code>flip</code> receipts</td>
+            <td>Cloud-hosted</td>
+            <td>Local SQLite/XML</td>
+            <td>No custody hashes</td>
+          </tr>
+          <tr>
+            <th scope="row">Agent skills &amp; live SSE reviewer</th>
+            <td>Yes — <code>genealogy-notebook</code> + <code>review serve</code></td>
+            <td>No</td>
+            <td>No</td>
+            <td>Prompt-only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="quickstart" class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Try it in 60 seconds</h2>
+<pre class="code"><span class="prompt">$</span> git clone https://github.com/lavallee/flip-genealogy
+<span class="prompt">$</span> cd flip-genealogy
+<span class="prompt">$</span> flipgen --notebook examples/fixture-notebook export tree
+<span class="prompt">$</span> flipgen --notebook examples/fixture-notebook grade --rule
+<span class="prompt">$</span> flipgen --notebook examples/fixture-notebook export html -o /tmp/tree.html</pre>
+      </div>
+      <div>
+        <h2>Enable as a <code>flip</code> plugin</h2>
+<pre class="code"><span class="prompt">$</span> flip plugin doctor /path/to/flip-genealogy
+<span class="prompt">$</span> flip plugin link /path/to/flip-genealogy
+<span class="prompt">$</span> cd &lt;your-family-line-notebook&gt;
+<span class="prompt">$</span> flip plugin enable lyra/genealogy
+<span class="prompt">$</span> flip doctor &amp;&amp; flip next</pre>
+        <p class="section-lede" style="margin-top:0.75rem;font-size:0.9rem;">
+          Read the full <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/getting-started.md">Getting Started guide</a>,
+          <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/data-model.md">Data Model</a>,
+          and <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/gps-grading.md">GPS Grading specification</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://lavallee.github.io/">Lyra Forge OSS</a> ·
+      <a href="https://lavallee.github.io/flip/">flip</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy" rel="noopener">source</a> ·
+      <a href="demo-tree.html">live demo tree</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/blob/main/CHANGELOG.md">changelog</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a>
+    </p>
+    <p class="tiny">Local-first genealogy held to the Genealogical Proof Standard.</p>
+  </div>
+</footer>
+
+</body>
+</html>
