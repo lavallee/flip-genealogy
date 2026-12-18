@@ -17,12 +17,12 @@ carry the evidence; the genealogy files carry structure.
 
 ```toml
 format = "flipgen/1"
-proband = "marc-lavallee"           # root of the line; ancestors are "on the line"
+proband = "claire-moreau"           # root of the line; ancestors are "on the line"
 
 [canvas]                            # only for `export canvas-slots`
-paternal_root = "richard-marc-lavallee"
-maternal_root = "linda-brinkman-lavallee"
-mother_upper = ["richard-marc-lavallee"]   # children whose mother is drawn upper
+paternal_root = "henri-moreau"
+maternal_root = "jeanne-dupuis"
+mother_upper = ["henri-moreau"]     # children whose mother is drawn upper
 ```
 
 ## genealogy/people/<id>.toml
