@@ -2,7 +2,7 @@
 1 GEDC
 2 VERS 7.0
 1 SOUR flipgen
-2 VERS 0.1.0
+2 VERS 0.2.0
 2 NAME flipgen (flip-genealogy)
 1 DATE 30 NOV 2026
 1 NOTE Projection of the flip notebook 'fixture-notebook'. Living persons are omitted. Parent-link grades follow the genealogical-proof rule; see each FAMC NOTE.

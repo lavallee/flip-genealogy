@@ -13,7 +13,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import checks, edtf, exports, frontier, gps, importer, model
+from . import (
+    __version__, archives, checks, edtf, exports, frontier, gedcom_io, gps,
+    images, importer, kinship, model, readertest, research, review, viewer,
+)
 
 ACTOR = None
 
@@ -139,8 +142,8 @@ def cmd_event_add(a, root: Path) -> None:
     if a.date:
         edtf.parse(a.date)  # refuse bad dates at the door
     ev = {"type": a.type}
-    for key in ("date", "place", "spouse", "note"):
-        if getattr(a, key):
+    for key in ("date", "place", "spouse", "informant", "verbatim", "note"):
+        if getattr(a, key, None):
             ev[key] = getattr(a, key)
     if a.age is not None:
         ev["age"] = a.age
@@ -148,6 +151,12 @@ def cmd_event_add(a, root: Path) -> None:
         ev["sources"] = a.source
     if a.identity:
         ev["identity"] = a.identity
+    if getattr(a, "witness", None):
+        ev["witnesses"] = a.witness
+    if getattr(a, "godparent", None):
+        ev["godparents"] = a.godparent
+    if getattr(a, "box", None):
+        ev["box"] = images.parse_box(a.box)
     data.setdefault("event", []).append(ev)
     model.write_toml(path, data)
     print(f"{a.id}: added {a.type} {a.date or ''}".rstrip())
@@ -233,6 +242,8 @@ def cmd_identity_add(a, root: Path) -> None:
         values = getattr(a, key)
         if values:
             data[{"agree": "agreeing", "conflict": "conflicting"}.get(key, key)] = values
+    if getattr(a, "skeptic_note", None):
+        data["skeptic_note"] = a.skeptic_note
     if records:
         data["record"] = records
     model.write_toml(path, data)
@@ -256,9 +267,14 @@ def cmd_source_gps(a, root: Path) -> None:
     path = model.record_path(root, "sources", a.id)
     data = model.read_toml(path) if path.exists() else {"source": a.id}
     for key, value in (("source_class", a.source_class), ("information", a.information),
-                       ("record_type", a.record_type), ("title", a.title), ("note", a.note)):
+                       ("record_type", a.record_type), ("title", a.title), ("note", a.note),
+                       ("crop", getattr(a, "crop", None)), ("verbatim", getattr(a, "verbatim", None)),
+                       ("second_reader", getattr(a, "second_reader", None)),
+                       ("skeptic_note", getattr(a, "skeptic_note", None))):
         if value:
             data[key] = value
+    if getattr(a, "box", None):
+        data["box"] = images.parse_box(a.box)
     origin = data.pop("origin", None)
     if origin:
         data["origin"] = origin
@@ -384,8 +400,299 @@ def cmd_export(a, root: Path) -> None:
         _write(exports.gedcom(nb, a.include_living), a.output)
     elif a.format == "tree":
         _write(exports.tree(nb, a.root, a.include_living), a.output)
+    elif a.format == "html":
+        _write(viewer.render_html(nb, a.root, a.include_living, title=getattr(a, "title", None)), a.output)
     else:
         _write(json.dumps(exports.canvas_slots(nb, a.include_living), ensure_ascii=False, indent=1) + "\n", a.output)
+
+
+def cmd_relate(a, root: Path) -> None:
+    nb = model.load(root, with_snapshot=False)
+    res = kinship.relate(nb, a.person_a, a.person_b)
+    if res is None:
+        if a.json:
+            emit({"connected": False, "from": a.person_a, "to": a.person_b}, True)
+        else:
+            print(f"No connecting path between {a.person_a} and {a.person_b}")
+        sys.exit(1)
+    if a.json:
+        emit(res, True)
+        return
+    print(f"{res['to_name']} is {res['from_name']}'s {res['label']} ({res['steps']} step(s), {res['marriages']} marriage(s))")
+    for st in res["path"]:
+        via = f" --[{st['via']}{':' + st['grade'] if st['grade'] else ''}]--> " if st["via"] else "  "
+        print(f"{via}{st['name']} [{st['person']}]")
+
+
+def cmd_coverage(a, root: Path) -> None:
+    if a.sub == "add":
+        rec = research.add_coverage(
+            root, cid=a.id, place=a.place, record_type=a.record_type, years=a.years,
+            status=a.status, access=a.access, checked=a.checked,
+            sources=a.source, people=a.person, note=a.note,
+        )
+        print(f"coverage {rec['id']}: {rec['status']} ({rec['place']} {rec['record_type']} {rec['years']})")
+    else:
+        rows = research.load_coverage(root)
+        if a.json:
+            emit(rows, True)
+        else:
+            for r in rows:
+                acc = f" [{r['access']}]" if r.get("access") else ""
+                print(f"{r['id']}\t{r['status']}\t{r['place']}\t{r['record_type']}\t{r['years']}{acc}")
+
+
+def cmd_register_map(a, root: Path) -> None:
+    if a.sub == "add":
+        rec = research.add_calibration_point(
+            root, map_id=a.id, image=a.image, year=a.year, date=a.date, folio=a.folio,
+            act=a.act, note=a.note, title=a.title, source=a.source, total_images=a.total_images,
+        )
+        print(f"register-map {rec['id']}: {len(rec.get('point') or [])} calibration point(s)")
+    elif a.sub == "lookup":
+        maps = research.load_register_maps(root)
+        rec = next((m for m in maps if m.get("id") == a.id), None)
+        if not rec:
+            raise SystemExit(f"no register map {a.id!r}")
+        est = research.interpolate_image(rec, a.year)
+        if not est:
+            raise SystemExit(f"register map {a.id!r} has no year-bearing calibration points")
+        if a.json:
+            emit(est, True)
+        else:
+            print(f"{a.id} year {a.year} -> image ~{est['estimated_image']}" + (" (exact)" if est["exact"] else ""))
+    else:
+        maps = research.load_register_maps(root)
+        if a.json:
+            emit(maps, True)
+        else:
+            for m in maps:
+                print(f"{m['id']}\t{len(m.get('point') or [])} pts\t{m.get('title', '')}")
+
+
+def cmd_names(a, root: Path) -> None:
+    if a.sub == "add":
+        entry = {
+            "given": a.given, "surname": a.surname, "dit": a.dit, "year": a.year,
+            "place": a.place, "source": a.source, "image": a.image, "role": a.role,
+            "verbatim": a.verbatim, "notes": a.note,
+        }
+        if a.box:
+            entry["box"] = images.parse_box(a.box)
+        p = research.add_name_entry(root, a.index, entry)
+        print(f"logged name in {p.relative_to(root)}")
+    else:
+        hits = research.search_name_index(root, a.query, year=a.year, slack=a.slack, place=a.place)
+        if a.json:
+            emit(hits, True)
+        else:
+            for h in hits:
+                nm = " ".join(x for x in (h.get("given"), h.get("surname")) if x) or h.get("verbatim", "")
+                print(f"[{h.get('_index')}:{h.get('_line')}] {nm} ({h.get('year', '?')}) {h.get('place', '')} — {h.get('source', '')}")
+            print(f"{len(hits)} match(es)")
+
+
+def cmd_import_gedcom(a, root: Path) -> None:
+    path = Path(a.file).expanduser().resolve()
+    if not path.is_file():
+        raise SystemExit(f"{a.file}: not a file")
+    text = gedcom_io.read_gedcom_text(path)
+    nb = model.load(root)
+    diff = gedcom_io.diff_gedcom(nb, text)
+    if a.diff or a.dry_run:
+        if a.json:
+            emit(diff, True)
+        else:
+            print(f"GEDCOM: {diff['gedcom_people']} people, {diff['gedcom_families']} families")
+            print(f"  matched: {len(diff['matched_people'])}, new people: {len(diff['new_people'])}, new links: {len(diff['new_links'])}")
+            for p in diff["new_people"][:20]:
+                print(f"  + person {p['pid']} ({p['name']})")
+            for l in diff["new_links"][:20]:
+                print(f"  + link {l['child']} --{l['role']}--> {l['parent']}")
+        return
+
+    sid = a.source
+    if not sid:
+        out = run_flip(root, "add-source", str(path), "--kind", "file",
+                       "--note", f"Imported GEDCOM leads from {path.name}")
+        m = re.match(r"^([A-Z]+\d+)\b", out.strip())
+        if not m:
+            raise SystemExit(f"could not read new source id from: {out.strip()[:200]}")
+        sid = m.group(1)
+        model.write_toml(model.record_path(root, "sources", sid), {
+            "source": sid,
+            "title": a.title or f"Imported GEDCOM ({path.name})",
+            "source_class": "authored",
+            "information": "secondary",
+            "record_type": "compiled GEDCOM",
+        })
+
+    parsed = gedcom_io.parse_gedcom(text)
+    used = set(nb.people)
+    xref_to_pid: dict[str, str] = {}
+    added_people = 0
+    for xref, ind in parsed["individuals"].items():
+        if ind.get("refn") and ind["refn"] in nb.people:
+            xref_to_pid[xref] = ind["refn"]
+            continue
+        pid = gedcom_io._slug_for_indi(ind, used)
+        xref_to_pid[xref] = pid
+        living = gedcom_io._looks_living(ind)
+        name = {k: v for k, v in (("given", ind["given"]), ("surname", ind["surname"])) if v}
+        if ind.get("variants"):
+            name["variants"] = ind["variants"]
+        pdata: dict = {"id": pid, "sex": ind["sex"], "living": living, "name": name}
+        if living:
+            pdata["private"] = True
+        evs = []
+        for ev in ind.get("events") or []:
+            e = dict(ev)
+            e["sources"] = [sid]
+            evs.append(e)
+        if evs:
+            pdata["event"] = evs
+        model.write_toml(model.record_path(root, "people", pid), pdata)
+        added_people += 1
+
+    nb = model.load(root)
+    added_links = 0
+    for fam in parsed["families"].values():
+        for ch in fam["children"]:
+            cid = xref_to_pid.get(ch)
+            if not cid or cid not in nb.people:
+                continue
+            for role, px in (("father", fam.get("husb")), ("mother", fam.get("wife"))):
+                if not px or px not in xref_to_pid:
+                    continue
+                pid = xref_to_pid[px]
+                rid = f"{cid}--{role}"
+                if model.record_path(root, "relationships", rid).exists():
+                    continue
+                claim_text = f"{nb.display_name(pid)} is the {role} of {nb.display_name(cid)} (GEDCOM lead)"
+                claim_id = new_claim(root, claim_text, [sid])
+                model.write_toml(model.record_path(root, "relationships", rid), {
+                    "id": rid, "type": "parent", "child": cid, "parent": pid, "role": role,
+                    "claim": claim_id, "grade": "compiled-only", "conflicts": "none",
+                    "citation": [{"source": sid, "evidence": "direct", "information": "secondary"}],
+                })
+                added_links += 1
+
+    res = {"source": sid, "added_people": added_people, "added_links": added_links}
+    if a.json:
+        emit(res, True)
+    else:
+        print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")
+
+
+def cmd_validate_gedcom(a, _root: Path | None) -> None:
+    path = Path(a.file).expanduser().resolve()
+    if not path.is_file():
+        raise SystemExit(f"{a.file}: not a file")
+    findings = gedcom_io.validate_gedcom7(gedcom_io.read_gedcom_text(path))
+    if a.json:
+        emit({"file": str(path), "valid": not findings, "findings": findings}, True)
+    else:
+        for f in findings:
+            print(f"{f['level']} {f['code']} line {f['line']}: {f['message']}")
+        print("valid GEDCOM 7.0" if not findings else f"{len(findings)} error(s)")
+    sys.exit(1 if findings else 0)
+
+
+def cmd_img(a, _root: Path | None) -> None:
+    if a.sub == "split":
+        res = images.split_spread(Path(a.image), Path(a.out_dir), max_dim=a.max_dim, grayscale=not a.color)
+        emit(res, True)
+    elif a.sub == "crop":
+        res = images.crop_box(Path(a.image), images.parse_box(a.box), Path(a.output), max_dim=a.max_dim, grayscale=not a.color)
+        emit(res, True)
+    elif a.sub == "lines":
+        box = images.parse_box(a.box) if a.box else None
+        res = images.segment_lines(Path(a.image), box=box)
+        emit(res, True)
+    elif a.sub == "compare":
+        items = []
+        for spec in a.spec:
+            parts = spec.split("::")
+            p = Path(parts[0])
+            b = images.parse_box(parts[1]) if len(parts) > 1 and parts[1] else None
+            lbl = parts[2] if len(parts) > 2 else p.name
+            items.append((p, b, lbl))
+        res = images.compare_sheet(items, Path(a.output), cols=a.cols)
+        emit(res, True)
+    elif a.sub == "tables":
+        res = images.detect_tables([Path(p) for p in a.images])
+        emit(res, True)
+    elif a.sub == "heads":
+        res = images.stack_heads([Path(p) for p in a.images], Path(a.output))
+        emit(res, True)
+
+
+def cmd_review(a, root: Path) -> None:
+    if a.sub == "ask":
+        box = images.parse_box(a.box) if a.box else None
+        rec = review.add_item(root, rid=a.id, image=Path(a.image), question=a.question,
+                              source=a.source, box=box, verbatim=a.verbatim)
+        print(f"queued review {rec['id']}: {rec['question']}")
+    elif a.sub == "list":
+        items = review.load_queue(root)
+        if a.json:
+            emit(items, True)
+        else:
+            for it in items:
+                print(f"{it['id']}\t{it.get('status')}\t{it.get('source', '')}\t{it.get('question', '')}")
+    elif a.sub == "serve":
+        srv = review.ReviewServer(root, port=a.port)
+        print(f"Document Reviewer listening at {srv.url()}", flush=True)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            srv.close()
+    elif a.sub == "view":
+        emit(review.client_view(root), True)
+    elif a.sub == "show":
+        box = images.parse_box(a.box) if a.box else None
+        res = review.client_show(root, item_id=a.id, box=box, say=a.say)
+        emit(res, True)
+    elif a.sub == "wait":
+        ans = review.wait_for_answer(root, item_id=a.id, timeout=a.timeout)
+        emit(ans, True)
+
+
+def cmd_archive(a, _root: Path | None) -> None:
+    if a.sub == "sites":
+        if a.json:
+            emit(archives.SITES, True)
+        else:
+            for s in archives.SITES:
+                print(f"{s['id']:<20} {s['tier']:<14} {s['region']:<24} {s['locator']}")
+    elif a.sub == "parse":
+        emit(archives.parse_locator(a.text), True)
+    elif a.sub == "iiif":
+        if a.fetch:
+            res = archives.iiif_fetch(a.manifest, Path(a.fetch), start=a.start, end=a.end, delay=a.delay)
+        else:
+            res = archives.iiif_inspect(a.manifest)
+        emit(res, True)
+    elif a.sub == "search":
+        if a.site == "chroniclingamerica":
+            res = archives.search_chronicling_america(a.query, state=a.state, year_from=a.year_from, year_to=a.year_to, rows=a.rows)
+        elif a.site == "openarch":
+            res = archives.search_openarch(a.query, rows=a.rows)
+        elif a.site == "internetarchive":
+            res = archives.search_internet_archive(a.query, rows=a.rows)
+        else:
+            raise SystemExit(f"unsupported CLI search site {a.site!r}")
+        emit(res, True)
+
+
+def cmd_readertest(a, root: Path) -> None:
+    nb = model.load(root, with_snapshot=False)
+    if a.sub == "list":
+        cases = readertest.build_cases(nb)
+        emit(cases, True)
+    else:
+        res = readertest.score_directory(nb, Path(a.dir))
+        emit(res, True)
 
 
 def cmd_compare(a, root: Path) -> None:
@@ -405,6 +712,7 @@ def cmd_compare(a, root: Path) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="flipgen", description=__doc__)
+    p.add_argument("--version", action="version", version=f"flipgen {__version__}")
     p.add_argument("--notebook", help="notebook root (default: walk up from cwd, or FLIP_NOTEBOOK)")
     p.add_argument("--actor", help="attribution passed to flip as FLIP_ACTOR")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -445,6 +753,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--place")
     s.add_argument("--age", type=int, help="stated age in years at the event")
     s.add_argument("--spouse")
+    s.add_argument("--witness", action="append", help="witness name or person id")
+    s.add_argument("--godparent", action="append", help="godparent name or person id")
+    s.add_argument("--informant", help="informant named on the record")
+    s.add_argument("--box", help="normalized entry crop box x0,y0,x1,y1")
+    s.add_argument("--verbatim", help="verbatim transcription (use [?] for unclear letters)")
     s.add_argument("--source", action="append", help="source id or passage ref (F3 or F3§label)")
     s.add_argument("--identity", action="append")
     s.add_argument("--note")
@@ -480,6 +793,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--conflict", action="append")
     s.add_argument("--would-break", action="append")
     s.add_argument("--would-close", action="append")
+    s.add_argument("--skeptic-note", help="result of adversarial self-review pass")
     s.add_argument("--claim")
     s.add_argument("--load-bearing", action="store_true")
     s.set_defaults(fn=cmd_identity_add)
@@ -498,6 +812,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--information", choices=gps.INFORMATION)
     s.add_argument("--record-type")
     s.add_argument("--title")
+    s.add_argument("--box", help="normalized entry crop box x0,y0,x1,y1")
+    s.add_argument("--crop", help="path to cropped entry image")
+    s.add_argument("--verbatim", help="verbatim reading of the record")
+    s.add_argument("--second-reader", help="blind second-reader attribution or model")
+    s.add_argument("--skeptic-note", help="adversarial skeptic-pass note")
     s.add_argument("--note")
     s.set_defaults(fn=cmd_source_gps)
 
@@ -533,10 +852,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_frontier)
 
-    s = sub.add_parser("export", help="gedcom | tree | canvas-slots")
-    s.add_argument("format", choices=["gedcom", "tree", "canvas-slots"])
+    s = sub.add_parser("export", help="gedcom | tree | html | canvas-slots")
+    s.add_argument("format", choices=["gedcom", "tree", "html", "canvas-slots"])
     s.add_argument("-o", "--output")
     s.add_argument("--root")
+    s.add_argument("--title", help="HTML viewer page title")
     s.add_argument("--include-living", action="store_true")
     s.set_defaults(fn=cmd_export)
 
@@ -545,6 +865,176 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--root")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_compare)
+
+    s = sub.add_parser("relate", help="find the closest blood/marriage relationship between two people")
+    s.add_argument("person_a")
+    s.add_argument("person_b")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_relate)
+
+    cov = sub.add_parser("coverage", help="research coverage matrix (read / not_read / not_online)").add_subparsers(dest="sub", required=True)
+    s = cov.add_parser("add")
+    s.add_argument("id")
+    s.add_argument("--place", required=True)
+    s.add_argument("--record-type", required=True)
+    s.add_argument("--years", required=True)
+    s.add_argument("--status", choices=research.COVERAGE_STATUSES, required=True)
+    s.add_argument("--access")
+    s.add_argument("--checked")
+    s.add_argument("--source", action="append")
+    s.add_argument("--person", action="append")
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_coverage)
+    s = cov.add_parser("list")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_coverage)
+
+    rm = sub.add_parser("register-map", help="calibrate film image numbers to years/folios").add_subparsers(dest="sub", required=True)
+    s = rm.add_parser("add")
+    s.add_argument("id")
+    s.add_argument("--image", type=int, required=True)
+    s.add_argument("--year", type=int)
+    s.add_argument("--date")
+    s.add_argument("--folio")
+    s.add_argument("--act")
+    s.add_argument("--title")
+    s.add_argument("--source")
+    s.add_argument("--total-images", type=int)
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_register_map)
+    s = rm.add_parser("lookup")
+    s.add_argument("id")
+    s.add_argument("--year", type=int, required=True)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_register_map)
+    s = rm.add_parser("list")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_register_map)
+
+    nm = sub.add_parser("names", help="local name index across read registers").add_subparsers(dest="sub", required=True)
+    s = nm.add_parser("add")
+    s.add_argument("index")
+    s.add_argument("--given")
+    s.add_argument("--surname")
+    s.add_argument("--dit")
+    s.add_argument("--year", type=int)
+    s.add_argument("--place")
+    s.add_argument("--source")
+    s.add_argument("--image", type=int)
+    s.add_argument("--role")
+    s.add_argument("--box")
+    s.add_argument("--verbatim")
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_names)
+    s = nm.add_parser("search")
+    s.add_argument("query")
+    s.add_argument("--year", type=int)
+    s.add_argument("--slack", type=int, default=5)
+    s.add_argument("--place")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_names)
+
+    s = sub.add_parser("import-gedcom", help="import a .ged/.zip as compiled-only leads (or --diff)")
+    s.add_argument("file")
+    s.add_argument("--source", help="existing flip source id to cite")
+    s.add_argument("--title")
+    s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--diff", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_import_gedcom)
+
+    s = sub.add_parser("validate-gedcom", help="validate structural invariants of a GEDCOM 7.0 file")
+    s.add_argument("file")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_validate_gedcom, needs_notebook=False)
+
+    img = sub.add_parser("img", help="pure-Pillow paleography & film-mapping tools").add_subparsers(dest="sub", required=True)
+    s = img.add_parser("split", help="split a two-page spread along its slanted spine")
+    s.add_argument("image")
+    s.add_argument("-o", "--out-dir", required=True)
+    s.add_argument("--max-dim", type=int, default=1400)
+    s.add_argument("--color", action="store_true")
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+    s = img.add_parser("crop", help="crop normalized box x0,y0,x1,y1 from an image")
+    s.add_argument("image")
+    s.add_argument("--box", required=True)
+    s.add_argument("-o", "--output", required=True)
+    s.add_argument("--max-dim", type=int, default=2000)
+    s.add_argument("--color", action="store_true")
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+    s = img.add_parser("lines", help="segment an entry into per-line normalized boxes")
+    s.add_argument("image")
+    s.add_argument("--box")
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+    s = img.add_parser("compare", help="build a labelled side-by-side handwriting contact sheet")
+    s.add_argument("spec", nargs="+", help="IMAGE[::x0,y0,x1,y1][::LABEL]")
+    s.add_argument("-o", "--output", required=True)
+    s.add_argument("--cols", type=int, default=2)
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+    s = img.add_parser("tables", help="classify pages as printed index table vs handwritten prose")
+    s.add_argument("images", nargs="+")
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+    s = img.add_parser("heads", help="stack top header strips of pages to date an unindexed film")
+    s.add_argument("images", nargs="+")
+    s.add_argument("-o", "--output", required=True)
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+
+    rev = sub.add_parser("review", help="interactive localhost Document Reviewer").add_subparsers(dest="sub", required=True)
+    s = rev.add_parser("ask")
+    s.add_argument("id")
+    s.add_argument("--image", required=True)
+    s.add_argument("--question", required=True)
+    s.add_argument("--source")
+    s.add_argument("--box")
+    s.add_argument("--verbatim")
+    s.set_defaults(fn=cmd_review)
+    s = rev.add_parser("list")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_review)
+    s = rev.add_parser("serve")
+    s.add_argument("--port", type=int, default=0)
+    s.set_defaults(fn=cmd_review)
+    s = rev.add_parser("view")
+    s.set_defaults(fn=cmd_review)
+    s = rev.add_parser("show")
+    s.add_argument("--id")
+    s.add_argument("--box")
+    s.add_argument("--say")
+    s.set_defaults(fn=cmd_review)
+    s = rev.add_parser("wait")
+    s.add_argument("--id")
+    s.add_argument("--timeout", type=float, default=600.0)
+    s.set_defaults(fn=cmd_review)
+
+    arc = sub.add_parser("archive", help="polite archive expediters, IIIF, locator parser").add_subparsers(dest="sub", required=True)
+    s = arc.add_parser("sites")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+    s = arc.add_parser("parse")
+    s.add_argument("text")
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+    s = arc.add_parser("iiif")
+    s.add_argument("manifest")
+    s.add_argument("--fetch", metavar="OUT_DIR", help="download canvases into OUT_DIR with SHA256SUMS + receipt")
+    s.add_argument("--start", type=int, default=1)
+    s.add_argument("--end", type=int)
+    s.add_argument("--delay", type=float, default=1.5)
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+    s = arc.add_parser("search")
+    s.add_argument("site", choices=["chroniclingamerica", "openarch", "internetarchive"])
+    s.add_argument("query")
+    s.add_argument("--state")
+    s.add_argument("--year-from", type=int)
+    s.add_argument("--year-to", type=int)
+    s.add_argument("--rows", type=int, default=10)
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+
+    rt = sub.add_parser("readertest", help="self-growing blind transcription accuracy benchmark").add_subparsers(dest="sub", required=True)
+    s = rt.add_parser("list")
+    s.set_defaults(fn=cmd_readertest)
+    s = rt.add_parser("score")
+    s.add_argument("dir", help="directory containing <SOURCE>.txt blind readings")
+    s.set_defaults(fn=cmd_readertest)
     return p
 
 
@@ -552,7 +1042,7 @@ def main(argv: list[str] | None = None) -> None:
     global ACTOR
     args = build_parser().parse_args(argv)
     ACTOR = args.actor
-    root = model.find_root(explicit=args.notebook)
+    root = model.find_root(explicit=args.notebook) if getattr(args, "needs_notebook", True) else None
     try:
         args.fn(args, root)
     except edtf.EDTFError as exc:

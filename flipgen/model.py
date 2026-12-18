@@ -116,6 +116,8 @@ class Notebook:
     relationships: dict[str, dict] = field(default_factory=dict)
     identities: dict[str, dict] = field(default_factory=dict)
     gps: dict[str, dict] = field(default_factory=dict)
+    coverage: list[dict] = field(default_factory=list)
+    register_maps: list[dict] = field(default_factory=list)
     paths: dict[tuple[str, str], str] = field(default_factory=dict)
     errors: list[RecordError] = field(default_factory=list)
     snap: dict | None = None
@@ -129,6 +131,35 @@ class Notebook:
 
     def children_of(self, pid: str) -> list[dict]:
         return [r for r in self.relationships.values() if r.get("parent") == pid]
+
+    def spouses_of(self, pid: str) -> list[str]:
+        """Spouses from marriage/marriage-contract events or shared children."""
+        out: list[str] = []
+        seen: set[str] = set()
+        person = self.people.get(pid) or {}
+        for ev in person.get("event") or []:
+            sp = ev.get("spouse")
+            if sp and sp != pid and sp not in seen and sp in self.people:
+                seen.add(sp)
+                out.append(sp)
+        for other_id, other in self.people.items():
+            if other_id == pid or other_id in seen:
+                continue
+            for ev in other.get("event") or []:
+                if ev.get("spouse") == pid:
+                    seen.add(other_id)
+                    out.append(other_id)
+                    break
+        for rel in self.children_of(pid):
+            cid = rel.get("child")
+            if not cid:
+                continue
+            for prel in self.parents_of(cid):
+                other_p = prel.get("parent")
+                if other_p and other_p != pid and other_p not in seen and other_p in self.people:
+                    seen.add(other_p)
+                    out.append(other_p)
+        return out
 
     def proband(self) -> str | None:
         return self.config.get("proband")
@@ -210,9 +241,32 @@ def load(root: Path, with_snapshot: bool = True) -> Notebook:
     _load_dir(nb, "relationships", nb.relationships, "id")
     _load_dir(nb, "identities", nb.identities, "id")
     _load_dir(nb, "sources", nb.gps, "source")
+    cov = root / GEN_DIR / "coverage.toml"
+    if cov.is_file():
+        try:
+            nb.coverage = list(read_toml(cov).get("entry") or [])
+        except RecordError as exc:
+            nb.errors.append(RecordError(f"{GEN_DIR}/coverage.toml", exc.message))
+    rmaps = root / GEN_DIR / "register-maps.toml"
+    if rmaps.is_file():
+        try:
+            nb.register_maps = list(read_toml(rmaps).get("map") or [])
+        except RecordError as exc:
+            nb.errors.append(RecordError(f"{GEN_DIR}/register-maps.toml", exc.message))
     if with_snapshot:
         nb.snap = snapshot(root)
     return nb
+
+
+def valid_box(box) -> bool:
+    """True if box is a normalized [x0, y0, x1, y1] rectangle within [0, 1]."""
+    if not isinstance(box, (list, tuple)) or len(box) != 4:
+        return False
+    try:
+        x0, y0, x1, y1 = [float(v) for v in box]
+    except (TypeError, ValueError):
+        return False
+    return 0.0 <= x0 < x1 <= 1.0 and 0.0 <= y0 < y1 <= 1.0
 
 
 def record_path(root: Path, kind: str, rid: str) -> Path:

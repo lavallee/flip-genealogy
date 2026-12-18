@@ -1,19 +1,25 @@
 id = "family-line-pass"
-version = "0.1"
-summary = "One research pass over a family line: capture, classify, assert, test, select the next record."
+version = "0.2"
+summary = "One research pass over a family line: capture, classify, verify (skeptic + blind read), assert, test, select the next record."
 entry = "capture"
 applies_to = ["family-line"]
 
 [[phase]]
 id = "capture"
-guide = "Capture each record a link will rest on with `flipgen import-files` (archive files) or `flip add-source`. Extract text from HTML/PDF through `flip extract` and pin the words that name the relationship with `flip source passage pin`."
-produces = ["references-with-origin", "pinned-passages"]
+guide = "Check local name index (`flipgen names search`) and coverage (`flipgen coverage list`) first. Capture each record with `flipgen import-files`, `flipgen archive iiif --fetch`, or `flip add-source`. Split two-page scans with `flipgen img split` and crop entries with `flipgen img crop --box x0,y0,x1,y1`. Pin quoted words with `flip source passage pin`."
+produces = ["references-with-origin", "pinned-passages", "entry-crops"]
 next = "classify"
 
 [[phase]]
 id = "classify"
-guide = "Record GPS fields on every source you cite: `flipgen source gps <id> --class original|derivative|authored --information primary|secondary|undetermined`. Read before you classify; `flip source read <id>`."
-produces = ["gps-sidecars"]
+guide = "Record GPS fields on every source you cite: `flipgen source gps <id> --class original|derivative|authored --information primary|secondary|undetermined [--box … --verbatim …]`. Read before you classify; `flip source read <id>`. Log every name seen with `flipgen names add`."
+produces = ["gps-sidecars", "name-index-rows"]
+next = "verify"
+
+[[phase]]
+id = "verify"
+guide = "Run an adversarial skeptic pass (recompute birth years from all stated ages, check witnesses/godparents, check coverage for same-name collisions) and a blind second reading on handwritten crops. Record `--second-reader` and `--skeptic-note`. Queue ambiguous handwriting for `flipgen review serve`."
+produces = ["skeptic-notes", "verified-readings"]
 next = "assert"
 
 [[phase]]

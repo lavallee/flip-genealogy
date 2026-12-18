@@ -1,6 +1,6 @@
 ---
 name: genealogy-notebook
-description: Build or extend a family-line flip notebook held to the Genealogical Proof Standard — invoke when someone asks for a family tree, pedigree, ancestry line or lineage with sources, when migrating an existing family-history archive into flip, or when a parent link, identification or conflict needs recording.
+description: Build or extend a family-line flip notebook held to the Genealogical Proof Standard — invoke when someone asks for a family tree, pedigree, ancestry line or lineage with sources, when migrating an existing family-history archive or GEDCOM into flip, when reading parish register scans, or when a parent link, identification or conflict needs recording.
 ---
 
 # genealogy-notebook
@@ -8,14 +8,16 @@ description: Build or extend a family-line flip notebook held to the Genealogica
 A family line is a chain of parent links, and each link is only as good as the
 records behind it and the identifications that join them. This skill uses the
 `family-line` kind (bundle `lyra/genealogy`) and the `flipgen` companion CLI.
-flipgen writes only `genealogy/`; every source, claim, rival, pass and
+`flipgen` writes only `genealogy/`; every source, claim, rival, pass and
 question goes through `flip` itself.
 
 ## When to use it
 
 * "Build the family tree / pedigree / ancestry line for X" with evidence.
-* Migrating an archive's tree and research packets into flip, one line per
-  notebook (a beat per family, a notebook per line).
+* Migrating an archive's tree, GEDCOM, or research packets into flip, one line
+  per notebook (a beat per family, a notebook per line).
+* Reading scanned registers (splitting spreads, cropping entries, verifying
+  handwriting with a human, calibrating unindexed films).
 * A specific link question: "is the child baptized in 1674 the groom of 1702?"
 
 Not for: a single document lookup (use notebook-source), or a narrative family
@@ -25,48 +27,90 @@ history (write that from an exported tree).
 
 ```bash
 flip plugin show lyra/genealogy            # linked? valid?
-flip new <slug> --kind "family tree" --visibility private   # or beat graduate … --kind family-line
+flip new <slug> --kind "family tree" --visibility private
 flip kind adopt family-line                 # applies the kind's defaults (private)
 # manifest: disciplines: [lineage@1, genealogical-proof@0.1]
 flip plugin enable lyra/genealogy           # at THIS notebook only, after the owner agrees
 flipgen init --proband <person-id>
 ```
 
-Run flipgen from inside the notebook (`python3 -m flipgen` with the bundle on
-PYTHONPATH, or the installed `flipgen`).
+If starting from an existing tree, import it strictly as **compiled-only leads**:
+```bash
+flipgen import-gedcom family.ged --dry-run
+flipgen import-gedcom family.ged
+```
 
-## The loop (workflow family-line-pass)
+## Cost-ordered search planning
+
+Before searching an archive, pick the lowest-cost path per confirmed fact:
+1. **Local name index first:** `flipgen names search "Surname" --year 1880 --slack 5`
+   (never re-read a film you already indexed).
+2. **Existing coverage & calibration:** `flipgen coverage list` and
+   `flipgen register-map lookup <film> --year 1880`.
+3. **Open/keyless CLI leads:** `flipgen archive search chroniclingamerica|openarch|internetarchive …`
+   and `flipgen archive iiif <manifest>`. See `archives/README.md` for site-specific playbooks.
+4. **Volume's own index** (`flipgen img tables` to locate index pages) before
+   reading narrative acts page by page.
+5. **Unindexed films:** Use `flipgen img heads` on 6–10 evenly spaced scans to
+   calibrate the film in one call, save anchors with `flipgen register-map add`,
+   and jump directly to the target year.
+
+## The loop (workflow `family-line-pass`)
 
 1. **Capture.** `flipgen import-files <archive files> --title … --class … --information … --record-type …`.
    It keeps the URL, Trawler receipt, FamilySearch DGS/image or BAnQ cote and
    the packet's sha256, and refuses a hash mismatch. Read before classifying;
    `flip source read <id>`.
-2. **Pin the words** that state the relationship: `flip source passage pin <id> --label … --quote "…" --held raw`
-   (or `--lines A-B`). Images cannot be pinned; cite the image and, beside it,
-   the transcription that quotes it.
+2. **Prepare scans & pin the words.**
+   * For two-page register scans, run `flipgen img split` then `flipgen img crop --box x0,y0,x1,y1`
+     to isolate the entry at high clarity and low vision-token cost.
+   * For text sources, pin the exact words: `flip source passage pin <id> --label … --quote "…" --held raw`.
+   * For image readings, record `--box`, `--crop`, and `--verbatim` (marking
+     unclear letters `[?]`) on `flipgen source gps <id>` and log every name seen
+     in `flipgen names add`.
 3. **Classify.** `flipgen source gps <id> --class original|derivative|authored --information primary|secondary|undetermined`.
-   An index or abstract of a register is derivative; a compiled genealogy or a
-   memorial is authored.
-4. **Identify before you link.** If a link joins records through an
+   An index or abstract of a register is `derivative`; a compiled genealogy or
+   memorial is `authored`.
+4. **Adversarial skeptic pass & blind second reading (before confirming).**
+   * Recompute implied birth years from every stated age across records.
+   * Compare trades, residences, godparents/witnesses (`--witness`, `--godparent`),
+     and deceased-parent markers (*feu* / *late*).
+   * Check `flipgen coverage list` / `flip pass` for **same-name collisions** in
+     the same parish/town.
+   * For handwritten original images, run a **blind second reading** on the
+     tight crop alone (no expected names/dates in the prompt) and record
+     `--second-reader` and `--skeptic-note` on `flipgen source gps` /
+     `flipgen identity add`.
+   * **Human-in-the-loop routing:** If handwriting is ambiguous, queue it for
+     the Document Reviewer (`flipgen review ask` + `flipgen review serve` +
+     `flipgen review show --box … --say …`). If the reading is settled and the
+     question is a genealogical judgment call, ask in chat with facts, a
+     pass/fail evidence table, verdict, and question.
+5. **Identify before you link.** If a link joins records through an
    identification (this child = that groom), first
-   `flipgen identity add <id> --subject … --statement … --conclusion probable|candidate|resolved --record "label=F3§x,F4" --agree … --conflict … --would-break … --would-close …`.
-5. **Link.** `flipgen person add …`, `flipgen event add … --source F3§x [--identity …]`, then
-   `flipgen rel add --child … --parent … --role father --cite "F3§x:direct:primary" [--identity …] [--conflicts resolved --rival C#]`.
-   It creates the flip claim and writes the derived grade. Do not pass
-   `--grade` to make a link look stronger: the check will flag it.
-6. **Test.** `flipgen check` (or `flip doctor` with the plugin enabled). For a
-   conflict, add the alternative as a claim and `flip claim rival`; settle it
-   with `flip claim supersede` only with a stated reason. Record every search
-   that found nothing: `flip pass "[person-id] what was sought" --reason … --absent-from named_surfaces --surface …`.
-   Acknowledge a warning only with the reason the evidence gives: `flipgen ack person <id> --code age-date-tension --reason …`.
-7. **Select.** `flip next` shows the genealogy lanes (weak links, open
-   identities, missing parents). Turn the best into `flip question add … --resolves-via <locator>`.
+   `flipgen identity add <id> --subject … --statement … --conclusion probable|candidate|resolved --record "label=F3§x,F4" --agree … --conflict … --would-break … --would-close … --skeptic-note …`.
+6. **Link.** `flipgen person add …`, `flipgen event add … --source F3§x [--witness …] [--godparent …] [--box …]`,
+   then `flipgen rel add --child … --parent … --role father --cite "F3§x:direct:primary" [--identity …] [--conflicts resolved --rival C#]`.
+   It creates the flip claim and writes the derived grade. Never pass `--grade`
+   to overstate a link: `flipgen check` will fail.
+7. **Test.** `flipgen check` (or `flip doctor`). Record conflicts as rival
+   claims (`flip claim rival`), searches that found nothing with `flip pass`
+   (tagged `[person-id]`) + `flipgen coverage add`, and verify kinship with
+   `flipgen relate <person-a> <person-b>` instead of computing cousins by hand.
+8. **Select & hand off.** `flip next` shows the genealogy lanes (weak links,
+   open identities, missing parents). Turn the best into
+   `flip question add … --resolves-via <locator>`. End a session with a crisp
+   handoff naming the commit, open review items, and the exact next record.
 
-## Exports
+## Exports & verification
 
-`flipgen export tree|gedcom|canvas-slots [--include-living]` and
-`flipgen compare-tree family-tree.md`. Living people are excluded unless asked;
-never publish with `--include-living`.
+* `flipgen export html -o tree.html` — single-file interactive pedigree, fan
+  chart, relationship finder, and GPS evidence drawer.
+* `flipgen export gedcom -o line.ged` + `flipgen validate-gedcom line.ged`
+* `flipgen export tree|canvas-slots` and `flipgen compare-tree family-tree.md`
+* `flipgen readertest list|score <dir>` — benchmark vision models against your
+  notebook's own confirmed image readings.
+* Living people are excluded unless asked; **never publish with `--include-living`**.
 
 ## Judgment rules
 
@@ -76,5 +120,5 @@ never publish with `--include-living`.
   compilers are agreement, not proof.
 * Keep variants and dit names on the person; never "correct" a record's
   spelling into the canonical name.
-* Report states separately: linked is not enabled, enabled is not exercised,
-  exercised is not useful.
+* Never bypass archive login walls, paywalls, or CAPTCHAs; stop and ask the
+  owner to retrieve the scan manually.

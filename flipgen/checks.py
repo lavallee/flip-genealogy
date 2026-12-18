@@ -11,7 +11,7 @@ import datetime as dt
 import unicodedata
 
 from . import edtf, gps
-from .model import EVENT_TYPES, ROLES, SEXES, Notebook
+from .model import EVENT_TYPES, ROLES, SEXES, Notebook, valid_box
 
 CODES = {
     # ERROR
@@ -27,6 +27,7 @@ CODES = {
     "grade-underivable": "the GPS rule derives no grade for a link (no usable evidence)",
     "living-not-private": "a living person is not flagged private",
     "bad-enum": "a GPS field holds a value outside its vocabulary",
+    "bad-box": "a normalized crop box must be [x0, y0, x1, y1] with 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1",
     # WARN
     "grade-understated": "a link's stated grade is weaker than the GPS rule derives",
     "source-unclassified": "a cited source has no GPS classification sidecar",
@@ -42,11 +43,13 @@ CODES = {
     "no-negative-search": "the notebook has parent links but no `flip pass` entry",
     "no-proband": "genealogy/genealogy.toml names no proband",
     "unsourced-event": "an event cites no source",
+    "indirect-without-coverage": "an inferred (indirect-evidence) link has no recorded coverage or negative search for same-name collisions",
+    "unverified-image-reading": "an original image reading has verbatim text without a second_reader or skeptic_note",
 }
 ERROR_CODES = {
     "bad-record", "bad-date", "dangling-person", "relationship-claim-missing",
     "parent-link-unsourced", "unknown-source", "citation-not-on-claim", "identity-missing",
-    "grade-inconsistent", "grade-underivable", "living-not-private", "bad-enum",
+    "grade-inconsistent", "grade-underivable", "living-not-private", "bad-enum", "bad-box",
 }
 MOTHER_MAX, PARENT_MAX, PARENT_MIN = 52, 60, 12
 POSTHUMOUS_DAYS = 300
@@ -160,6 +163,13 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
         for key, vocab in (("source_class", gps.SOURCE_CLASSES), ("information", gps.INFORMATION)):
             if side.get(key) is not None and side.get(key) not in vocab:
                 findings.append(_finding("bad-enum", f"{sid}: {key} {side.get(key)!r} not in {', '.join(vocab)}", path))
+        if "box" in side and not valid_box(side["box"]):
+            findings.append(_finding("bad-box", f"{sid}: invalid normalized box {side['box']!r}", path))
+        if (side.get("source_class") == "original" and side.get("verbatim")
+                and not (side.get("second_reader") or side.get("skeptic_note"))):
+            findings.append(_finding(
+                "unverified-image-reading",
+                f"{sid}: original reading has verbatim text without `second_reader` or `skeptic_note`", path))
 
     if nb.relationships and not (nb.snap or {}).get("passed"):
         findings.append(_finding("no-negative-search",
@@ -211,6 +221,8 @@ def _check_person(nb: Notebook, pid: str, person: dict, path: str, sources: dict
                 out.append(_finding("identity-missing", f"{label} rests on identity {iid}, which has no record", path))
         if ev.get("spouse") and ev["spouse"] not in nb.people:
             out.append(_finding("dangling-person", f"{label}: spouse {ev['spouse']!r} has no record", path))
+        if "box" in ev and not valid_box(ev["box"]):
+            out.append(_finding("bad-box", f"{label}: invalid normalized box {ev['box']!r}", path))
     out += _check_own_dates(pid, events, path)
     return out
 
@@ -338,6 +350,8 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
         if sid not in sources:
             out.append(_finding("unknown-source", f"{rid}: cites {sid}, not held", path))
             continue
+        if "box" in c and not valid_box(c["box"]):
+            out.append(_finding("bad-box", f"{rid}: citation {sid} has invalid box {c['box']!r}", path))
         if claim is not None and c.get("evidence") != "negative" and sid not in claim_sources:
             out.append(_finding("citation-not-on-claim", f"{rid}: cites {sid} but claim {claim_id} does not", path))
         if nb.source_class(sid) is None:
@@ -386,6 +400,24 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
 
     if child in nb.people and parent in nb.people:
         out += _parent_age(nb, rid, child, parent, role, path)
+    if derived == "inferred":
+        passes = (nb.snap or {}).get("passed") or []
+        has_pass = any(
+            (child and f"[{child}]" in str(p.get("text", "")))
+            or (parent and f"[{parent}]" in str(p.get("text", "")))
+            for p in passes
+        )
+        has_cov = any(
+            e.get("status") == "read"
+            and (not e.get("people") or child in (e.get("people") or []) or parent in (e.get("people") or []))
+            for e in nb.coverage
+        )
+        if not (has_pass or has_cov):
+            out.append(_finding(
+                "indirect-without-coverage",
+                f"{rid}: inferred link has no `flip pass` tagged [{child}]/[{parent}] or `read` coverage entry",
+                path,
+            ))
     return out
 
 

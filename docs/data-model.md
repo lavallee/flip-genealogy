@@ -9,7 +9,9 @@ carry the evidence; the genealogy files carry structure.
 | captured records (bytes, hash, custody) | `references/`, `sources/raw/`, `sources/_provenance.jsonl` | `flip add-source` (via `flipgen import-files`) |
 | quoted words | passages on the source page | `flip source passage pin` |
 | assertions: each parent link, each identity, each rival | `claims/` | `flip claim add` (via `flipgen rel add` / `identity add`), `flip claim rival`, `flip claim supersede` |
-| searches that found nothing | `log/passed.jsonl` | `flip pass` (tag the person: `[person-id]` in the text) |
+| searches that found nothing | `log/passed.jsonl`, `genealogy/coverage.toml` | `flip pass`, `flipgen coverage add` |
+| film calibration & local name index | `genealogy/register-maps.toml`, `genealogy/name-index/*.jsonl` | `flipgen register-map`, `flipgen names` |
+| paleography review queue | `genealogy/review-queue.jsonl`, `genealogy/review-answers.jsonl` | `flipgen review` |
 | next records | `questions/` with `resolves_via` | `flip question add` |
 | people, links, identities, GPS fields | `genealogy/**.toml` | `flipgen` |
 
@@ -48,6 +50,11 @@ date = "1674-02-14"                 # EDTF subset: 1674, 1674-02, 1674-02-14, 16
 place = "Sorel, Québec"
 age = 74                            # stated age in whole years at the event
 spouse = "jeanne-catherine-hus"     # marriage and marriage-contract
+witnesses = ["Paul Hus"]            # optional: witnesses named in the act
+godparents = ["Marie Roy"]          # optional: godparents / sponsors
+informant = "the father"            # optional: informant named in the record
+box = [0.08, 0.22, 0.92, 0.41]      # optional: normalized [x0,y0,x1,y1] entry box on scan
+verbatim = "…"                      # optional: verbatim reading (use [?] for unclear letters)
 sources = ["F47§rows", "F48"]       # flip source ids or pinned passage refs
 identity = ["jean-1674-is-1702-groom"]   # the identification that attaches this record to this person
 note = "…"
@@ -146,6 +153,11 @@ fields move onto the page.
 
 ## Exports
 
+* `flipgen export html` — single-file, zero-dependency interactive HTML viewer
+  with pedigree tree, 240° radial fan chart (empty wedges for missing parents),
+  shortest-marriage-then-steps relationship finder, and a GPS evidence & proof
+  drawer (derived grade reasons, QUAY citations, identity records, negative
+  searches). Opens directly from `file://` or GitHub Pages.
 * `flipgen export tree` — the heritage archive's ASCII style:
   `├── Probable father · Name (born … · place; married …; buried …, aged 74)`.
   Grade words: documented → "Father"/"Mother", otherwise "Probable/Inferred/Candidate/Compiled father".

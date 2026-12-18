@@ -13,7 +13,7 @@ import datetime as dt
 import re
 import unicodedata
 
-from . import edtf, gps
+from . import __version__, edtf, gps
 from .model import Notebook
 
 EVENT_ORDER = ("birth", "baptism", "marriage-contract", "marriage", "census", "residence",
@@ -226,7 +226,7 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
     fxref = {k: f"@F{i}@" for i, k in enumerate(fam_keys, 1)}
 
     passes = (nb.snap or {}).get("passed") or []
-    out = ["0 HEAD", "1 GEDC", "2 VERS 7.0", "1 SOUR flipgen", "2 VERS 0.1.0",
+    out = ["0 HEAD", "1 GEDC", "2 VERS 7.0", "1 SOUR flipgen", f"2 VERS {__version__}",
            "2 NAME flipgen (flip-genealogy)", f"1 DATE {today.day} {_GMONTH[today.month - 1]} {today.year}"]
     out += _text(1, "NOTE", f"Projection of the flip notebook '{nb.root.name}'. "
                  + ("Living persons included at the operator's request."
