@@ -27,8 +27,7 @@ history (write that from an exported tree).
 
 ```bash
 flip plugin show lyra/genealogy            # linked? valid?
-flip new <slug> --kind "family tree" --visibility private
-flip kind adopt family-line                 # applies the kind's defaults (private)
+flip new <slug> --kind family-line --visibility private
 # manifest: disciplines: [lineage@1, genealogical-proof@0.1]
 flip plugin enable lyra/genealogy           # at THIS notebook only, after the owner agrees
 flipgen init --proband <person-id>
@@ -39,6 +38,10 @@ If starting from an existing tree, import it strictly as **compiled-only leads**
 flipgen import-gedcom family.ged --dry-run
 flipgen import-gedcom family.ged
 ```
+
+Start a session on an existing notebook with `flipgen status` and
+`flipgen person list [text]`: they show how far each line reaches and the ids
+in use.
 
 ## Cost-ordered search planning
 
@@ -61,6 +64,9 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
    It keeps the URL, Trawler receipt, FamilySearch DGS/image or BAnQ cote and
    the packet's sha256, and refuses a hash mismatch. Read before classifying;
    `flip source read <id>`.
+   Save the archive's own image file, from its download button or image address.
+   A screenshot of the viewer keeps the page furniture and loses the detail that
+   the handwriting depends on. Open what you saved before moving on.
 2. **Prepare scans & pin the words.**
    * For two-page register scans, run `flipgen img split` then `flipgen img crop --box x0,y0,x1,y1`
      to isolate the entry at high clarity and low vision-token cost.
@@ -93,9 +99,15 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
    then `flipgen rel add --child … --parent … --role father --cite "F3§x:direct:primary" [--identity …] [--conflicts resolved --rival C#]`.
    It creates the flip claim and writes the derived grade. Never pass `--grade`
    to overstate a link: `flipgen check` will fail.
+   To add evidence to a link that exists, use `flipgen rel cite <link-id> --cite …`;
+   never edit the TOML by hand.
+   For more than a few records, write one file and run `flipgen apply FILE --dry-run`,
+   then `flipgen apply FILE` (format: `examples/batch/`). It is much faster than a
+   command per record and leaves nothing half done.
 7. **Test.** `flipgen check` (or `flip doctor`). Record conflicts as rival
-   claims (`flip claim rival`), searches that found nothing with `flip pass`
-   (tagged `[person-id]`) + `flipgen coverage add`, and verify kinship with
+   claims (`flip claim rival`), searches that found nothing with
+   `flip pass … --about <person-id> --control "<a search there that did work>"`
+   (before flip 0.30, put `[person-id]` in the text) + `flipgen coverage add`, and verify kinship with
    `flipgen relate <person-a> <person-b>` instead of computing cousins by hand.
 8. **Select & hand off.** `flip next` shows the genealogy lanes (weak links,
    open identities, missing parents). Turn the best into
@@ -111,9 +123,19 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
 * `flipgen readertest list|score <dir>` — benchmark vision models against your
   notebook's own confirmed image readings.
 * Living people are excluded unless asked; **never publish with `--include-living`**.
+* For a service that rejects GEDCOM 7, add `--gedcom-version 5.5.1`.
 
 ## Judgment rules
 
+* "0 errors" covers only what the checks could test. Read the `Tested:` line of
+  `flipgen check`. Dates belong in events: a date in a person's note is invisible
+  to the age checks and to GEDCOM. `flipgen event suggest` drafts events from
+  notes; check each against its source before applying.
+* A chain of links read from different records rests on identifications. When
+  `check` reports `identity-unrecorded`, record why the child in one source is the
+  parent in the other, or acknowledge it with a reason.
+* An empty result counts only if the same search finds something known to be
+  there. Archive sites often fail silently.
 * The grade is a consequence, not an opinion: change the inputs (evidence,
   identity conclusion, conflicts) and let the rule move the letter.
 * A probable identity stays probable until a record closes it; agreeing

@@ -2,6 +2,70 @@
 
 All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
+## [Unreleased]
+
+## [0.3.0] - 2026-12-22
+
+Much of this release comes from running flipgen on a real line of several hundred
+people: what was slow, what agents typed that did not exist, and what the checks
+passed over without saying so.
+
+### Added
+- **`flipgen apply FILE`:** people, source classifications, events and parent links from
+  one TOML or JSON file. All problems are reported together, nothing is written until
+  the file is clean, and running it again changes nothing. `--dry-run` shows the grades.
+- **`flipgen event suggest`:** drafts an `apply` file from dates written in people's
+  notes. It reads only clearly marked births, deaths, baptisms and burials, counts what it would not read, and
+  leaves the sources for you to fill in.
+- **`flipgen status` and `flipgen person list [text]`:** how far the line reaches by
+  generation, and the ids in use.
+- **`flipgen rel cite LINK`:** adds evidence, an identity or a conflict judgment to a
+  link and works out its grade again.
+- **GEDCOM 5.5.1:** `export gedcom --gedcom-version 5.5.1`, for services that do not
+  read 7.0.
+- **`check` says what it could test.** A `Tested:` line and three summary fields show
+  how many links had their parent ages checked. New warnings: `dates-only-in-notes` and
+  `identity-unrecorded`.
+- **Family site and book:** `export site`, `serve`, and `book seed|build|validate`, with
+  a timeline page for each person (`docs/profile-archive.md`) and your own chapters
+  through `book seed --plan` (`docs/book.md`).
+- **`genealogy/places.toml`:** the notebook names its own towns, with regions and
+  coordinates, for the site, place mentions and book maps.
+- Searches recorded with flip 0.30's `flip pass --about <person-id>` attach to that
+  person. The `[person-id]` text tag still works.
+- Mistyped commands such as `rel parent`, `import` and `doctor` now name the right one.
+  `source classify` works as another name for `source gps`, and `--exclude-living` /
+  `--public` state the default on exports.
+- Examples: `examples/batch/brissette-family.toml` and `examples/book-plan.toml`.
+- **Place mentions export (`flipgen export place-mentions`):** writes the
+  `genealogy-place-mentions/1` JSON format (documented in
+  `docs/place-mentions.md`): one record per person, event and place, read from
+  structured events and archive family-tree bios (lifespans, `;` facts, `→`
+  migration chains), with the person's best link grade, side, generation and
+  evidence packets. Places stay as the records name them; record references,
+  occupations, spouse names and date fragments are stripped; living and private
+  people are excluded unless `--include-living`. Lets map tools (Tycho) consume
+  the notebook without importing flipgen.
+- **External chapter maps (`flipgen book seed --map-command`, `FLIPGEN_MAP_COMMAND`):**
+  seeding writes `maps/book.mentions.json` and `maps/chNN.mentions.json`, runs the
+  command on that folder, and uses the PNG figures it reports in `figures.json`
+  (`tycho-figures/1`) in place of the built-in locator maps; full map credits are
+  collected into a "Map Sources" back-matter section. Failure is never fatal: the
+  built-in maps are used and the reason is recorded in `curation-audit.json`.
+- **Lineage blocks in place mentions:** optional `people` and `links` (parent,
+  child, grade) for drawing lines of descent; links touching living or private
+  people are never written.
+
+### Changed
+- `flipgen check` prints at most three warnings of each kind. `--all` prints them all;
+  `--json` is always complete.
+- GEDCOM exports mark a person recorded as not living, with no death event, as `DEAT Y`.
+
+### Fixed
+- The plugin loads on flip 0.29 and later. The old limit, `<0.29`, made it refuse.
+- The getting-started guide used `flip init`, which does not exist, and cited a passage
+  it had never pinned. A test now checks every `flipgen` command in the guides.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

@@ -55,8 +55,8 @@ only, and initialize `genealogy/genealogy.toml`:
 flip plugin doctor /path/to/flip-genealogy
 flip plugin link /path/to/flip-genealogy
 
-mkdir my-family-line && cd my-family-line
-flip init --kind family-line
+flip new my-family-line --kind family-line --visibility private
+cd my-family-line
 flip plugin enable lyra/genealogy
 
 flipgen init --proband jane-doe
@@ -69,6 +69,7 @@ source, claim, and pass write:
 
 ```bash
 # 1. Capture a downloaded parish register or certificate with SHA-256 custody
+#    (prints the new source's id: F1)
 flipgen import-files ./scans/1921-baptism.jpg \
   --title "Sainte-Claire baptism register, 1921, f. 14" \
   --class original --information primary --record-type baptism
@@ -79,7 +80,7 @@ flipgen person add john-doe --given John --surname Doe --sex M
 
 # 3. Record a sourced parent link (creates the flip claim & derives the GPS grade)
 flipgen rel add --child jane-doe --parent john-doe --role father \
-  --cite "F1§baptism-1921:direct:primary"
+  --cite "F1:direct:primary"
 
 # 4. Run checks and see your next research frontier
 flipgen check
@@ -87,7 +88,56 @@ flipgen frontier
 flip doctor && flip next
 ```
 
-## 5. Import an existing GEDCOM tree safely
+`--cite` is `SOURCE:evidence:information`. When the source is text, pin the words
+first and cite the passage, so a reader lands on the sentence itself:
+
+```bash
+flip source passage pin F1 --label parents --quote "daughter of John Doe"
+flipgen rel cite jane-doe--father --cite "F1§parents:direct:primary"
+```
+
+`rel cite` is also how you add evidence to a link later. The grade is worked out
+again each time; do not edit it by hand.
+
+### Record what you did not find
+
+A search that found nothing is evidence, if it could have found something. Say
+who it was about, where you looked, and one search on the same site that did
+work. Archive searches often fail without an error, and the control is what
+tells the two apart. (`--about` and `--control` need flip 0.30.)
+
+```bash
+flip pass "Baptism of John Doe, 1890-1900" --reason "no matching entry" \
+  --absent-from named_surfaces --surface "Sainte-Claire registers, 1890-1900" \
+  --about john-doe --control "the same search finds his brother Peter, 1897"
+```
+
+## 5. Add many records at once
+
+Once you have more than a handful, put them in a file:
+
+```bash
+flipgen apply records.toml --dry-run    # every problem at once, and the grades
+flipgen apply records.toml
+```
+
+Nothing is written until the whole file is clean, and running it again is safe.
+[`examples/batch/brissette-family.toml`](../examples/batch/brissette-family.toml)
+shows the format.
+
+If people's dates are sitting in their notes ("b. 12 Mar 1880, Sainte-Claire;
+d. 1931"), the age checks and the GEDCOM export cannot see them. Draft events
+from them, add the sources, then apply:
+
+```bash
+flipgen event suggest -o events.toml
+flipgen apply events.toml --dry-run
+```
+
+`flipgen status` shows how far the line reaches, generation by generation, and
+how much of it the checks could test.
+
+## 6. Import an existing GEDCOM tree safely
 
 Already have a `.ged` or `.zip` export from Ancestry, FamilySearch, or Gramps?
 Import it as **`compiled-only` leads** — never silently promoted to proven facts:
@@ -102,9 +152,12 @@ flipgen import-gedcom existing-tree.ged
 # Export a validated GEDCOM 7.0 file (living people excluded by default)
 flipgen export gedcom -o export.ged
 flipgen validate-gedcom export.ged
+
+# Findmypast and some other services still want the older format
+flipgen export gedcom --gedcom-version 5.5.1 -o export-551.ged
 ```
 
-## 6. Inspect hard handwriting & download open archives
+## 7. Inspect hard handwriting & download open archives
 
 - **Polite archive expediters:** `flipgen archive sites` lists all 17 supported
   archives. Pull open IIIF 2.x/3.0 manifests with automatic `SHA256SUMS` custody
@@ -120,4 +173,5 @@ flipgen validate-gedcom export.ged
 
 - [Data Model](./data-model.md) — schemas for people, events, identities, links, and coverage
 - [GPS Grading Rules](./gps-grading.md) — exact 6-rule derivation and QUAY mapping
+- [Making a family book](./book.md) — chapters, maps and a typeset PDF
 - [Archive Mapping](./heritage-mapping.md) — locator syntax across archives

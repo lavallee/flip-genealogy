@@ -8,6 +8,7 @@ message) and for ``flipgen check``. Read-only: nothing here writes.
 from __future__ import annotations
 
 import datetime as dt
+import re
 import unicodedata
 
 from . import edtf, gps
@@ -44,6 +45,8 @@ CODES = {
     "no-proband": "genealogy/genealogy.toml names no proband",
     "unsourced-event": "an event cites no source",
     "indirect-without-coverage": "an inferred (indirect-evidence) link has no recorded coverage or negative search for same-name collisions",
+    "dates-only-in-notes": "people have dates in a note but no dated event, so the date and age checks cannot see them",
+    "identity-unrecorded": "a person is joined across different sources as child and as parent with no identity record",
     "unverified-image-reading": "an original image reading has verbatim text without a second_reader or skeptic_note",
 }
 ERROR_CODES = {
@@ -56,6 +59,9 @@ POSTHUMOUS_DAYS = 300
 # Stated ages in parish and census records are often a year off; a stated age
 # only raises age-date-tension when it misses the recorded birth by more.
 AGE_SLACK_YEARS = 1
+
+
+_YEAR = re.compile(r"(?<!\d)1[0-9]\d\d(?!\d)|(?<!\d)20\d\d(?!\d)")
 
 
 def _finding(code: str, message: str, path: str) -> dict:
@@ -176,6 +182,22 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
                                  "record what was searched and not found with `flip pass … --absent-from named_surfaces --surface …`",
                                  "log/passed.jsonl"))
 
+    reach = coverage_of(nb)
+    if reach["note_only"]:
+        shown = ", ".join(reach["note_only"][:3])
+        findings.append(_finding(
+            "dates-only-in-notes",
+            f"{len(reach['note_only'])} people have a year in `note` but no dated event ({shown}{', …' if len(reach['note_only']) > 3 else ''}); "
+            f"parent ages were tested on {reach['age_tested']} of {len(nb.relationships)} links. "
+            "Start with `flipgen event suggest`", "genealogy/people"))
+    if reach["unjoined"]:
+        shown = ", ".join(reach["unjoined"][:3])
+        findings.append(_finding(
+            "identity-unrecorded",
+            f"{len(reach['unjoined'])} people are a child in one source and a parent in another with no identity "
+            f"record saying why they are the same person ({shown}{', …' if len(reach['unjoined']) > 3 else ''}). "
+            "Same-name errors hide here; use `flipgen identity add`", "genealogy/identities"))
+
     kept, suppressed = [], 0
     for f in findings:
         if f["code"] in acks.get(f["path"], set()) and f["level"] == "WARN":
@@ -188,8 +210,38 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
         "errors": sum(f["level"] == "ERROR" for f in kept),
         "warnings": sum(f["level"] == "WARN" for f in kept),
         "acknowledged": suppressed,
+        "people_with_dated_events": reach["dated"], "links_age_tested": reach["age_tested"],
+        "people_joined_without_identity": len(reach["unjoined"]),
     }
     return kept, summary
+
+
+def coverage_of(nb: Notebook) -> dict:
+    """How much of the notebook the checks could actually test.
+
+    "0 errors" over people with no dated events says nothing about their
+    dates, and a chain of links read from different records rests on
+    identifications whether or not anyone wrote them down."""
+    dated = {pid for pid, p in nb.people.items() if any(ev.get("date") for ev in p.get("event") or [])}
+    note_only = sorted(pid for pid, p in nb.people.items()
+                       if pid not in dated and not p.get("living") and _YEAR.search(str(p.get("note") or "")))
+    windows = {pid: birth_window(nb.people[pid]) for pid in dated}
+    tested = sum(1 for r in nb.relationships.values()
+                 if all(None not in windows.get(r.get(k), (None,)) for k in ("child", "parent")))
+    named = {i.get("subject") for i in nb.identities.values()}
+    as_child: dict[str, set] = {}
+    as_parent: dict[str, set] = {}
+    for rel in nb.relationships.values():
+        srcs = {_base(c.get("source", "")) for c in rel.get("citation") or [] if c.get("evidence") != "negative"}
+        as_child.setdefault(rel.get("child"), set()).update(srcs)
+        as_parent.setdefault(rel.get("parent"), set()).update(srcs)
+    unjoined = sorted(
+        pid for pid in as_child.keys() & as_parent.keys() & nb.people.keys()
+        if pid not in named and not (as_child[pid] & as_parent[pid])
+        and not nb.people[pid].get("living")
+        and not any(a.get("code") == "identity-unrecorded" and a.get("reason")
+                    for a in nb.people[pid].get("ack") or []))
+    return {"dated": len(dated), "note_only": note_only, "age_tested": tested, "unjoined": unjoined}
 
 
 def _check_person(nb: Notebook, pid: str, person: dict, path: str, sources: dict) -> list[dict]:
@@ -401,12 +453,7 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
     if child in nb.people and parent in nb.people:
         out += _parent_age(nb, rid, child, parent, role, path)
     if derived == "inferred":
-        passes = (nb.snap or {}).get("passed") or []
-        has_pass = any(
-            (child and f"[{child}]" in str(p.get("text", "")))
-            or (parent and f"[{parent}]" in str(p.get("text", "")))
-            for p in passes
-        )
+        has_pass = bool(nb.passes_about(child, parent))
         has_cov = any(
             e.get("status") == "read"
             and (not e.get("people") or child in (e.get("people") or []) or parent in (e.get("people") or []))
@@ -415,7 +462,7 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
         if not (has_pass or has_cov):
             out.append(_finding(
                 "indirect-without-coverage",
-                f"{rid}: inferred link has no `flip pass` tagged [{child}]/[{parent}] or `read` coverage entry",
+                f"{rid}: inferred link has no `flip pass --about {child}` (or {parent}) or `read` coverage entry",
                 path,
             ))
     return out

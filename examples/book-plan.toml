@@ -1,0 +1,16 @@
+# Chapters for `flipgen book seed --plan`. Fictional.
+# A person goes to the first chapter with a matching word; the rest go to a
+# closing chapter. The first two generations always open the book.
+
+[[chapter]]
+slug = "sainte-claire"
+title = "The Farms at Sainte-Claire"
+subtitle = "Three generations on one road"
+match = ["sainte-claire"]
+side = "paternal"
+opening = "The registers of Sainte-Claire name the family from 1880 on."
+
+[[chapter]]
+slug = "saint-ours"
+title = "Before Sainte-Claire"
+match = ["saint-ours"]

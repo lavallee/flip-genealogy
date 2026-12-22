@@ -1,0 +1,12 @@
+[[person]]
+id = "mary-roe"
+given = "Mary"
+surname = "Roe"
+sex = "F"
+note = "b. 12 Mar 1880, Sainte-Claire; d. 1931"
+
+[[rel]]
+child = "jane-doe"
+parent = "mary-roe"
+role = "mother"
+cite = ["F1:direct:primary"]

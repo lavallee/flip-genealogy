@@ -225,7 +225,6 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
     fam_keys = [k for k, v in fams.items() if (k[0] or k[1]) and (v["children"] or k[0] and k[1])]
     fxref = {k: f"@F{i}@" for i, k in enumerate(fam_keys, 1)}
 
-    passes = (nb.snap or {}).get("passed") or []
     out = ["0 HEAD", "1 GEDC", "2 VERS 7.0", "1 SOUR flipgen", f"2 VERS {__version__}",
            "2 NAME flipgen (flip-genealogy)", f"1 DATE {today.day} {_GMONTH[today.month - 1]} {today.year}"]
     out += _text(1, "NOTE", f"Projection of the flip notebook '{nb.root.name}'. "
@@ -242,6 +241,10 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
             if ev.get("type") in FAMILY_EVENTS:
                 continue
             out += _gevent(nb, ev, 1, sref)
+        if person.get("living") is False and not any(ev.get("type") == "death" for ev in person.get("event") or []):
+            # Recorded as deceased, date unknown. Without this, services that
+            # import the file treat an undated ancestor as living.
+            out.append("1 DEAT Y")
         if pid in child_fam and child_fam[pid] in fxref:
             out.append(f"1 FAMC {fxref[child_fam[pid]]}")
             links = nb.parents_of(pid)
@@ -272,9 +275,8 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
                 out += _text(2, "NOTE", f"Evidence for the {r.get('role')} link ({r['id']}): "
                              f"{c.get('evidence')} evidence, {nb.citation_information(c) or 'undetermined'} information"
                              + (f". {c['note']}" if c.get("note") else ""))
-        for p in passes:
-            if f"[{pid}]" in str(p.get("text", "")):
-                out += _text(1, "NOTE", f"Negative search: {p.get('text')} — {p.get('reason', '')}")
+        for p in nb.passes_about(pid):
+            out += _text(1, "NOTE", f"Negative search: {p.get('text')} — {p.get('reason', '')}")
         out += [f"1 REFN {pid}", "2 TYPE flipgen-person"]
 
     for key, x in fxref.items():

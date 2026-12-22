@@ -27,14 +27,14 @@
    "notebook": "fixture-notebook",
    "id": "francois-brissette:father",
    "text": "Find the father of François Brissette",
-   "why": "generation 4 on the proband's line has no father link; no search recorded yet (tag a `flip pass` with [francois-brissette])"
+   "why": "generation 4 on the proband's line has no father link; no search recorded yet (`flip pass … --about francois-brissette`)"
   },
   {
    "lane": "genealogy-missing-parent",
    "notebook": "fixture-notebook",
    "id": "francois-brissette:mother",
    "text": "Find the mother of François Brissette",
-   "why": "generation 4 on the proband's line has no mother link; no search recorded yet (tag a `flip pass` with [francois-brissette])"
+   "why": "generation 4 on the proband's line has no mother link; no search recorded yet (`flip pass … --about francois-brissette`)"
   },
   {
    "lane": "genealogy-missing-parent",
@@ -48,7 +48,7 @@
    "notebook": "fixture-notebook",
    "id": "camille-brissette:mother",
    "text": "Find the mother of Camille Brissette",
-   "why": "generation 0 on the proband's line has no mother link; no search recorded yet (tag a `flip pass` with [camille-brissette])"
+   "why": "generation 0 on the proband's line has no mother link; no search recorded yet (`flip pass … --about camille-brissette`)"
   }
  ]
 }

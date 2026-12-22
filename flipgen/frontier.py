@@ -19,7 +19,6 @@ def items(nb: Notebook) -> list[dict]:
     slug = nb.root.name
     out: list[dict] = []
     ancestry = nb.ancestors()
-    passes = (nb.snap or {}).get("passed") or []
     on_line = set(ancestry)
 
     weak = []
@@ -72,12 +71,12 @@ def items(nb: Notebook) -> list[dict]:
         for role in ("father", "mother"):
             if role in roles:
                 continue
-            searched = [p for p in passes if f"[{pid}]" in str(p.get("text", ""))]
+            searched = nb.passes_about(pid)
             why = f"generation {ancestry[pid]} on the proband's line has no {role} link"
             if searched:
                 why += f"; {len(searched)} recorded search(es) found nothing, latest: {searched[-1].get('text')}"
             else:
-                why += "; no search recorded yet (tag a `flip pass` with [" + pid + "])"
+                why += "; no search recorded yet (`flip pass … --about " + pid + "`)"
             out.append({
                 "lane": "genealogy-missing-parent", "notebook": slug, "id": f"{pid}:{role}",
                 "text": f"Find the {role} of {nb.display_name(pid)}",
