@@ -6,6 +6,12 @@
    "code": "secondary-only",
    "message": "pierre-brissette--father: every direct citation is secondary or undetermined information",
    "path": "genealogy/relationships/pierre-brissette--father.toml"
+  },
+  {
+   "level": "WARN",
+   "code": "identity-unrecorded",
+   "message": "2 people are a child in one source and a parent in another with no identity record saying why they are the same person (joseph-brissette, pierre-brissette). Same-name errors hide here; use `flipgen identity add`",
+   "path": "genealogy/identities"
   }
  ],
  "summary": {
@@ -14,7 +20,10 @@
   "identities": 1,
   "classified_sources": 5,
   "errors": 0,
-  "warnings": 1,
-  "acknowledged": 0
+  "warnings": 2,
+  "acknowledged": 0,
+  "people_with_dated_events": 3,
+  "links_age_tested": 2,
+  "people_joined_without_identity": 2
  }
 }

@@ -17,8 +17,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from flipgen import (
-    archives, checks, exports, gedcom_io, images, kinship, model, polite,
-    readertest, research, review, viewer,
+    archives, book, checks, exports, gedcom_io, images, kinship, model, polite,
+    profiles, readertest, research, review, site, viewer,
 )
 
 REPO = Path(__file__).resolve().parent.parent
@@ -149,6 +149,64 @@ class ViewerAndGedcomTests(unittest.TestCase):
         bad = "0 HEAD\n1 GEDC\n2 VERS 7.0\n0 @I1@ INDI\n1 FAMC @F99@\n0 TRLR\n"
         bad_findings = gedcom_io.validate_gedcom7(bad)
         self.assertTrue(any(f["code"] == "dangling-xref" for f in bad_findings))
+
+    def test_standalone_site_export(self) -> None:
+        nb = model.load(FIXTURE_NB, with_snapshot=True)
+        with tempfile.TemporaryDirectory() as td:
+            res = site.export_site(nb, Path(td) / "site", include_living=False)
+            self.assertEqual(res["stats"]["people"], 7)
+            timelines = Path(td) / "site" / "timelines"
+            page = (timelines / "jean-brissette.html").read_text()
+            self.assertIn("<h2>Life timeline</h2>", page)
+            self.assertIn("<time>1880</time>", page)
+            self.assertNotIn("<script", page)
+            self.assertFalse((timelines / "camille-brissette.html").exists())
+            self.assertTrue((Path(td) / "site" / "index.html").is_file())
+            self.assertTrue((Path(td) / "site" / "people" / "jean-brissette.html").is_file())
+            data = json.loads((Path(td) / "site" / "data.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["people"]["camille-brissette"]["name"], "Private (living)")
+            self.assertGreaterEqual(data["stats"]["places"], 1)
+
+            # Archive-only family-tree.md parser test
+            arch = Path(td) / "arch"
+            arch.mkdir()
+            (arch / "family-tree.md").write_text(
+                "# Sample Tree\n\n```text\nAlex Doe\n├── Father · John Doe (1920–1990 · Boston, MA)\n│   └── Probable father · Robert Doe (1890–1960 · Sorel, Québec)\n└── Mother · Jane Roe (1922–1995 · Dublin, Ireland)\n```\n",
+                encoding="utf-8",
+            )
+            nb2 = site.notebook_from_archive(arch)
+            self.assertEqual(len(nb2.people), 4)
+            self.assertEqual(len(nb2.relationships), 3)
+            self.assertEqual(nb2.relationships["john-doe--father"]["grade"], "probable")
+
+            # Biographical profile synthesis test
+            pkts = [{"id": "p1", "title": "John Doe Obituary", "summary": "",
+                     "readme": "- **John Doe** (1920–1990) was a Farmer and War of 1812 veteran.\n> Born 1920 in Boston.\n"}]
+            prof = profiles.synthesize_profile(
+                name="John Doe", given="John", surname="Doe",
+                bio="1920–1990; Farmer; Will #1234", note="", events=[],
+                birth_window=None, linked_packet_ids=["p1"],
+                packet_index=profiles.prepare_packet_index(pkts), ledger_rows=[],
+            )
+            self.assertEqual(prof["vitals"]["lifespan"], "1920–1990")
+            self.assertIn("Farmer", prof["occupations"])
+            self.assertIn("Will #1234", prof["record_refs"])
+            self.assertEqual(len(prof["excerpts"]), 1)
+            self.assertEqual(len(prof["quotes"]), 1)
+
+    def test_book_seed_hash_guard_and_validate(self) -> None:
+        nb = model.load(FIXTURE_NB, with_snapshot=True)
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td) / "book"
+            res = book.seed_book(nb, bdir, title="Brissette Family History")
+            self.assertGreaterEqual(res["chapters"], 1)
+            self.assertEqual(book.validate_book(bdir), [])
+            # Simulate human editorial edit on chapter 01; re-seed must protect it
+            ch1 = bdir / "manuscript" / "01.md"
+            ch1.write_text(ch1.read_text(encoding="utf-8") + "\nHuman editorial note.\n", encoding="utf-8")
+            res2 = book.seed_book(nb, bdir, title="Brissette Family History")
+            self.assertIn("01.md", res2["skipped_edited"])
+            self.assertIn("Human editorial note.", ch1.read_text(encoding="utf-8"))
 
     def test_gedcom_zip_and_date_conversion(self) -> None:
         self.assertEqual(gedcom_io.gedcom_to_edtf("12 MAR 1880"), "1880-03-12")

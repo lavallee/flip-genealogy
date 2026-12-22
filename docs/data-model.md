@@ -13,7 +13,7 @@ carry the evidence; the genealogy files carry structure.
 | film calibration & local name index | `genealogy/register-maps.toml`, `genealogy/name-index/*.jsonl` | `flipgen register-map`, `flipgen names` |
 | paleography review queue | `genealogy/review-queue.jsonl`, `genealogy/review-answers.jsonl` | `flipgen review` |
 | next records | `questions/` with `resolves_via` | `flip question add` |
-| people, links, identities, GPS fields | `genealogy/**.toml` | `flipgen` |
+| people, links, identities, GPS fields | `genealogy/**.toml` | `flipgen` (one at a time, or many with `flipgen apply`) |
 
 ## genealogy/genealogy.toml
 
@@ -151,6 +151,40 @@ parsing YAML itself; and the plugin boundary says flipgen edits only its own
 files. See proposed-flip-changes.md for the core change that would let the
 fields move onto the page.
 
+## genealogy/places.toml (optional)
+
+flipgen knows countries, provinces, states and large cities. The towns and
+parishes a family comes from are listed here, in the notebook, for the site's
+place index, `export place-mentions` and the book's maps:
+
+```toml
+[regions]
+"Canada — Québec" = ["sainte-claire", "saint-ours"]
+
+[coordinates]
+"sainte-claire" = [46.60, -70.86]    # latitude, longitude
+```
+
+These are tried in the order written, before the built-in names, and the first
+whole word that matches wins. If one name sits inside another place ("Limerick
+Twp., Philadelphia Co."), list the longer or larger one first. The file describes
+the family, so keep it private with the notebook.
+
+## What `check` could test
+
+`flipgen check` ends with a `Tested:` line, and its JSON summary carries the
+same counts. "0 errors" says nothing about the people these counts leave out.
+
+| Summary field | Meaning |
+| --- | --- |
+| `people_with_dated_events` | people with at least one dated `[[event]]` |
+| `links_age_tested` | links where both people have a birth window, so the parent's age was checked |
+| `people_joined_without_identity` | people who are a child in one source and a parent in another, with no identity record saying why they are the same person |
+
+Two warnings go with them. `dates-only-in-notes` counts people whose `note` has a
+year but who have no dated event. `identity-unrecorded` can be acknowledged for one
+person: `flipgen ack person <id> --code identity-unrecorded --reason "…"`.
+
 ## Exports
 
 * `flipgen export html` — single-file, zero-dependency interactive HTML viewer
@@ -168,8 +202,13 @@ fields move onto the page.
   parent link is documented (`CHALLENGED` for an unresolved conflict) and a
   NOTE with each link's grade, claim and id; each link's citations as INDI
   `SOUR` with `PAGE`, `QUAY` and a NOTE naming the evidence type; FAM with
-  MARR/MARC; SOUR records with the origin and hashes; negative searches tagged
-  `[person-id]` as NOTEs.
+  MARR/MARC; SOUR records with the origin and hashes; negative searches about a
+  person (`flip pass --about <person-id>`, or `[person-id]` in the text) as NOTEs.
+  A person recorded as not living, with no death event, gets `DEAT Y`, so other
+  programs do not treat them as living. Dates that are only in a note are not
+  exported; the command says how many.
+  `--gedcom-version 5.5.1` writes the older format: EDTF qualifications and
+  phrases become NOTEs, and long values are split with `CONC`.
 * `flipgen export canvas-slots` — entries in the shape of
   `sources/canvas-layout/slots.json` (`name`, `side`, `path`, `link`, `card`,
   `evidence`, `refs`), keyed by `canvas_key` or `flipgen:<id>`. A fragment to

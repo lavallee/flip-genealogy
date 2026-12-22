@@ -5,7 +5,7 @@
 - Repository: https://github.com/lavallee/flip-genealogy
 - Live showcase & interactive demo: https://lavallee.github.io/flip-genealogy/
 - Single-file demo viewer: https://lavallee.github.io/flip-genealogy/demo-tree.html
-- Version: 0.2.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
+- Version: 0.3.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
 
 ## Core Concepts
 
@@ -30,6 +30,11 @@ flipgen --notebook examples/fixture-notebook relate <person-a> <person-b>
 flipgen --notebook examples/fixture-notebook grade --rule
 flipgen --notebook examples/fixture-notebook check
 flipgen --notebook examples/fixture-notebook frontier
+flipgen --notebook examples/fixture-notebook status
+flipgen --notebook examples/fixture-notebook apply examples/batch/brissette-family.toml --dry-run
+flipgen event suggest -o events.toml
+flipgen rel cite <child--father> --cite "F3:direct:primary"
+flipgen export gedcom --gedcom-version 5.5.1 -o tree.ged
 flipgen import-gedcom tree.ged --diff
 flipgen validate-gedcom export.ged
 flipgen img split|crop|lines|compare|tables|heads
@@ -43,6 +48,8 @@ flipgen coverage|register-map|names|readertest
 - `flip-plugin.toml`: Flip plugin manifest (`lyra/genealogy`, kind `family-line`, discipline `genealogical-proof@0.1`, workflow `family-line-pass`, hooks `gps-check` & `line-frontier`).
 - `skills/genealogy-notebook/SKILL.md`: Agent operating skill + `archives/` site playbooks.
 - `docs/getting-started.md`: 5-minute walkthrough.
+- `docs/book.md`: making a book, and the chapter plan format.
+- `examples/batch/brissette-family.toml`: the `flipgen apply` file format.
 - `docs/data-model.md`: TOML/Markdown record schemas.
 - `docs/gps-grading.md`: 6-rule GPS grading specification and QUAY mapping.
 - `examples/fixture-notebook/`: Fictional, public-clean Brissette family-line notebook for offline testing.

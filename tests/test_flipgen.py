@@ -182,7 +182,7 @@ class NotebookTests(unittest.TestCase):
     def test_fixture_has_no_errors(self):
         found, summary = checks.run(model.load(self.root))
         self.assertEqual(summary["errors"], 0, found)
-        self.assertEqual({f["code"] for f in found}, {"secondary-only"})
+        self.assertEqual({f["code"] for f in found}, {"secondary-only", "identity-unrecorded"})
 
     def test_overstated_grade(self):
         self.edit("relationships", "pierre-brissette--father", lambda d: d.update(grade="documented"))

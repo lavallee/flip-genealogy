@@ -18,7 +18,6 @@ def build_payload(nb: Notebook, root: str | None = None, include_living: bool = 
     proband = root or nb.proband() or (sorted(nb.people)[0] if nb.people else None)
     sources_snap = nb.sources()
     claims_snap = nb.claims()
-    passes_snap = (nb.snap or {}).get("passed") or []
 
     people_out: dict[str, dict] = {}
     for pid, person in sorted(nb.people.items()):
@@ -66,7 +65,7 @@ def build_payload(nb: Notebook, root: str | None = None, include_living: bool = 
             })
         neg = [
             {"text": p.get("text", ""), "reason": p.get("reason", ""), "surfaces": p.get("surfaces") or []}
-            for p in passes_snap if f"[{pid}]" in str(p.get("text", ""))
+            for p in nb.passes_about(pid)
         ]
         idents = []
         for iid, ident in sorted(nb.identities.items()):

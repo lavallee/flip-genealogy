@@ -161,6 +161,14 @@ class Notebook:
                     out.append(other_p)
         return out
 
+    def passes_about(self, *pids: str) -> list[dict]:
+        """Recorded searches that concern any of these people: named with
+        ``flip pass --about`` (flip 0.30) or tagged ``[person-id]`` in the text."""
+        wanted = {p for p in pids if p}
+        return [p for p in (self.snap or {}).get("passed") or []
+                if wanted & set(p.get("about") or [])
+                or any(f"[{pid}]" in str(p.get("text", "")) for pid in wanted)]
+
     def proband(self) -> str | None:
         return self.config.get("proband")
 

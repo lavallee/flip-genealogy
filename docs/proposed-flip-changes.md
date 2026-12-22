@@ -4,6 +4,8 @@ Limitations met while building lyra/genealogy 0.1.0 on flip 0.27.0. None was
 patched: the bundle works around each one inside its own boundary, and the
 workaround is named. Ordered by how much they would change the plugin.
 
+flip 0.30.0 settled #6, #8 and #10, and part of #2 and #7. The rest are open.
+
 ## 1. Discipline gates cannot name a plugin's check codes
 
 `disciplines.validate_discipline` accepts a gate's `check` only if it is in
@@ -19,6 +21,9 @@ the discipline.
 labelling and enforcement to those findings like its own.
 
 ## 2. `flip snapshot` drops unknown frontmatter keys (and some ledger fields)
+
+*Partly settled in flip 0.30.0.* `passed` rows now carry `absent_from`, `surfaces`, `about` and
+`control`. Page-level extension fields are still dropped.
 
 Writers round-trip unknown keys (verified: a `gps:` block on a source page
 survived `grade`, `source read`, `source retitle`, `source origin`), but the
@@ -75,6 +80,8 @@ filters), or ship a stdlib markup-strip extractor in flip.
 
 ## 6. Kind defaults are not applied at creation
 
+*Settled in flip 0.30.0.* `[defaults]` now apply at creation.
+
 `flip new --kind family-line` and `flip beat graduate … --kind family-line`
 created notebooks with `visibility: internal`; only `flip kind adopt` applied
 the kind's `[defaults] visibility = "private"`. For a kind that may hold living
@@ -84,6 +91,9 @@ people this is the wrong default.
 
 ## 7. The lock hash covers every file in the bundle root
 
+*Partly settled in flip 0.30.0.* Virtual environments, tool caches and `*.egg-info` no longer
+count. Tests and fixtures still do.
+
 `_bundle_hash` hashes all files except `.git` and `__pycache__`, so editing a
 test, a fixture, or an `*.egg-info` left by an editable install drifts the lock
 and turns doctor's `bad-plugin` on until re-enabled.
@@ -91,6 +101,8 @@ and turns doctor's `bad-plugin` on until re-enabled.
 *Proposal.* Honour an include list in `flip-plugin.toml` (or a `.flipignore`).
 
 ## 8. Negative evidence cannot point at an entity
+
+*Settled in flip 0.30.0.* `flip pass --about REF`. flipgen reads it, and still reads the text tag.
 
 `flip pass` has text, reason, url and surfaces, but no reference to the person
 or claim it concerns. flipgen uses a text tag `[person-id]` to attach passes to
@@ -105,6 +117,8 @@ frontier item would let a genealogy lane say "weakest link nearest the proband
 first" across notebooks in a beat.
 
 ## 10. Profile minimums do not expand a kind's file globs
+
+*Settled in flip 0.30.0.*
 
 A plugin kind's `entity = "files"` contract entries become profile `requires`
 through `profiles.load_profile`, and `doctor._check_profile` tests them with

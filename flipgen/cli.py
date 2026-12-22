@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 from . import (
-    __version__, archives, checks, edtf, exports, frontier, gedcom_io, gps,
-    images, importer, kinship, model, readertest, research, review, viewer,
+    __version__, archives, batch, book, checks, edtf, exports, frontier, gedcom_io, gps,
+    images, importer, kinship, model, notes, readertest, research, review, server, site, viewer,
 )
 
 ACTOR = None
@@ -163,17 +163,10 @@ def cmd_event_add(a, root: Path) -> None:
 
 
 def _parse_cite(text: str) -> dict:
-    parts = text.split(":")
-    if len(parts) < 2 or parts[1] not in gps.EVIDENCE:
-        raise SystemExit(f"--cite {text!r}: use SOURCE[§label]:direct|indirect|negative[:primary|secondary|undetermined]")
-    cit = {"source": parts[0].split("§", 1)[0], "evidence": parts[1]}
-    if "§" in parts[0]:
-        cit["passage"] = parts[0]
-    if len(parts) > 2 and parts[2]:
-        if parts[2] not in gps.INFORMATION:
-            raise SystemExit(f"--cite {text!r}: information must be one of {', '.join(gps.INFORMATION)}")
-        cit["information"] = parts[2]
-    return cit
+    try:
+        return batch.parse_cite(text)
+    except ValueError as exc:
+        raise SystemExit(f"--{exc}") from None
 
 
 def cmd_rel_add(a, root: Path) -> None:
@@ -194,9 +187,7 @@ def cmd_rel_add(a, root: Path) -> None:
     for iid in a.identity or []:
         if iid not in nb.identities:
             raise SystemExit(f"identity {iid} has no record; add it with `flipgen identity add` first")
-    conclusions = [str(nb.identities[i].get("conclusion")) for i in a.identity or []]
-    derived, reasons = gps.derive(cits, {c["source"]: nb.source_class(c["source"]) for c in cits},
-                                  gps.identity_state(conclusions), a.conflicts)
+    derived, reasons = batch.derive(nb, {"citation": cits, "identity": a.identity, "conflicts": a.conflicts})
     grade = a.grade or derived
     if grade is None:
         raise SystemExit("the GPS rule derives no grade: " + "; ".join(reasons))
@@ -219,6 +210,139 @@ def cmd_rel_add(a, root: Path) -> None:
     model.write_toml(path, data)
     flag = "" if derived == grade else f" (GPS rule derives {derived}; `flipgen check` will flag it)"
     print(f"{rid}: {a.role} link {grade} via claim {claim}{flag}")
+
+
+def cmd_rel_cite(a, root: Path) -> None:
+    """Add evidence to a recorded link, or change its identity/conflict fields,
+    and let the rule set the grade again."""
+    nb = model.load(root)
+    rel = nb.relationships.get(a.id)
+    if rel is None:
+        raise SystemExit(f"no relationship {a.id!r}")
+    new = [c for c in map(_parse_cite, a.cite or []) if c not in (rel.get("citation") or [])]
+    for c in new:
+        if c["source"] not in nb.sources():
+            raise SystemExit(f"source {c['source']} is not in the notebook")
+    for iid in a.identity or []:
+        if iid not in nb.identities:
+            raise SystemExit(f"identity {iid} has no record; add it with `flipgen identity add` first")
+    if not (new or a.identity or a.conflicts or a.rival):
+        raise SystemExit("nothing to change: pass --cite, --identity, --conflicts or --rival")
+    data = {k: v for k, v in rel.items() if k != "citation"}
+    if a.identity:
+        data["identity"] = list(dict.fromkeys([*(rel.get("identity") or []), *a.identity]))
+    if a.rival:
+        data["rivals"] = list(dict.fromkeys([*(rel.get("rivals") or []), *a.rival]))
+    if a.conflicts:
+        data["conflicts"] = a.conflicts
+    if a.conflict_note:
+        data["conflict_note"] = a.conflict_note
+    data["citation"] = [*(rel.get("citation") or []), *new]
+    grade, reasons = batch.derive(nb, data)
+    if grade is None:
+        raise SystemExit("the GPS rule derives no grade: " + "; ".join(reasons))
+    data["grade"] = grade
+    held = {str(s).split("§", 1)[0] for s in (nb.claims().get(str(rel.get("claim"))) or {}).get("sources", [])}
+    link = list(dict.fromkeys(c["source"] for c in new if c["evidence"] != "negative" and c["source"] not in held))
+    if link:
+        run_flip(root, "claim", "source", "add", str(rel.get("claim")), *link)
+    model.write_toml(model.record_path(root, "relationships", a.id), data)
+    print(f"{a.id}: {rel.get('grade')} -> {grade} ({'; '.join(reasons)})")
+
+
+def cmd_apply(a, root: Path) -> None:
+    nb = model.load(root)
+    if nb.errors:
+        raise SystemExit("fix unreadable records first: " + "; ".join(str(e) for e in nb.errors[:3]))
+    planned, problems = batch.plan(nb, batch.read(Path(a.file)))
+    counts = {"people": len(set(planned["people"]) - set(nb.people)), "sources": len(planned["sources"]),
+              "events": planned["events"], "links": len(planned["rels"]), "unchanged": planned["skipped"]}
+    if problems:
+        if a.json:
+            emit({"applied": False, "problems": problems}, True)
+        else:
+            for p in problems:
+                print(p, file=sys.stderr)
+            print(f"{len(problems)} problem(s); nothing was written", file=sys.stderr)
+        sys.exit(1)
+    links = [{"id": r["id"], "grade": r["grade"]} for r, _ in planned["rels"]]
+    if not a.dry_run:
+        batch.apply(root, planned, new_claim)
+    if a.json:
+        emit({"applied": not a.dry_run, **counts, "rels": links}, True)
+        return
+    for link in links:
+        print(f"{link['id']}: {link['grade']}")
+    print(("would write " if a.dry_run else "wrote ")
+          + ", ".join(f"{n} {k}" for k, n in counts.items() if k != "unchanged")
+          + (f"; {counts['unchanged']} already recorded" if counts["unchanged"] else ""))
+
+
+def cmd_event_suggest(a, root: Path) -> None:
+    nb = model.load(root)
+    if a.id and a.id not in nb.people:
+        raise SystemExit(f"no person {a.id!r}")
+    res = notes.suggest(nb, a.id)
+    if a.json:
+        emit(res, True)
+        return
+    _write(notes.render(res), a.output)
+    print(f"{len(res['events'])} event(s) for {res['people']} people; "
+          f"{res['unread_clauses']} dated clause(s) not read", file=sys.stderr)
+
+
+def cmd_person_list(a, root: Path) -> None:
+    nb = model.load(root, with_snapshot=False)
+    gens = nb.ancestors()
+    rows = []
+    for pid, person in sorted(nb.people.items(), key=lambda kv: (gens.get(kv[0], 999), kv[0])):
+        name = nb.display_name(pid)
+        if a.query and a.query.lower() not in f"{pid} {name}".lower():
+            continue
+        lo, hi = checks.birth_window(person)
+        rows.append({"id": pid, "name": name, "generation": gens.get(pid), "living": bool(person.get("living")),
+                     "birth_window": edtf.fmt_range(lo, hi) if (lo or hi) else None,
+                     "events": len(person.get("event") or [])})
+    if a.json:
+        emit(rows, True)
+        return
+    for r in rows:
+        gen = "-" if r["generation"] is None else r["generation"]
+        print(f"{r['id']}\t{r['name']}\tgen {gen}\t{r['birth_window'] or 'no dated birth'}"
+              + ("\tLIVING" if r["living"] else ""))
+
+
+def cmd_status(a, root: Path) -> None:
+    nb = model.load(root)
+    found, summary = checks.run(nb)
+    gens = nb.ancestors()
+    by_grade = {g: sum(r.get("grade") == g for r in nb.relationships.values()) for g in gps.GRADES}
+    line: dict[int, dict] = {}
+    for pid, gen in gens.items():
+        row = line.setdefault(gen, {"generation": gen, "people": 0, "possible": 2 ** gen, "documented": 0})
+        row["people"] += 1
+        links = nb.children_of(pid)
+        row["documented"] += any(r.get("grade") == "documented" for r in links) if gen else 0
+    res = {"proband": nb.proband(), **summary, "links_by_grade": by_grade,
+           "searches_recorded": len((nb.snap or {}).get("passed") or []),
+           "generations": [line[g] for g in sorted(line)]}
+    if a.json:
+        emit(res, True)
+        return
+    print(f"{summary['people']} people, {summary['relationships']} parent links: "
+          + ", ".join(f"{n} {g}" for g, n in by_grade.items() if n))
+    for row in res["generations"][1:]:
+        print(f"  generation {row['generation']}: {row['people']} of {row['possible']} known, "
+              f"{row['documented']} on a documented link")
+    print(_reach(summary))
+    print(f"{res['searches_recorded']} negative search(es), {summary['identities']} identity record(s), "
+          f"{summary['errors']} error(s), {summary['warnings']} warning(s)")
+
+
+def _reach(summary: dict) -> str:
+    return (f"Tested: parent ages on {summary['links_age_tested']} of {summary['relationships']} links; "
+            f"{summary['people_with_dated_events']} of {summary['people']} people have a dated event; "
+            f"{summary['people_joined_without_identity']} joined across sources without an identity record.")
 
 
 def cmd_identity_add(a, root: Path) -> None:
@@ -344,8 +468,17 @@ def cmd_check(a, root: Path) -> None:
     if a.json:
         emit({"findings": found, "summary": summary}, True)
     else:
+        shown: dict[str, int] = {}
+        total: dict[str, int] = {}
         for f in found:
-            print(f"{f['level']} {f['code']} {f['path']} — {f['message']}")
+            total[f["code"]] = total.get(f["code"], 0) + 1
+        for f in sorted(found, key=lambda f: f["level"]):
+            n = shown[f["code"]] = shown.get(f["code"], 0) + 1
+            if a.all or f["level"] == "ERROR" or n <= 3:
+                print(f"{f['level']} {f['code']} {f['path']} — {f['message']}")
+            elif n == 4:
+                print(f"{f['level']} {f['code']} … and {total[f['code']] - 3} more (--all)")
+        print(_reach(summary))
         print(json.dumps(summary))
     sys.exit(1 if any(f["level"] == "ERROR" for f in found) else 0)
 
@@ -355,11 +488,8 @@ def cmd_grade(a, root: Path) -> None:
     rels = [nb.relationships[a.id]] if a.id else list(nb.relationships.values())
     rows = []
     for rel in rels:
-        cits = rel.get("citation") or []
         conclusions = [str(nb.identities[i].get("conclusion")) for i in rel.get("identity") or [] if i in nb.identities]
-        derived, reasons = gps.derive(
-            cits, {c.get("source"): nb.source_class(str(c.get("source"))) for c in cits},
-            gps.identity_state(conclusions), rel.get("conflicts", "none"))
+        derived, reasons = batch.derive(nb, rel)
         rows.append({"rel": rel["id"], "stated": rel.get("grade"), "derived": derived,
                      "identity": gps.identity_state(conclusions), "reasons": reasons})
     if a.json:
@@ -394,10 +524,50 @@ def _write(text: str, out: str | None) -> None:
         sys.stdout.write(text)
 
 
-def cmd_export(a, root: Path) -> None:
+def cmd_export(a, root: Path | None) -> None:
+    if a.gedcom_version != "7.0" and a.format != "gedcom":
+        raise SystemExit("--gedcom-version applies to `export gedcom`")
+    if a.format == "place-mentions":
+        from . import places
+        arch = Path(a.archive).expanduser().resolve() if getattr(a, "archive", None) else None
+        if root is not None:
+            nb = model.load(root, with_snapshot=not getattr(a, "no_snapshot", False))
+        elif arch is not None:
+            nb = site.notebook_from_archive(arch)
+        else:
+            raise SystemExit("export place-mentions requires a flip notebook (--notebook / cwd) or --archive PATH")
+        bio_nbs = [Path(p) for p in (getattr(a, "bio_notebook", None) or [])]
+        doc = places.export_place_mentions(nb, archive_root=arch, bio_notebooks=bio_nbs,
+                                           include_living=a.include_living)
+        _write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", a.output)
+        return
+    if a.format == "site":
+        arch = Path(a.archive).expanduser().resolve() if getattr(a, "archive", None) else None
+        if root is not None:
+            nb = model.load(root, with_snapshot=not getattr(a, "no_snapshot", False))
+        elif arch is not None:
+            nb = site.notebook_from_archive(arch)
+        else:
+            raise SystemExit("export site requires either a flip notebook (--notebook / cwd) or --archive PATH")
+        out_dir = Path(a.output or ((root or arch) / "site"))
+        bio_nbs = [Path(p) for p in (getattr(a, "bio_notebook", None) or [])]
+        res = site.export_site(
+            nb, out_dir, archive_root=arch, bio_notebooks=bio_nbs, root_person=a.root,
+            include_living=a.include_living, title=getattr(a, "title", None),
+            copy_artifacts=getattr(a, "copy_artifacts", False),
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+    if root is None:
+        root = model.find_root(explicit=None)
     nb = model.load(root)
     if a.format == "gedcom":
-        _write(exports.gedcom(nb, a.include_living), a.output)
+        text = exports.gedcom(nb, a.include_living)
+        _write(gedcom_io.to_551(text) if a.gedcom_version == "5.5.1" else text, a.output)
+        reach = checks.coverage_of(nb)
+        if reach["note_only"]:
+            print(f"note: {len(reach['note_only'])} people have dates only in their note, which this file cannot "
+                  "carry; `flipgen event suggest` drafts events from them", file=sys.stderr)
     elif a.format == "tree":
         _write(exports.tree(nb, a.root, a.include_living), a.output)
     elif a.format == "html":
@@ -695,6 +865,32 @@ def cmd_readertest(a, root: Path) -> None:
         emit(res, True)
 
 
+def cmd_book(a, root: Path | None) -> None:
+    if a.sub == "seed":
+        arch = Path(a.archive).expanduser().resolve() if a.archive else None
+        if root is not None:
+            nb = model.load(root, with_snapshot=not a.no_snapshot)
+        elif arch is not None:
+            nb = site.notebook_from_archive(arch)
+        else:
+            raise SystemExit("book seed requires --notebook (or cwd inside notebook) or --archive PATH")
+        bio_nbs = [Path(p) for p in (getattr(a, "bio_notebook", None) or [])]
+        res = book.seed_book(
+            nb, Path(a.output), archive_root=arch, bio_notebooks=bio_nbs, side=a.side,
+            title=a.title, subtitle=a.subtitle,
+            include_living=a.include_living, force=a.force, map_command=getattr(a, "map_command", None),
+            plan=Path(a.plan) if a.plan else None,
+        )
+        emit(res, True)
+    elif a.sub == "build":
+        qa = book.build_book(Path(a.dir))
+        emit(qa, True)
+    elif a.sub == "validate":
+        findings = book.validate_book(Path(a.dir))
+        emit({"valid": not findings, "findings": findings}, True)
+        sys.exit(1 if findings else 0)
+
+
 def cmd_compare(a, root: Path) -> None:
     nb = model.load(root)
     text = Path(a.file).read_text(encoding="utf-8")
@@ -710,8 +906,40 @@ def cmd_compare(a, root: Path) -> None:
 
 # --- parser ------------------------------------------------------------------
 
+def cmd_serve(a, _root: Path | None) -> None:
+    server.serve(
+        site_dir=Path(a.site_dir),
+        host=a.host,
+        port=a.port,
+        bio_notebooks_dir=Path(a.bio_notebooks_dir) if a.bio_notebooks_dir else None,
+        bio_notebooks=[Path(p) for p in (a.bio_notebook or [])],
+    )
+
+
+class Parser(argparse.ArgumentParser):
+    """Answers the commands people reach for with the one that exists."""
+
+    MEANT = {
+        "link": "flipgen rel add --child … --parent … --role father|mother --cite F1:direct:primary",
+        "parent": "flipgen rel add --child … --parent … --role father|mother --cite F1:direct:primary",
+        "import": "flipgen import-files PATH… (records) or flipgen import-gedcom FILE (a tree)",
+        "doctor": "flipgen check",
+        "validate": "flipgen check",
+        "tree": "flipgen export tree",
+        "--source-type": "--class original|derivative|authored",
+        "--info-type": "--information primary|secondary|undetermined",
+        "--evidence-type": "evidence belongs to a citation: --cite F1:direct:primary on `flipgen rel add`",
+    }
+
+    def error(self, message: str):
+        words = re.findall(r"invalid choice: '([^']+)'", message) or (
+            re.findall(r"--[a-z-]+", message) if "unrecognized arguments" in message else [])
+        hints = [f"  {w}: use {self.MEANT[w]}" for w in dict.fromkeys(words) if w in self.MEANT]
+        super().error(message + ("\n" + "\n".join(hints) if hints else ""))
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="flipgen", description=__doc__)
+    p = Parser(prog="flipgen", description=__doc__)
     p.add_argument("--version", action="version", version=f"flipgen {__version__}")
     p.add_argument("--notebook", help="notebook root (default: walk up from cwd, or FLIP_NOTEBOOK)")
     p.add_argument("--actor", help="attribution passed to flip as FLIP_ACTOR")
@@ -740,6 +968,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--note")
     s.add_argument("--update", action="store_true")
     s.set_defaults(fn=cmd_person_add)
+    s = person.add_parser("list", help="ids, names, generation and birth window")
+    s.add_argument("query", nargs="?", help="only ids or names containing this text")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_person_list)
     s = person.add_parser("show")
     s.add_argument("id")
     s.add_argument("--json", action="store_true")
@@ -763,6 +995,22 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--note")
     s.set_defaults(fn=cmd_event_add)
 
+    s = event.add_parser("suggest", help="draft events from dates written in people's notes, for `flipgen apply`")
+    s.add_argument("id", nargs="?", help="one person (default: everyone)")
+    s.add_argument("-o", "--output")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_event_suggest)
+
+    s = sub.add_parser("apply", help="write many people, sources, events and links from one checked TOML/JSON file")
+    s.add_argument("file")
+    s.add_argument("--dry-run", action="store_true", help="check the file and show the grades; write nothing")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_apply)
+
+    s = sub.add_parser("status", help="how far the line reaches, by generation and grade, and what the checks could test")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_status)
+
     rel = sub.add_parser("rel", help="parent links").add_subparsers(dest="sub", required=True)
     s = rel.add_parser("add")
     s.add_argument("--id")
@@ -780,6 +1028,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--load-bearing", action="store_true")
     s.add_argument("--note")
     s.set_defaults(fn=cmd_rel_add)
+
+    s = rel.add_parser("cite", help="add evidence to a recorded link and derive its grade again")
+    s.add_argument("id")
+    s.add_argument("--cite", action="append", help="SOURCE[§label]:direct|indirect|negative[:primary|secondary|undetermined]")
+    s.add_argument("--identity", action="append")
+    s.add_argument("--conflicts", choices=gps.CONFLICTS)
+    s.add_argument("--conflict-note")
+    s.add_argument("--rival", action="append")
+    s.set_defaults(fn=cmd_rel_cite)
 
     ident = sub.add_parser("identity", help="identity claims").add_subparsers(dest="sub", required=True)
     s = ident.add_parser("add")
@@ -806,7 +1063,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_ack)
 
     source = sub.add_parser("source", help="GPS fields on captured sources").add_subparsers(dest="sub", required=True)
-    s = source.add_parser("gps")
+    s = source.add_parser("gps", aliases=["classify"], help="classify a source: original, derivative or authored")
     s.add_argument("id")
     s.add_argument("--class", dest="source_class", choices=gps.SOURCE_CLASSES)
     s.add_argument("--information", choices=gps.INFORMATION)
@@ -839,6 +1096,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_import)
 
     s = sub.add_parser("check", help="run the genealogy checks (same as the check.provide@1 handler)")
+    s.add_argument("--all", action="store_true", help="print every warning instead of three per code")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_check)
 
@@ -852,12 +1110,20 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_frontier)
 
-    s = sub.add_parser("export", help="gedcom | tree | html | canvas-slots")
-    s.add_argument("format", choices=["gedcom", "tree", "html", "canvas-slots"])
+    s = sub.add_parser("export", help="gedcom | tree | html | site | canvas-slots | place-mentions")
+    s.add_argument("format", choices=["gedcom", "tree", "html", "site", "canvas-slots", "place-mentions"])
     s.add_argument("-o", "--output")
     s.add_argument("--root")
-    s.add_argument("--title", help="HTML viewer page title")
-    s.add_argument("--include-living", action="store_true")
+    s.add_argument("--title", help="HTML/site page title")
+    s.add_argument("--archive", help="packet-based archive root: family-tree.md + sources/<packet>/README.md (enriches `export site` with packets, scans, locations, ledger)")
+    s.add_argument("--bio-notebook", action="append", help="supplemental flip bio-notebook directory (repeatable)")
+    s.add_argument("--copy-artifacts", action="store_true", help="copy sources/ into site output instead of symlinking")
+    s.add_argument("--no-snapshot", action="store_true", help="skip `flip snapshot` when exporting a site")
+    s.add_argument("--gedcom-version", choices=["7.0", "5.5.1"], default="7.0",
+                   help="5.5.1 for services that do not read GEDCOM 7")
+    living = s.add_mutually_exclusive_group()
+    living.add_argument("--include-living", action="store_true")
+    living.add_argument("--exclude-living", "--public", action="store_true", help="the default, stated outright")
     s.set_defaults(fn=cmd_export)
 
     s = sub.add_parser("compare-tree", help="diff the notebook against an existing ASCII tree file")
@@ -1035,6 +1301,36 @@ def build_parser() -> argparse.ArgumentParser:
     s = rt.add_parser("score")
     s.add_argument("dir", help="directory containing <SOURCE>.txt blind readings")
     s.set_defaults(fn=cmd_readertest)
+
+    bk = sub.add_parser("book", help="repeatable 6x9 documentary family-history book pipeline").add_subparsers(dest="sub", required=True)
+    s = bk.add_parser("seed", help="seed/refresh chapters, tables, SVGs, and manifests (hash-guarded)")
+    s.add_argument("-o", "--output", required=True, help="book output directory")
+    s.add_argument("--archive", help="packet-based archive root: family-tree.md + sources/<packet>/README.md")
+    s.add_argument("--bio-notebook", action="append", help="supplemental flip bio-notebook directory (repeatable)")
+    s.add_argument("--side", choices=["all", "paternal", "maternal"], default="all")
+    s.add_argument("--title")
+    s.add_argument("--subtitle")
+    s.add_argument("--include-living", action="store_true")
+    s.add_argument("--plan", help="TOML file of [[chapter]] entries: slug, title, match words (see docs/book.md)")
+    s.add_argument("--no-snapshot", action="store_true")
+    s.add_argument("--force", action="store_true", help="overwrite even human-edited chapters")
+    s.add_argument("--map-command", help="external chapter-map maker run on maps/ ({dir}), e.g. "
+                   "'tycho figures {dir}'; also FLIPGEN_MAP_COMMAND. See docs/place-mentions.md")
+    s.set_defaults(fn=cmd_book)
+    s = bk.add_parser("build", help="typeset 6x9 PDF, standalone editable Markdown, and QA.json")
+    s.add_argument("dir", help="seeded book directory")
+    s.set_defaults(fn=cmd_book, needs_notebook=False)
+    s = bk.add_parser("validate", help="validate book manifests, figures, and privacy")
+    s.add_argument("dir", help="seeded book directory")
+    s.set_defaults(fn=cmd_book, needs_notebook=False)
+
+    sv = sub.add_parser("serve", help="serve Ancestry Explorer UI + read-only /api/v1 JSON API for agents")
+    sv.add_argument("site_dir", help="built `flipgen export site` directory containing data.json")
+    sv.add_argument("--host", default="127.0.0.1", help="bind host (default: 127.0.0.1)")
+    sv.add_argument("--port", type=int, default=8765, help="bind port (default: 8765)")
+    sv.add_argument("--bio-notebooks-dir", help="directory containing supplemental flip bio-notebook folders")
+    sv.add_argument("--bio-notebook", action="append", help="specific supplemental flip bio-notebook directory (repeatable)")
+    sv.set_defaults(fn=cmd_serve, needs_notebook=False)
     return p
 
 
@@ -1042,7 +1338,14 @@ def main(argv: list[str] | None = None) -> None:
     global ACTOR
     args = build_parser().parse_args(argv)
     ACTOR = args.actor
-    root = model.find_root(explicit=args.notebook) if getattr(args, "needs_notebook", True) else None
+    if (getattr(args, "cmd", None) == "export" and getattr(args, "format", None) in ("site", "place-mentions")
+            and getattr(args, "archive", None) and not args.notebook):
+        root = None
+    elif (getattr(args, "cmd", None) == "book" and getattr(args, "sub", None) == "seed"
+            and getattr(args, "archive", None) and not args.notebook):
+        root = None
+    else:
+        root = model.find_root(explicit=args.notebook) if getattr(args, "needs_notebook", True) else None
     try:
         args.fn(args, root)
     except edtf.EDTFError as exc:

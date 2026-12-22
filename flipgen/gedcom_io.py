@@ -301,6 +301,44 @@ def diff_gedcom(nb: model.Notebook, text: str) -> dict:
     }
 
 
+def to_551(text: str) -> str:
+    """Rewrite one of flipgen's GEDCOM 7 exports as GEDCOM 5.5.1, which most
+    tree services still require. Structures 5.5.1 lacks are restated in a form
+    it has (a date phrase becomes a note) rather than dropped."""
+    out: list[str] = []
+    lines = text.rstrip("\n").split("\n")
+    for i, line in enumerate(lines):
+        level_s, _, rest = line.partition(" ")
+        level = int(level_s)
+        tag, _, value = rest.partition(" ")
+        if line == "2 VERS 7.0" and out[-1] == "1 GEDC":
+            out += ["2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8", "1 SUBM @U1@"]
+            continue
+        if line == "0 TRLR":
+            out += ["0 @U1@ SUBM", "1 NAME flipgen export"]
+        if tag == "PHRASE":
+            if i and " DATE " in f" {lines[i - 1]} ":
+                out.append(f"{level - 1} NOTE Date as recorded: {value}")
+            continue  # a name-type phrase has no 5.5.1 home; TYPE carries it
+        if tag == "TYPE" and value == "OTHER" and i + 1 < len(lines) and " PHRASE " in lines[i + 1]:
+            value = lines[i + 1].split(" PHRASE ", 1)[1]
+        elif tag == "TYPE" and value == "AKA":
+            value = "aka"
+        elif tag == "PEDI" or tag == "STAT":
+            value = value.lower()
+        head = f"{level} {tag}"
+        # 5.5.1 limits a line to 255 characters; CONC continues without a break.
+        room = 240
+        while len(value) > room:
+            cut = room
+            while cut > 1 and (value[cut - 1] == " " or value[cut] == " "):
+                cut -= 1  # a space at the seam is lost by some readers
+            out.append(f"{head} {value[:cut]}")
+            value, head = value[cut:], f"{level + (tag != 'CONT')} CONC"
+        out.append(f"{head} {value}".rstrip())
+    return "\n".join(out) + "\n"
+
+
 def validate_gedcom7(text: str) -> list[dict]:
     """Validate structural invariants of a GEDCOM 7.0 file.
 

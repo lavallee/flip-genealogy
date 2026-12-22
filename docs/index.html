@@ -24,12 +24,12 @@
   <div class="wrap bar">
     <a class="logo" href="./">
       <span class="mark">flip-genealogy</span>
-      <span class="mark-sub">v0.2.0 · lyra/genealogy</span>
+      <span class="mark-sub">v0.3.0 · lyra/genealogy</span>
     </a>
     <nav aria-label="Sections">
       <a href="#demo">live tree demo</a>
       <a href="#gps">GPS grading</a>
-      <a href="#tools">v0.2.0 toolkit</a>
+      <a href="#tools">v0.3.0 toolkit</a>
       <a href="#compare">compare</a>
       <a href="#quickstart">quickstart</a>
       <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
@@ -143,7 +143,7 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
 
   <section id="tools" class="section">
     <div class="wrap">
-      <h2>The v0.2.0 research toolkit</h2>
+      <h2>The v0.3.0 research toolkit</h2>
       <p class="section-lede">
         Everything runs locally over plain-text TOML and Markdown inside a <code>flip</code>
         notebook, keeping canonical SHA-256 receipts for every scan and citation.
@@ -154,6 +154,11 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
         </thead>
         <tbody>
           <tr>
+            <th scope="row">Many records at once</th>
+            <td><code>apply</code> · <code>event suggest</code> · <code>status</code></td>
+            <td>Add people, sources, events and links from one file that is checked as a whole before anything is written, and draft events from dates left in notes.</td>
+          </tr>
+          <tr>
             <th scope="row">Single-file HTML viewer</th>
             <td><code>flipgen export html</code></td>
             <td>Share a pedigree tree, 240° radial fan chart (with empty wedges for missing parents), kinship pathfinder, and GPS proof drawer in one offline file.</td>
@@ -161,7 +166,12 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
           <tr>
             <th scope="row">GEDCOM 5.5.1 / 7.0</th>
             <td><code>import-gedcom</code> · <code>validate-gedcom</code> · <code>export gedcom</code></td>
-            <td>Import existing <code>.ged</code>/<code>.zip</code> trees safely as <code>compiled-only</code> leads (with <code>--diff</code> preview), export clean GEDCOM 7.0, and validate structure.</td>
+            <td>Import existing <code>.ged</code>/<code>.zip</code> trees safely as <code>compiled-only</code> leads (with <code>--diff</code> preview), export GEDCOM 7.0 or 5.5.1, and validate structure.</td>
+          </tr>
+          <tr>
+            <th scope="row">Family site &amp; book</th>
+            <td><code>export site</code> · <code>serve</code> · <code>book seed|build|validate</code></td>
+            <td>A browsable site with a timeline page for each person, and a 6×9 book draft arranged by your own chapter plan.</td>
           </tr>
           <tr>
             <th scope="row">Paleography &amp; film tools</th>

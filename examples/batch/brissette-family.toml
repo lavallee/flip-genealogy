@@ -1,0 +1,38 @@
+# Records for `flipgen apply`. Fictional people only.
+#
+#   flipgen --notebook examples/fixture-notebook apply examples/batch/brissette-family.toml --dry-run
+#
+# Every problem in the file is reported together, and nothing is written until
+# there are none. Running the same file twice changes nothing the second time.
+
+[[person]]
+id = "louis-brissette"
+given = "Louis"
+surname = "Brissette"
+sex = "M"
+
+[[person]]
+id = "marguerite-paul"
+given = "Marguerite"
+surname = "Paul"
+sex = "F"
+variants = ["Margueritte Pol"]
+
+[[event]]
+person = "louis-brissette"
+type = "birth"
+date = "1790~"          # EDTF: about 1790
+sources = ["F5"]
+
+# The grade is worked out from the evidence, so there is no field for it.
+[[rel]]
+child = "francois-brissette"
+parent = "louis-brissette"
+role = "father"
+cite = ["F5:direct:secondary"]
+
+[[rel]]
+child = "francois-brissette"
+parent = "marguerite-paul"
+role = "mother"
+cite = ["F5:direct:secondary"]
