@@ -41,7 +41,9 @@ flipgen import-gedcom family.ged
 
 Start a session on an existing notebook with `flipgen status` and
 `flipgen person list [text]`: they show how far each line reaches and the ids
-in use.
+in use. To strengthen one line, run `flipgen status <person-id>` (how many
+ancestors are known in each generation, and how many have every link back to
+that person documented), then `flipgen frontier <person-id>` for what to work on.
 
 ## Cost-ordered search planning
 

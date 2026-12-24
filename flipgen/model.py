@@ -188,6 +188,23 @@ class Notebook:
                 frontier.append((rel.get("parent"), gen + 1))
         return out
 
+    def documented_ancestors(self, pid: str | None = None) -> set[str]:
+        """Ancestors reached from the proband (or pid) by documented links only.
+
+        A documented link far up a line proves little about the person at the
+        bottom of it if a link in between is weaker."""
+        start = pid or self.proband()
+        seen: set[str] = set()
+        todo = [start] if start else []
+        while todo:
+            current = todo.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            todo += [r["parent"] for r in self.parents_of(current)
+                     if r.get("grade") == "documented" and r.get("parent")]
+        return seen
+
     def claims(self) -> dict[str, dict]:
         return {c["id"]: c for c in (self.snap or {}).get("claims", [])}
 

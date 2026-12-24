@@ -30,6 +30,7 @@ flipgen --notebook examples/fixture-notebook relate <person-a> <person-b>
 flipgen --notebook examples/fixture-notebook grade --rule
 flipgen --notebook examples/fixture-notebook check
 flipgen --notebook examples/fixture-notebook frontier
+flipgen --notebook examples/fixture-notebook frontier PERSON-ID   # one line only; status takes a person too
 flipgen --notebook examples/fixture-notebook status
 flipgen --notebook examples/fixture-notebook gaps
 flipgen associates --min 2
