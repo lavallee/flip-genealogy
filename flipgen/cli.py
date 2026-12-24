@@ -15,10 +15,11 @@ from pathlib import Path
 
 from . import (
     __version__, archives, batch, book, checks, edtf, exports, frontier, gedcom_io, gps,
-    images, importer, kinship, model, notes, readertest, research, review, server, site, viewer,
+    images, importer, kinship, leads, model, notes, readertest, research, review, server, site, viewer,
 )
 
 ACTOR = None
+GAPS_SHOWN = 40  # `flipgen gaps` without --all
 
 
 # --- helpers ---------------------------------------------------------------
@@ -514,6 +515,57 @@ def cmd_frontier(a, root: Path) -> None:
             print(f"[{r['lane']}] {r['id']}: {r['text']}\n    why: {r['why']}")
 
 
+def cmd_gaps(a, root: Path) -> None:
+    nb = model.load(root)
+    site.use_local_places(root)
+    if a.id and a.id not in nb.people:
+        raise SystemExit(f"no person {a.id!r}")
+    rows, skipped = leads.gaps(nb, a.id, a.everyone)
+    if a.json:
+        emit({"gaps": rows, "not_tested": skipped}, True)
+        return
+    listed = [r for r in rows if r["status"] == "open" or a.all]
+    for r in listed if a.all else listed[:GAPS_SHOWN]:
+        seen = f" [{r['status']}: {r['searched_in']}]" if r["status"] != "open" else ""
+        print(f"{r['person']}\t{r['record']}\t{r['when']}{seen}\n    why: {r['why']}")
+    if not a.all and len(listed) > GAPS_SHOWN:
+        print(f"… and {len(listed) - GAPS_SHOWN} more")
+    count = {s: sum(r["status"] == s for r in rows) for s in leads.STATUSES}
+    print(f"{count['open']} open, {count['searched']} already searched, {count['not-online']} not online"
+          + ("" if a.all or len(rows) <= min(count["open"], GAPS_SHOWN) else " (--all lists every one)"))
+    if skipped["dates_only_in_notes"]:
+        print(f"{skipped['dates_only_in_notes']} people have dates only in a note, which this cannot read; "
+              "`flipgen event suggest` drafts events from them")
+    print(f"Not tested: {skipped['living_or_unstated']} living or possibly living people left out; "
+          f"{skipped['people_without_two_dates']} people without two dates to place a census between; "
+          f"{skipped['census_place_unknown']} census years where the country is not known")
+
+
+def cmd_associates(a, root: Path) -> None:
+    rows = leads.associates(model.load(root, with_snapshot=False), a.min)
+    if a.json:
+        emit(rows, True)
+        return
+    for r in rows:
+        print(f"{r['name']}\t{len(r['appearances'])} acts"
+              + (f"\talso {', '.join(r['spellings'][1:])}" if r["spellings"][1:] else ""))
+        for act in r["appearances"]:
+            print(f"    {act['role']}: {act['type']} {act['date'] or 'undated'} of {', '.join(act['of'])}")
+        if r["in_tree"]:
+            print(f"    same name in the tree: {', '.join(r['in_tree'])}")
+        elif r["shares_surname_with"]:
+            print(f"    shares a surname with: {', '.join(r['shares_surname_with'][:5])}")
+    print(f"{len(rows)} name(s) at {a.min} or more acts. A recurring name is a lead, not a relationship.")
+
+
+def _note_unstated(nb: model.Notebook, include_living: bool) -> None:
+    maybe = {} if include_living else checks.living_unstated(nb)
+    if maybe:
+        shown = ", ".join(sorted(maybe)[:5]) + (", …" if len(maybe) > 5 else "")
+        print(f"warning: this export includes people who may be living ({len(maybe)}: {shown}), with no recorded "
+              "death. Run `flipgen check` for `living-unstated` before sharing it", file=sys.stderr)
+
+
 def _write(text: str, out: str | None) -> None:
     if out:
         p = Path(out)
@@ -536,6 +588,7 @@ def cmd_export(a, root: Path | None) -> None:
             nb = site.notebook_from_archive(arch)
         else:
             raise SystemExit("export place-mentions requires a flip notebook (--notebook / cwd) or --archive PATH")
+        _note_unstated(nb, a.include_living)
         bio_nbs = [Path(p) for p in (getattr(a, "bio_notebook", None) or [])]
         doc = places.export_place_mentions(nb, archive_root=arch, bio_notebooks=bio_nbs,
                                            include_living=a.include_living)
@@ -549,6 +602,7 @@ def cmd_export(a, root: Path | None) -> None:
             nb = site.notebook_from_archive(arch)
         else:
             raise SystemExit("export site requires either a flip notebook (--notebook / cwd) or --archive PATH")
+        _note_unstated(nb, a.include_living)
         out_dir = Path(a.output or ((root or arch) / "site"))
         bio_nbs = [Path(p) for p in (getattr(a, "bio_notebook", None) or [])]
         res = site.export_site(
@@ -561,6 +615,7 @@ def cmd_export(a, root: Path | None) -> None:
     if root is None:
         root = model.find_root(explicit=None)
     nb = model.load(root)
+    _note_unstated(nb, a.include_living)
     if a.format == "gedcom":
         text = exports.gedcom(nb, a.include_living)
         _write(gedcom_io.to_551(text) if a.gedcom_version == "5.5.1" else text, a.output)
@@ -1109,6 +1164,18 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("frontier", help="next-work items (same as the frontier.provide@1 handler)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_frontier)
+
+    s = sub.add_parser("gaps", help="records a person's dates say should exist and the notebook does not hold")
+    s.add_argument("id", nargs="?", help="one person; default is the proband's ancestors")
+    s.add_argument("--everyone", action="store_true", help="every person, not only the proband's ancestors")
+    s.add_argument("--all", action="store_true", help="list every gap, and those already searched or not online")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_gaps)
+
+    s = sub.add_parser("associates", help="witnesses, godparents and informants named at more than one act")
+    s.add_argument("--min", type=int, default=2, help="how many acts (default 2)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_associates)
 
     s = sub.add_parser("export", help="gedcom | tree | html | site | canvas-slots | place-mentions")
     s.add_argument("format", choices=["gedcom", "tree", "html", "site", "canvas-slots", "place-mentions"])

@@ -13,7 +13,7 @@ import datetime as dt
 import re
 import unicodedata
 
-from . import __version__, edtf, gps
+from . import __version__, checks, edtf, gps
 from .model import Notebook
 
 EVENT_ORDER = ("birth", "baptism", "marriage-contract", "marriage", "census", "residence",
@@ -185,6 +185,7 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
     xref = {pid: f"@I{i}@" for i, pid in enumerate(people, 1)}
     sources = nb.sources()
     used_sources: list[str] = []
+    unstated = checks.living_unstated(nb, today)
 
     def sref(sid: str) -> str:
         sid = sid.split("§", 1)[0]
@@ -241,9 +242,10 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
             if ev.get("type") in FAMILY_EVENTS:
                 continue
             out += _gevent(nb, ev, 1, sref)
-        if person.get("living") is False and not any(ev.get("type") == "death" for ev in person.get("event") or []):
+        if person.get("living") is False and pid not in unstated and not any(ev.get("type") == "death" for ev in person.get("event") or []):
             # Recorded as deceased, date unknown. Without this, services that
-            # import the file treat an undated ancestor as living.
+            # import the file treat an undated ancestor as living. Not said of
+            # someone who may be alive (`living-unstated`).
             out.append("1 DEAT Y")
         if pid in child_fam and child_fam[pid] in fxref:
             out.append(f"1 FAMC {fxref[child_fam[pid]]}")

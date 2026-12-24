@@ -1,6 +1,6 @@
 [plugin]
 id            = "lyra/genealogy"
-version       = "0.3.0"
+version       = "0.4.0"
 summary       = "Family-line notebooks held to the Genealogical Proof Standard: kind, discipline, workflow, skill, archive playbooks, paleography tools, interactive GPS viewer, and read-only check/frontier handlers."
 license       = "MIT"
 requires_flip = ">=0.27, <1.0"

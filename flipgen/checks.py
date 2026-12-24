@@ -47,6 +47,7 @@ CODES = {
     "indirect-without-coverage": "an inferred (indirect-evidence) link has no recorded coverage or negative search for same-name collisions",
     "dates-only-in-notes": "people have dates in a note but no dated event, so the date and age checks cannot see them",
     "identity-unrecorded": "a person is joined across different sources as child and as parent with no identity record",
+    "living-unstated": "a person recorded as not living has no death record and may be alive",
     "unverified-image-reading": "an original image reading has verbatim text without a second_reader or skeptic_note",
 }
 ERROR_CODES = {
@@ -59,6 +60,8 @@ POSTHUMOUS_DAYS = 300
 # Stated ages in parish and census records are often a year off; a stated age
 # only raises age-date-tension when it misses the recorded birth by more.
 AGE_SLACK_YEARS = 1
+# Someone born less than this long ago may be alive (`import-gedcom` uses the same span).
+LIVING_YEARS = 100
 
 
 _YEAR = re.compile(r"(?<!\d)1[0-9]\d\d(?!\d)|(?<!\d)20\d\d(?!\d)")
@@ -130,6 +133,38 @@ def _death_bound(person: dict) -> dt.date | None:
     return min(his) if his else None
 
 
+def living_unstated(nb: Notebook, today: dt.date | None = None) -> dict[str, str]:
+    """People recorded as not living who may be alive, with the reason.
+
+    ``living = false`` is what a record says when nobody said otherwise, so it is
+    not evidence of a death. Without a death or burial event, a person counts here
+    when born less than LIVING_YEARS ago, or when undated and a parent, child or
+    spouse of a living person. Acknowledging ``living-unstated`` with a reason is
+    how a notebook states that someone has died without a dated record.
+
+    That no recorded death means possibly living is the rule in agentree by Paul
+    Maiorana (MIT; 100 years, and an estimate from relatives when undated) and in
+    autoresearch-genealogy by Matt Prusak (MIT). The code is flipgen's own."""
+    year = (today or dt.date.today()).year
+    near: dict[str, str] = {}
+    for alive in sorted(p for p, person in nb.people.items() if person.get("living")):
+        for kin in ({r.get("parent") for r in nb.parents_of(alive)} | {r.get("child") for r in nb.children_of(alive)}
+                    | set(nb.spouses_of(alive))):
+            near.setdefault(kin, alive)
+    out: dict[str, str] = {}
+    for pid, person in nb.people.items():
+        if person.get("living") or any(ev.get("type") in ("death", "burial") for ev in person.get("event") or []):
+            continue
+        if any(a.get("code") == "living-unstated" and a.get("reason") for a in person.get("ack") or []):
+            continue
+        lo, hi = birth_window(person)
+        if hi and year - hi.year < LIVING_YEARS:
+            out[pid] = f"born {edtf.fmt_range(lo, hi)}, less than {LIVING_YEARS} years ago"
+        elif not (lo or hi) and pid in near:
+            out[pid] = f"undated, and close family of {near[pid]}, who is living"
+    return out
+
+
 # --- main ------------------------------------------------------------------
 
 def run(nb: Notebook) -> tuple[list[dict], dict]:
@@ -151,6 +186,13 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
         path = nb.rel_path("people", pid)
         acks[path] = {str(a.get("code")) for a in person.get("ack") or [] if a.get("reason")}
         findings += _check_person(nb, pid, person, path, sources)
+
+    for pid, why in living_unstated(nb).items():
+        findings.append(_finding(
+            "living-unstated",
+            f"{pid} is recorded as not living, with no death or burial event ({why}); exports include them. "
+            "Mark them living and private, add the death, or acknowledge this with how you know",
+            nb.rel_path("people", pid)))
 
     findings += _check_duplicates(nb)
 
