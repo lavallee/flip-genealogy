@@ -185,6 +185,8 @@ Two warnings go with them. `dates-only-in-notes` counts people whose `note` has 
 year but who have no dated event. `identity-unrecorded` can be acknowledged for one
 person: `flipgen ack person <id> --code identity-unrecorded --reason "…"`.
 
+A third, `living-unstated`, is about privacy: see [gaps.md](gaps.md#who-may-be-living).
+
 ## Exports
 
 * `flipgen export html` — single-file, zero-dependency interactive HTML viewer

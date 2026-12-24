@@ -78,12 +78,13 @@ See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough 
 
 ---
 
-## What's Inside (v0.3.0)
+## What's Inside (v0.4.0)
 
 | Capability | Commands | What it gives you |
 | --- | --- | --- |
 | **Many records at once** | `flipgen apply`, `event suggest`, `status`, `person list` | Add people, sources, events and links from one checked file: every problem reported together, nothing written until it is clean, safe to repeat. Draft events from dates left in notes. See how far the line reaches. |
-| **GPS-derived proof engine** | `flipgen check`, `grade [--rule]`, `frontier`, `ack` | 6 deterministic GPS grading rules, 31 check codes (`ERROR` + acknowledgeable `WARN`), explicit `identity` records, negative-search tracking, and automatic living-person privacy. |
+| **GPS-derived proof engine** | `flipgen check`, `grade [--rule]`, `frontier`, `ack` | 6 deterministic GPS grading rules, 32 check codes (`ERROR` + acknowledgeable `WARN`), explicit `identity` records, negative-search tracking, and automatic living-person privacy. |
+| **Where to look next** | `flipgen gaps`, `associates` | Records a person's own dates say should exist and the notebook does not hold (birth, marriage, death, each open census while they were alive in the US, Canada, Britain or Ireland), marked when already searched. Witnesses and godparents who recur across acts. See [docs/gaps.md](docs/gaps.md). |
 | **Interactive HTML viewer** | `flipgen export html` | Single-file, zero-dependency HTML app: pedigree tree, 240° radial fan chart (empty wedges for missing parents), "How are they related?" pathfinder, and GPS evidence & proof drawer. |
 | **Place mentions for maps** | `flipgen export place-mentions` | Every dated, placed life event as a neutral `genealogy-place-mentions/1` JSON file (places as the records name them, person's link grade attached, living excluded) for map tools such as Tycho. No geocoding, no map dependency. See [docs/place-mentions.md](docs/place-mentions.md). |
 | **Kinship & GEDCOM 5.5.1 / 7.0** | `flipgen relate`, `import-gedcom`, `validate-gedcom`, `export gedcom` | Shortest blood/marriage path with per-hop grades; import `.ged`/`.zip` trees as `compiled-only` leads (with `--diff`); structural GEDCOM 7.0 validator; `--gedcom-version 5.5.1` for services that do not read 7.0; living people excluded unless `--include-living`. |
@@ -97,14 +98,17 @@ See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough 
 
 ## How `flip-genealogy` Compares
 
-| Feature | `flip-genealogy` | Ancestry / FamilySearch | Gramps | Flat markdown / agentree |
+| Feature | `flip-genealogy` | Ancestry / FamilySearch | Gramps | [agentree](https://github.com/pmaiorana/agentree) |
 | --- | --- | --- | --- | --- |
-| **Link grades derived by GPS rule** | Yes — machine-checked from source class, identity & conflicts | No — all links look equal | Manual confidence only | No |
-| **Explicit identity resolution records** | Yes — `resolved` / `probable` / `candidate` / `rejected` with falsifiers | No | Notes only | No |
-| **Negative searches & coverage matrix** | First-class (`flip pass` + `flipgen coverage`) | No | Manual notes | Ad-hoc |
-| **Local-first plain-text + SHA-256 custody** | Yes — Git-friendly TOML/Markdown + `flip` receipts | Cloud-hosted | Local SQLite/XML | Plain text, no custody |
-| **Single-file shareable HTML tree** | Yes (`flipgen export html`, living excluded by default) | Account / login gated | Static multi-file export | No |
-| **Agent-native skills & Document Reviewer** | Yes — `genealogy-notebook` skill + live SSE reviewer | No | No | Prompt-only |
+| **Link grades derived by GPS rule** | Yes — machine-checked from source class, identity & conflicts | No — all links look equal | Manual confidence only | No grades: each find is a lead, confirmed or rejected, after a skeptic review |
+| **Explicit identity resolution records** | Yes — `resolved` / `probable` / `candidate` / `rejected` with falsifiers | No | Notes only | In each find's proof and skeptic notes |
+| **Negative searches & coverage matrix** | First-class (`flip pass` + `flipgen coverage`) | No | Manual notes | Yes — a coverage table of every search |
+| **Local-first plain-text + SHA-256 custody** | Yes — Git-friendly TOML/Markdown + `flip` receipts | Cloud-hosted | Local SQLite/XML | Plain text in Git, no file hashes |
+| **Single-file shareable HTML tree** | Yes (`flipgen export html`, living excluded by default) | Account / login gated | Static multi-file export | Yes |
+| **Agent-native skills & Document Reviewer** | Yes — `genealogy-notebook` skill + live SSE reviewer | No | No | Yes — the reviewer ours follows |
+| **Signed-in archive adapters** | No — playbooks and manual capture | n/a | No | Yes — Ancestry, Newspapers.com, Fold3 and others |
+
+agentree is the closest relative of this project and the source of several of its tools; see [Credits](#credits).
 
 ---
 
@@ -158,8 +162,27 @@ sh scripts/build_fixture.sh && python3 scripts/refresh_expected.py
 - [Live showcase & interactive demo](https://lavallee.github.io/flip-genealogy/) ([demo-tree.html](https://lavallee.github.io/flip-genealogy/demo-tree.html))
 - [Getting Started Guide](./docs/getting-started.md)
 - [Making a family book](./docs/book.md) · [Profile timelines and private archive imports](./docs/profile-archive.md) · [Place mentions](./docs/place-mentions.md)
-- [Data Model](./docs/data-model.md) · [GPS Grading Rules](./docs/gps-grading.md) · [Archive Mapping](./docs/heritage-mapping.md) · [Proposed `flip` Changes](./docs/proposed-flip-changes.md)
+- [Records that should exist](./docs/gaps.md) · [Data Model](./docs/data-model.md) · [GPS Grading Rules](./docs/gps-grading.md) · [Archive Mapping](./docs/heritage-mapping.md) · [Proposed `flip` Changes](./docs/proposed-flip-changes.md)
 - [Changelog](./CHANGELOG.md) · [`llms.txt`](./llms.txt)
+
+## Credits
+
+The paleography and film tools, the Document Reviewer the agent and the person share, the film calibration maps and
+local name index, the polite archive clients, the reader benchmark, the fan chart with empty wedges and the relationship finder all follow
+[agentree](https://github.com/pmaiorana/agentree) by [Paul Maiorana](https://paulmaiorana.com/notes/2026/12/agentree/). So does
+the skeptic pass before a find is confirmed. agentree showed that an agent and a person can read an old register
+together. If you want an agent that searches the archives with you, start there.
+
+Running a search you know should succeed before writing down that a record was not found comes from Will Hubbard's
+[AI coding agents for genealogy](https://willhubbard.com/posts/ai-coding-agents-for-genealogy).
+
+`flipgen gaps` and `flipgen associates` follow the timeline-gap prompt and the witness network in
+[autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) by Matt Prusak. Its rule that a person with no
+recorded death may be living, which agentree also applies, is behind the `living-unstated` check. It also has guides to
+the archives of some twenty countries and regions, many of which ours do not cover.
+
+The ideas are theirs; flipgen's code is its own. agentree and autoresearch-genealogy are MIT licensed. None of these
+authors has reviewed or endorsed this project.
 
 ## License
 

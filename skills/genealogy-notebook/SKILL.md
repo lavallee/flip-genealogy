@@ -110,7 +110,9 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
    (before flip 0.30, put `[person-id]` in the text) + `flipgen coverage add`, and verify kinship with
    `flipgen relate <person-a> <person-b>` instead of computing cousins by hand.
 8. **Select & hand off.** `flip next` shows the genealogy lanes (weak links,
-   open identities, missing parents). Turn the best into
+   open identities, missing parents). `flipgen gaps [<person-id>]` lists records
+   their dates say should exist, and `flipgen associates` the witnesses and
+   godparents who recur. Turn the best into
    `flip question add … --resolves-via <locator>`. End a session with a crisp
    handoff naming the commit, open review items, and the exact next record.
 
@@ -122,6 +124,8 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
 * `flipgen export tree|canvas-slots` and `flipgen compare-tree family-tree.md`
 * `flipgen readertest list|score <dir>` — benchmark vision models against your
   notebook's own confirmed image readings.
+* `living-unstated` means nobody has said whether a recent person is alive. Ask
+  the owner; do not search the web for them, and do not acknowledge it on a guess.
 * Living people are excluded unless asked; **never publish with `--include-living`**.
 * For a service that rejects GEDCOM 7, add `--gedcom-version 5.5.1`.
 

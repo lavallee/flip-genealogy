@@ -19,6 +19,10 @@ limits. Run `flipgen archive sites` for the machine-readable catalog and
 
 ## Guides
 
+For a country not listed here, [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy/tree/main/archives)
+by Matt Prusak (MIT) has guides to about twenty more, among them Ireland, Scotland, Hungary, Mexico, Australia and
+Jewish genealogy. We have not checked them; confirm access and coverage at the archive itself.
+
 - [FamilySearch](familysearch.md) — DGS/film/image URLs, catalog vs. indexed search, affiliate/FHC access flags, register calibration
 - [Québec & French-Canadian (BAnQ, PRDH, Drouin)](quebec-banq-prdh.md) — notarial cotes (`CN/TL/TP`), dit names, PRDH vs. original register leaves
 - [US Archives (NARA, Ancestry, Newspapers.com, Ellis Island, Slavery Databases)](us-archives.md) — NAIDs, census age-slack, obituaries, Freedmen's Bureau, Last Seen / Enslaved / SlaveVoyages

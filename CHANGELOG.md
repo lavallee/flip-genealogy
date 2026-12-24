@@ -4,6 +4,37 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- **`flipgen gaps`:** records a person's own dates say should exist and the notebook does not
+  hold: birth or baptism, marriage, death, and each open census taken while they were alive in
+  the United States, Canada, Britain or Ireland. Gaps already covered by a search are marked. It
+  says what it could not test. See `docs/gaps.md`.
+- **`flipgen associates`:** witnesses, godparents and informants named at two or more acts.
+- **`living-unstated` warning:** a person recorded as not living, with no death record, who was
+  born less than 100 years ago or is undated close family of a living person.
+
+### Changed
+- Exports warn when they include people who may be living.
+
+### Fixed
+- GEDCOM exports no longer write `DEAT Y` for someone who may be living. `living = false` is the
+  default when a person is added, so a recent person nobody had marked was exported as dead, with
+  their birth date.
+- The comparison with agentree was wrong. It has a single-file HTML tree, a live document
+  reviewer and a coverage table of every search.
+
+### Credits
+- New [Credits](README.md#credits) section in the README.
+- `gaps` and `associates` follow prompts 07 and the Witness Network template of
+  [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) by Matt Prusak (MIT,
+  read at `33da6f1`). Ideas only; no text or code was copied.
+- The image tools, Document Reviewer, register maps, name index, reader benchmark, fan chart and
+  relationship finder in 0.2.0 followed [agentree](https://github.com/pmaiorana/agentree) by Paul
+  Maiorana (MIT, read at `01fcfd6`), and 0.2.0 did not say so. Ideas only; no code was copied.
+- The control search came from [Will Hubbard](https://willhubbard.com/posts/ai-coding-agents-for-genealogy).
+
 ## [0.3.0] - 2026-12-22
 
 Much of this release comes from running flipgen on a real line of several hundred

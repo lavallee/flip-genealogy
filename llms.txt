@@ -5,7 +5,7 @@
 - Repository: https://github.com/lavallee/flip-genealogy
 - Live showcase & interactive demo: https://lavallee.github.io/flip-genealogy/
 - Single-file demo viewer: https://lavallee.github.io/flip-genealogy/demo-tree.html
-- Version: 0.3.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
+- Version: 0.4.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
 
 ## Core Concepts
 
@@ -31,6 +31,8 @@ flipgen --notebook examples/fixture-notebook grade --rule
 flipgen --notebook examples/fixture-notebook check
 flipgen --notebook examples/fixture-notebook frontier
 flipgen --notebook examples/fixture-notebook status
+flipgen --notebook examples/fixture-notebook gaps
+flipgen associates --min 2
 flipgen --notebook examples/fixture-notebook apply examples/batch/brissette-family.toml --dry-run
 flipgen event suggest -o events.toml
 flipgen rel cite <child--father> --cite "F3:direct:primary"
@@ -51,6 +53,7 @@ flipgen coverage|register-map|names|readertest
 - `docs/book.md`: making a book, and the chapter plan format.
 - `examples/batch/brissette-family.toml`: the `flipgen apply` file format.
 - `docs/data-model.md`: TOML/Markdown record schemas.
+- `docs/gaps.md`: expected records, recurring witnesses, and who may be living.
 - `docs/gps-grading.md`: 6-rule GPS grading specification and QUAY mapping.
 - `examples/fixture-notebook/`: Fictional, public-clean Brissette family-line notebook for offline testing.
 - `examples/demo-tree.html`: Generated single-file interactive HTML viewer.
