@@ -20,6 +20,7 @@ from . import (
 
 ACTOR = None
 GAPS_SHOWN = 40  # `flipgen gaps` without --all
+FRONTIER_SHOWN = 40  # `flipgen frontier` without --all
 
 
 # --- helpers ---------------------------------------------------------------
@@ -315,16 +316,21 @@ def cmd_person_list(a, root: Path) -> None:
 
 def cmd_status(a, root: Path) -> None:
     nb = model.load(root)
+    if a.id and a.id not in nb.people:
+        raise SystemExit(f"no person {a.id!r}")
     found, summary = checks.run(nb)
-    gens = nb.ancestors()
+    gens = nb.ancestors(a.id)
+    proven = nb.documented_ancestors(a.id)
     by_grade = {g: sum(r.get("grade") == g for r in nb.relationships.values()) for g in gps.GRADES}
     line: dict[int, dict] = {}
     for pid, gen in gens.items():
-        row = line.setdefault(gen, {"generation": gen, "people": 0, "possible": 2 ** gen, "documented": 0})
+        row = line.setdefault(gen, {"generation": gen, "people": 0, "possible": 2 ** gen, "documented": 0,
+                                     "unbroken": 0})
         row["people"] += 1
         links = nb.children_of(pid)
         row["documented"] += any(r.get("grade") == "documented" for r in links) if gen else 0
-    res = {"proband": nb.proband(), **summary, "links_by_grade": by_grade,
+        row["unbroken"] += pid in proven
+    res = {"proband": nb.proband(), "line_of": a.id or nb.proband(), **summary, "links_by_grade": by_grade,
            "searches_recorded": len((nb.snap or {}).get("passed") or []),
            "generations": [line[g] for g in sorted(line)]}
     if a.json:
@@ -332,9 +338,12 @@ def cmd_status(a, root: Path) -> None:
         return
     print(f"{summary['people']} people, {summary['relationships']} parent links: "
           + ", ".join(f"{n} {g}" for g, n in by_grade.items() if n))
+    if a.id:
+        print(f"Ancestors of {nb.display_name(a.id)}:")
     for row in res["generations"][1:]:
         print(f"  generation {row['generation']}: {row['people']} of {row['possible']} known, "
-              f"{row['documented']} on a documented link")
+              f"{row['documented']} on a documented link"
+              + (f", {row['unbroken']} with every link back documented" if a.id else ""))
     print(_reach(summary))
     print(f"{res['searches_recorded']} negative search(es), {summary['identities']} identity record(s), "
           f"{summary['errors']} error(s), {summary['warnings']} warning(s)")
@@ -507,12 +516,17 @@ def cmd_grade(a, root: Path) -> None:
 
 def cmd_frontier(a, root: Path) -> None:
     nb = model.load(root)
-    rows = frontier.items(nb)
+    if a.id and a.id not in nb.people:
+        raise SystemExit(f"no person {a.id!r}")
+    rows = frontier.items(nb, a.id)
     if a.json:
         emit(rows, True)
-    else:
-        for r in rows:
-            print(f"[{r['lane']}] {r['id']}: {r['text']}\n    why: {r['why']}")
+        return
+    for r in rows if a.all else rows[:FRONTIER_SHOWN]:
+        print(f"[{r['lane']}] {r['id']}: {r['text']}\n    why: {r['why']}")
+    if not a.all and len(rows) > FRONTIER_SHOWN:
+        print(f"… and {len(rows) - FRONTIER_SHOWN} more (--all lists every one; "
+              "`flipgen frontier PERSON` keeps to one person's ancestors)")
 
 
 def cmd_gaps(a, root: Path) -> None:
@@ -1063,6 +1077,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_apply)
 
     s = sub.add_parser("status", help="how far the line reaches, by generation and grade, and what the checks could test")
+    s.add_argument("id", nargs="?", help="only this person's ancestors (default: the proband's)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_status)
 
@@ -1162,6 +1177,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_grade)
 
     s = sub.add_parser("frontier", help="next-work items (same as the frontier.provide@1 handler)")
+    s.add_argument("id", nargs="?", help="only this person's ancestors (default: the proband's)")
+    s.add_argument("--all", action="store_true", help=f"list every item, not the first {FRONTIER_SHOWN}")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_frontier)
 

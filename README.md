@@ -78,13 +78,13 @@ See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough 
 
 ---
 
-## What's Inside (v0.4.0)
+## What's Inside (v0.5.0)
 
 | Capability | Commands | What it gives you |
 | --- | --- | --- |
 | **Many records at once** | `flipgen apply`, `event suggest`, `status`, `person list` | Add people, sources, events and links from one checked file: every problem reported together, nothing written until it is clean, safe to repeat. Draft events from dates left in notes. See how far the line reaches. |
 | **GPS-derived proof engine** | `flipgen check`, `grade [--rule]`, `frontier`, `ack` | 6 deterministic GPS grading rules, 32 check codes (`ERROR` + acknowledgeable `WARN`), explicit `identity` records, negative-search tracking, and automatic living-person privacy. |
-| **Where to look next** | `flipgen gaps`, `associates` | Records a person's own dates say should exist and the notebook does not hold (birth, marriage, death, each open census while they were alive in the US, Canada, Britain or Ireland), marked when already searched. Witnesses and godparents who recur across acts. See [docs/gaps.md](docs/gaps.md). |
+| **Where to look next** | `flipgen frontier [PERSON]`, `status [PERSON]`, `gaps`, `associates` | The weakest links and missing parents, and how far back the evidence holds, for the whole tree or one person's line. Records a person's own dates say should exist and the notebook does not hold (birth, marriage, death, each open census while they were alive in the US, Canada, Britain or Ireland), marked when already searched. Witnesses and godparents who recur across acts. See [docs/gaps.md](docs/gaps.md). |
 | **Interactive HTML viewer** | `flipgen export html` | Single-file, zero-dependency HTML app: pedigree tree, 240° radial fan chart (empty wedges for missing parents), "How are they related?" pathfinder, and GPS evidence & proof drawer. |
 | **Place mentions for maps** | `flipgen export place-mentions` | Every dated, placed life event as a neutral `genealogy-place-mentions/1` JSON file (places as the records name them, person's link grade attached, living excluded) for map tools such as Tycho. No geocoding, no map dependency. See [docs/place-mentions.md](docs/place-mentions.md). |
 | **Kinship & GEDCOM 5.5.1 / 7.0** | `flipgen relate`, `import-gedcom`, `validate-gedcom`, `export gedcom` | Shortest blood/marriage path with per-hop grades; import `.ged`/`.zip` trees as `compiled-only` leads (with `--diff`); structural GEDCOM 7.0 validator; `--gedcom-version 5.5.1` for services that do not read 7.0; living people excluded unless `--include-living`. |

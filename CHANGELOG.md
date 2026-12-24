@@ -4,6 +4,19 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Added
+- **One line at a time:** `flipgen status PERSON` and `flipgen frontier PERSON` keep to that
+  person's ancestors, for questions such as "how far back does my father's line go?" and "what
+  would shore it up?". `status PERSON` also counts the ancestors whose every link back to that
+  person is documented. A documented link far up a line proves little if one below it is weak.
+
+### Changed
+- `flipgen frontier` prints the first 40 items and says how many are left. `--all` lists every
+  one, and `--json` is unchanged. On a notebook of several hundred people it had printed over a
+  thousand lines.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added

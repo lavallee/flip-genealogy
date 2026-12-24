@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from flipgen import checks, exports, leads
+from flipgen import checks, exports, frontier, leads, model
 from flipgen.model import Notebook
 from tests.test_scale import Copy
 
@@ -25,6 +25,34 @@ def book(*people, links=(), proband=None, **kw):
 
 def census(rows, status=None):
     return [int(r["when"]) for r in rows if r["record"].startswith("census") and status in (None, r["status"])]
+
+
+class OneLineTests(Copy):
+    """`status PERSON` and `frontier PERSON` keep to that person's ancestors."""
+
+    def test_status_counts_only_unbroken_documented_lines(self):
+        res = json.loads(self.fg("status", "camille-brissette", "--json")[1])
+        self.assertEqual(res["line_of"], "camille-brissette")
+        nb = model.load(self.nb)
+        # Pierre is reached by a probable link, so nobody past him counts, whatever their own link says.
+        nb.relationships["pierre-brissette--father"]["grade"] = "documented"
+        proven = nb.documented_ancestors("camille-brissette")
+        self.assertIn("jean-brissette", proven)
+        self.assertNotIn("pierre-brissette", proven)
+        self.assertNotIn("francois-brissette", proven)
+
+    def test_frontier_of_a_person_leaves_out_everyone_else(self):
+        nb = model.load(self.nb)
+        rows = frontier.items(nb, "pierre-brissette")
+        self.assertTrue(rows)
+        self.assertLess(len(rows), len(frontier.items(nb)))
+        for row in rows:
+            self.assertRegex(row["id"], "^(pierre|francois)-")
+            self.assertNotIn("proband", row["why"])
+
+    def test_an_unknown_person_is_an_error(self):
+        for command in ("status", "frontier"):
+            self.assertIn("no person", self.fg(command, "nobody")[2])
 
 
 class GapTests(unittest.TestCase):

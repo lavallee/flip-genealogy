@@ -5,7 +5,7 @@
 - Repository: https://github.com/lavallee/flip-genealogy
 - Live showcase & interactive demo: https://lavallee.github.io/flip-genealogy/
 - Single-file demo viewer: https://lavallee.github.io/flip-genealogy/demo-tree.html
-- Version: 0.4.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
+- Version: 0.5.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
 
 ## Core Concepts
 
@@ -30,6 +30,7 @@ flipgen --notebook examples/fixture-notebook relate <person-a> <person-b>
 flipgen --notebook examples/fixture-notebook grade --rule
 flipgen --notebook examples/fixture-notebook check
 flipgen --notebook examples/fixture-notebook frontier
+flipgen --notebook examples/fixture-notebook frontier PERSON-ID   # one line only; status takes a person too
 flipgen --notebook examples/fixture-notebook status
 flipgen --notebook examples/fixture-notebook gaps
 flipgen associates --min 2

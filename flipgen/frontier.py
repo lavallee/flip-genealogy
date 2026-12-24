@@ -15,10 +15,13 @@ from . import gps
 from .model import Notebook
 
 
-def items(nb: Notebook) -> list[dict]:
+def items(nb: Notebook, start: str | None = None) -> list[dict]:
+    """Next work on the proband's ancestry, or only on that of ``start``."""
     slug = nb.root.name
     out: list[dict] = []
-    ancestry = nb.ancestors()
+    ancestry = nb.ancestors(start)
+    of = nb.display_name(start) if start else "the proband"
+    line = f"{of}'s line" if start else "the proband's line"
     on_line = set(ancestry)
 
     weak = []
@@ -33,7 +36,7 @@ def items(nb: Notebook) -> list[dict]:
     for strength, gen, rid, rel in sorted(weak):
         idents = [nb.identities[i] for i in rel.get("identity") or [] if i in nb.identities]
         closes = [c for i in idents for c in i.get("would_close") or []]
-        why = f"{rel.get('grade')} link, generation {gen} above the proband"
+        why = f"{rel.get('grade')} link, generation {gen} above {of}"
         if idents:
             why += "; rests on identity " + ", ".join(i["id"] for i in idents)
         if rel.get("conflicts") == "unresolved":
@@ -49,6 +52,9 @@ def items(nb: Notebook) -> list[dict]:
 
     for iid, ident in sorted(nb.identities.items()):
         if ident.get("conclusion") not in ("probable", "candidate"):
+            continue
+        if start and ident.get("subject") not in on_line and not any(
+                iid in (r.get("identity") or []) and r.get("child") in on_line for r in nb.relationships.values()):
             continue
         closes = ident.get("would_close") or []
         breaks = ident.get("would_break") or []
@@ -72,7 +78,7 @@ def items(nb: Notebook) -> list[dict]:
             if role in roles:
                 continue
             searched = nb.passes_about(pid)
-            why = f"generation {ancestry[pid]} on the proband's line has no {role} link"
+            why = f"generation {ancestry[pid]} on {line} has no {role} link"
             if searched:
                 why += f"; {len(searched)} recorded search(es) found nothing, latest: {searched[-1].get('text')}"
             else:
