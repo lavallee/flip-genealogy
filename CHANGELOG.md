@@ -4,6 +4,8 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
 ### Added
 - **One line at a time:** `flipgen status PERSON` and `flipgen frontier PERSON` keep to that
   person's ancestors, for questions such as "how far back does my father's line go?" and "what

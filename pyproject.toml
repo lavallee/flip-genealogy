@@ -1,6 +1,6 @@
 [project]
 name = "flipgen"
-version = "0.4.0"
+version = "0.5.0"
 description = "Companion CLI for family-line flip notebooks held to the Genealogical Proof Standard (flip-genealogy plugin bundle)"
 readme = "README.md"
 requires-python = ">=3.11"
