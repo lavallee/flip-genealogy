@@ -1,8 +1,11 @@
 # US Archives Playbook (NARA, Ancestry, Newspapers.com, Ellis Island, Slavery Databases)
 
+Coverage and known traps are in the guide: `flipgen archive find --place US --record census`,
+`flipgen archive show us-census`. This page is about using what you find.
+
 - **Chronicling America (LoC — open CLI):**
   - Run `flipgen archive search chroniclingamerica "Surname Given" --state NY --year-from 1880 --year-to 1910`
-    for free, full-text OCR search of US newspapers (1736–1963). Obituaries
+    for free, full-text OCR search of US newspapers (coverage varies by town; see `flipgen archive show chroniclingamerica`). Obituaries
     provide secondary/indirect leads on surviving siblings, maiden names, and
     burial places.
 - **NARA (US National Archives):**

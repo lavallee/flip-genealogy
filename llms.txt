@@ -5,7 +5,7 @@
 - Repository: https://github.com/lavallee/flip-genealogy
 - Live showcase & interactive demo: https://lavallee.github.io/flip-genealogy/
 - Single-file demo viewer: https://lavallee.github.io/flip-genealogy/demo-tree.html
-- Version: 0.5.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
+- Version: 0.6.0 · License: MIT · Python 3.11+ (stdlib-only core; optional `[images]` extra adds Pillow)
 
 ## Core Concepts
 
@@ -42,13 +42,14 @@ flipgen import-gedcom tree.ged --diff
 flipgen validate-gedcom export.ged
 flipgen img split|crop|lines|compare|tables|heads
 flipgen review serve
-flipgen archive sites|parse|iiif|search
+flipgen archive find|show|sites|parse|iiif|search
 flipgen coverage|register-map|names|readertest
 ```
 
 ## Key Files
 
 - `flip-plugin.toml`: Flip plugin manifest (`lyra/genealogy`, kind `family-line`, discipline `genealogical-proof@0.1`, workflow `family-line-pass`, hooks `gps-check` & `line-frontier`).
+- Archive guide: `flipgen archive find --place X --record Y`, `flipgen archive show ID`; web <https://lavallee.github.io/flip-genealogy/archives/>, data <https://lavallee.github.io/flip-genealogy/archives/archives.json>
 - `skills/genealogy-notebook/SKILL.md`: Agent operating skill + `archives/` site playbooks.
 - `docs/getting-started.md`: 5-minute walkthrough.
 - `docs/book.md`: making a book, and the chapter plan format.

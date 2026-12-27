@@ -1,5 +1,8 @@
 # Europe & UK Playbook (Antenati, Matricula, OpenArch, FreeBMD, Findmypast)
 
+What each archive covers, and how it hides records, is in the guide: `flipgen archive find --place Italy`,
+`flipgen archive show antenati`. This page is about working the images and the notebook together.
+
 - **Portale Antenati (Italy — browser tab / IIIF):**
   - Civil status (*stato civile*) starts ~1809 in the South (Napoleonic/Bourbon)
     and 1866 nationwide. Check the **annual alphabetic index** (*indice annuale*)
