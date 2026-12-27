@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import (
-    __version__, archives, batch, book, checks, edtf, exports, frontier, gedcom_io, gps,
+    __version__, archives, batch, blind, book, checks, edtf, exports, frontier, gedcom_io, gps, guide,
     images, importer, kinship, leads, model, notes, readertest, research, review, server, site, viewer,
 )
 
@@ -200,6 +200,8 @@ def cmd_rel_add(a, root: Path) -> None:
         claim = new_claim(root, text, list(dict.fromkeys(refs)), a.load_bearing, a.note)
     data = {"id": rid, "type": "parent", "child": a.child, "parent": a.parent, "role": a.role,
             "claim": claim, "grade": grade, "conflicts": a.conflicts}
+    if a.kind:
+        data["kind"] = a.kind
     if a.identity:
         data["identity"] = a.identity
     if a.conflict_note:
@@ -330,7 +332,11 @@ def cmd_status(a, root: Path) -> None:
         links = nb.children_of(pid)
         row["documented"] += any(r.get("grade") == "documented" for r in links) if gen else 0
         row["unbroken"] += pid in proven
-    res = {"proband": nb.proband(), "line_of": a.id or nb.proband(), **summary, "links_by_grade": by_grade,
+    carried = frontier.behind(nb, a.id)
+    weak = [(n, rid) for rid, n in carried.items() if n > 1 and nb.relationships[rid].get("grade") != "documented"]
+    top = (nb.relationships[max(weak)[1]], max(weak)[0]) if weak else None
+    res = {"most_rests_on": {"link": top[0].get("id"), "ancestors": top[1]} if top else None,
+           "proband": nb.proband(), "line_of": a.id or nb.proband(), **summary, "links_by_grade": by_grade,
            "searches_recorded": len((nb.snap or {}).get("passed") or []),
            "generations": [line[g] for g in sorted(line)]}
     if a.json:
@@ -344,6 +350,11 @@ def cmd_status(a, root: Path) -> None:
         print(f"  generation {row['generation']}: {row['people']} of {row['possible']} known, "
               f"{row['documented']} on a documented link"
               + (f", {row['unbroken']} with every link back documented" if a.id else ""))
+    if top:
+        rel, n = top
+        print(f"Most rests on: {nb.display_name(rel.get('parent'))} as {rel.get('role')} of "
+              f"{nb.display_name(rel.get('child'))} ({rel.get('grade')}). {n} of {len(gens) - 1} known ancestors "
+              "stand behind that link.")
     print(_reach(summary))
     print(f"{res['searches_recorded']} negative search(es), {summary['identities']} identity record(s), "
           f"{summary['errors']} error(s), {summary['warnings']} warning(s)")
@@ -352,7 +363,8 @@ def cmd_status(a, root: Path) -> None:
 def _reach(summary: dict) -> str:
     return (f"Tested: parent ages on {summary['links_age_tested']} of {summary['relationships']} links; "
             f"{summary['people_with_dated_events']} of {summary['people']} people have a dated event; "
-            f"{summary['people_joined_without_identity']} joined across sources without an identity record.")
+            f"{summary['people_joined_without_identity']} joined across sources without an identity record; "
+            f"{summary['cited_sources_unread']} of {summary['sources_cited_for_links']} sources cited for links have no recorded reading.")
 
 
 def cmd_identity_add(a, root: Path) -> None:
@@ -769,14 +781,19 @@ def cmd_import_gedcom(a, root: Path) -> None:
     parsed = gedcom_io.parse_gedcom(text)
     used = set(nb.people)
     xref_to_pid: dict[str, str] = {}
-    added_people = 0
+    added_people = maybe_living = 0
+    born = gedcom_io.born_by(parsed)
+    new = {}
     for xref, ind in parsed["individuals"].items():
         if ind.get("refn") and ind["refn"] in nb.people:
             xref_to_pid[xref] = ind["refn"]
-            continue
-        pid = gedcom_io._slug_for_indi(ind, used)
-        xref_to_pid[xref] = pid
-        living = gedcom_io._looks_living(ind)
+        else:
+            xref_to_pid[xref] = new[xref] = gedcom_io._slug_for_indi(ind, used)
+    unread = 0
+    for xref, pid in new.items():
+        ind = parsed["individuals"][xref]
+        living = gedcom_io.looks_living(ind, born.get(xref))
+        maybe_living += living
         name = {k: v for k, v in (("given", ind["given"]), ("surname", ind["surname"])) if v}
         if ind.get("variants"):
             name["variants"] = ind["variants"]
@@ -788,8 +805,17 @@ def cmd_import_gedcom(a, root: Path) -> None:
             e = dict(ev)
             e["sources"] = [sid]
             evs.append(e)
+        for fam in ind.get("fams") or []:
+            fam = parsed["families"].get(fam) or {}
+            spouse = xref_to_pid.get(fam.get("wife") if fam.get("husb") == xref else fam.get("husb"))
+            if fam.get("wife") == xref and fam.get("husb") in new:
+                continue  # one record of a marriage, on the husband's page
+            evs += [{**ev, **({"spouse": spouse} if spouse else {}), "sources": [sid]} for ev in fam.get("events") or []]
+        unread += sum("date" not in ev and "note" in ev for ev in evs)
         if evs:
             pdata["event"] = evs
+        if ind.get("notes"):
+            pdata["note"] = "\n\n".join(ind["notes"])
         model.write_toml(model.record_path(root, "people", pid), pdata)
         added_people += 1
 
@@ -809,18 +835,28 @@ def cmd_import_gedcom(a, root: Path) -> None:
                     continue
                 claim_text = f"{nb.display_name(pid)} is the {role} of {nb.display_name(cid)} (GEDCOM lead)"
                 claim_id = new_claim(root, claim_text, [sid])
+                kind = parsed["individuals"][ch]["kinds"].get(fam["xref"])
                 model.write_toml(model.record_path(root, "relationships", rid), {
                     "id": rid, "type": "parent", "child": cid, "parent": pid, "role": role,
+                    **({"kind": kind} if kind else {}),
                     "claim": claim_id, "grade": "compiled-only", "conflicts": "none",
                     "citation": [{"source": sid, "evidence": "direct", "information": "secondary"}],
                 })
                 added_links += 1
 
-    res = {"source": sid, "added_people": added_people, "added_links": added_links}
+    res = {"source": sid, "added_people": added_people, "added_links": added_links,
+           "marked_living": maybe_living, "dates_kept_as_notes": unread, "citations_not_imported": parsed["citations"]}
     if a.json:
         emit(res, True)
     else:
         print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")
+        if maybe_living:
+            print(f"{maybe_living} are marked living and private: nothing in the file shows a death, or a birth over a "
+                  "century ago. Set `living = false` for those you know have died.")
+        if unread:
+            print(f"{unread} date(s) could not be read and are kept, as written, in the event's note.")
+        if parsed["citations"]:
+            print(f"{parsed['citations']} source citation(s) in the file were not imported. They are still in {sid}.")
 
 
 def cmd_validate_gedcom(a, _root: Path | None) -> None:
@@ -864,6 +900,11 @@ def cmd_img(a, _root: Path | None) -> None:
     elif a.sub == "heads":
         res = images.stack_heads([Path(p) for p in a.images], Path(a.output))
         emit(res, True)
+    elif a.sub == "blind":
+        res = blind.prepare(a.images, Path(a.out_dir), Path(a.key))
+        print(f"{len(res)} copies in {a.out_dir}, named and ordered at random. Give the second reader that folder and "
+              f"nothing else.\nThe key is {a.key}. Open it only after the reading is written down. "
+              "Anything printed or stamped on the page itself is still visible.")
 
 
 def cmd_review(a, root: Path) -> None:
@@ -900,10 +941,34 @@ def cmd_review(a, root: Path) -> None:
 def cmd_archive(a, _root: Path | None) -> None:
     if a.sub == "sites":
         if a.json:
-            emit(archives.SITES, True)
+            emit(archives.sites(), True)
         else:
-            for s in archives.SITES:
-                print(f"{s['id']:<20} {s['tier']:<14} {s['region']:<24} {s['locator']}")
+            for s in archives.sites():
+                region = s["region"] if len(s["region"]) < 36 else s["region"][:34] + "…"
+                print(f"{s['id']:<30} {s['tier']:<14} {region:<36} {s['name']}")
+    elif a.sub == "find":
+        if a.record and a.record not in guide.RECORDS:
+            raise SystemExit(f"no record type {a.record!r}; one of: {', '.join(guide.RECORDS)}")
+        rows = guide.find(guide.load(), words=" ".join(a.words), place=a.place or "", record=a.record or "",
+                          year=a.year, access=a.access or "")
+        if a.json:
+            emit([guide.plain(r) for r in rows], True)
+            return
+        for r in rows:
+            traps = sum(i["effect"] == "hides" for i in r.get("issue") or [])
+            print(f"{r['id']}: {r['name']} ({guide.where(r)}{', ' + guide.years(r) if r.get('years') else ''}; "
+                  f"{guide.ACCESS[r['access']]})\n    {r['summary']}"
+                  + (f"\n    {traps} known way(s) it hides a record" if traps else ""))
+        print(f"{len(rows)} source(s). `flipgen archive show ID` has the details."
+              if rows else "Nothing in the guide matches. That says nothing about whether a source exists.")
+    elif a.sub == "show":
+        rec = next((r for r in guide.load() if r["id"] == a.id), None)
+        if not rec:
+            raise SystemExit(f"no source {a.id!r} in the guide; try `flipgen archive find`")
+        if a.json:
+            emit(guide.plain(rec), True)
+        else:
+            print(guide.text(rec))
     elif a.sub == "parse":
         emit(archives.parse_locator(a.text), True)
     elif a.sub == "iiif":
@@ -1087,6 +1152,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--child", required=True)
     s.add_argument("--parent", required=True)
     s.add_argument("--role", choices=model.ROLES, required=True)
+    s.add_argument("--kind", choices=model.KINDS, help="how they are a parent, when a record says; leave it out if none does")
     s.add_argument("--cite", action="append", help="SOURCE[§label]:direct|indirect|negative[:primary|secondary|undetermined]")
     s.add_argument("--identity", action="append")
     s.add_argument("--conflicts", choices=gps.CONFLICTS, default="none")
@@ -1298,7 +1364,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_validate_gedcom, needs_notebook=False)
 
-    img = sub.add_parser("img", help="pure-Pillow paleography & film-mapping tools").add_subparsers(dest="sub", required=True)
+    img = sub.add_parser("img", help="paleography, film-mapping and blind-reading tools").add_subparsers(dest="sub", required=True)
     s = img.add_parser("split", help="split a two-page spread along its slanted spine")
     s.add_argument("image")
     s.add_argument("-o", "--out-dir", required=True)
@@ -1329,6 +1395,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("-o", "--output", required=True)
     s.set_defaults(fn=cmd_img, needs_notebook=False)
 
+    s = img.add_parser("blind", help="unlabelled copies of page images for a second reader, with the key kept apart")
+    s.add_argument("images", nargs="+", metavar="IMAGE[::x0,y0,x1,y1]")
+    s.add_argument("-o", "--out-dir", required=True, help="new or empty folder for the copies")
+    s.add_argument("--key", required=True, help="where to write which copy is which; must be outside the folder")
+    s.set_defaults(fn=cmd_img, needs_notebook=False)
+
     rev = sub.add_parser("review", help="interactive localhost Document Reviewer").add_subparsers(dest="sub", required=True)
     s = rev.add_parser("ask")
     s.add_argument("id")
@@ -1356,8 +1428,20 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--timeout", type=float, default=600.0)
     s.set_defaults(fn=cmd_review)
 
-    arc = sub.add_parser("archive", help="polite archive expediters, IIIF, locator parser").add_subparsers(dest="sub", required=True)
-    s = arc.add_parser("sites")
+    arc = sub.add_parser("archive", help="the archive guide, open searches, IIIF, locator parser").add_subparsers(dest="sub", required=True)
+    s = arc.add_parser("find", help="sources in the guide for a place, record type and year")
+    s.add_argument("words", nargs="*", help="words to look for in the guide")
+    s.add_argument("--place", help="country name or ISO code (IE, GB-SCT), or a region named in the guide")
+    s.add_argument("--record", help="record type, such as baptism, census or newspaper")
+    s.add_argument("--year", type=int)
+    s.add_argument("--access", choices=sorted(guide.ACCESS))
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+    s = arc.add_parser("show", help="one source: coverage, how to search and cite it, how it misleads")
+    s.add_argument("id")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_archive, needs_notebook=False)
+    s = arc.add_parser("sites", help="every source in the guide, one line each")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_archive, needs_notebook=False)
     s = arc.add_parser("parse")
@@ -1371,7 +1455,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--delay", type=float, default=1.5)
     s.set_defaults(fn=cmd_archive, needs_notebook=False)
     s = arc.add_parser("search")
-    s.add_argument("site", choices=["chroniclingamerica", "openarch", "internetarchive"])
+    s.add_argument("site", choices=archives.SEARCHES)
     s.add_argument("query")
     s.add_argument("--state")
     s.add_argument("--year-from", type=int)

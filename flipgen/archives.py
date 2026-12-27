@@ -13,62 +13,19 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from . import polite
+from . import guide, polite
 
-SITES: list[dict] = [
-    {"id": "familysearch", "name": "FamilySearch", "tier": "free-account", "region": "Global",
-     "records": "Parish registers, censuses, civil vital records, probate, films (DGS/ARK)",
-     "locator": "DGS <9-digit> img <N> / ark:/61903/...", "cli_search": False, "iiif": False},
-    {"id": "banq", "name": "BAnQ / Pistard", "tier": "free-web", "region": "Québec, Canada",
-     "records": "Notarial greffes (CN/TL/TP), civil status, seigneurial & court rolls",
-     "locator": "cote CN401,S72 image <N>", "cli_search": False, "iiif": True},
-    {"id": "prdh", "name": "PRDH-IGD", "tier": "subscription", "region": "Québec (1621–1861)",
-     "records": "Reconstructed Catholic parish registers, family sheets, acts",
-     "locator": "PRDH acte #<N> / famille #<N>", "cli_search": False, "iiif": False},
-    {"id": "iiif", "name": "IIIF Archives (Riksarkivet, Digitalarkivet, Gallica, IA)", "tier": "open-cli",
-     "region": "Global / Nordic / France",
-     "records": "Any archive exposing IIIF Presentation 2.x/3.0 manifests",
-     "locator": "manifest URL + canvas index", "cli_search": True, "iiif": True},
-    {"id": "chroniclingamerica", "name": "Chronicling America (LoC)", "tier": "open-cli", "region": "US (1736–1963)",
-     "records": "Full-text searchable US historic newspapers (obituaries, marriages, local news)",
-     "locator": "lccn + date + ed + seq", "cli_search": True, "iiif": True},
-    {"id": "openarch", "name": "Open Archives (OpenArchieven)", "tier": "open-cli", "region": "Netherlands & Belgium",
-     "records": "300M+ civil, church, and notarial index records with scan links",
-     "locator": "archive + identifier", "cli_search": True, "iiif": False},
-    {"id": "internetarchive", "name": "Internet Archive", "tier": "open-cli", "region": "Global",
-     "records": "Scanned city directories, county histories, parish compilations",
-     "locator": "identifier + page", "cli_search": True, "iiif": True},
-    {"id": "wikitree", "name": "WikiTree", "tier": "open-cli", "region": "Global",
-     "records": "Shared sourced family tree (authored leads only — verify primary records)",
-     "locator": "WikiTree ID (e.g. Brissette-42)", "cli_search": True, "iiif": False},
-    {"id": "freebmd", "name": "FreeBMD", "tier": "open-web", "region": "England & Wales (1837+)",
-     "records": "GRO birth, marriage, death indexes (quarter, district, vol/page)",
-     "locator": "GRO Q/Year District Vol Page", "cli_search": False, "iiif": False},
-    {"id": "antenati", "name": "Portale Antenati", "tier": "browser-tab", "region": "Italy",
-     "records": "Italian state archive civil status (stato civile) scans",
-     "locator": "ark:/12657/an_ua...", "cli_search": False, "iiif": True},
-    {"id": "matricula", "name": "Matricula Online", "tier": "browser-tab", "region": "Germany, Austria, Poland, Luxembourg",
-     "records": "Catholic parish registers (Tauf-, Trauungs-, Sterbebücher)",
-     "locator": "diocese/parish/book/page", "cli_search": False, "iiif": False},
-    {"id": "nara", "name": "US National Archives (NARA)", "tier": "browser-tab", "region": "US",
-     "records": "Federal military, Freedmen's Bureau, Southern Claims, manifests",
-     "locator": "NAID <N>", "cli_search": False, "iiif": False},
-    {"id": "ancestry", "name": "Ancestry", "tier": "subscription", "region": "Global / US / UK / Canada",
-     "records": "Censuses, Drouin collection, vital indexes, military, passenger lists",
-     "locator": "dbid + iid", "cli_search": False, "iiif": False},
-    {"id": "newspapers", "name": "Newspapers.com", "tier": "subscription", "region": "US / Canada / UK",
-     "records": "OCR-searchable historic newspapers, obituaries, marriage notices",
-     "locator": "image/<id>", "cli_search": False, "iiif": False},
-    {"id": "findagrave", "name": "Find a Grave", "tier": "browser-tab", "region": "Global",
-     "records": "Grave memorials, headstone photos, burial plots (verify against civil/parish)",
-     "locator": "memorial/<id>", "cli_search": False, "iiif": False},
-    {"id": "ellisisland", "name": "Ellis Island / Liberty Ellis", "tier": "free-account", "region": "US Arrivals (1892–1925)",
-     "records": "Passenger arrival manifests with full-size FamilySearch scans",
-     "locator": "passenger ID + manifest line", "cli_search": False, "iiif": False},
-    {"id": "enslaved", "name": "Enslaved.org / SlaveVoyages / Last Seen", "tier": "open-web", "region": "Atlantic / US",
-     "records": "Enslaved people, manifests, post-emancipation family-search newspaper ads",
-     "locator": "entity URL / ad ID", "cli_search": False, "iiif": False},
-]
+# Archives in the guide that `flipgen archive search` can query, and those that serve IIIF manifests.
+SEARCHES = ("chroniclingamerica", "openarch", "internetarchive")
+IIIF = ("iiif", "banq", "chroniclingamerica", "internetarchive", "antenati")
+
+
+def sites() -> list[dict]:
+    """One line per source in the archive guide."""
+    return [{"id": r["id"], "name": r["name"], "tier": r["access"], "region": guide.where(r),
+             "records": ", ".join(r["records"]), "locator": r["locator"],
+             "cli_search": r["id"] in SEARCHES, "iiif": r["id"] in IIIF, "url": r["url"]}
+            for r in guide.load()]
 
 
 # --- Locator parser --------------------------------------------------------
@@ -192,7 +149,7 @@ def iiif_fetch(manifest_url: str, out_dir: Path, start: int = 1, end: int | None
         if not c.get("image_url"):
             continue
         fname = f"img-{c['index']:04d}.jpg"
-        rec = polite.download_file(f"iiif-{host}", c["image_url"], out_dir / fname, delay=delay)
+        rec = polite.download_file(f"iiif-{host}", c["image_url"], out_dir / fname, delay=delay, image=True)
         rec["manifest_url"] = manifest_url
         rec["canvas_index"] = c["index"]
         rec["canvas_label"] = c["label"]
@@ -208,30 +165,47 @@ def _base(env_key: str, default: str) -> str:
     return os.environ.get(env_key) or default
 
 
+_US_STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+    "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii",
+    "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+    "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey",
+    "NM": "New Mexico", "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "PR": "Puerto Rico", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VI": "Virgin Islands",
+    "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
+
+
 def search_chronicling_america(query: str, *, state: str | None = None,
                                year_from: int | None = None, year_to: int | None = None,
                                rows: int = 10) -> list[dict]:
     """Search Library of Congress Chronicling America historic US newspapers."""
-    params: dict = {"andtext": query, "format": "json", "rows": rows}
+    params: dict = {"qs": query, "ops": "AND", "searchType": "advanced", "dl": "page", "fo": "json", "c": rows, "at": "results"}
     if state:
-        params["state"] = state
+        params["location_state"] = _US_STATES.get(state.strip().upper(), state).lower()
     if year_from:
-        params["date1"] = str(year_from)
+        params["start_date"] = f"{year_from}-01-01"
     if year_to:
-        params["date2"] = str(year_to)
-    base = _base("FLIPGEN_CHRONICLING_BASE", "https://chroniclingamerica.loc.gov/search/pages/results/")
+        params["end_date"] = f"{year_to}-12-31"
+    # The old chroniclingamerica.loc.gov search was retired; the pages now live on loc.gov.
+    base = _base("FLIPGEN_CHRONICLING_BASE", "https://www.loc.gov/collections/chronicling-america/")
     url = base + "?" + urllib.parse.urlencode(params)
     data = polite.fetch_json("chroniclingamerica", url, delay=1.0)
     out = []
-    for item in (data.get("items") or [])[:rows]:
+    for item in (data.get("results") or [])[:rows]:
+        place = [*(item.get("location_city") or [])[:1], *(item.get("location_state") or [])[:1]]
+        lccn = item.get("number_lccn") or ""
+        words = item.get("description") or ""
         out.append({
             "archive": "chroniclingamerica",
             "title": item.get("title") or "",
             "date": item.get("date") or "",
-            "place": ", ".join(item.get("city") or []) + (f", {item.get('state', [''])[0]}" if item.get("state") else ""),
+            "place": ", ".join(str(x).title() for x in place),
             "url": item.get("url") or item.get("id") or "",
-            "lccn": item.get("lccn") or "",
-            "sequence": item.get("sequence"),
+            "lccn": lccn[0] if isinstance(lccn, list) and lccn else lccn or "",
+            "snippet": " ".join(" ".join(words if isinstance(words, list) else [words]).split())[:240],
         })
     return out
 

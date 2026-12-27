@@ -12,7 +12,7 @@ import re
 import unicodedata
 
 from . import edtf, gps
-from .model import EVENT_TYPES, ROLES, SEXES, Notebook, valid_box
+from .model import EVENT_TYPES, KINDS, ROLES, SEXES, Notebook, valid_box
 
 CODES = {
     # ERROR
@@ -29,6 +29,7 @@ CODES = {
     "living-not-private": "a living person is not flagged private",
     "bad-enum": "a GPS field holds a value outside its vocabulary",
     "bad-box": "a normalized crop box must be [x0, y0, x1, y1] with 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1",
+    "ancestor-loop": "a person is recorded as their own ancestor",
     # WARN
     "grade-understated": "a link's stated grade is weaker than the GPS rule derives",
     "source-unclassified": "a cited source has no GPS classification sidecar",
@@ -48,12 +49,13 @@ CODES = {
     "dates-only-in-notes": "people have dates in a note but no dated event, so the date and age checks cannot see them",
     "identity-unrecorded": "a person is joined across different sources as child and as parent with no identity record",
     "living-unstated": "a person recorded as not living has no death record and may be alive",
+    "source-unread": "a source cited for a parent link has no recorded reading (`flip source read`)",
     "unverified-image-reading": "an original image reading has verbatim text without a second_reader or skeptic_note",
 }
 ERROR_CODES = {
     "bad-record", "bad-date", "dangling-person", "relationship-claim-missing",
     "parent-link-unsourced", "unknown-source", "citation-not-on-claim", "identity-missing",
-    "grade-inconsistent", "grade-underivable", "living-not-private", "bad-enum", "bad-box",
+    "grade-inconsistent", "grade-underivable", "living-not-private", "bad-enum", "bad-box", "ancestor-loop",
 }
 MOTHER_MAX, PARENT_MAX, PARENT_MIN = 52, 60, 12
 POSTHUMOUS_DAYS = 300
@@ -201,6 +203,11 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
         acks[path] = {str(a.get("code")) for a in rel.get("ack") or [] if a.get("reason")}
         findings += _check_relationship(nb, rid, rel, path, claims, sources)
 
+    loop = ancestor_loop(nb)
+    if loop:
+        findings.append(_finding("ancestor-loop", "these links make a person their own ancestor: " + " > ".join(loop),
+                                 nb.rel_path("people", loop[0])))
+
     for iid, ident in nb.identities.items():
         findings += _check_identity(nb, iid, ident, nb.rel_path("identities", iid), claims, sources)
 
@@ -240,6 +247,14 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
             f"record saying why they are the same person ({shown}{', …' if len(reach['unjoined']) > 3 else ''}). "
             "Same-name errors hide here; use `flipgen identity add`", "genealogy/identities"))
 
+    if reach["unread"]:
+        shown = ", ".join(reach["unread"][:5])
+        findings.append(_finding(
+            "source-unread",
+            f"{len(reach['unread'])} of {reach['cited']} sources cited for parent links have no recorded reading "
+            f"({shown}{', …' if len(reach['unread']) > 5 else ''}). Saving a page is not reading it. Open each one, "
+            "then run `flip source read ID --note \"what was read\"`", "references"))
+
     kept, suppressed = [], 0
     for f in findings:
         if f["code"] in acks.get(f["path"], set()) and f["level"] == "WARN":
@@ -254,8 +269,33 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
         "acknowledged": suppressed,
         "people_with_dated_events": reach["dated"], "links_age_tested": reach["age_tested"],
         "people_joined_without_identity": len(reach["unjoined"]),
+        "sources_cited_for_links": reach["cited"], "cited_sources_unread": len(reach["unread"]),
     }
     return kept, summary
+
+
+def ancestor_loop(nb: Notebook) -> list[str]:
+    """The people in one circle of parent links, first and last the same, or []."""
+    up: dict[str, list[str]] = {}
+    for rel in nb.relationships.values():
+        up.setdefault(rel.get("child"), []).append(rel.get("parent"))
+    done: set[str] = set()
+    for first in up:
+        path, todo = [], [(first, iter(up[first]))] if first not in done else []
+        path = [first] if todo else []
+        while todo:
+            who, parents = todo[-1]
+            nxt = next(parents, None)
+            if nxt is None:
+                done.add(who)
+                todo.pop()
+                path.pop()
+            elif nxt in path:
+                return path[path.index(nxt):] + [nxt]
+            elif nxt not in done:
+                path.append(nxt)
+                todo.append((nxt, iter(up.get(nxt, ()))))
+    return []
 
 
 def coverage_of(nb: Notebook) -> dict:
@@ -283,7 +323,10 @@ def coverage_of(nb: Notebook) -> dict:
         and not nb.people[pid].get("living")
         and not any(a.get("code") == "identity-unrecorded" and a.get("reason")
                     for a in nb.people[pid].get("ack") or []))
-    return {"dated": len(dated), "note_only": note_only, "age_tested": tested, "unjoined": unjoined}
+    held = nb.sources()
+    cited = {_base(c.get("source", "")) for rel in nb.relationships.values() for c in rel.get("citation") or []} & held.keys()
+    unread = sorted((s for s in cited if not held[s].get("read_by")), key=lambda s: (len(s), s))
+    return {"cited": len(cited), "unread": unread, "dated": len(dated), "note_only": note_only, "age_tested": tested, "unjoined": unjoined}
 
 
 def _check_person(nb: Notebook, pid: str, person: dict, path: str, sources: dict) -> list[dict]:
@@ -414,6 +457,8 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
     for who, label in ((child, "child"), (parent, "parent")):
         if who not in nb.people:
             out.append(_finding("dangling-person", f"{rid}: {label} {who!r} has no person record", path))
+    if rel.get("kind") is not None and rel["kind"] not in KINDS:
+        out.append(_finding("bad-enum", f"{rid}: kind must be one of {', '.join(KINDS)}, or left out", path))
     if role not in ROLES:
         out.append(_finding("bad-record", f"{rid}: role must be one of {', '.join(ROLES)}", path))
     if parent in nb.people:

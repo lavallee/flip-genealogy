@@ -251,12 +251,16 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
             out.append(f"1 FAMC {fxref[child_fam[pid]]}")
             links = nb.parents_of(pid)
             vis = [r for r in links if r.get("parent") in xref]
-            out.append("2 PEDI BIRTH")
+            # Said only when every link in the family says it: not knowing is not birth.
+            kinds = {r.get("kind") for r in vis}
+            if len(kinds) == 1 and kinds != {None}:
+                out += {"birth": ["2 PEDI BIRTH"], "adoptive": ["2 PEDI ADOPTED"], "foster": ["2 PEDI FOSTER"]}.get(
+                    kinds.pop(), ["2 PEDI OTHER", "3 PHRASE step-parent"])
             if vis and all(r.get("grade") == "documented" for r in vis):
                 out.append("2 STAT PROVEN")
             elif any(r.get("conflicts") == "unresolved" for r in vis):
                 out.append("2 STAT CHALLENGED")
-            notes = [f"{r.get('role')} link {r.get('grade')} ({r['id']}, claim {r.get('claim')})" for r in vis]
+            notes = [f"{r['kind'] + ' ' if r.get('kind') else ''}{r.get('role')} link {r.get('grade')} ({r['id']}, claim {r.get('claim')})" for r in vis]
             if notes:
                 out += _text(2, "NOTE", "; ".join(notes))
         for key, x in fxref.items():

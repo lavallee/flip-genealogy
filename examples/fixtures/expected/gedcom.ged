@@ -37,7 +37,6 @@
 2 NOTE Attributed through identity jean-1880-is-1905-groom (probable)
 1 DEAT Y
 1 FAMC @F1@
-2 PEDI BIRTH
 2 NOTE father link probable (jean-brissette--father, claim C5); mother link documented (jean-brissette--mother, claim C6)
 1 FAMS @F2@
 1 SOUR @S2@
@@ -71,7 +70,6 @@
 3 PAGE F4§joseph-1921
 1 DEAT Y
 1 FAMC @F2@
-2 PEDI BIRTH
 2 STAT PROVEN
 2 NOTE father link documented (joseph-brissette--father, claim C3); mother link documented (joseph-brissette--mother, claim C4)
 1 SOUR @S3@
@@ -96,7 +94,6 @@
 2 NOTE about 1850 per the compiled genealogy
 1 DEAT Y
 1 FAMC @F3@
-2 PEDI BIRTH
 2 NOTE father link compiled-only (pierre-brissette--father, claim C7)
 1 FAMS @F1@
 1 SOUR @S4@

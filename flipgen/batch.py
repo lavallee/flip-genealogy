@@ -51,7 +51,7 @@ TABLES = {
     "event": {"person", "type", "date", "place", "age", "spouse", "witnesses", "godparents", "informant",
               "verbatim", "note", "sources", "identity"},
     "rel": {"id", "child", "parent", "role", "cite", "identity", "conflicts", "conflict_note", "rivals",
-            "claim", "claim_text", "load_bearing", "note"},
+            "claim", "claim_text", "load_bearing", "note", "kind"},
 }
 REQUIRED = {"person": ("id", "sex"), "source": ("id",), "event": ("person", "type"),
             "rel": ("child", "parent", "role", "cite")}
@@ -217,6 +217,8 @@ def plan(nb: model.Notebook, data: dict) -> tuple[dict, list[str]]:
             problems.append(f"{where}: child and parent are the same person")
         if not model.ID_RE.match(rid):
             problems.append(f"{where}: use lowercase letters, digits and hyphens in an id")
+        if row.get("kind") is not None and row["kind"] not in model.KINDS:
+            problems.append(f"{where}: kind must be one of {', '.join(model.KINDS)}, or left out")
         if row["role"] not in model.ROLES:
             problems.append(f"{where}: role must be one of {', '.join(model.ROLES)}")
         conflicts = row.get("conflicts", "none")
@@ -237,7 +239,7 @@ def plan(nb: model.Notebook, data: dict) -> tuple[dict, list[str]]:
             continue
         rel = {"id": rid, "type": "parent", "child": row["child"], "parent": row["parent"], "role": row["role"],
                "claim": row.get("claim"), "grade": None, "conflicts": conflicts}
-        for key in ("identity", "conflict_note", "rivals", "note"):
+        for key in ("kind", "identity", "conflict_note", "rivals", "note"):
             if row.get(key):
                 rel[key] = row[key]
         rel["citation"] = cits

@@ -77,6 +77,7 @@ type = "parent"
 child = "jean-lavallee-1674"
 parent = "jean-lavallee-dit-petit-jean"
 role = "father"                     # father | mother | parent
+kind = "adoptive"                   # optional: birth | adoptive | foster | step. Left out when no record says
 claim = "C28"                       # the flip claim asserting the link (must cite every record source below)
 grade = "probable"                  # documented | probable | inferred | compiled-only | candidate
 conflicts = "resolved"              # none | resolved | unresolved

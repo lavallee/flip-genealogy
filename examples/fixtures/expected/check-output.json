@@ -24,6 +24,8 @@
   "acknowledged": 0,
   "people_with_dated_events": 3,
   "links_age_tested": 2,
-  "people_joined_without_identity": 2
+  "people_joined_without_identity": 2,
+  "sources_cited_for_links": 5,
+  "cited_sources_unread": 0
  }
 }

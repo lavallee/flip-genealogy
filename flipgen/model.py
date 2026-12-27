@@ -30,6 +30,8 @@ GEN_DIR = "genealogy"
 FORMAT = "flipgen/1"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SEXES = ("M", "F", "U")
+# How someone is a parent. Left out when nothing says; a register entry alone rarely does.
+KINDS = ("birth", "adoptive", "foster", "step")
 ROLES = ("father", "mother", "parent")
 EVENT_TYPES = (
     "birth", "baptism", "marriage", "marriage-contract", "death", "burial",
