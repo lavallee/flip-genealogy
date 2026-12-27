@@ -5,7 +5,8 @@
 
 Reads each cited page once, one request at a time per host, after reading the
 host's robots.txt. Prints one line per quotation: found, ABSENT, or refused.
-A refusal is reported, never worked around. PDFs need `pdftotext`.
+A refusal is reported, never worked around. A site whose record says it refuses
+automated use is not asked at all; read those by hand. PDFs need `pdftotext`.
 """
 from __future__ import annotations
 
@@ -79,19 +80,29 @@ def host(items: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
     return out
 
 
+def site(url: str) -> str:
+    return urllib.parse.urlsplit(url).netloc.removeprefix("www.")
+
+
 def main(argv: list[str]) -> int:
     files = [Path(a) for a in argv] or sorted((ROOT / "flipgen/data/archives").glob("*.toml"))
     by_host: dict[str, list] = {}
+    everything = [tomllib.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "flipgen/data/archives").glob("*.toml")]
+    closed = {site(r["url"]) for r in everything if r.get("automation") == "refused"}
+    rows = []
     for path in files:
         rec = tomllib.loads(path.read_text(encoding="utf-8"))
         for kind in ("evidence", "issue"):
             for n, item in enumerate(rec.get(kind) or [], 1):
                 if item.get("basis") == "quoted":
                     where = f"{rec['id']} {kind} {item.get('id', n)}"
+                    if site(item["url"]) in closed:
+                        rows.append(("refused (its terms or robots.txt)", where, item["url"]))
+                        continue
                     by_host.setdefault(urllib.parse.urlsplit(item["url"]).netloc, []).append(
                         (where, item["url"], item["quote"]))
     with ThreadPoolExecutor(16) as pool:
-        rows = [r for rs in pool.map(host, by_host.values()) for r in rs]
+        rows += [r for rs in pool.map(host, by_host.values()) for r in rs]
     for state, where, url in sorted(rows):
         if state != "found" or len(files) < 40:
             print(f"{state}\t{where}\t{url}")
