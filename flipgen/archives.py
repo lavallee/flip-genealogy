@@ -192,7 +192,8 @@ def search_chronicling_america(query: str, *, state: str | None = None,
     # The old chroniclingamerica.loc.gov search was retired; the pages now live on loc.gov.
     base = _base("FLIPGEN_CHRONICLING_BASE", "https://www.loc.gov/collections/chronicling-america/")
     url = base + "?" + urllib.parse.urlencode(params)
-    data = polite.fetch_json("chroniclingamerica", url, delay=1.0)
+    # The Library allows 20 requests a minute and shuts out faster clients for an hour.
+    data = polite.fetch_json("chroniclingamerica", url, delay=3.5)
     out = []
     for item in (data.get("results") or [])[:rows]:
         place = [*(item.get("location_city") or [])[:1], *(item.get("location_state") or [])[:1]]
