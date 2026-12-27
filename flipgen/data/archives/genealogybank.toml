@@ -1,0 +1,53 @@
+id = "genealogybank"
+name = "GenealogyBank"
+url = "https://www.genealogybank.com/"
+publisher = "NewsBank"
+countries = ["US"]
+records = ["newspaper", "death"]
+years = [1690, 2026]
+languages = ["en"]
+access = "subscription"
+automation = "refused"
+automation_note = "robots.txt closes /search/ and all search addresses to every robot."
+summary = "A paid collection of American newspapers and recent obituaries. Check its title list for your town."
+coverage = "The company publishes title lists by state on its blog. Recent obituaries are a separate, typed collection. We did not find a list of missing issues."
+locator = "Newspaper title, city, date, page. Say that it was seen on GenealogyBank."
+search = "Search all states first. Use the place as a keyword, because the paper that printed the news may be far away."
+control = "Search the same newspaper and year for a very common surname."
+checked = 2026-12-26
+see_also = ["newspapers", "chroniclingamerica"]
+
+[[evidence]]
+says = "The company says it has over 13,000 newspapers from 1690 on."
+basis = "quoted"
+url = "https://www.genealogybank.com/static/downloads/GB_Search_Tips.pdf"
+quote = "exclusive newspaper archive features over 13,000+ small town and big city historical newspapers across the U.S., from 1690 to present day"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Pages are searched by machine-read text that can be wrong."
+basis = "quoted"
+url = "https://www.genealogybank.com/optical-character-recognition"
+quote = "making the shapes unrecognizable or mistakenly interpreted as other letters by the computer"
+checked = 2026-12-26
+
+[[issue]]
+id = "every-word-must-be-on-the-page"
+title = "Each extra name or word you type can lose the right article"
+effect = "hides"
+detail = "There is no fuzzy matching of middle names: an article without the middle initial is left out if you typed one."
+instead = "Start with first and last name only. Take out the middle name, and then try the surname alone."
+basis = "quoted"
+url = "https://www.genealogybank.com/static/downloads/GB_Search_Tips.pdf"
+quote = "every word or name entered into a search field must be contained in the actual newspaper article"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-boxes-allow-four-words"
+title = "The two names can belong to two different people"
+effect = "misleads"
+instead = "The search takes names within four words of each other, in either order. Read the article before you save it."
+basis = "quoted"
+url = "https://www.genealogybank.com/static/downloads/GB_Search_Tips.pdf"
+quote = "will look for the first and last names within four words of one another"
+checked = 2026-12-26

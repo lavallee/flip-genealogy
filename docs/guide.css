@@ -36,6 +36,7 @@
 .trap { border-top: 1px solid var(--rule); padding: 0.9rem 0 0.7rem; scroll-margin-top: 5rem; }
 .trap h3 { font: 600 1.12rem/1.35 var(--text); margin: 0 0 0.35rem; max-width: 60ch; }
 .tag { font: 500 0.78rem/1.3 var(--data); color: var(--muted); margin: 0 0 0.2rem !important; }
+.sources .tag { font-size: 0.78rem; }
 .trap.hides .tag, .tag.hides { color: var(--accent); }
 .scope { color: var(--muted); font-size: 0.92rem; }
 blockquote { margin: 0.5rem 0 0.2rem; padding: 0 0 0 0.9rem; border-left: 2px solid var(--rule); font-style: italic; max-width: 64ch; }

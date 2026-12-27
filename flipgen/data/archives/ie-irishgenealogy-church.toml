@@ -1,0 +1,42 @@
+id = "ie-irishgenealogy-church"
+name = "IrishGenealogy.ie church records"
+url = "https://www.irishgenealogy.ie/"
+publisher = "Irish government"
+countries = ["IE"]
+places = ["Dublin", "Kerry", "Cork", "Ross", "Carlow"]
+records = ["baptism", "marriage", "burial", "church"]
+languages = ["en", "la"]
+access = "free"
+automation = "refused"
+automation_note = "Every page tried on 2026-12-26 answered 403 with a bot check, robots.txt included. Use a browser."
+summary = "Free transcripts, many with register images, for a few areas only: Dublin city, Kerry, parts of Cork and Ross, and Church of Ireland registers of Carlow. For most of Ireland a search here finds nothing because nothing is held."
+coverage = "Parts of Dublin, Kerry, Cork and Ross, and Carlow, to about 1900. Which denominations and parishes are in differs by area. We read this from search-result extracts because the site refuses scripts. The site's own sources list is the authority, and we could not read it."
+coverage_url = "https://www.irishgenealogy.ie/help-with-searching-the-church-records/"
+locator = "Denomination, parish, event, date, and the book, page and entry number shown with the record. Say whether an image was seen or only the transcript."
+search = "Choose church records and the area. A baptism is under the child's name. Latin first names are used in Catholic registers, so try the surname and parish without a first name."
+control = "Find the parish on the site's sources list and note its years. Then search a common surname in that parish. If the parish is not listed, the search has tested nothing."
+checked = 2026-12-26
+see_also = ["ie-civil-registration", "ie-nli-catholic-registers", "ie-rootsireland"]
+
+[[evidence]]
+says = "The areas held are Dublin, Cork and Ross, Kerry and Carlow."
+basis = "reported"
+url = "https://www.irishgenealogy.ie/faq/"
+checked = 2026-12-26
+
+[[evidence]]
+says = "RootsIreland sends searchers here for Cork city, which it does not hold."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/counties-not-online/"
+quote = "We do not hold Cork City records. You can find these at irishgenealogy.ie"
+checked = 2026-12-26
+
+[[issue]]
+id = "four-areas-only"
+title = "No result usually means the county is not on the site"
+effect = "hides"
+detail = "The site's help says each area has a sources list and that it is necessary to consult it. Seen in a search-result extract on 2026-12-26."
+instead = "Check the sources list for the area first. For other counties use the National Library's register images and RootsIreland."
+basis = "reported"
+url = "https://www.irishgenealogy.ie/help-with-searching-the-church-records/"
+checked = 2026-12-26

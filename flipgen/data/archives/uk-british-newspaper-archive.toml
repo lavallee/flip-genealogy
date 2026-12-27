@@ -1,0 +1,53 @@
+id = "uk-british-newspaper-archive"
+name = "British Newspaper Archive"
+url = "https://www.britishnewspaperarchive.co.uk/"
+publisher = "Findmypast with the British Library"
+countries = ["GB", "IE"]
+records = ["newspaper"]
+languages = ["en"]
+access = "subscription"
+access_note = "Searching is free. Reading most pages needs a subscription. Some public libraries have one."
+automation = "refused"
+automation_note = "The site, its help pages and its robots.txt answered an honest script with 403 on 2026-12-26."
+summary = "A large set of British and Irish local newspapers online. The search reads text made by a machine from the page image, so a name can be on the page and not be found."
+coverage = "Newspapers of the 1700s to 1900s, and growing. Titles have gaps in their years. We could not read the site's own coverage pages, so check the years held for each title there."
+locator = "Newspaper title, date, page and column. The site's link is an extra, not a citation."
+search = "Try initials and titles. A soldier may be Sgt. I. L. and a married woman may be Mrs with her husband's name. Join a surname with a street, trade or village. Do not limit the search to one region, because papers printed news from elsewhere."
+control = "Open the title and check that issues exist for the week you need. Then search for a word you can see on one of its pages."
+checked = 2026-12-26
+see_also = ["uk-welsh-newspapers", "uk-findmypast"]
+
+[[evidence]]
+says = "The search uses text read by machine."
+basis = "quoted"
+url = "https://solihulllife.org/wp-content/uploads/2024/09/searching-bna.pdf"
+quote = "a computer is used to scan the original image of the newspaper page and turn it into text that can then be searched"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Searching is free."
+basis = "quoted"
+url = "https://solihulllife.org/wp-content/uploads/2024/09/searching-bna.pdf"
+quote = "Searching the site is free of charge from any computer"
+checked = 2026-12-26
+
+[[issue]]
+id = "machine-text-misses-names"
+title = "A name printed on the page may be gibberish in the search text"
+effect = "hides"
+detail = "A library guide shows a clear headline that the machine text did not contain."
+instead = "Search for other words likely to be near the name, such as the street or ship. Then browse the issues for the week after the event."
+basis = "quoted"
+url = "https://solihulllife.org/wp-content/uploads/2024/09/searching-bna.pdf"
+quote = "OCR errors will affect the success of your searches"
+checked = 2026-12-26
+
+[[issue]]
+id = "women-under-husbands-name"
+title = "Married women are usually printed under the husband's name"
+effect = "hides"
+instead = "Search Mrs with the husband's first name or initials."
+basis = "quoted"
+url = "https://solihulllife.org/wp-content/uploads/2024/09/searching-bna.pdf"
+quote = "It was normal for a married woman to be referred to by her husband’s name rather than by her own name"
+checked = 2026-12-26

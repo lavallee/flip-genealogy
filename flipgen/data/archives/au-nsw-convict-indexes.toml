@@ -1,0 +1,76 @@
+id = "au-nsw-convict-indexes"
+name = "New South Wales convict records and indexes"
+url = "https://mhnsw.au/guides/convicts-guide"
+publisher = "Museums of History NSW, State Archives Collection"
+countries = ["AU"]
+places = ["New South Wales", "Sydney", "Norfolk Island"]
+records = ["court", "immigration", "marriage", "death", "institution"]
+years = [1788, 1873]
+languages = ["en"]
+access = "mixed"
+access_note = "The guide and name indexes are free. Some images are on film or at partner sites."
+automation = "unknown"
+automation_note = "The state's open data site lists the convict indexes, which we did not open."
+summary = "The state archives' guide and name indexes to convicts in New South Wales. It explains which series has gaps."
+coverage = "Arrival lists, tickets of leave, pardons, certificates of freedom, permissions to marry and deaths. The indexes hold a line or two, and the file or register holds the rest."
+coverage_url = "https://www.digitalpanopticon.org/New_South_Wales_Convict_Indexes_1788-1873"
+locator = "State Archives series number (NRS), item in brackets and reel. Example: NRS 12200, [4/4060], Reel 890."
+search = "Always note the ship and its year. They tell people of the same name apart."
+control = "Pick another convict from the same ship and find that person in the same index."
+checked = 2026-12-26
+see_also = ["digital-panopticon", "au-tas-names-index", "au-census"]
+
+[[evidence]]
+says = "Early arrival lists give little about each person."
+basis = "quoted"
+url = "https://mhnsw.au/guides/convicts-guide"
+quote = "The early indents only provide name, date and place of trial and sentence"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The name indexes are strong on the end of a sentence and weak on its middle."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/New_South_Wales_Convict_Indexes_1788-1873"
+quote = "the indexes contain few records pertaining to events during a convict's sentence"
+checked = 2026-12-26
+
+[[issue]]
+id = "tickets-of-leave-gap"
+title = "No ticket of leave is found for 1814 to 1824"
+effect = "hides"
+scope = "November 1814 to July 1824"
+instead = "Look for a pardon or a certificate of freedom instead. Do not conclude that no ticket was issued."
+basis = "quoted"
+url = "https://mhnsw.au/guides/convicts-guide"
+quote = "There is a gap in the records of tickets of leave issued from Nov1814-Jul 1824"
+checked = 2026-12-26
+
+[[issue]]
+id = "life-sentence-no-certificate"
+title = "A convict for life has no certificate of freedom"
+effect = "hides"
+instead = "Search the pardons."
+basis = "quoted"
+url = "https://mhnsw.au/guides/convicts-guide"
+quote = "Convicts with a life sentence could receive a pardon but not a Certificate of Freedom"
+checked = 2026-12-26
+
+[[issue]]
+id = "permission-is-not-marriage"
+title = "A permission to marry is recorded as a marriage"
+effect = "misleads"
+instead = "Find the marriage in the church registers. Some couples were refused and some never married."
+basis = "quoted"
+url = "https://mhnsw.au/guides/convicts-guide"
+quote = "even when the parties received permission to marry, the marriage may not have gone ahead"
+checked = 2026-12-26
+
+[[issue]]
+id = "assignment-mostly-lost"
+title = "No record shows which master a convict worked for"
+effect = "context"
+instead = "Use musters, the 1828 census and newspapers."
+basis = "quoted"
+url = "https://mhnsw.au/guides/convicts-guide"
+quote = "Very few records of assignment have survived"
+checked = 2026-12-26

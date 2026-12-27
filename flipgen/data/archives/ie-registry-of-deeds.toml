@@ -1,0 +1,73 @@
+id = "ie-registry-of-deeds"
+name = "Registry of Deeds, with the volunteer index at irishdeedsindex.net"
+url = "https://tailte.ie/our-archives/collections/"
+publisher = "Tailte Éireann; the online name index is by the volunteer Registry of Deeds Index Project Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["land", "probate", "marriage", "manuscript"]
+years = [1708, 1969]
+languages = ["en"]
+access = "mixed"
+access_note = "Free books in the Henrietta Street office, Dublin; 10 euro to see an original memorial (2026-12-26). Films of 1708 to 1929 are on FamilySearch with a free account."
+automation = "refused"
+automation_note = "irishdeedsindex.net's robots.txt closes its searches to everyone and the whole site to many AI agents. We read only its home page. FamilySearch answers scripts with 403."
+summary = "Summaries of leases, sales, mortgages, marriage settlements and some wills from 1708. They stand in for many papers lost in the 1922 fire, and they name merchants, traders and some tenants as well as landowners."
+coverage = "Only deeds that someone chose to register. The office's own indexes list the grantor, not the other party, and lands. The volunteer index adds all names it has reached, but it covers only part of the volumes."
+locator = "Registry of Deeds, transcript book number, page, memorial number, for example 412-233-270115 (invented). This finds the same memorial in the books and on film."
+search = "Search the volunteer index for any party or witness. Then use the grantor index for landlords and sellers. For a tenant, search the landlord's name and the townland."
+control = "Look up one memorial number from the index in the transcript book on film and check that it matches. For 'not found', state which index and years were read."
+checked = 2026-12-26
+see_also = ["ie-griffiths-valuation", "ie-virtual-record-treasury"]
+
+[[evidence]]
+says = "The Registry's records run from 1708."
+basis = "quoted"
+url = "https://tailte.ie/our-archives/collections/"
+quote = "Registry of Deeds records can be used to trace property transactions registered in Registry of Deeds from 1708 to now"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The volunteer index is unfinished."
+basis = "quoted"
+url = "https://irishdeedsindex.net/"
+quote = "The coverage is dependent on what is submitted by the volunteers"
+checked = 2026-12-26
+
+[[issue]]
+id = "grantor-only-index"
+title = "The official name index lists only the person giving up the property"
+effect = "hides"
+instead = "A buyer or tenant will not be in it. Search the landlord or seller, the lands index and the volunteer index."
+basis = "quoted"
+url = "https://tailte.ie/our-archives/collections/"
+quote = "The Names Index is an alphabetical index of grantors named in transactions"
+checked = 2026-12-26
+
+[[issue]]
+id = "lands-index-first-letter"
+title = "The lands index is sorted only by the first letter of the place"
+effect = "hides"
+instead = "Read every entry under the letter for the barony and years. Do not stop where the name should be."
+basis = "quoted"
+url = "https://tailte.ie/our-archives/collections/"
+quote = "listed alphabetically by first letter only"
+checked = 2026-12-26
+
+[[issue]]
+id = "indexes-not-full"
+title = "The Registry's own guide says neither old index is good enough for detailed searches"
+effect = "hides"
+instead = "Report a search of these indexes as partial."
+basis = "quoted"
+url = "https://tailte.ie/wp-content/uploads/2026/05/introduction-to-the-memorials-and-transcription-books-at-the-registry-of-deeds_c8e772.pdf"
+quote = "Neither index is entirely satisfactory for detailed searching of either people or places across time"
+checked = 2026-12-26
+
+[[issue]]
+id = "volunteer-index-lands-left-out"
+title = "Places in the volunteer index are not complete either"
+effect = "hides"
+instead = "Search the residence and comment fields, then the separate townland index."
+basis = "quoted"
+url = "https://irishdeedsindex.net/"
+quote = "Note that not all lands mentioned in a memorial will be included in this (name) index"
+checked = 2026-12-26

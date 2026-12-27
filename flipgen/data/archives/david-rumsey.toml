@@ -1,0 +1,55 @@
+id = "david-rumsey"
+name = "David Rumsey Map Collection"
+url = "https://www.davidrumsey.com/"
+publisher = "Cartography Associates and Stanford University Libraries"
+countries = ["*"]
+records = ["map"]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes the search view and exports to all crawlers."
+summary = "A very large free collection of scanned maps, many with their printed words searchable. Good for finding a place under its old name."
+coverage = "The site showed 153,439 maps and images when we looked. Old Maps Online searches this and other libraries by area."
+coverage_url = "https://www.davidrumsey.com/about"
+locator = "Map title, maker, date of the map, atlas and its date, and the list number."
+search = "Search by place and by 'Text on Maps', then by neighbouring places."
+control = "Search a large town that you can see printed on a map of the same area. If it is not found, that map's words are not searchable."
+checked = 2026-12-26
+see_also = ["us-sanborn-maps", "uk-nls-maps"]
+
+[[evidence]]
+says = "The words printed on many maps can be searched."
+basis = "quoted"
+url = "https://machines-reading-maps.github.io/rumsey"
+quote = "the Luna Viewer now allows you to search the text content of many maps"
+checked = 2026-12-26
+
+[[issue]]
+id = "text-search-only-placed-maps"
+title = "A village name printed on a map is not found"
+effect = "hides"
+instead = "Find maps of the area by date and region, then look by eye."
+basis = "quoted"
+url = "https://machines-reading-maps.github.io/rumsey"
+quote = "Only maps that have been geo-referenced can be searched by the text they contain"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-dates"
+title = "An atlas map is older or newer than the date beside it"
+effect = "misleads"
+detail = "Described in a search extract about the site's search form."
+instead = "Compare 'date' with 'pub date'. One is for the map, the other for the book it is in."
+basis = "reported"
+url = "https://www.davidrumsey.com/search"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-maps-online-bot-check"
+title = "Old Maps Online, which joins many collections, blocks a script"
+effect = "breaks"
+instead = "Use it in a browser and follow the link to the owning library."
+basis = "observed"
+url = "https://www.oldmapsonline.org/en/about"
+how = "Asked for the about and FAQ pages with an honest client and got a bot check."
+checked = 2026-12-26

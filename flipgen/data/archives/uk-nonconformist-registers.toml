@@ -1,0 +1,67 @@
+id = "uk-nonconformist-registers"
+name = "Nonconformist and Fleet registers (RG 4 to RG 8)"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+publisher = "The National Archives, Kew; images on BMD Registers and TheGenealogist"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["birth", "baptism", "marriage", "burial", "church"]
+years = [1567, 1970]
+languages = ["en"]
+access = "pay-per-record"
+access_note = "Images are paid for on BMD Registers or by subscription on TheGenealogist. The catalogue is free."
+automation = "unknown"
+automation_note = "TheGenealogist's robots.txt shuts out several AI agents by name, including ClaudeBot. We found no rule on BMD Registers."
+summary = "Registers of chapels, Quakers and other groups outside the Church of England, handed in from 1837. Also the registers of secret marriages in London before 1754."
+coverage = "Mostly births and baptisms of the 1700s and early 1800s. Quakers are in RG 6 and have their own marriages and burials. Fleet marriages from 1667 to 1754 are in RG 7. Only 77 Catholic registers were handed in. Registers that were never handed in are not here, so ask the county record office too."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+locator = "Series and piece number, folio or page, chapel and place. Example of the form: RG 4, piece number, folio."
+search = "In the Discovery catalogue search by place and denomination within RG 4 and RG 8, for example Berkshire AND Methodist. Then search names on the paying site."
+control = "Confirm in the catalogue that a register for that chapel and those years exists before searching for the name."
+checked = 2026-12-26
+see_also = ["uk-parish-registers", "uk-tna-discovery"]
+
+[[evidence]]
+says = "What was collected."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+quote = "Large numbers of nonconformist registers were collected by the General Register Office in 1837, when civil registration began, and again in 1857"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Few Catholic registers."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/catholics/"
+quote = "Very few catholic birth, marriage and death registers are kept at The National Archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-chapel-marriages"
+title = "Chapel marriages from 1754 to 1837 are nearly absent"
+effect = "hides"
+scope = "1754 to 1837"
+instead = "Look in the parish church register. Quakers are the exception."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+quote = "There were very few marriage registers amongst these collections since between 1754 and 1837 only Church of England marriages had been legal"
+checked = 2026-12-26
+
+[[issue]]
+id = "burials-in-parish-registers"
+title = "Most chapel members were buried by the parish"
+effect = "hides"
+scope = "before the 1850s"
+instead = "Search the parish burial register for the same place."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+quote = "before the 1850s the vast majority of burials were recorded in the parish registers of the Church of England"
+checked = 2026-12-26
+
+[[issue]]
+id = "fleet-registers-unreliable"
+title = "Fleet marriage registers contain false and repeated entries"
+effect = "misleads"
+scope = "1667 to 1754"
+instead = "Do not rest a marriage on a Fleet entry alone. Look for the couple's children and another record."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/"
+quote = "with some duplicated entries and others that are known to be forged"
+checked = 2026-12-26

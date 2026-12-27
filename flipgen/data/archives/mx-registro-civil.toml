@@ -1,0 +1,79 @@
+id = "mx-registro-civil"
+name = "Registro Civil de México (Mexican civil registration)"
+url = "https://www.familysearch.org/en/search/collection/list?cqs=Mexico"
+publisher = "Mexican state and municipal civil registry offices; images at FamilySearch and Ancestry"
+countries = ["MX"]
+places = ["Mexico"]
+records = ["birth", "marriage", "death"]
+languages = ["es"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center."
+summary = "State birth, marriage and death records from 1859. Before 1867 many events are missing, so use the parish registers too."
+coverage = "Each state is a separate collection with its own years. The outline says most Campeche books before 1930 were destroyed, most of Tabasco's were burned, and some of Morelos are missing. It is an old guide, so check what has been added since."
+coverage_url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+locator = "State, municipio, office, kind of book, year, act number (acta), page, and image number."
+search = "Read the margin. Later corrections and additions may be written there."
+control = "Choose the state's collection and check that the municipio and year can be opened as images. Then search a common surname there."
+checked = 2026-12-26
+see_also = ["mx-parish-registers"]
+
+[[evidence]]
+says = "Civil registration began in 1859. It covers most people after 1867."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+quote = "most individuals who lived in Mexico after 1867 are recorded"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The start date differs from town to town."
+basis = "quoted"
+url = "https://www.ancestrycdn.com/support/mx/2023/10/Mexico_Research_Guide.pdf"
+quote = "when each municipality and state actually began registration varies"
+checked = 2026-12-26
+
+[[issue]]
+id = "slow-start-to-1867"
+title = "A birth or marriage of the 1860s is often not in the civil books"
+effect = "hides"
+scope = "1859 to 1867"
+detail = "People kept to the parish and opposed the new register. It was not enforced until 1867."
+instead = "Search the parish registers for the same event, before and after 1867."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+quote = "It was not until the republic was restored in 1867 that civil registration was vigorously enforced"
+checked = 2026-12-26
+
+[[issue]]
+id = "sub-offices-filed-under-municipio"
+title = "A village's books are listed under its municipio, not its own name"
+effect = "hides"
+detail = "A municipio could have several offices (oficialías), each with its own books."
+instead = "Find the municipio for the village at that date. Look for all its offices in the catalogue."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+quote = "The sub-office records are listed in the Family History Library Catalog under the name of the municipio civil registration office"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-surnames-indexed-unevenly"
+title = "The index may hold one surname, both, or none"
+effect = "hides"
+detail = "A person has a father's and a mother's surname. Typists handled them in different ways."
+instead = "Search with the first surname alone, then the second alone, then first name with a parent's name."
+basis = "quoted"
+url = "https://www.ancestrycdn.com/support/mx/2023/10/Mexico_Research_Guide.pdf"
+quote = "Online databases will sometimes include both surnames, just one, or no surname, depending on how the information was indexed"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-one-marriage-record-read"
+title = "A couple may have two marriages on different dates"
+effect = "misleads"
+scope = "after 1859"
+detail = "After 1859 many married in church and again before the state. One can be missing, and the two can give different facts."
+instead = "Look for both, and cite each as what it is."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+quote = "two types of records are available for the marriages"
+checked = 2026-12-26

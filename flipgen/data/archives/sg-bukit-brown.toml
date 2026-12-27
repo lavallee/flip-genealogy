@@ -1,0 +1,57 @@
+id = "sg-bukit-brown"
+name = "Bukit Brown Cemetery burial registers"
+url = "https://nas.gov.sg/archivesonline/bukitbrown"
+publisher = "National Archives of Singapore"
+countries = ["SG"]
+records = ["burial", "cemetery"]
+years = [1922, 1972]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "The register page gave our script an empty answer with status 202."
+summary = "Scanned burial registers of Bukit Brown, a Chinese cemetery in Singapore. Use the alphabetical index first."
+coverage = "Burials at Bukit Brown only. One independent guide says June 1942 to 1944 is missing, which we did not check."
+coverage_url = "https://corporate.nas.gov.sg/discover-archives/media/burialregistersonline/"
+locator = "Register, date of burial, entry and grave number, and the file name of the scan."
+search = "Try each dialect spelling of the name, such as Hokkien, Teochew and Cantonese forms."
+control = "Find a burial from the same week in both the index and the register."
+checked = 2026-12-26
+see_also = ["cn-familysearch-jiapu"]
+
+[[evidence]]
+says = "Registers from April 1922 to December 1972 are online."
+basis = "quoted"
+url = "https://corporate.nas.gov.sg/discover-archives/media/burialregistersonline/"
+quote = "dating from April 1922 up till December 1972"
+checked = 2026-12-26
+
+[[issue]]
+id = "sorted-by-burial-date"
+title = "The name cannot be found because the register is in date order"
+effect = "hides"
+instead = "Start with the separate alphabetical index, then go to the date."
+basis = "quoted"
+url = "https://corporate.nas.gov.sg/discover-archives/media/burialregisters/"
+quote = "the other is the index to the burial registers, with the names arranged alphabetically"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-films"
+title = "A burial is missing from the first set of registers"
+effect = "hides"
+instead = "Try the 1978 set, which is longer."
+basis = "quoted"
+url = "https://corporate.nas.gov.sg/discover-archives/media/burialregisters/"
+quote = "The 1978 is an extended version of 1972"
+checked = 2026-12-26
+
+[[issue]]
+id = "columns-hidden"
+title = "The online page leaves out details that the register has"
+effect = "hides"
+detail = "A search extract of the archive's page names them as the cause of death and the last address."
+instead = "Descendants can ask to see the film at the Archives Reading Room."
+basis = "quoted"
+url = "https://corporate.nas.gov.sg/discover-archives/media/burialregistersonline/"
+quote = "information in certain columns is not uploaded for privacy reasons"
+checked = 2026-12-26

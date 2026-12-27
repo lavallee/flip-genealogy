@@ -1,0 +1,46 @@
+id = "ushmm-names"
+name = "Holocaust Survivors and Victims Database"
+url = "https://www.ushmm.org/online/hsv/person_advance_search.php"
+publisher = "United States Holocaust Memorial Museum"
+countries = ["*"]
+records = ["displacement", "death", "census", "emigration"]
+years = [1933, 1955]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes the search pages to scripts."
+summary = "An index of names from many lists of victims and survivors. The Museum’s staff can look at sources that are not online."
+coverage = "Only records that name individuals. Most of the documents can be seen only at the Museum, which answers requests."
+coverage_url = "https://www.ushmm.org/remember/resources-holocaust-survivors-victims/database-of-holocaust-survivor-and-victim-names/help-hsv"
+locator = "The name of the list, its ID in the database, and the Museum’s record group."
+search = "Search surname and year of birth, with unknown values included. A first name can also match a relative in the record."
+control = "Search the surname alone, then the name of the list for the camp or town."
+checked = 2026-12-26
+see_also = ["yad-vashem-names", "arolsen-archives"]
+
+[[evidence]]
+says = "The database covers only records with names."
+basis = "quoted"
+url = "https://www.ushmm.org/remember/resources-holocaust-survivors-victims/database-of-holocaust-survivor-and-victim-names/help-hsv"
+quote = "This database contains only those records that mention individual names"
+checked = 2026-12-26
+
+[[issue]]
+id = "unknown-values"
+title = "Leaving out unknown values drops people whose birth date or place is blank"
+effect = "hides"
+instead = "Keep \"Include unknown values\" ticked."
+basis = "quoted"
+url = "https://www.ushmm.org/remember/resources-holocaust-survivors-victims/database-of-holocaust-survivor-and-victim-names/help-hsv"
+quote = "will exclude those records"
+checked = 2026-12-26
+
+[[issue]]
+id = "sources-not-online"
+title = "The entry is a pointer, and the document is usually not online"
+effect = "hides"
+instead = "Ask the Museum for a copy."
+basis = "quoted"
+url = "https://www.ushmm.org/remember/resources-holocaust-survivors-victims/database-of-holocaust-survivor-and-victim-names/help-hsv"
+quote = "Most source documents are not viewable online outside of the Museum"
+checked = 2026-12-26

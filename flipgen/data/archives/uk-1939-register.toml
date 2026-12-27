@@ -1,0 +1,85 @@
+id = "uk-1939-register"
+name = "1939 Register (England and Wales)"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+publisher = "The National Archives, Kew; images on Findmypast and Ancestry"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["census", "population-register"]
+years = [1939, 1991]
+languages = ["en"]
+access = "subscription"
+access_note = "Searching is free. Full entries and images are paid, but free in the reading rooms at Kew."
+automation = "unknown"
+automation_note = "The images are on Findmypast and Ancestry. Findmypast refused an honest script with 403 on 2026-12-26."
+summary = "A list of civilians made on 29 September 1939, with exact dates of birth. It fills the gap left by the lost 1931 census and the 1941 census that was never taken."
+coverage = "About 40 million civilians in England and Wales. Not Scotland or Northern Ireland. Not armed forces in barracks or billets. A few books arrived too late and are missing. Anyone born less than 100 years ago is closed unless the death was recorded."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+locator = "RG 101, piece number with its letter, enumeration district letter code, schedule number and sub-number. Example of the piece form: RG 101/1234a."
+search = "Search by first name and date of birth without a surname, then by address. Women may be found under a later married name. Look in the country areas that received evacuees. Middle names are usually initials."
+control = "Search for another adult at the same address or in the same street. A blanked line in the household shows a closed record."
+checked = 2026-12-26
+see_also = ["uk-census-england-wales", "uk-findmypast", "ancestry"]
+
+[[evidence]]
+says = "Who it covers."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "It contains details of around 40 million people, recorded in more than 65,000 volumes"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It gives dates of birth."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "show exact dates of birth where census returns simply give a person’s age"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Forces in service quarters are left out."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "the 1939 Register does not include service personnel in military, naval and air force establishments"
+checked = 2026-12-26
+
+[[issue]]
+id = "closed-though-dead"
+title = "A person who has died can still be hidden as if alive"
+effect = "hides"
+scope = "people born less than 100 years ago"
+detail = "Deaths abroad, including most war deaths, were rarely reported to the register."
+instead = "Look for a closed line at the address. Then ask for it to be opened with proof of death."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "has died, their record may still be closed if their death was not notified and recorded in the register"
+checked = 2026-12-26
+
+[[issue]]
+id = "later-names-written-in"
+title = "A woman can appear in 1939 under the surname of a man she married years later"
+effect = "misleads"
+scope = "changes noted until 1991"
+detail = "The books were kept up to date for the health service. The page mixes 1939 facts with later ones."
+instead = "Do not use the surname as proof that she was married by 1939. Read the struck-out name and find the marriage."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "you can search for a person using either their name in 1939 or any subsequent name"
+checked = 2026-12-26
+
+[[issue]]
+id = "sites-differ-on-open-records"
+title = "A record closed on Ancestry may be open on Findmypast"
+effect = "hides"
+instead = "Check Findmypast before asking for a record to be opened."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "The version of the 1939 Register on Ancestry.co.uk is updated less frequently"
+checked = 2026-12-26
+
+[[issue]]
+id = "evacuated-away"
+title = "Families were often split up by evacuation"
+effect = "hides"
+instead = "Search each person separately and across all counties."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/1939-register/"
+quote = "many people may be listed in an entirely different location to the rest of their family"
+checked = 2026-12-26

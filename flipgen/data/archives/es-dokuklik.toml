@@ -1,0 +1,48 @@
+id = "es-dokuklik"
+name = "Dokuklik, Registros Sacramentales (Basque parish record index)"
+url = "https://www.artxibo.euskadi.eus/webartxi00-container/es/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=es"
+publisher = "Basque Government with the diocesan archives of Bilbao, San Sebastián and Vitoria"
+countries = ["ES"]
+places = ["Basque Country", "Bizkaia", "Gipuzkoa", "Araba"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1490, 1900]
+languages = ["es", "eu", "en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt does not stop an honest client. The terms of the search were not read."
+summary = "A free name index to nearly all Basque Catholic baptisms, marriages and burials to 1900."
+coverage = "About 5.6 million entries from 1490 to 1900. The images are held by each diocesan archive."
+locator = "Diocesan archive, parish, town, book reference, folio or image, date."
+search = "Give the first surname and the mother's surname. An older guide says that _ stands for one letter and % for several. Try Basque and Spanish spellings."
+control = "Filter by the parish and decade alone. If nothing comes back, the place name is wrong or the books are lost."
+checked = 2026-12-26
+see_also = ["es-parish-registers"]
+
+[[evidence]]
+says = "The index is described as complete to 1900."
+basis = "quoted"
+url = "https://www.artxibo.euskadi.eus/what-are-sacramental-records/webartxi00-container/en/"
+quote = "All the inscriptions of baptized, married and deceased up to the year 1900 (5,600,000 records) have been indexed"
+checked = 2026-12-26
+
+[[issue]]
+id = "indexed-does-not-mean-surviving"
+title = "No hit is taken as proof that there was no baptism"
+effect = "misleads"
+detail = "The claim is that every surviving entry was indexed. A book that was lost before the project is not there."
+instead = "Ask the diocesan archive which books of the parish survive."
+basis = "quoted"
+url = "https://www.artxibo.euskadi.eus/what-are-sacramental-records/webartxi00-container/en/"
+quote = "complete indexing of all the sacramental records of baptized, married and deceased of all the historical parishes of the Basque Country"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-three-provinces"
+title = "A family from Navarra or the French side is not found"
+effect = "hides"
+detail = "The index covers the three territories of the Autonomous Community: Bizkaia, Gipuzkoa and Araba."
+instead = "For Navarra and the French Basque Country go to their own archives."
+basis = "quoted"
+url = "https://www.artxibo.euskadi.eus/what-are-sacramental-records/webartxi00-container/en/"
+quote = "of the inhabitants of the three territories of the Autonomous Community"
+checked = 2026-12-26

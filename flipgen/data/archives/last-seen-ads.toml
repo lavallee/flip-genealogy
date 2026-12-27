@@ -1,0 +1,56 @@
+id = "last-seen-ads"
+name = "Last Seen: Finding Family After Slavery"
+url = "https://informationwanted.org/"
+publisher = "Last Seen project"
+countries = ["US"]
+records = ["slavery", "newspaper"]
+years = [1832, 1922]
+languages = ["en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt closes only /files/. Lists can be read as plain pages or as a feed."
+summary = "Newspaper notices in which freed people looked for relatives lost through sale or war. One notice can give several generations, places and owners' names."
+coverage = "The home page said 5,100 notices on 2026-12-26. The About page still said over 3,500 from 275 newspapers. The search is through African American newspapers from 1865 to 1920, with some earlier and later notices. It is a selection and is still growing."
+coverage_url = "https://informationwanted.org/about"
+locator = "Newspaper, place, date, page if given, title of the notice, and the Last Seen address."
+search = "Search first names, towns, counties and the names of owners. Try each spelling. Do not rely on a surname, as the writer may have used another."
+control = "Search for a town, such as Vicksburg (77 results on 2026-12-26). Then search a nonsense word, which should give 0."
+checked = 2026-12-26
+see_also = ["us-freedmens-bureau", "us-freedmans-bank", "enslaved"]
+
+[[evidence]]
+says = "Size on the date checked."
+basis = "quoted"
+url = "https://informationwanted.org/"
+quote = "As of today, we have recovered 5100 ads"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search responds as expected."
+basis = "observed"
+how = "Searched Vicksburg: 77 results. Searched a nonsense word: 0 results."
+checked = 2026-12-26
+
+[[issue]]
+id = "spellings-as-printed"
+title = "A name is found only as the newspaper spelled it"
+effect = "hides"
+scope = "name search"
+detail = "The site gives Phoebe, printed as Phebe, Pheobe or Febe."
+instead = "Run each spelling, then search by place alone and read the notices."
+basis = "quoted"
+url = "https://informationwanted.org/how-to-search"
+quote = "consider multiple spellings for each"
+checked = 2026-12-26
+
+[[issue]]
+id = "tags-are-not-the-writers-words"
+title = "Tags on a notice were added by the project"
+effect = "context"
+scope = "tags"
+detail = "Do not quote a tag as if the writer said it."
+instead = "Quote the text of the notice."
+basis = "quoted"
+url = "https://informationwanted.org/how-to-search"
+quote = "Tags are terms that do not appear in the ads but have been added by our team"
+checked = 2026-12-26

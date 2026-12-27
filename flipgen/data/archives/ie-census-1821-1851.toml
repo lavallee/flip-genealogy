@@ -1,0 +1,65 @@
+id = "ie-census-1821-1851"
+name = "Irish census fragments 1821 to 1851 and census search forms"
+url = "https://nationalarchives.ie/collections/search-the-census/"
+publisher = "National Archives of Ireland"
+countries = ["IE", "GB-NIR"]
+places = ["Cavan", "Meath", "Galway", "Fermanagh", "Offaly", "Londonderry", "Antrim", "Dublin"]
+records = ["census"]
+years = [1821, 1851]
+languages = ["en"]
+access = "mixed"
+access_note = "The fragments are free online. The Archives' own search-form database is offline. The forms can be read on microfilm in Dublin or searched at FamilySearch or Findmypast with an account."
+automation = "api"
+automation_note = "The census site calls a public JSON service at api-census.nationalarchives.ie, with a separate address for these years (query_c19). Undocumented; robots.txt asks for one second between requests."
+summary = "Nearly all Irish census returns before 1901 are gone. What survives is a few areas, plus the search forms people sent in from 1909 to prove their age, which can name a whole family of 1841 or 1851."
+coverage = "About 499,000 rows. For 1821 mainly parts of Cavan, Meath, King's County (Offaly), Galway and Fermanagh. For 1831 almost only Londonderry. For 1841 mainly part of Cavan. For 1851 mainly parts of Antrim and Dublin. Other counties have a handful of people. The search forms name 136,152 people. For Ulster counties the Archives sends searchers to PRONI."
+coverage_url = "https://nationalarchives.ie/collections/search-the-census/census-search-forms-1841-and-1851/"
+locator = "Census year, county, barony, parish, townland and image for a fragment. For a search form, give the form's reference number, the claimant, the year searched and the result written on it. Say that it is a search form, not a census return."
+search = "First find out whether your county and parish survive for that year. On search forms look for a married woman under both names, and for the parents' names."
+control = "Search the parish with no surname. If it gives no one at all, the parish does not survive and a name search there means nothing."
+checked = 2026-12-26
+see_also = ["ie-census-1901-1911", "ie-virtual-record-treasury"]
+
+[[evidence]]
+says = "The surviving rows are concentrated in a few counties."
+basis = "observed"
+how = "Asked the census service (facets_c19) for county counts. 1821: Cavan 160,923, Meath 37,405, King's 34,052, Galway 24,274, Fermanagh 18,874, others 33 or fewer. 1831: Londonderry 79,025, Antrim 3. 1841: Cavan 15,580, others 100 or fewer. 1851: Antrim 62,205, Dublin 60,100, others 87 or fewer."
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search forms name 136,152 people."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/census-search-forms-1841-and-1851/"
+quote = "The Census search forms contain 136,152 names of individuals"
+checked = 2026-12-26
+
+[[issue]]
+id = "search-form-site-retired"
+title = "The search-form website has been retired, so old links fail"
+effect = "breaks"
+instead = "Use FamilySearch or Findmypast, or the microfilm in the Reading Room."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/census-search-forms-1841-and-1851/"
+quote = "was part of a legacy genealogy microsite that has now been retired"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-found-form-still-useful"
+title = "A form marked 'not found' still gives the family's own account"
+effect = "context"
+instead = "Keep it as the claimant's statement about parents and home. It is not proof that the family was elsewhere."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/census-search-forms-1841-and-1851/"
+quote = "it still provided the claimant’s version of family details"
+checked = 2026-12-26
+
+[[issue]]
+id = "most-counties-empty"
+title = "A name search looks national but covers only a few parishes"
+effect = "hides"
+detail = "The 1861 to 1891 returns were destroyed by the State, a separate loss from the 1922 fire."
+instead = "Use Griffith's Valuation, tithe books and church registers for places that do not survive."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/help-census-records/"
+quote = "by and large, lost in the fire at the Public Record Office"
+checked = 2026-12-26

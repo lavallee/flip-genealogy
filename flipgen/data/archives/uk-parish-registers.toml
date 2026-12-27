@@ -1,0 +1,112 @@
+id = "uk-parish-registers"
+name = "Church of England parish registers"
+url = "https://www.thelondonarchives.org/your-research/research-guides/parish-registers"
+publisher = "Parish clergy; most registers are now in county record offices"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1538, 2025]
+languages = ["en"]
+access = "mixed"
+access_note = "Free at the county record office. Online images are split between Ancestry, Findmypast, FamilySearch and others, county by county."
+automation = "unknown"
+automation_note = "This record describes the registers themselves. The rules depend on the site where you read them."
+summary = "The main record of ordinary people in England and Wales before 1837. What an entry tells you changes in 1754 for marriages and in 1813 for baptisms and burials."
+coverage = "Ordered in 1538, but many early paper registers were lost. From 1598 a yearly copy went to the bishop. These bishop's transcripts can fill gaps. No website has every county. Baptism is not birth and burial is not death."
+coverage_url = "https://catalogue.gloucestershire.gov.uk/researchGuides/parish"
+locator = "Parish and county, church, type of register, date, page or entry number, record office and its reference. Give January to March dates before 1752 with both years, as in 15 Feb 1624/5."
+search = "First find which site has images for the county. From 1754 marriage entries give both parishes, banns or licence, signatures and witnesses. From 1813 baptisms give the father's occupation and the home. From about 1770 to 1812 some Yorkshire parishes kept much fuller Dade registers, with grandparents' names."
+control = "Check the register list at the record office for the exact years that survive. Then look for any entry in the parish in that year."
+checked = 2026-12-26
+see_also = ["uk-freereg", "uk-nonconformist-registers", "uk-online-parish-clerks", "uk-findmypast", "ancestry", "familysearch"]
+
+[[evidence]]
+says = "When registers began, and the loss of early ones."
+basis = "quoted"
+url = "https://archive-catalogue.dorsetcouncil.gov.uk/guides/parish"
+quote = "Most entries were recorded on paper, some on loose sheets which were subsequently lost or destroyed"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Copies sent to the bishop."
+basis = "quoted"
+url = "https://archive-catalogue.dorsetcouncil.gov.uk/guides/parish"
+quote = "copies of all events recorded in the registers were to be sent to the bishop so beginning the records known as Bishop’s Transcripts"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Separate marriage registers from 1754, and baptism and burial registers from 1813."
+basis = "quoted"
+url = "https://www.thelondonarchives.org/your-research/research-guides/parish-registers"
+quote = "Marriages were entered in a separate register from 1754 and baptisms and burials from 1813"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Yorkshire Dade registers."
+basis = "quoted"
+url = "https://nycroblog.com/parish-registers-1754-and-after/"
+quote = "a number of parishes in Yorkshire adopted what are known as Dade registers, and recorded a significant amount of additional detail"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Eleven days were left out in September 1752."
+basis = "quoted"
+url = "https://www.legislation.gov.uk/apgb/Geo2/24/23"
+quote = "the natural day next immediately following the said second day of September shall be called, reckoned, and accounted to be the fourteenth day of September"
+checked = 2026-12-26
+
+[[issue]]
+id = "year-began-in-march"
+title = "Before 1752 the year began on 25 March, so January to March belong to the year before"
+effect = "misleads"
+scope = "before 1752"
+detail = "Scotland began the year on 1 January from 1600. There are no dates from 3 to 13 September 1752."
+instead = "Write both years, as in 1624/5. A child baptised in February \"1700\" came after one baptised in April 1700."
+basis = "quoted"
+url = "https://www.legislation.gov.uk/apgb/Geo2/24/23"
+quote = "shall not be made use of from and after the last day of December one thousand seven hundred and fifty-one"
+checked = 2026-12-26
+
+[[issue]]
+id = "nonconformists-married-in-church"
+title = "From 1754 to 1837 chapel families had to marry in the parish church"
+effect = "hides"
+scope = "1754 to 1837"
+instead = "Look for the marriage of Methodists, Baptists and Catholics in the Church of England register. Look for the children in chapel registers."
+basis = "quoted"
+url = "https://catalogue.gloucestershire.gov.uk/researchGuides/parish"
+quote = "everyone, except for Quakers and Jews, had to marry in the parish church"
+checked = 2026-12-26
+
+[[issue]]
+id = "civil-war-gap"
+title = "Registers are thin or missing during the Civil War and Commonwealth"
+effect = "hides"
+scope = "about 1642 to 1660"
+detail = "From 1653 to 1660 an elected official, not the clergyman, kept the register."
+instead = "Treat a missing entry between about 1642 and 1660 as no evidence at all."
+basis = "quoted"
+url = "https://catalogue.gloucestershire.gov.uk/researchGuides/parish"
+quote = "Although parish registers were kept during the Civil War and the following Commonwealth period, the entries can be incomplete"
+checked = 2026-12-26
+
+[[issue]]
+id = "town-burials-moved-away"
+title = "Burials in many inner London churchyards stop in the 1850s"
+effect = "hides"
+scope = "inner London"
+instead = "Search the public and private cemeteries that opened outside the city."
+basis = "quoted"
+url = "https://www.thelondonarchives.org/your-research/research-guides/parish-registers"
+quote = "many burial registers for parish churches in inner London stop by 1855 or 1856"
+checked = 2026-12-26
+
+[[issue]]
+id = "baptised-twice"
+title = "One child can have two baptism entries"
+effect = "misleads"
+detail = "A weak baby was baptised at home, then brought to church later."
+instead = "Look for \"private\" or \"received\" beside the entry before counting two children."
+basis = "quoted"
+url = "https://archive-catalogue.dorsetcouncil.gov.uk/guides/parish"
+quote = "it was usually ‘received’ into the church by a public baptism and a second entry would therefore be recorded"
+checked = 2026-12-26

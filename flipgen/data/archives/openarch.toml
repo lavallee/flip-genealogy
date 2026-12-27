@@ -1,0 +1,76 @@
+id = "openarch"
+name = "Open Archives (Open Archieven)"
+url = "https://www.openarchieven.nl/?lang=en"
+publisher = "Coret Genealogy"
+countries = ["NL", "BE", "SR", "FR"]
+places = ["Indonesia", "Dutch East Indies", "Flanders"]
+records = ["birth", "baptism", "marriage", "death", "burial", "population-register", "census", "notarial", "court", "military", "emigration", "slavery", "tax"]
+languages = ["nl", "en", "de", "fr"]
+access = "free"
+access_note = "Free to search. A paid Plus account adds extra features."
+automation = "api"
+automation_note = "Open API without a key, limited to 4 requests a second for each address. robots.txt and llms.txt welcome AI agents that search and cite, but not training."
+summary = "A free search over indexes from more than 200 Dutch and Belgian archives, with an open API. It is the best first step for the Netherlands, but each archive decides what it sends."
+coverage = "Civil registration, church books, population registers, notarial and other records. Coverage differs by archive. Many archives have not supplied every source, and some do not take part. It is an index, and the scan is sometimes only on the archive's own site."
+coverage_url = "https://www.openarchieven.nl/overview/archives.php?lang=en"
+locator = "Archive, source type, place, period, inventory number, record number, and the permanent link https://www.openarchieven.nl/{archive}:{number}."
+search = "'Name & Name' finds two people in one record. Add a year or a period after the name. * stands for letters and ? for one letter. A $ at the end shows only records with a scan."
+control = "Search a common surname with the same archive, source type and period. Also check on the overview page that the archive has supplied that source."
+see_also = ["nl-wiewaswie", "nl-population-registers", "be-state-archives", "nl-delpher"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The site says archives are still indexing their sources."
+basis = "quoted"
+url = "https://www.openarchieven.nl/help/item.php/367?lang=en"
+quote = "Archives are still working on indexing their sources"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The largest single contributor is not Dutch or Belgian."
+basis = "observed"
+how = "Read the API's list of records by archive. The French statistics office INSEE came first with 27,001,076, and the American group Reclaim the Records was fourth with 23,755,793."
+url = "https://api.openarchieven.nl/1.1/stats/records.json"
+checked = 2026-12-26
+
+[[issue]]
+id = "spellings-not-joined"
+title = "A plain search leaves out other spellings of the same surname"
+effect = "hides"
+detail = "Accents are ignored, but spelling differences are not."
+instead = "Put ~ before the name for names that sound alike, or use * and ? inside the name. Then test ij and y separately."
+basis = "observed"
+how = "Asked the API for three forms. 'van Dijk' gave 846,170, 'van Dyk' 12,686 and '~Dijk' 1,172,281."
+url = "https://api.openarchieven.nl/1.1/records/search.json?name=van+Dijk&number_show=1"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-every-archive-takes-part"
+title = "A whole town or source is missing"
+effect = "hides"
+detail = "Do this before recording that a person was not found."
+instead = "Open the overview of archives, find the one for your region, and see which sources it has supplied. Then search that archive's own site."
+basis = "quoted"
+url = "https://www.openarchieven.nl/help/item.php/373?lang=en"
+quote = "Not all archives have indexed all their sources yet. And not all archives take part."
+checked = 2026-12-26
+
+[[issue]]
+id = "api-returns-100-at-most"
+title = "A program that asks for more than 100 results gets 100 and no warning"
+effect = "hides"
+instead = "Compare the number of rows with number_found, and page with start."
+basis = "observed"
+how = "Asked for number_show=200. The answer was marked number_show 100 and held 100 rows, with number_found 1,741,019 and no error. The older address api.openarch.nl/1.0 did the same."
+url = "https://api.openarchieven.nl/1.1/records/search.json?name=Jansen&number_show=200"
+checked = 2026-12-26
+
+[[issue]]
+id = "hits-from-other-countries"
+title = "A hit is taken as Dutch when it is French or American"
+effect = "misleads"
+instead = "Filter by archive or country and read the source line on the record page."
+basis = "quoted"
+url = "https://www.openarchieven.nl/help/item.php/367?lang=en"
+quote = "There are also sources from France, Suriname, Indonesia and the United States"
+checked = 2026-12-26

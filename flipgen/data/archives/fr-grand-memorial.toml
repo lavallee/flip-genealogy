@@ -1,0 +1,45 @@
+id = "fr-grand-memorial"
+name = "Grand Mémorial (French army registers, First World War)"
+url = "https://www.culture.fr/Grand-Memorial"
+publisher = "French Ministry of Culture"
+countries = ["FR"]
+records = ["military"]
+languages = ["fr"]
+access = "free"
+automation = "browser"
+automation_note = "On 26 December 2026 the address led a script to a page that needs JavaScript."
+summary = "One name search over the army registers of the French departments for the First World War. It finds men who survived as well as men who died."
+coverage = "Built from the departments' own indexes, 8.4 million names in 2018. How complete each department is now could not be established."
+locator = "Cite the register, not the search: departmental archive, recruiting office, class, number (matricule), reference and image."
+control = "Search a common surname with the same department and class. If nothing comes back, the class or office may not be indexed."
+see_also = ["fr-memoire-des-hommes", "fr-departmental-archives", "de-ww1-casualty-lists"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "In 2018 it gave access to army registers from all 101 departments and 8.4 million names."
+basis = "quoted"
+url = "https://www.culture.gouv.fr/fr/actualites/Premiere-Guerre-mondiale-les-Francais-se-reapproprient-la-memoire-de-leur-pays"
+quote = "donne aujourd'hui accès aux matricules des 101 départements"
+checked = 2026-12-26
+
+[[issue]]
+id = "departments-partly-indexed"
+title = "A department is included but some of its recruiting offices were not indexed"
+effect = "hides"
+detail = "The example is Manche in July 2018. Later work may have filled it. We could not open the service to check."
+instead = "Check the department's own website for the recruiting office and class (year of turning 20), and browse the register."
+basis = "quoted"
+url = "https://www.rfgenealogie.com/infos/herault-manche-et-guadeloupe-rejoignent-le-grand-memorial"
+quote = "tandis que les registres matricules des autres bureaux sont encore en cours d’indexation"
+checked = 2026-12-26
+
+[[issue]]
+id = "alsace-moselle"
+title = "A man from Alsace or Moselle has no French army register before 1918"
+effect = "hides"
+scope = "before 1918"
+detail = "Seen only in an extract from a search result, which adds that the registers kept there cover only men who survived the war. The page needs JavaScript."
+instead = "Look for German records, such as the German casualty lists."
+basis = "reported"
+url = "https://francearchives.gouv.fr/map/223684"
+checked = 2026-12-26

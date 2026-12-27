@@ -1,0 +1,65 @@
+id = "fichier-origine"
+name = "Fichier Origine"
+url = "https://www.fichierorigine.com/fr/"
+publisher = "Fédération québécoise des sociétés de généalogie"
+countries = ["CA", "FR"]
+places = ["Quebec", "New France"]
+records = ["baptism", "marriage", "emigration", "notarial"]
+languages = ["fr"]
+access = "free"
+automation = "unknown"
+automation_note = "No rules in robots.txt. The site forbids copying the list in part or whole without permission."
+summary = "Records found in France and elsewhere for people who settled in Quebec before 1865. It is the quickest check on a claimed French origin."
+coverage = "More than 6,730 people, updated through the year. It covers those whose origin has been proved by an act, not everyone who came."
+locator = "Fichier Origine, file number, name, and the date the page was last changed. Example: Fichier Origine, no. 240001. Then cite the French register it names."
+search = "Part of a name works: 'ROD' finds Rodier and also Brodier. Use the place box with an old spelling as well as the modern one."
+control = "Enter file number 240001, the example in the site's help. If it opens, the search is working. Then search by the place of origin alone."
+checked = 2026-12-26
+see_also = ["prdh", "banq-notaires"]
+
+[[evidence]]
+says = "It is a list of acts found for emigrants who settled in Quebec up to 1865."
+basis = "quoted"
+url = "https://www.fichierorigine.com/fr/a-propos"
+quote = "le répertoire des actes de l’état civil et des actes notariés trouvés dans le cadre du projet franco-québécois"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It held more than 6,730 files in April 2026."
+basis = "quoted"
+url = "https://www.fichierorigine.com/fr/"
+quote = "Données d’ensemble +6730 fiches"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-words-return-nothing"
+title = "Two words in the simple search box give no results"
+effect = "hides"
+detail = "The simple box looks for the whole text inside one field. 'Paris 1649' finds nothing, even when a person from Paris in 1649 is there."
+instead = "Search one word at a time, or put each fact in its own box in the advanced search."
+basis = "quoted"
+url = "https://www.fichierorigine.com/fr/aide-a-la-recherche"
+quote = "vous n'obtiendrez aucun résultat, car le moteur ne cherche pas « Paris » dans un champ et « 1649 » dans un autre"
+checked = 2026-12-26
+
+[[issue]]
+id = "act-may-be-a-relatives"
+title = "The act shown may belong to a brother, sister or parent"
+effect = "misleads"
+detail = "When the pioneer's own baptism was not found, the file gives the nearest family record. A date and parish on the page can be a sibling's."
+instead = "Read what kind of act it is and whose. Do not copy the date as the pioneer's birth."
+basis = "quoted"
+url = "https://www.fichierorigine.com/fr/a-propos"
+quote = "le Fichier Origine présente le principal acte connu concernant un des membres de la famille immédiate du migrant"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-those-traced"
+title = "A pioneer who is not listed may simply not have been traced"
+effect = "hides"
+detail = "The list holds people for whom an act was found in the country of origin. It is not a list of all immigrants."
+instead = "Look for the origin stated in the Quebec marriage act, the marriage contract and PRDH."
+basis = "quoted"
+url = "https://www.fichierorigine.com/fr/"
+quote = "dont l’acte de naissance ou de baptême a été retracé dans leurs pays d’origine"
+checked = 2026-12-26

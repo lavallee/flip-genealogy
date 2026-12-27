@@ -1,0 +1,74 @@
+id = "uk-old-bailey"
+name = "Old Bailey Proceedings Online"
+url = "https://www.oldbaileyonline.org/"
+publisher = "Universities of Sheffield and Hertfordshire, and partners"
+countries = ["GB-ENG"]
+places = ["London", "Middlesex"]
+records = ["court"]
+years = [1674, 1913]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "There is an API, thinly documented and changed again by March 2026, and a full XML download under a non-commercial licence (CC BY-NC 4.0). robots.txt closes the website's own search pages."
+summary = "Printed reports of about 197,000 trials at London's main criminal court, fully searchable. Victims and witnesses are named as well as the accused."
+coverage = "Published accounts from 1674 to 1913. Few early issues survive, and from the 1850s fewer trials were reported at length. Lesser courts and most of England are not included."
+locator = "Trial reference, for example t18381217-265, with the month and year and the name of the accused."
+search = "Search the whole text as well as the name field, because many names have no role marked. For the period to 1834 follow the links to related court papers."
+control = "Open the session for the month you need and look for any trial."
+checked = 2026-12-26
+see_also = ["uk-tna-discovery"]
+
+[[evidence]]
+says = "Size and years."
+basis = "quoted"
+url = "https://www.dhi.ac.uk/projects/old-bailey/"
+quote = "provide accounts of 197,000 criminal trials"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Later reports are thinner."
+basis = "quoted"
+url = "https://huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md"
+quote = "from the 1850s the Proceedings reported fewer trials at length and eventually only those the editors chose"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The API has changed."
+basis = "quoted"
+url = "https://sharonhoward.github.io/obo/notes/intro-api.html"
+quote = "There have been further changes to the API since I wrote these pages in 2025"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-a-transcript"
+title = "A trial report leaves out much of what was said"
+effect = "misleads"
+detail = "What was printed is thought to be accurate, but it was shortened."
+instead = "Do not argue from silence. Look for newspaper reports and court papers of the same trial."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/Old_Bailey_Proceedings"
+quote = "Because something was not reported as having been said at a trial does not prove that it was not said"
+checked = 2026-12-26
+
+[[issue]]
+id = "sentence-not-what-happened"
+title = "The sentence printed is often not the punishment served"
+effect = "misleads"
+detail = "A death sentence here is not a death."
+instead = "Follow the person in prison, transport and pardon records. The Digital Panopticon links many of them."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/Old_Bailey_Proceedings"
+quote = "These sentences were often subject to change as a result of royal pardons or decisions taken by judicial officials"
+checked = 2026-12-26
+
+[[issue]]
+id = "untagged-names"
+title = "Many names have no role, so a search for defendants or victims can miss them"
+effect = "hides"
+scope = "1674 to October 1834"
+detail = "The figure comes from a repackaged copy of the project's own data."
+instead = "Search the full text for the name."
+basis = "quoted"
+url = "https://huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md"
+quote = "58.7% of part-1 person tags carry no role"
+checked = 2026-12-26

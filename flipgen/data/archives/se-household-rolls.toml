@@ -1,0 +1,58 @@
+id = "se-household-rolls"
+name = "Husförhörslängder and flyttningslängder (Swedish household examination rolls and moving lists)"
+url = "https://riksarkivet.se/genealogy"
+publisher = "Church of Sweden parishes; held by Riksarkivet and city archives"
+countries = ["SE"]
+records = ["population-register", "church", "census"]
+languages = ["sv"]
+access = "free"
+access_note = "Scans are free at Riksarkivet and by subscription at ArkivDigital."
+automation = "unknown"
+automation_note = "This is a kind of record held on several sites. See the entry for each site."
+summary = "A running list of every household in a parish, farm by farm, with births, moves and deaths. It is the backbone of Swedish research because it links one book to the next."
+coverage = "House examinations were ordered for the whole country in 1726, but many parishes have no surviving roll until later. From 1895 the parish book replaces it."
+locator = "Parish, series and volume, years, village or farm, and page."
+search = "Find the farm, then follow the page number given beside a move to the next page or book. Farms and villages, not surnames, order the book. Children of one father share a patronymic, not a surname: the son of an Anders is Andersson, the daughter Andersdotter."
+control = "Find a family already proven in the birth book in the roll for the same years. If they are not on their farm's page, you have the wrong volume or page, not a missing family."
+checked = 2026-12-26
+see_also = ["se-riksarkivet", "se-arkivdigital"]
+
+[[evidence]]
+says = "Copies of the household or parish books were sent to the statistics office every tenth year from 1860 to 1945."
+basis = "quoted"
+url = "https://skatteverket.se/privat/folkbokforing/attvarafolkbokford/folkbokforingenshistoria/sverigesforsamlingargenomtiderna/arkiv.4.18e1b10334ebe8bc80001236.html"
+quote = "Kopior av husförhörs- eller församlingsboksuppgifter för vart tionde år från 1860 till 1945"
+checked = 2026-12-26
+
+[[issue]]
+id = "moves-not-in-scb-copies"
+title = "Moving lists are absent from the statistics office copies"
+effect = "hides"
+scope = "1860 to 1949"
+detail = "If you work only from the SCB copies you see where a family was, but not the lists of who moved in and out."
+instead = "Go to the parish's own moving-in and moving-out books and to the move note in the household roll."
+basis = "quoted"
+url = "https://skatteverket.se/privat/folkbokforing/attvarafolkbokford/folkbokforingenshistoria/sverigesforsamlingargenomtiderna/arkiv.4.18e1b10334ebe8bc80001236.html"
+quote = "Utdrag ur eller kopior av flyttningslängder ingår inte i det material, som levererats till SCB"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-decade-burned"
+title = "One decade is missing for a parish because that roll burned"
+effect = "hides"
+detail = "Single volumes were lost while the rest survived. The archive's catalogue notes it: one parish's 1881 to 1890 roll is marked as destroyed by fire in 1903. We saw this in a search-result extract, not on the page."
+instead = "Read the parish's volume list for a note. Then use births, moves, tax lists (mantalslängder) and the neighbouring decades."
+basis = "reported"
+url = "https://sok.riksarkivet.se/?Sokord=husf%C3%B6rh%C3%B6r"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-changes-in-1895"
+title = "The roll seems to stop in 1895"
+effect = "hides"
+scope = "1895 on"
+detail = "From 1895 the same kind of book is called församlingsbok (parish book) and is can be listed apart from the older rolls. We saw this in search-result extracts."
+instead = "After 1895 look for församlingsbok, not husförhörslängd."
+basis = "reported"
+url = "https://lokalhistoriewiki.no/wiki/Husförhörslängd"
+checked = 2026-12-26

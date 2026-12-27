@@ -1,0 +1,66 @@
+id = "uk-online-parish-clerks"
+name = "Online Parish Clerks (Lancashire, Cornwall and others)"
+url = "https://www.lan-opc.org.uk/home.html"
+publisher = "Separate volunteer projects, one for each county"
+countries = ["GB-ENG"]
+places = ["Lancashire", "Cornwall", "Sussex"]
+records = ["baptism", "marriage", "burial", "census", "land", "church"]
+years = [1538, 1925]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "Lancashire's robots.txt closes /Search/ and /cgi-bin/. Sussex shuts out several AI agents by name. Cornwall allows its pages but forbids copying without consent. The years given are only a rough outer range."
+summary = "Free volunteer copies of parish registers for a few English counties. Strong where a volunteer has taken the parish, and empty where none has."
+coverage = "Lancashire aims at the period up to about the end of the 1800s within the county as it was before 1974. In its parish list, two rose symbols mean that some records are online. Cornwall offers a coverage list by parish to download. We confirmed live sites for Lancashire, Cornwall and Sussex only."
+coverage_url = "https://www.lan-opc.org.uk/parish.html"
+locator = "Project name, parish, church, register, event and date. Do not link to a single Cornwall record, because its number changes."
+search = "Find the parish page first. It says which registers and years are done. Then search by surname."
+control = "Look the parish up in the coverage list, and search it for a common name in the same ten years."
+checked = 2026-12-26
+see_also = ["uk-parish-registers", "uk-freereg"]
+
+[[evidence]]
+says = "What Lancashire covers."
+basis = "quoted"
+url = "https://www.lan-opc.org.uk/home.html"
+quote = "Data and records are presented from the earliest records that can be found up to approximately the end of the 19th century"
+checked = 2026-12-26
+
+[[evidence]]
+says = "How the parish list is marked."
+basis = "quoted"
+url = "https://www.lan-opc.org.uk/parish.html"
+quote = "Where there are two Rose symbols, this indicates that some records for that parish are also available online"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-directory-address-taken-over"
+title = "onlineparishclerks.org.uk no longer leads to the parish clerks"
+effect = "misleads"
+detail = "We infer from the content that the address has changed hands. We found no announcement."
+instead = "Go to each county project by its own address. Do not trust old links to that site."
+basis = "observed"
+how = "Opened https://onlineparishclerks.org.uk/. It showed general articles about research skills and note-taking, with no list of counties or parish clerks."
+checked = 2026-12-26
+
+[[issue]]
+id = "cornwall-record-links-change"
+title = "A saved link to one Cornwall record can later show another person"
+effect = "breaks"
+scope = "Cornwall"
+instead = "Save the text of the entry with parish, event and date."
+basis = "quoted"
+url = "https://www.cornwall-opc-database.org/"
+quote = "Please DO NOT link to individual records, as their numbers change when amendments are made"
+checked = 2026-12-26
+
+[[issue]]
+id = "parish-listed-without-records"
+title = "A parish can be on the list and have no records"
+effect = "hides"
+scope = "Lancashire"
+instead = "Read the symbols beside the parish name."
+basis = "quoted"
+url = "https://www.lan-opc.org.uk/parish.html"
+quote = "Parishes without a link or other mark indicate that the parish does not currently have information or registers online"
+checked = 2026-12-26

@@ -1,0 +1,48 @@
+id = "se-arkivdigital"
+name = "ArkivDigital"
+url = "https://www.arkivdigital.se/"
+publisher = "ArkivDigital AD AB"
+countries = ["SE"]
+records = ["birth", "baptism", "marriage", "death", "church", "population-register", "census", "probate", "military", "tax", "emigration"]
+languages = ["sv", "en"]
+access = "subscription"
+automation = "browser"
+automation_note = "The site is an app behind a login. robots.txt closes the account and source pages."
+summary = "Colour photographs of Swedish church and court books, plus the largest name index to the household rolls. It often reads better than the older microfilm scans."
+coverage = "Household and parish books 1800 to 1947 by name for all Sweden. Births, marriages, deaths and estates are indexed for some parishes. This comes from a user guide. The current parish lists sit on pages we could not read by script."
+coverage_url = "https://www.arkivdigital.se/online/register/fodelseregister"
+locator = "Parish, volume and years, image number and page, and the image id the site shows."
+search = "Search by birth date and first name when the patronymic or surname varies. Add a second person from the household to narrow it."
+control = "Search for a known neighbour or sibling in the same parish and decade. Then compare with the image."
+checked = 2026-12-26
+see_also = ["se-riksarkivet", "se-household-rolls"]
+
+[[evidence]]
+says = "The main index covers household and parish books for all Sweden, 1800 to 1947."
+basis = "quoted"
+url = "https://static.libnet.info/frontend-images/pdfs/acpl/Genealogy/Tracing_your_Swedish_Roots_with_ArkivDigital.pdf"
+quote = "searchable name register of the household examination/congregation records within the Swedish church books between 1800 and 1947 for all of Sweden"
+checked = 2026-12-26
+
+[[issue]]
+id = "births-indexed-for-parts-only"
+title = "No hit in the birth, marriage or death index, though the book is there"
+effect = "hides"
+detail = "These three indexes cover parts of the country only. The images cover much more than the index."
+instead = "Open the site's own list of indexed parishes for that event. If the parish is not on it, browse the book."
+basis = "quoted"
+url = "https://static.libnet.info/frontend-images/pdfs/acpl/Genealogy/Tracing_your_Swedish_Roots_with_ArkivDigital.pdf"
+quote = "name searchable indexes for birth, marriage, and death records for parts of Sweden"
+checked = 2026-12-26
+
+[[issue]]
+id = "later-census-is-index-only"
+title = "The 1950 to 1990 population entries have no image behind them"
+effect = "misleads"
+scope = "1950 to 1990"
+detail = "For 1940 you can open the source. For later years only a typed entry is shown, so you cannot check it there."
+instead = "Cite it as an index entry. Look for the record itself in an archive before you rely on it."
+basis = "quoted"
+url = "https://static.libnet.info/frontend-images/pdfs/acpl/Genealogy/Tracing_your_Swedish_Roots_with_ArkivDigital.pdf"
+quote = "For the other years, only an index record is shown"
+checked = 2026-12-26

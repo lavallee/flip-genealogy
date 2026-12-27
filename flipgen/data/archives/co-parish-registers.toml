@@ -1,0 +1,53 @@
+id = "co-parish-registers"
+name = "Colombian parish registers and civil registration"
+url = "https://www.familysearch.org/en/search/collection/1726975"
+publisher = "Colombian parishes and dioceses; notaries; images at FamilySearch"
+countries = ["CO"]
+places = ["Colombia", "Bogotá"]
+records = ["baptism", "marriage", "burial", "birth", "death", "church", "notarial"]
+languages = ["es"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center."
+summary = "In Colombia the parish entry is the main birth record before 1938. Civil records are held by notaries."
+coverage = "FamilySearch has images for many parishes. We found no list of the parishes that are missing."
+coverage_url = "https://bogota.gov.co/sites/default/files/inline-files/ley-92-de-1938-11.pdf"
+locator = "Department, municipality, parish, book, folio, entry number, date, and image number. For civil records: notary, city, book and folio."
+control = "Open the parish's film for the year. If it opens, read it. If it does not, record that the year is not online."
+checked = 2026-12-26
+see_also = ["slave-societies"]
+
+[[evidence]]
+says = "The law of 1938 accepts parish entries as proof where civil papers are missing."
+basis = "quoted"
+url = "https://bogota.gov.co/sites/default/files/inline-files/ley-92-de-1938-11.pdf"
+quote = "por las actas de partidas existentes en los libros parroquiales, extendidas por los respectivos curas párrocos"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch holds Catholic church records for Colombia, with baptisms, confirmations, marriages and deaths."
+basis = "reported"
+url = "https://www.familysearch.org/en/search/collection/1726975"
+checked = 2026-12-26
+
+[[issue]]
+id = "civil-books-start-late"
+title = "A person born before 1938 may have no civil birth record"
+effect = "hides"
+scope = "before 1938"
+detail = "Law 92 of 1938 gave notaries and mayors the task. A baptism entry still counts as proof for people born before it."
+instead = "Search parish registers for anyone born before 1938. Ask for the civil record from a notary after that."
+basis = "reported"
+url = "https://www.asuntoslegales.com.co/consumidor/aspectos-legales-que-debe-conocer-sobre-el-sacramento-del-bautizo-en-colombia-3892021"
+checked = 2026-12-26
+
+[[issue]]
+id = "books-burned"
+title = "Some parishes lost their books to fire and war"
+effect = "hides"
+detail = "An opinion article names losses in Bogotá in 1948, and attacks on parishes such as Algeciras and Bojayá. We did not check these with the church."
+instead = "Ask the diocese for a second copy. Then try confirmations, marriages of brothers and sisters, and notaries."
+basis = "reported"
+url = "https://www.las2orillas.co/la-unica-iglesia-que-ilumina-es-la-que-arde/"
+quote = "Con el bogotazo (1948), se quemaron varias oficinas de la Arquidiócesis de Bogotá"
+checked = 2026-12-26

@@ -1,0 +1,57 @@
+id = "us-nj-vital-records"
+name = "New Jersey vital records (New Jersey State Archives)"
+url = "https://www.nj.gov/state/archives/search-genealogical-collections.shtml"
+publisher = "New Jersey State Archives"
+countries = ["US"]
+places = ["New Jersey"]
+records = ["birth", "marriage", "death", "census"]
+years = [1848, 1965]
+languages = ["en"]
+access = "mixed"
+access_note = "Marriage and death databases for 1848 to 1900 are free to search. Copies are ordered for a fee. Deaths to 1965 can be read in person."
+automation = "browser"
+automation_note = "The Archives' database portal answered 403 to a plain script on 2026-12-26. Its guide pages answered."
+summary = "State registration from May 1848, one of the earliest. The free online databases cover marriages and deaths up to 1900. No birth database is listed."
+coverage = "A marriage database covers 1848 to 1900. The death databases run from May 1848 to May 1878 and from June 1878 to December 1900. Counties kept marriages from 1795. State censuses were taken in years ending in 5; those of 1855, 1865 and 1875 are incomplete. Newer years are added each January."
+locator = "New Jersey, type, date, municipality and county, and the volume and page or certificate number it carries."
+control = "Check that an index exists for the exact year. Then find any person who died in the same municipality that year."
+checked = 2026-12-26
+see_also = ["us-reclaim-the-records", "us-state-censuses"]
+
+[[evidence]]
+says = "The State Archives holds births for 1848 to 1925 and marriages and deaths for 1848 to 1950."
+basis = "quoted"
+url = "https://www.nj.gov/state/archives/search-genealogical-collections.shtml"
+quote = "Births, May 1, 1848—December 31, 1925; Marriage and Death May 1, 1848—December 31, 1950"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The first thirty years are also on Ancestry."
+basis = "reported"
+url = "https://libguides.njstatelib.org/genealogynjsl/njsa"
+quote = "Ancestry has digitized Vital Records May 1848-May 1878"
+checked = 2026-12-26
+
+[[issue]]
+id = "death-index-has-large-gaps"
+title = "The online death index has whole decades with no index"
+effect = "hides"
+scope = "deaths 1904 to 1919, 1920 to 1924, 1930 to 1948"
+detail = "This is the State Library's note on the index published by Reclaim The Records for 1901 to 2017. It adds that only 2001 to 2017 can be searched by name; the rest is images to browse."
+instead = "For the missing years, ask the State Archives to search, or go by date in the original series. Do not record a name search as 'not found'."
+basis = "reported"
+url = "https://libguides.njstatelib.org/genealogynjsl/njsa"
+quote = "the index 1920-1924 is incomplete and there is currently no index for 1904-1919 or 1930-1948"
+checked = 2026-12-26
+
+[[issue]]
+id = "corrections-and-late-filings-apart"
+title = "Corrected and late birth records are kept in separate series"
+effect = "hides"
+scope = "births 1848 to 1903"
+detail = "From 1904 corrections are with the original records. Delayed certificates cover births of 1848 to 1925."
+instead = "Ask for the birth corrections, the delayed certificates and the stillbirths by name when the main series gives nothing."
+basis = "quoted"
+url = "https://www.nj.gov/state/archives/search-genealogical-collections.shtml"
+quote = "are filed separately to correct an error in the original filed record"
+checked = 2026-12-26

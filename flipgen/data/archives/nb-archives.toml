@@ -1,0 +1,54 @@
+id = "nb-archives"
+name = "Provincial Archives of New Brunswick, vital statistics and newspaper indexes"
+url = "https://archives.gnb.ca/"
+publisher = "Provincial Archives of New Brunswick"
+countries = ["CA"]
+places = ["New Brunswick", "Acadia", "Madawaska"]
+records = ["birth", "marriage", "death", "newspaper"]
+years = [1784, 1976]
+languages = ["en", "fr"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes /api/, /Search/ and the document folders. Earlier the same day another of its addresses answered 403."
+summary = "Free name indexes, many with images, for New Brunswick. Vital records are split over several lists, so search each one."
+coverage = "Births 95 years old and more, and marriages and deaths 50 years old and more. Also newspaper vital statistics compiled by Daniel F. Johnson for 1784 to 1896. We could not read the introductions to the new databases."
+coverage_url = "https://www.gnb.ca/en/topic/family-home-community/vital-statistics/genealogy.html"
+locator = "Index name, person, event, date and county, then the document code and microfilm number shown in the entry."
+search = "Try French and English forms of the first name, and the county next door."
+control = "In each index, search a common surname for the same county and years before writing 'not found' for that index."
+checked = 2026-12-26
+see_also = ["ns-acadian-registers"]
+
+[[evidence]]
+says = "The province has registered births, marriages and deaths since 1888."
+basis = "quoted"
+url = "https://www.gnb.ca/en/topic/family-home-community/vital-statistics/genealogy.html"
+quote = "Civil registration of vital events has been ongoing in New Brunswick since 1888"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The late registrations of births run from 1810 to 1927, with 113,879 records."
+basis = "reported"
+url = "https://archives.gnb.ca/APPS/GovRecs/VISSE/Introduction.aspx?L=EN"
+checked = 2026-12-26
+
+[[issue]]
+id = "several-birth-indexes"
+title = "New Brunswick births sit in several separate indexes"
+effect = "hides"
+scope = "births"
+detail = "The archives lists late registrations, county registers and provincial registrations apart from each other. A birth is often in only one. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Search each index in turn. A late registration can be for a birth long before 1888."
+basis = "reported"
+url = "https://archives.gnb.ca/APPS/GovRecs/VISSE/Introduction.aspx?L=EN"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-links-fail"
+title = "Older links to the archives' databases end in a 404 page"
+effect = "breaks"
+detail = "The site was rebuilt and the address in search engines no longer opens."
+instead = "Start from the home page, choose a language and go to the research tools."
+basis = "observed"
+how = "Opened the vital statistics introduction page from a search engine. It redirected to a new address and answered 404."
+checked = 2026-12-26

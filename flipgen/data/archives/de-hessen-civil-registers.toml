@@ -1,0 +1,49 @@
+id = "de-hessen-civil-registers"
+name = "Hesse civil registers in Arcinsys and LAGIS"
+url = "https://arcinsys.hessen.de/arcinsys/start"
+publisher = "Hessisches Landesarchiv, Personenstandsarchiv Hessen"
+countries = ["DE"]
+places = ["Hesse", "Hessen", "Frankfurt", "Nassau"]
+records = ["birth", "marriage", "death"]
+years = [1874, 1990]
+languages = ["de"]
+access = "free"
+automation = "browser"
+automation_note = "LAGIS warns of heavy load from AI-driven bots and closes its search pages in robots.txt. Go by hand."
+summary = "Free scans of the second copies of civil registers for the whole of Hesse. They are found by place and year, never by name."
+coverage = "From 1874 in the formerly Prussian parts and 1876 elsewhere. Births to 1900, marriages to 1930, deaths to 1965 or, with a form, to 1980. A follow-up project is adding births to 1910, marriages to 1940 and deaths to 1990. LAGIS also holds registers of Jewish communities."
+coverage_url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/infoblatt_personenstandsarchiv.pdf"
+locator = "Hessisches Staatsarchiv Marburg, collection (900 to 926), registry office, type of register, year, number, image."
+search = "The LAGIS search finds a village even if it never had its own registry office. Then open the images in the viewer."
+control = "Open the register for the year and check that its first and last acts cover January to December."
+see_also = ["de-civil-registration"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Births are online to 1900 and marriages to 1930, with later years in progress."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/infoblatt_personenstandsarchiv.pdf"
+quote = "Onlinestellung der digitalisierten Register in Arcinsys für die Geburten bis Jahrgang 1900"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-name-search"
+title = "A search for a person's name finds nothing"
+effect = "hides"
+detail = "Zero hits for a name says nothing here."
+instead = "Search by registry office and year, then read the register or its own name list."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/researching_digitized_civil_registers.pdf"
+quote = "Neither on Arcinsys nor on LAGIS you can search for names of persons"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-thumbnail-not-online"
+title = "A register is listed but cannot be opened"
+effect = "hides"
+detail = "The archive says a missing small picture means that the register is not available online yet."
+instead = "Record it as 'not yet online'. Ask the Personenstandsarchiv."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/researching_digitized_civil_registers.pdf"
+quote = "If there is no thumbnail, the register hasn’t been made"
+checked = 2026-12-26

@@ -1,0 +1,46 @@
+id = "fr-filae"
+name = "Filae"
+url = "https://www.filae.com/"
+publisher = "Filae"
+countries = ["FR"]
+records = ["birth", "marriage", "death", "census", "military", "probate", "cemetery", "naturalization", "tree"]
+languages = ["fr", "en"]
+access = "subscription"
+automation = "unknown"
+automation_note = "robots.txt allows most pages. We did not establish what the terms say about automated searching."
+summary = "A paid name index over many French archive collections. Its strength is searching by name where the departments offer only images."
+coverage = "Civil registration, censuses, army and duty records, plus lists made by societies. Its own home page advises searching for people born before 1920. A department's presence does not show that every commune and year is indexed. We found no public list of gaps."
+locator = "Follow the link to the archive image and cite that: department, commune, register, act number, image. Add 'found through Filae' and the collection name."
+control = "Search a common surname limited to the same commune, type of act and decade. If nothing comes back, the commune is probably not indexed."
+see_also = ["fr-departmental-archives", "fr-paris-civil-registration", "fr-geneanet"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "It indexes death duty tables that cover every death in an office's area, with or without an estate."
+basis = "quoted"
+url = "https://www.filae.com/recherche-genealogique/tables-successions-absences-271.html"
+quote = "tous les décès survenus dans le périmètre d’un bureau d’enregistrement donné, qu’il y ait matière à succession ou non"
+checked = 2026-12-26
+
+[[issue]]
+id = "duty-office-not-commune"
+title = "A death in the duty tables is filed under a place where the person did not live"
+effect = "misleads"
+detail = "The tables (tables des successions et absences) are arranged by registration office, an area close to a canton."
+instead = "Work out which office served the commune. Search on the office, not only the commune."
+basis = "quoted"
+url = "https://www.filae.com/recherche-genealogique/tables-successions-absences-271.html"
+quote = "Le défunt est enregistré dans le bureau dont dépend la commune de résidence et/ou du décès"
+checked = 2026-12-26
+
+[[issue]]
+id = "paris-lists-with-different-scope"
+title = "Several Paris sets look like one complete civil register"
+effect = "misleads"
+scope = "before 1860"
+detail = "The set from before 1860 holds only rebuilt acts."
+instead = "Note which collection a hit came from. See the Paris record for what was lost."
+basis = "quoted"
+url = "https://www.filae.com/recherche-genealogique/actes-reconstitues-etat-civil-paris-272.html"
+quote = "Ces plus de 2 millions d'actes sont le résultat du travail de la commission"
+checked = 2026-12-26

@@ -1,0 +1,56 @@
+id = "uk-tithe-survey"
+name = "Tithe maps and apportionments (England and Wales)"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+publisher = "The National Archives, Kew; images on TheGenealogist"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["land", "map", "tax"]
+years = [1836, 1936]
+languages = ["en"]
+access = "subscription"
+access_note = "Images are on TheGenealogist. Free to see at Kew. Local archives may hold another copy."
+automation = "browser"
+automation_note = "TheGenealogist's robots.txt shuts out several AI agents by name, including ClaudeBot."
+summary = "Maps and lists made after the 1836 Tithe Act, naming the owner and the occupier of each plot. It can place a family on one field or cottage."
+coverage = "Only parishes that still paid tithes in kind after 1836. Places where tithes had already been settled, often by enclosure, have no map. The tithe files (IR 18) cover every place and may explain why."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+locator = "Series IR 29 (list) or IR 30 (map) with the number shown in the catalogue, the parish, and the plot number."
+search = "Search the list for the name, note the plot number, then find that number on the map. Use the numerical key at the front, because plot numbers do not run in order."
+control = "Search the parish name alone. If there is no list for it, look in IR 18 for the reason."
+checked = 2026-12-26
+see_also = ["uk-nls-maps", "uk-census-england-wales", "uk-manorial-documents-register"]
+
+[[evidence]]
+says = "What each part gives."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+quote = "which provide the names of landowners and occupiers, land use and tithe rentcharge"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Files cover all places."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+quote = "cover the whole of England and Wales, and not only those places where tithes remained uncommuted by 1836"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-map-where-enclosed"
+title = "A parish with no tithe map was often settled earlier by enclosure"
+effect = "hides"
+instead = "Look for the enclosure award and map."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+quote = "areas covered by enclosure maps often lack tithe maps and vice versa"
+checked = 2026-12-26
+
+[[issue]]
+id = "most-maps-not-exact"
+title = "Most tithe maps were not certified as accurate"
+effect = "misleads"
+scope = "about five in six maps"
+detail = "About 1,900 maps, one sixth of the whole, were sealed as accurate."
+instead = "Do not measure or draw boundaries from them. Compare with the first Ordnance Survey map."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes/"
+quote = "some which are little more than topographical sketches"
+checked = 2026-12-26

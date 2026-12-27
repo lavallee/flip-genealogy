@@ -1,0 +1,46 @@
+id = "pt-digitarq"
+name = "Digitarq (Portuguese National Archives and district archives)"
+url = "https://digitarq.arquivos.pt/"
+publisher = "DGLAB (Direção-Geral do Livro, dos Arquivos e das Bibliotecas)"
+countries = ["PT"]
+records = ["baptism", "marriage", "burial", "birth", "death", "church", "notarial", "probate", "court", "emigration", "catalog"]
+languages = ["pt", "en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt asks for one second between requests. Large exports need an account."
+summary = "The state archives' catalogue with free scans of parish books, passports, wills and Inquisition files. Some entries are described by name, most books are not."
+coverage = "Torre do Tombo and the district archives under DGLAB. Madeira, the Azores, Coimbra University and some town archives run other systems. After 1911 the civil offices keep births for 100 years, marriages for 50 and deaths for 30."
+locator = "Reference code as shown in the record, book title and years, folio, and image file name."
+search = "Filter by archive and by items with images. Use the parish and the word for the event: baptismos, casamentos, óbitos."
+control = "Search for the parish alone to see its book list. Then test whether a known baptism in the same book can be found by name."
+checked = 2026-12-26
+see_also = ["pt-tombo"]
+
+[[evidence]]
+says = "The portal describes over 8 million items."
+basis = "quoted"
+url = "https://digitarq.arquivos.pt/"
+quote = "Pesquise mais de 8 milhões de conteúdos dos arquivos"
+checked = 2026-12-26
+
+[[issue]]
+id = "search-reads-descriptions-not-pages"
+title = "A person's name is not found though the entry is in a scanned book"
+effect = "hides"
+detail = "The search reads what archivists wrote in the descriptions. Many baptism books are described only as a book, so the names inside cannot be searched. The second point is from a tutorial of the Madeira archive on its own system, seen in a search-result extract."
+instead = "Search for the parish, open the book for the year and read it."
+basis = "quoted"
+url = "https://digitarq.arquivos.pt/help"
+quote = "A pesquisa ocorrerá em todos os campos preenchidos nos registos de descrição"
+checked = 2026-12-26
+
+[[issue]]
+id = "export-stops-at-5000"
+title = "An exported list of results is cut short"
+effect = "hides"
+detail = "Only the first 5,000 results go into the spreadsheet."
+instead = "Split the search by archive or date."
+basis = "quoted"
+url = "https://digitarq.arquivos.pt/help"
+quote = "Serão exportados apenas os primeiros 5000 resultados"
+checked = 2026-12-26

@@ -1,0 +1,66 @@
+id = "onland"
+name = "OnLand, Ontario land registry (Historical Books)"
+url = "https://www.onland.ca/ui/"
+publisher = "Ontario land registry, through the OnLand portal"
+countries = ["CA"]
+places = ["Ontario", "Upper Canada"]
+records = ["land"]
+languages = ["en", "fr"]
+access = "free"
+access_note = "Historical Books are free to view. Current title searches cost money."
+automation = "browser"
+automation_note = "The site is a script-driven application with no readable page. Its robots.txt answered 503."
+summary = "Images of Ontario's land books by lot. They show who sold, mortgaged or left each piece of land."
+coverage = "Abstract and other books by land registry office. Which kinds of books are online differs by county, by the account of users in 2018. We could not find a current list."
+locator = "Land Registry Office number, township, book title or number, lot and concession, image, then instrument number and date."
+search = "Read the whole page for the lot. A will or a grant from heirs often follows a death."
+control = "Open the book for the same township and a neighbouring lot. If it opens, the township is covered."
+checked = 2026-12-26
+see_also = ["ontario-vital-registrations"]
+
+[[evidence]]
+says = "You need the lot and concession, or plan number, and the old township."
+basis = "quoted"
+url = "https://simcoe.ca/wp-content/uploads/2024/03/SCA-Quick-Guide-OnLand_2021.pdf"
+quote = "The Lot and Concession or Plan Number of the property"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The Historical Books are the paper registers from before the electronic system."
+basis = "quoted"
+url = "https://moynahangenealogy.blogspot.com/2018/01/part-i-onland-records-historical-books.html"
+quote = "contain the original paper property records registered prior to the introduction of Ontario’s electronic land registration system"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-search-by-old-owner"
+title = "You cannot start from an ancestor's name in the Historical Books"
+effect = "hides"
+detail = "The books are images arranged by land office, township and lot."
+instead = "Get the lot and concession from a census, directory, map or probate file first."
+basis = "quoted"
+url = "https://simcoe.ca/wp-content/uploads/2024/03/SCA-Quick-Guide-OnLand_2021.pdf"
+quote = "In order to look up a property in the Historical Books portal on OnLand, you must have the following information"
+checked = 2026-12-26
+
+[[issue]]
+id = "township-under-another-office"
+title = "A township can sit under a land office you do not expect"
+effect = "hides"
+detail = "Counties were joined and split. A user's comment gives the example of Manvers Township, once in Durham County."
+instead = "If a township is not in the list, try the offices of the counties next to it."
+basis = "reported"
+url = "https://moynahangenealogy.blogspot.com/2018/01/part-i-onland-records-historical-books.html"
+quote = "because counties and districts have changed over time, townships may not be under the Land Registry office you expect"
+checked = 2026-12-26
+
+[[issue]]
+id = "blank-outside-hours"
+title = "Searches may come back blank at night or on weekends"
+effect = "breaks"
+detail = "A user reported in 2018 that the records opened only in business hours. We did not test this."
+instead = "Try again on a weekday in Ontario before you decide that a book is missing."
+basis = "reported"
+url = "https://moynahangenealogy.blogspot.com/2018/01/part-i-onland-records-historical-books.html"
+quote = "if you go to the website and your searches seem to be blank, you can only access the records during their business hours"
+checked = 2026-12-26

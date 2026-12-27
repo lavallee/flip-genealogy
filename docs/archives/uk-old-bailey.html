@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Old Bailey Proceedings Online · archive guide · flip-genealogy</title>
+<meta name="description" content="Printed reports of about 197,000 trials at London&#x27;s main criminal court, fully searchable. Victims and witnesses are named as well as the accused.">
+<meta property="og:title" content="Old Bailey Proceedings Online · archive guide · flip-genealogy">
+<meta property="og:description" content="Printed reports of about 197,000 trials at London&#x27;s main criminal court, fully searchable. Victims and witnesses are named as well as the accused.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guide.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="../"><span class="mark">flip-genealogy</span><span class="mark-sub">archive guide</span></a>
+    <nav aria-label="Sections">
+      <a href="./">all sources</a>
+      <a href="traps.html">how searches go wrong</a>
+      <a href="archives.json">data</a>
+      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero slim"><div class="wrap">
+<p class="eyebrow"><a href="./">Archive guide</a></p>
+<h1>Old Bailey Proceedings Online</h1>
+<p class="lede">Printed reports of about 197,000 trials at London&#x27;s main criminal court, fully searchable. Victims and witnesses are named as well as the accused.</p>
+<p class="hero-actions"><a class="btn-primary" href="https://www.oldbaileyonline.org/" rel="noopener">Open the source ↗</a></p>
+</div></section>
+<section class="section"><div class="wrap source">
+<div>
+<h2>What it covers</h2>
+<p>Published accounts from 1674 to 1913. Few early issues survive, and from the 1850s fewer trials were reported at length. Lesser courts and most of England are not included.</p>
+<h2>How to search</h2><p>Search the whole text as well as the name field, because many names have no role marked. For the period to 1834 follow the links to related court papers.</p>
+<h2>Before you write “not found”</h2>
+<p>Open the session for the month you need and look for any trial.</p>
+<h2>How it goes wrong</h2><article class="trap hides" id="untagged-names"><p class="tag">Hides records</p><h3>Many names have no role, so a search for defendants or victims can miss them</h3><p class="scope">Applies to: 1674 to October 1834</p><p>The figure comes from a repackaged copy of the project&#x27;s own data.</p><p class="instead"><strong>Instead:</strong> Search the full text for the name.</p><blockquote>58.7% of part-1 person tags carry no role</blockquote><p class="src"><a href="https://huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md" rel="noopener">huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md</a>, read 26 December 2026</p></article><article class="trap misleads" id="not-a-transcript"><p class="tag">Misleads</p><h3>A trial report leaves out much of what was said</h3><p>What was printed is thought to be accurate, but it was shortened.</p><p class="instead"><strong>Instead:</strong> Do not argue from silence. Look for newspaper reports and court papers of the same trial.</p><blockquote>Because something was not reported as having been said at a trial does not prove that it was not said</blockquote><p class="src"><a href="https://www.digitalpanopticon.org/Old_Bailey_Proceedings" rel="noopener">digitalpanopticon.org/Old_Bailey_Proceedings</a>, read 26 December 2026</p></article><article class="trap misleads" id="sentence-not-what-happened"><p class="tag">Misleads</p><h3>The sentence printed is often not the punishment served</h3><p>A death sentence here is not a death.</p><p class="instead"><strong>Instead:</strong> Follow the person in prison, transport and pardon records. The Digital Panopticon links many of them.</p><blockquote>These sentences were often subject to change as a result of royal pardons or decisions taken by judicial officials</blockquote><p class="src"><a href="https://www.digitalpanopticon.org/Old_Bailey_Proceedings" rel="noopener">digitalpanopticon.org/Old_Bailey_Proceedings</a>, read 26 December 2026</p></article>
+<h2>How to cite it</h2>
+<p>Trial reference, for example t18381217-265, with the month and year and the name of the accused.</p>
+<h2>What this page rests on</h2>
+<div class="claim"><p>Size and years.</p><blockquote>provide accounts of 197,000 criminal trials</blockquote><p class="src"><a href="https://www.dhi.ac.uk/projects/old-bailey/" rel="noopener">dhi.ac.uk/projects/old-bailey</a>, read 26 December 2026</p></div><div class="claim"><p>Later reports are thinner.</p><blockquote>from the 1850s the Proceedings reported fewer trials at length and eventually only those the editors chose</blockquote><p class="src"><a href="https://huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md" rel="noopener">huggingface.co/datasets/biglam/old_bailey_proceedings/raw/main/README.md</a>, read 26 December 2026</p></div><div class="claim"><p>The API has changed.</p><blockquote>There have been further changes to the API since I wrote these pages in 2025</blockquote><p class="src"><a href="https://sharonhoward.github.io/obo/notes/intro-api.html" rel="noopener">sharonhoward.github.io/obo/notes/intro-api.html</a>, read 26 December 2026</p></div>
+</div>
+<aside><dl class="facts"><dt>Where</dt><dd>England<br><span class="muted">London, Middlesex</span></dd><dt>Records</dt><dd>court</dd><dt>Years</dt><dd>1674–1913</dd><dt>Access</dt><dd>Free, no account</dd><dt>Automated use</dt><dd>Documented api or bulk download. There is an API, thinly documented and changed again by March 2026, and a full XML download under a non-commercial licence (CC BY-NC 4.0). robots.txt closes the website&#x27;s own search pages.</dd><dt>Published by</dt><dd>Universities of Sheffield and Hertfordshire, and partners</dd></dl>
+<p class="src">Checked 26 December 2026. In a terminal: <code>flipgen archive show uk-old-bailey</code></p>
+<h2>Nearby</h2><ul class="near"><li><a href="uk-tna-discovery.html">Discovery, the catalogue of The National Archives (UK)</a></li><li><a href="uk-manorial-documents-register.html">Manorial Documents Register</a></li><li><a href="digital-panopticon.html">The Digital Panopticon</a></li><li><a href="uk-1939-register.html">1939 Register (England and Wales)</a></li><li><a href="uk-census-england-wales.html">Census of England and Wales, 1841 to 1921</a></li><li><a href="uk-parish-registers.html">Church of England parish registers</a></li><li><a href="uk-probate-calendar.html">Find a Will and the National Probate Calendar (England and Wales, from 1858)</a></li><li><a href="freebmd.html">FreeBMD</a></li><li><a href="uk-gro.html">General Register Office online index (England and Wales)</a></li><li><a href="uk-nonconformist-registers.html">Nonconformist and Fleet registers (RG 4 to RG 8)</a></li></ul></aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../">flip-genealogy</a> · <a href="https://github.com/lavallee/flip-genealogy/tree/main/flipgen/data/archives">edit the records</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/issues/new">report a mistake</a> · <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a></p>
+    <p class="tiny">Archives change. Each page says when it was last checked.</p>
+  </div>
+</footer>
+</body>
+</html>

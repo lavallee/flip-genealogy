@@ -1,0 +1,89 @@
+id = "uk-freereg"
+name = "FreeREG"
+url = "https://www.freereg.org.uk/"
+publisher = "Free UK Genealogy, a charity"
+countries = ["GB"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1538, 2000]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the search queries and records (/search_queries, /search_records)."
+summary = "Volunteer copies of parish and nonconformist registers. Good for finding a register, but only registers that volunteers have typed are present."
+coverage = "About 66 million records. Coverage is by register, and very uneven. The Records pages list each place, church and register with its years, known gaps and embargoes. A place that is not listed has no records here. The first and last years given are the outer range of parish registers, not of any one place."
+coverage_url = "https://www.freereg.org.uk/freereg_contents"
+locator = "County, place, church, register type, event and date, then the original register at the record office. Cite the register, and say you found it through FreeREG."
+search = "A surname and county is the least you can enter. Use historic counties as they were in 1831. Modern forenames also find Latin and shortened forms. A wildcard works only with one county and one place chosen, after two letters. Tick family members to find a parent."
+control = "Open Records, choose the place and church, and check that the register and years are there. Then search that place for a common name."
+checked = 2026-12-26
+see_also = ["uk-parish-registers", "freebmd", "uk-freecen", "uk-online-parish-clerks"]
+
+[[evidence]]
+says = "A place that is not listed is not covered."
+basis = "quoted"
+url = "https://www.freereg.org.uk/freereg_contents"
+quote = "If you don’t find a Place and Church on these pages, we do not have access to the registers"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The number of records."
+basis = "quoted"
+url = "https://www.freereg.org.uk/freereg_contents"
+quote = "searches were performed yesterday on 66,408,144 records"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It is a finding aid."
+basis = "quoted"
+url = "https://www.freereg.org.uk/"
+quote = "The FreeREG database is just a finding tool"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Counties are those of 1831."
+basis = "quoted"
+url = "https://www.freereg.org.uk/"
+quote = "We use the county boundaries as they were in 1831"
+checked = 2026-12-26
+
+[[issue]]
+id = "date-range-hides-unclear-dates"
+title = "Entering years leaves out entries with an incomplete or unreadable date"
+effect = "hides"
+instead = "Search again with both year boxes empty."
+basis = "quoted"
+url = "https://www.freereg.org.uk/help"
+quote = "setting a date range will mean that you will not find dates that are incomplete or difficult to read"
+checked = 2026-12-26
+
+[[issue]]
+id = "exact-by-default"
+title = "A name search finds only the exact spelling unless you ask for more"
+effect = "hides"
+detail = "Soundex assumes that the first letter is right."
+instead = "Tick Soundex, and also try other first letters. Read the list of names for that place to see spellings used."
+basis = "quoted"
+url = "https://www.freereg.org.uk/help"
+quote = "Unless other options are used, only exact matches will be found for a name"
+checked = 2026-12-26
+
+[[issue]]
+id = "typed-abbreviation-is-literal"
+title = "Typing Robt finds only Robt, while Robert finds the short forms too"
+effect = "hides"
+instead = "Always type the full modern forename."
+basis = "quoted"
+url = "https://www.freereg.org.uk/help"
+quote = "if you enter one of the abbreviations the search will look only for records with that abbreviation"
+checked = 2026-12-26
+
+[[issue]]
+id = "historic-county"
+title = "A church may be listed in a county it does not stand in today"
+effect = "hides"
+scope = "places moved by later boundary changes"
+instead = "Check the 1831 county, or choose a nearby place and tick Nearby places."
+basis = "quoted"
+url = "https://www.freereg.org.uk/help/frequently-asked-questions-researchers"
+quote = "We have chosen to structure our database using the places and counties as they were in 1831"
+checked = 2026-12-26

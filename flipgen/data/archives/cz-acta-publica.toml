@@ -1,0 +1,68 @@
+id = "cz-acta-publica"
+name = "Acta Publica"
+url = "https://www.mza.cz/actapublica/"
+publisher = "Moravský zemský archiv v Brně (Moravian Provincial Archive in Brno)"
+countries = ["CZ"]
+places = ["Moravia", "Brno", "Jihlava", "Zlín"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["cs", "de", "en", "la"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt closes only the WordPress folders, and pages opened for our script. No API was found."
+summary = "Scanned parish registers of southern Moravia. You search for a place and then read the book; there is no search by surname."
+coverage = "Registers from the former South Moravian Region. Births are shown 100 years after the last entry in the book, marriages and deaths 75 years after. Books that are not listed are still at the local registry office."
+coverage_url = "https://www.mza.cz/actapublica/page/view/napoveda"
+locator = "Moravian Provincial Archive, fonds E 67, book number, the section for the village, page, image number of the total. Example from the archive: E 67, 78, section for Hořice, p. 2, image 59/209."
+search = "Type the village in Czech or German, with or without accents, and choose it from the list. Years in italics on the second line mean the book has an index of names."
+control = "Search for the village and check that a book for your years is listed. Then open an image in it."
+checked = 2026-12-26
+see_also = ["cz-porta-fontium", "cz-regional-register-portals", "cz-jewish-registers"]
+
+[[evidence]]
+says = "The site covers the former South Moravian Region."
+basis = "quoted"
+url = "https://www.mza.cz/actapublica/page/view/napoveda"
+quote = "zpřístupňuje matriky z území bývalého Jihomoravského kraje"
+checked = 2026-12-26
+
+[[issue]]
+id = "last-entry-counts"
+title = "An old birth can be closed because the same book has a later entry"
+effect = "hides"
+detail = "The 100 years run from the last entry in the volume, not from the birth you want. The archive says privacy law can close others."
+instead = "If your year is missing, ask the archive for a copy or a search. It can do that for books that are not online."
+basis = "quoted"
+url = "https://www.mza.cz/actapublica/page/view/napoveda"
+quote = "Zveřejněny jsou matriky narozených ve lhůtě 100 let od posledního zápisu"
+checked = 2026-12-26
+
+[[issue]]
+id = "books-at-the-registry-office"
+title = "A register that is not on the site may be at the local registry office"
+effect = "hides"
+instead = "Open the inventory under Dokumenty. It names the office that has each book."
+basis = "quoted"
+url = "https://www.mza.cz/actapublica/page/view/napoveda"
+quote = "Knihy, které nejsou na webu uvedeny, jsou uloženy na příslušných matričních úřadech"
+checked = 2026-12-26
+
+[[issue]]
+id = "image-is-not-page"
+title = "The image number is not the page number in the book or its index"
+effect = "misleads"
+instead = "Give both numbers. When an index sends you to page 120, look for the number written on the page."
+basis = "quoted"
+url = "https://www.mza.cz/actapublica/page/view/napoveda"
+quote = "čísla naskenovaných snímků nejsou shodná s čísly původní foliace"
+checked = 2026-12-26
+
+[[issue]]
+id = "links-will-stop"
+title = "A saved link is good only while this application lasts"
+effect = "breaks"
+detail = "The archive says it is moving to a new site."
+instead = "Cite the fonds, book, page and image. Do not keep only the link."
+basis = "quoted"
+url = "https://www.mza.cz/actapublica/page/view/napoveda"
+quote = "odkaz (URL) snímku obrazové přílohy je trvalý, ale pouze po dobu trvání aplikace"
+checked = 2026-12-26

@@ -1,0 +1,73 @@
+id = "lac-immigration"
+name = "Library and Archives Canada, passenger lists and border entries"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration.html"
+publisher = "Library and Archives Canada"
+countries = ["CA"]
+places = ["Quebec", "Halifax", "Saint John", "Montreal"]
+records = ["immigration"]
+years = [1865, 1935]
+languages = ["en", "fr"]
+access = "free"
+automation = "browser"
+automation_note = "Collection Search answered a script with a security check (403). canada.ca dropped our connections (2026-12-26)."
+summary = "Arrivals by sea and land into Canada from 1865 to 1935. There are several sets with different indexes, so one empty search proves little."
+coverage = "Lists by port and date. Many images are on reels that are not tied to a name. We could not open the publisher's own pages, so the coverage here comes from search extracts of them."
+locator = "Port, ship, date of arrival, page and line, then the archive reference, reel number and image."
+search = "Search the ship and date if you know them. Try the surname with only a birth year."
+control = "Search for the ship and arrival date. If the ship is not listed, the list is not indexed and the name search cannot find anyone aboard."
+checked = 2026-12-26
+see_also = ["lac-census", "canadiana-heritage"]
+
+[[evidence]]
+says = "Most lists from 1865 to 1918 are attached to records in Collection Search. Other lists are indexed up to 1912."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/passenger-lists-1865-1935.html"
+quote = "Most passenger list images from 1865 to 1918 are attached to the records in Collection search"
+checked = 2026-12-26
+
+[[evidence]]
+says = "There are no comprehensive passenger lists before 1865."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/immigrants-before-1865.html"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Library and Archives Canada's genealogists suggest the census and the 1940 National Registration when no list is found."
+basis = "quoted"
+url = "https://thediscoverblog.com/tag/passenger-lists/"
+quote = "Try census returns or the 1940 National Registration File"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-forms-1919-1924"
+title = "From 1919 to 1924 an arrival may be on a form instead of a list"
+effect = "hides"
+scope = "1919 to 1924"
+detail = "Form 30A was one sheet per person. Between 1919 and 1922 a traveller can be on the list, on the form, or on both. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Search both. The forms were filmed in roughly alphabetical order, and the originals were then destroyed."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/form-30a-ocean-arrivals-1919-1924.html"
+quote = "a passenger's name might be recorded on a passenger list and/or a Form 30A"
+checked = 2026-12-26
+
+[[issue]]
+id = "came-through-the-united-states"
+title = "People who landed at an American port are mostly not here"
+effect = "hides"
+detail = "The American lists held in Ottawa name only passengers who were going straight to Canada. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Search the United States passenger lists as well, and the border crossings."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/passenger-lists-1865-1935.html"
+quote = "include only the names of passengers who were proceeding directly to Canada"
+checked = 2026-12-26
+
+[[issue]]
+id = "land-border-index-gap"
+title = "Land border entries are not indexed for all years"
+effect = "hides"
+scope = "1908 to 1924"
+detail = "Border entry records run from 1908 to 1935. The name index covers 1925 to 1935 only. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Before 1925, browse the port of entry by month, or use the naturalization file and the census year of immigration."
+basis = "reported"
+url = "https://www.bac-lac.gc.ca/eng/discover/immigration/immigration-records/passenger-lists-border-entry-1925-1935/pages/introduction.aspx"
+checked = 2026-12-26

@@ -1,0 +1,47 @@
+id = "hr-state-archives-registers"
+name = "Pretraga matičnih knjiga (register search)"
+url = "https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga"
+publisher = "Hrvatski državni arhiv (Croatian State Archives), Zagreb"
+countries = ["HR", "BA"]
+places = ["Croatia", "Slavonia", "Dalmatia", "Bosnia"]
+records = ["birth", "baptism", "marriage", "death", "church", "military", "catalog"]
+languages = ["hr", "la"]
+access = "on-site"
+access_note = "The search is free online. The films are read in Zagreb."
+automation = "browser"
+automation_note = "The page opened for our script. Its footer forbids distributing or using material from the site without written permission."
+summary = "A finding list of filmed Croatian registers of every religion, with army units. It gives a film number, not a picture or a name."
+coverage = "Registers from the middle of the 16th to the first half of the 20th century, from all of Croatia, with some Catholic parishes of Bosnia and Herzegovina. The originals are in many places."
+locator = "Croatian State Archives, HR-HDA-1448, parish, type (R births, V marriages, U deaths, S status animarum), years, film (for example ZM-34J/124)."
+search = "Start to type the parish and try each form the list offers. S, the list of households, can place a whole family."
+control = "Choose the parish with no confession and no type. If other books appear, the parish name is right."
+checked = 2026-12-26
+see_also = ["familysearch-catalog"]
+
+[[evidence]]
+says = "The collection covers registers of all religions."
+basis = "quoted"
+url = "https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga"
+quote = "Radi se o snimljenim matičnim knjigama svih vjeroispovijesti s područja Republike Hrvatske"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-parish-many-names"
+title = "One parish is listed under several names, each with different books"
+effect = "hides"
+instead = "Open every variant the list offers, not only the first."
+basis = "quoted"
+url = "https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga"
+quote = "nude se različite inačice naziva, pa valja pregledati zapise za sve ponuđene"
+checked = 2026-12-26
+
+[[issue]]
+id = "books-split-at-1860"
+title = "The books of one parish are divided between the archive, the registry office, the parish and the bishop"
+effect = "hides"
+detail = "In 1949 books with entries up to 1860 were sent to the archives. Later ones had gone to state registry offices."
+instead = "If the years stop near 1860, ask the registry office and the diocese for the rest."
+basis = "quoted"
+url = "https://hrcak.srce.hr/file/287255"
+quote = "sve matične knjige s upisom do 1860. predaju na čuvanje"
+checked = 2026-12-26

@@ -1,0 +1,87 @@
+id = "nz-bdm-historical"
+name = "New Zealand BDM Historical Records"
+url = "https://bdmhistoricalrecords.dia.govt.nz/"
+publisher = "Department of Internal Affairs, New Zealand"
+countries = ["NZ"]
+records = ["birth", "marriage", "death"]
+years = [1848, 1976]
+languages = ["en", "mi"]
+access = "mixed"
+access_note = "The index is free. Printouts and certificates are paid."
+automation = "browser"
+automation_note = "We found no robots.txt and no API. Results are meant for a person who orders a record."
+summary = "The official New Zealand index. It matches the exact spelling only, so a single search proves little."
+coverage = "Births and deaths from 1848 and marriages from 1854. Births 100 years ago, marriages 75, deaths 50. Someone born 80 years ago who has died may also show. Stillbirths open after 50 years."
+coverage_url = "https://bdmhistoricalrecords.dia.govt.nz/abouttherecords"
+locator = "NZ BDM, event, registration number and year. Example: birth 1880/1234."
+search = "Give few details. If parents were not married, search the mother's surname as well."
+control = "Search a common surname in the same year and event. Then run the exact spelling you hold for a known sibling."
+checked = 2026-12-26
+see_also = ["nz-papers-past", "nz-archives", "nz-census"]
+
+[[evidence]]
+says = "Births open after 100 years, marriages after 75, deaths after 50."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/"
+quote = "Marriages that occurred 75 years ago or more"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search needs a surname and a start date, or a number."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/Search"
+quote = "A Family Name and Search From Date"
+checked = 2026-12-26
+
+[[issue]]
+id = "exact-spelling-only"
+title = "A slightly different spelling returns nothing"
+effect = "hides"
+instead = "Run every spelling, short name and Māori form as its own search. Try Mac and Mc, and names joined or apart."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/help/howtosearch"
+quote = "Our searches are exact spelling searches e.g. Thompson will only return Thompson, not Thomson"
+checked = 2026-12-26
+
+[[issue]]
+id = "maori-registers-late-and-partial"
+title = "A Māori birth, marriage or death is not registered"
+effect = "hides"
+scope = "before 1961"
+detail = "Separate Māori registers ran until 1961."
+instead = "Search from 1911 for marriages and 1913 for births and deaths, in both systems. Then use whakapapa, land court and church records."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/abouttherecords"
+quote = "As registration could not be enforced many Māori births and deaths were not registered"
+checked = 2026-12-26
+
+[[issue]]
+id = "macrons-not-searchable"
+title = "A name typed with a macron finds nothing"
+effect = "hides"
+instead = "Type the vowel without the macron, then doubled."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/help/howtosearch"
+quote = "You are not able to search using macrons"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-date-returns-whole-year"
+title = "A search for one day before 1875 returns a whole year"
+effect = "misleads"
+scope = "before 1875"
+instead = "Do not take the date you typed as the date of the event. Order the printout."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/Search"
+quote = "If you search a specific date and the date of event is not in the database, the entire year is searched for you"
+checked = 2026-12-26
+
+[[issue]]
+id = "number-differs-from-microfiche"
+title = "The registration number does not match an older reference"
+effect = "context"
+instead = "Say which index a number comes from. The older 'folio' number is another series."
+basis = "quoted"
+url = "https://bdmhistoricalrecords.dia.govt.nz/Search"
+quote = "is different to the folio number you may be familiar with on microfiche indexes"
+checked = 2026-12-26

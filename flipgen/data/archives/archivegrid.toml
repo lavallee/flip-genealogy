@@ -1,0 +1,53 @@
+id = "archivegrid"
+name = "ArchiveGrid and WorldCat"
+url = "https://researchworks.oclc.org/archivegrid/"
+publisher = "OCLC Research"
+countries = ["US", "*"]
+records = ["catalog", "manuscript", "book"]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "ArchiveGrid gave our script a bot check. WorldCat's robots.txt closes /search and asks for five seconds between requests."
+summary = "Finds family papers, Bibles and church books in American libraries. WorldCat does the same for printed books everywhere."
+coverage = "Descriptions of archives, mostly in the United States. OCLC says it is not a full production service. Small societies that never sent records are absent."
+coverage_url = "https://www.oclc.org/research/areas/research-collections/archivegrid.html"
+locator = "Collection title, holding library, collection number, box and folder."
+search = "Search surname with county or church, then the place alone."
+control = "Search a collection you know at the same library. If it is missing, that library's lists are not here."
+checked = 2026-12-26
+see_also = ["hathitrust", "google-books"]
+
+[[evidence]]
+says = "It gathers WorldCat records and finding aids."
+basis = "quoted"
+url = "https://www.oclc.org/research/areas/research-collections/archivegrid.html"
+quote = "ArchiveGrid is a collection of millions of archival material descriptions, including MARC records from WorldCat and finding aids harvested from the web"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It is refreshed four times a year."
+basis = "quoted"
+url = "https://www.oclc.org/research/areas/research-collections/archivegrid.html"
+quote = "The ArchiveGrid index is updated quarterly"
+checked = 2026-12-26
+
+[[issue]]
+id = "mostly-american"
+title = "A collection outside the United States is not found"
+effect = "hides"
+instead = "Use the country's own archive portal."
+basis = "quoted"
+url = "https://www.oclc.org/research/areas/research-collections/archivegrid.html"
+quote = "primarily represent archival collections held by institutions in the United States"
+checked = 2026-12-26
+
+[[issue]]
+id = "collection-level-only"
+title = "A family name inside a collection is not found"
+effect = "hides"
+detail = "It describes collections. A person named only in one letter may not be mentioned."
+instead = "Search the place, church or business as well. Then read the finding aid, or ask the library."
+basis = "quoted"
+url = "https://www.oclc.org/research/areas/research-collections/archivegrid.html"
+quote = "provides access to detailed archival collection descriptions"
+checked = 2026-12-26

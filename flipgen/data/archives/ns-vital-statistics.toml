@@ -1,0 +1,76 @@
+id = "ns-vital-statistics"
+name = "Nova Scotia Births, Marriages, and Deaths"
+url = "https://archives.novascotia.ca/vital-statistics/"
+publisher = "Nova Scotia Archives"
+countries = ["CA"]
+places = ["Nova Scotia", "Cape Breton", "Halifax"]
+records = ["birth", "marriage", "death"]
+years = [1763, 1974]
+languages = ["en", "fr"]
+access = "free"
+automation = "open"
+automation_note = "Search results are plain pages with an address you can repeat. There is no robots.txt. Go gently."
+summary = "Free names and images of Nova Scotia's civil registrations. There was no birth or death registration from 1877 to 1908, and births shown in those years were registered late."
+coverage = "About 1.3 million entries by the archives' own counts. The site's table says births to 1924, but a search for 1925 also gave results in December 2026. Early marriage bonds and registrations are incomplete."
+coverage_url = "https://archives.novascotia.ca/vital-statistics/background/"
+locator = "Event, name, place, date, then registration year, book, page and number from the record page. Say 'delayed' where it is."
+search = "Names can be matched as contains, starts with, ends with or exactly. Use 'contains' first."
+control = "Search the surname Smith for your county and years. For births in 1870 to 1875 the whole province gave 816."
+checked = 2026-12-26
+see_also = ["ns-acadian-registers"]
+
+[[evidence]]
+says = "Online: births 1864 to 1877 and from 1908, with late registrations between. Marriages 1763 to 1949. Deaths 1864 to 1877 and from 1908."
+basis = "quoted"
+url = "https://archives.novascotia.ca/vital-statistics/"
+quote = "Births 1864-1877, (delayed registrations 1830-1924), 1908-1924"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Each year one more year of births, marriages and deaths is passed to the archives."
+basis = "quoted"
+url = "https://archives.novascotia.ca/vital-statistics/background/"
+quote = "Births: 100 years after the end of the year in which the birth was registered"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search answers a plain web request."
+basis = "observed"
+url = "https://archives.novascotia.ca/vital-statistics/"
+how = "Searched births for the surname Smith, exact, 1870 to 1875. It returned 816 results, each with a link to the image."
+checked = 2026-12-26
+
+[[issue]]
+id = "births-stopped-1877-1908"
+title = "The government recorded no births or deaths from 1877 to October 1908"
+effect = "hides"
+scope = "1877 to 1908"
+detail = "There is no register for those years, so an empty search says nothing about the person. Marriages went on. Halifax city deaths survive for 1890 to 1908."
+instead = "Use church registers and the 1881, 1891 and 1901 censuses."
+basis = "quoted"
+url = "https://archives.novascotia.ca/vital-statistics/"
+quote = "From 1877 to October 1908 the government did not record births"
+checked = 2026-12-26
+
+[[issue]]
+id = "gap-years-hold-late-registrations"
+title = "A birth dated between 1877 and 1908 is a statement made years later"
+effect = "misleads"
+scope = "births 1830 to 1908"
+detail = "The gap is not empty in the search. Smith births for 1880 to 1905 came to 1,510. These are late registrations, made when an adult needed proof of age. The date rests on memory or a family paper."
+instead = "Open the image and look at when it was made, by whom, and on what proof. Give that date in the citation."
+basis = "observed"
+how = "Searched births for Smith, exact, 1880 to 1905. It returned 1,510 results, dated 1880 onward."
+checked = 2026-12-26
+
+[[issue]]
+id = "stray-later-arrivals"
+title = "A record can be missing from its year because the paper was filed elsewhere"
+effect = "hides"
+scope = "1908 to 1950"
+detail = "Papers were mixed in storage, so a year is not always passed on whole."
+instead = "Search a few years either side. Then ask Vital Statistics for the missing one."
+basis = "quoted"
+url = "https://archives.novascotia.ca/vital-statistics/background/"
+quote = "not all paper records created in a particular year will necessarily be transferred"
+checked = 2026-12-26

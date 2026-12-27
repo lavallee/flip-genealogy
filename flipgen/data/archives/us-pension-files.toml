@@ -1,0 +1,82 @@
+id = "us-pension-files"
+name = "United States military pension and bounty land files"
+url = "https://www.archives.gov/research/military/army/pensions"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+records = ["military", "marriage", "birth", "death", "land"]
+years = [1788, 1934]
+languages = ["en"]
+access = "mixed"
+access_note = "Indexes are on FamilySearch (free), Ancestry and Fold3. Revolutionary War files are online in full. Most later files must be ordered."
+automation = "browser"
+automation_note = "Indexes are read on partner sites. Files are ordered from the National Archives."
+summary = "Files made when a veteran, widow or child asked for a pension. They can hold marriage and birth proofs found nowhere else. The index card is only the door: order the file."
+coverage = "Federal service from the Revolutionary War to the early twentieth century. For Union service in the Civil War the main index is film T288 (by name) and T289 (by regiment). There are no Confederate files: those states paid their own pensions."
+coverage_url = "https://www.archives.gov/research/military/army/pensions"
+locator = "War, name of veteran and claimant, regiment, application number (SO or WO), certificate number (SC, WC, C or XC), Record Group 15."
+search = "Search the veteran's name, then the widow's. If a widow married again, look under the last husband. Try the regiment index when the name is common."
+control = "Look up another man of the same regiment in T289. If his card is there and yours is not, try other spellings and then the number index."
+checked = 2026-12-26
+see_also = ["fold3", "us-military-personnel-files", "us-freedmens-bureau"]
+
+[[evidence]]
+says = "Revolutionary War files are the only ones filmed in full."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/army/pensions"
+quote = "the only pension or bounty land application files that have been reproduced fully on microfilm"
+checked = 2026-12-26
+
+[[evidence]]
+says = "What an index card shows."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/pension-genealogy/1861-1934.html"
+quote = "Each card in the general index gives a veteran's name, rank, unit, and term of service"
+checked = 2026-12-26
+
+[[issue]]
+id = "file-moved-under-last-number"
+title = "The file sits under its last number, not the first"
+effect = "hides"
+scope = "Civil War and later"
+detail = "A soldier's claim moved to a new number when it was approved and again when his widow claimed. An order that gives only the first number can fail."
+instead = "Copy every number on the card and give them all."
+basis = "quoted"
+url = "https://narations.blogs.archives.gov/2010/05/14/c-and-xc-pension-files-for-the-civil-war"
+quote = "The pension case file is filed under the last certificate number"
+checked = 2026-12-26
+
+[[issue]]
+id = "confederates-are-in-state-archives"
+title = "No Confederate pension will be found here"
+effect = "hides"
+scope = "Confederate service"
+detail = "The state where the veteran lived later paid the pension, which may not be the state he served."
+instead = "Ask the state archives where he or his widow lived in old age."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/civil-war/confederate/pension"
+quote = "eligible to apply for a pension to the State in which he lived, even if he served in a unit from a different State"
+checked = 2026-12-26
+
+[[issue]]
+id = "dark-cards-left-off-ancestry"
+title = "Some index cards were left out of Ancestry's copy"
+effect = "hides"
+scope = "mostly Navy pensions"
+detail = "Cards too dark to read were not included. The National Archives wrote this in 2010, and we do not know if it has changed."
+instead = "Check FamilySearch's copy of T288 and the regiment index on Fold3."
+basis = "quoted"
+url = "https://narations.blogs.archives.gov/2010/05/14/c-and-xc-pension-files-for-the-civil-war"
+quote = "Cards that were too dark to read were not included on Ancestry.com"
+checked = 2026-12-26
+
+[[issue]]
+id = "late-files-went-elsewhere"
+title = "A file still in use around 1928 may not be at the National Archives"
+effect = "breaks"
+scope = "files numbered C or XC"
+detail = "If a widow or child was still paid then, the file stayed with the veterans' agency. The 2010 post says transfers were under way, and the page warns it may be out of date."
+instead = "Give the C or XC number at the bottom of the card, and ask the National Archives where it is now."
+basis = "quoted"
+url = "https://narations.blogs.archives.gov/2010/05/14/c-and-xc-pension-files-for-the-civil-war"
+quote = "There are a lot of C and XC files that we do not have"
+checked = 2026-12-26

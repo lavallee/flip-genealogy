@@ -1,0 +1,57 @@
+id = "sk-homesteads"
+name = "Saskatchewan homestead files"
+url = "https://www.saskarchives.com/collection/land-records"
+publisher = "Provincial Archives of Saskatchewan"
+countries = ["CA"]
+places = ["Saskatchewan", "North-West Territories"]
+records = ["land", "naturalization", "immigration"]
+years = [1872, 1930]
+languages = ["en", "fr"]
+access = "mixed"
+access_note = "The index is free. Some files can be read online. Most are ordered from the archives or read there."
+automation = "unknown"
+automation_note = "robots.txt closes only system folders. We did not test the catalogue."
+summary = "Files kept while a settler proved up free land in what is now Saskatchewan. They can hold sworn statements on age, citizenship and family size."
+coverage = "Files before 1930 are indexed by name and land description. The index includes people who applied and gave up. Alberta and Manitoba files are held elsewhere, and we did not cover them."
+coverage_url = "https://www.saskarchives.com/collection/homesteading/homesteading-records"
+locator = "Name, land description (quarter, section, township, range, meridian), file number, series S 42 or S 43."
+search = "If the name fails, search by land description taken from the census or a local history."
+control = "Search the land description of a neighbour. If that file appears, the township is indexed."
+checked = 2026-12-26
+see_also = ["lac-census", "ca-metis-scrip"]
+
+[[evidence]]
+says = "Files after 1930 are not in the online catalogue."
+basis = "quoted"
+url = "https://www.saskarchives.com/sites/default/files/2026-07/Homestead_Fact_Sheet_digital_fin.pdf"
+quote = "The Post-1930 Homestead Files are not currently listed on the online catalogue but can be searched upon request"
+checked = 2026-12-26
+
+[[evidence]]
+says = "About 70,000 pages of files before 1930 are online so far."
+basis = "quoted"
+url = "https://www.saskarchives.com/collection/homesteading/homesteading-records"
+quote = "Approximately 70,000 pages of homestead records are currently accessible online"
+checked = 2026-12-26
+
+[[issue]]
+id = "bought-land-has-no-file"
+title = "A farmer who bought land has no homestead file for it"
+effect = "hides"
+detail = "Only land claimed from the government made a file. Railway and company land did not."
+instead = "Look for the title at Information Services Corporation, and for Canadian Pacific sales at the University of Calgary."
+basis = "quoted"
+url = "https://www.saskarchives.com/sites/default/files/2026-07/Homestead_Fact_Sheet_digital_fin.pdf"
+quote = "Any land bought from a railroad, land company, or another settler will not have a homestead file"
+checked = 2026-12-26
+
+[[issue]]
+id = "file-names-several-people"
+title = "One file can be about several people who tried the same land"
+effect = "misleads"
+detail = "Many gave up, and the next person used the same file. A name in the index does not prove that the person got the land."
+instead = "Read the whole file. Search the legal description as well as the name."
+basis = "quoted"
+url = "https://www.saskarchives.com/sites/default/files/2026-07/Homestead_Fact_Sheet_digital_fin.pdf"
+quote = "A homestead file can include information about multiple people because not every homesteader was successful"
+checked = 2026-12-26

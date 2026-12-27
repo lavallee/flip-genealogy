@@ -1,0 +1,54 @@
+id = "castle-garden"
+name = "CastleGarden.org"
+url = "https://www.castlegarden.org/"
+publisher = "The Battery Conservancy, a charity"
+countries = ["US"]
+records = ["immigration"]
+years = [1820, 1913]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt names many AI agents, including those of Anthropic and OpenAI, and refuses them. Search by hand."
+summary = "A free name index to New York arrivals before Ellis Island. It has no images, so every result needs checking against the passenger list."
+coverage = "The site says eleven million records. Its home page gives 1820 to 1892, and its search page gives 1820 to 1913. Several guides say the site has closed. It was answering on 2026-12-26."
+locator = "Use it only to find the ship and date. Then cite the passenger list: port, ship, date, National Archives film M237 (January 1820 to June 1897) or T715 (from June 1897), roll and line."
+search = "The surname box finds names that begin with what you type, unless you tick the exact box. An asterisk works as a wildcard. Search again by country and year with a first name only."
+control = "Take a passenger you can read on a list for the same year and search for that name here. If the person is missing, use another index."
+checked = 2026-12-26
+see_also = ["ellis-island", "us-passenger-lists", "steve-morse-one-step"]
+
+[[evidence]]
+says = "The site is online again."
+basis = "observed"
+how = "Read the home page and the search page on 2026-12-26. Both answered. The search page read \"Search 11 million immigrant records, 1820-1913\". No search was run, because robots.txt refuses AI agents."
+checked = 2026-12-26
+
+[[evidence]]
+says = "Film publications for New York."
+basis = "reported"
+url = "https://www.jewishgen.org/infofiles/eidbfaq.html"
+checked = 2026-12-26
+
+[[issue]]
+id = "ages-and-names-differ-from-list"
+title = "Names and ages can differ from the passenger list"
+effect = "misleads"
+scope = "all"
+detail = "A user who compared entries with the film in 2005 found a baby of eleven months entered as five years old, and shortened names written out by guesswork."
+instead = "Copy nothing from the index. Read the list."
+basis = "quoted"
+url = "https://oakvilleblackwalnut.blogspot.com/2005/08/another-problem-with-castlegardenorg.html"
+quote = "a child was listed as 11 months old on the manifest but the index shows her as 5 years old"
+checked = 2026-12-26
+
+[[issue]]
+id = "families-not-found"
+title = "A family on the passenger list may not be found here"
+effect = "hides"
+scope = "all"
+detail = "The same user could not find a family of six that arrived in 1881. We do not know how common this is."
+instead = "Search the same years on FamilySearch, Ancestry or the Ellis Island site before you record \"not found\"."
+basis = "quoted"
+url = "https://oakvilleblackwalnut.blogspot.com/2005/08/another-problem-with-castlegardenorg.html"
+quote = "I was unable to locate a family of six that arrived at New York in 1881"
+checked = 2026-12-26

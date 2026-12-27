@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Gallica · archive guide · flip-genealogy</title>
+<meta name="description" content="The French national library&#x27;s scanned newspapers, directories, books and maps. Good for notices, directories and local history that no name index covers.">
+<meta property="og:title" content="Gallica · archive guide · flip-genealogy">
+<meta property="og:description" content="The French national library&#x27;s scanned newspapers, directories, books and maps. Good for notices, directories and local history that no name index covers.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guide.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="../"><span class="mark">flip-genealogy</span><span class="mark-sub">archive guide</span></a>
+    <nav aria-label="Sections">
+      <a href="./">all sources</a>
+      <a href="traps.html">how searches go wrong</a>
+      <a href="archives.json">data</a>
+      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero slim"><div class="wrap">
+<p class="eyebrow"><a href="./">Archive guide</a></p>
+<h1>Gallica</h1>
+<p class="lede">The French national library&#x27;s scanned newspapers, directories, books and maps. Good for notices, directories and local history that no name index covers.</p>
+<p class="hero-actions"><a class="btn-primary" href="https://gallica.bnf.fr/" rel="noopener">Open the source ↗</a></p>
+</div></section>
+<section class="section"><div class="wrap source">
+<div>
+<h2>What it covers</h2>
+<p>Holdings of the national library and its partners. Not every French newspaper is here. The library&#x27;s other press site, RetroNews, is separate and partly paid, and its robots.txt shuts out AI agents by name.</p>
+
+<h2>Before you write “not found”</h2>
+<p>Open one page of the same title and year, choose a clearly printed name on it, and search for that name.</p>
+<h2>How it goes wrong</h2><article class="trap hides" id="bad-print-hides-names"><p class="tag">Hides records</p><h3>A name printed in a newspaper is not found by the text search</h3><p>The library says that printing faults, such as thick letters, smudges and ink showing through, make its text recognition worse.</p><p class="instead"><strong>Instead:</strong> Search for another word likely to be nearby, such as the street or commune. Or open the issue for the date and read it.</p><blockquote>diminuent la qualité de reconnaissance et de segmentation des mots</blockquote><p class="src"><a href="https://www.bnf.fr/node/1296" rel="noopener">bnf.fr/node/1296</a>, read 26 December 2026</p></article>
+<h2>How to cite it</h2>
+<p>Title, date, page, and the permanent ark: address of the item, with the view number.</p>
+<h2>What this page rests on</h2>
+<div class="claim"><p>Text recognition quality depends on many things in the original and the scan.</p><blockquote>la qualité de reconnaissance dépend malgré tout d’un grand nombre de facteurs liés tant au document original qu’à la numérisation elle-même</blockquote><p class="src"><a href="https://www.bnf.fr/node/1296" rel="noopener">bnf.fr/node/1296</a>, read 26 December 2026</p></div>
+</div>
+<aside><dl class="facts"><dt>Where</dt><dd>France</dd><dt>Records</dt><dd>newspaper, book, directory, map, manuscript, photograph, military</dd><dt>Access</dt><dd>Free, no account</dd><dt>Automated use</dt><dd>A person&#x27;s browser only. Its robots.txt address answered a script with a &#x27;Just a moment&#x27; check on 26 December 2026. The library runs a separate site for programmers, api.bnf.fr, which did not answer us that day.</dd><dt>Published by</dt><dd>Bibliothèque nationale de France (National Library of France)</dd></dl>
+<p class="src">Checked 26 December 2026. In a terminal: <code>flipgen archive show fr-gallica</code></p>
+<h2>Nearby</h2><ul class="near"><li><a href="fr-departmental-archives.html">Archives départementales (French departmental archives online)</a></li><li><a href="fr-memoire-des-hommes.html">Mémoire des hommes (Memory of Men)</a></li><li><a href="fr-paris-civil-registration.html">Archives de Paris: civil registration and reconstituted acts</a></li><li><a href="fr-anom-overseas.html">Archives nationales d&#x27;outre-mer, civil registers (French overseas archives)</a></li><li><a href="fr-filae.html">Filae</a></li><li><a href="fr-geneanet.html">Geneanet</a></li><li><a href="de-ww1-casualty-lists.html">German casualty lists of the First World War (Verlustlisten)</a></li><li><a href="fr-grand-memorial.html">Grand Mémorial (French army registers, First World War)</a></li><li><a href="de-meyers-gazetteer.html">Meyers Gazetteer (Meyers Orts- und Verkehrs-Lexikon)</a></li><li><a href="openarch.html">Open Archives (Open Archieven)</a></li></ul></aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../">flip-genealogy</a> · <a href="https://github.com/lavallee/flip-genealogy/tree/main/flipgen/data/archives">edit the records</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/issues/new">report a mistake</a> · <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a></p>
+    <p class="tiny">Archives change. Each page says when it was last checked.</p>
+  </div>
+</footer>
+</body>
+</html>

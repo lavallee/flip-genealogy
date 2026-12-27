@@ -1,0 +1,54 @@
+id = "uk-local-bmd"
+name = "UKBMD and the Local BMD projects"
+url = "https://www.ukbmd.org.uk/local_bmd"
+publisher = "UKBMD, with family history societies and local register offices"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["birth", "marriage", "death"]
+years = [1837, 2025]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes the search programs (/cgi/ and /cgi-bin/) to every crawler."
+summary = "Links to county websites that index the registers held in local register offices. These registers are the originals from which the national index was copied, so they can hold entries the national index lost."
+coverage = "Only the areas that have taken part, and only the years each has typed. Each site has a coverage page for births, for marriages and for deaths. Some counties have no such site."
+coverage_url = "https://www.ukbmd.org.uk/local_bmd"
+locator = "Name of the county site, event, year, register office, and the local register reference. Do not mix it with a GRO reference."
+search = "Use the single county site when you know the region. A multi-region search exists for sites that share the same software."
+control = "Open the coverage page for the event, and confirm that the district and year are listed as done before recording a miss."
+checked = 2026-12-26
+see_also = ["freebmd", "uk-gro"]
+
+[[evidence]]
+says = "These indexes are made from the local originals."
+basis = "quoted"
+url = "https://www.ukbmd.org.uk/faq"
+quote = "whereas the local BMD site work from the original register office records"
+checked = 2026-12-26
+
+[[evidence]]
+says = "They should be tried first where they exist."
+basis = "quoted"
+url = "https://www.ukbmd.org.uk/local_bmd"
+quote = "Searching these records should be your first choice"
+checked = 2026-12-26
+
+[[issue]]
+id = "local-reference-differs"
+title = "A GRO reference cannot be used at the local office, nor the other way round"
+effect = "breaks"
+detail = "In marriages the local number can identify the church. The GRO number only identifies a region."
+instead = "Give the local office the year, quarter, names and place, or its own reference. Give the GRO its own reference."
+basis = "quoted"
+url = "https://www.ukbmd.org.uk/faq"
+quote = "The local register offices have their own numbering system which differs from the GRO's"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-not-finished"
+title = "A person missing from a county site may be in a year that has not been typed"
+effect = "hides"
+instead = "Read the coverage page, then search the national index as well."
+basis = "quoted"
+url = "https://www.ukbmd.org.uk/faq"
+quote = "list the years indexed for each area and the areas still to be transcribed"
+checked = 2026-12-26

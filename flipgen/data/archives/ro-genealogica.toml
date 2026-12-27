@@ -1,0 +1,46 @@
+id = "ro-genealogica"
+name = "Genealogica, database of Romania’s historical population"
+url = "https://genealogica.ro/en/"
+publisher = "Genealogica (Romania)"
+countries = ["RO"]
+places = ["Moldavia", "Wallachia", "Neamț"]
+records = ["birth", "marriage", "death", "census", "tax", "church"]
+languages = ["ro", "en"]
+access = "mixed"
+access_note = "Searching is open. A credit system governs part of the access. We did not test what it costs."
+automation = "browser"
+automation_note = "robots.txt welcomes search tools on public pages but closes the record, resource and register pages to all of them."
+summary = "The largest name index we found for Romania. Most Romanian registers are not online at all, so use it to find a place and then write to the county archive."
+coverage = "6,690,784 records from 5,741 places on 2026-12-26: vital records, fiscal censuses, church and land papers. We could not establish which parishes and years are covered."
+locator = "The source named with the entry: archive, fonds, file, page. Do not cite only the website."
+search = "Search by surname and by place. Try the Hungarian or German place name for Transylvania."
+control = "Open the page for the locality and see which sources and years it lists."
+checked = 2026-12-26
+see_also = ["hu-macse", "jewishgen"]
+
+[[evidence]]
+says = "The home page counts the records and places."
+basis = "observed"
+how = "Opened the home page. It showed 6,690,784 records, 42,494 citable units and 5,741 localities."
+checked = 2026-12-26
+
+[[issue]]
+id = "most-registers-are-not-online"
+title = "No online search covers most Romanian registers"
+effect = "hides"
+instead = "Write to the county branch of the National Archives before you record that nothing survives."
+basis = "reported"
+url = "https://www.jewishgen.org/databases/romania/romaniavitalrecords.html"
+quote = "generally not available online, and the LDS Church has not scanned the majority of present-day Romanian records"
+checked = 2026-12-26
+
+[[issue]]
+id = "little-before-the-1860s"
+title = "Outside Transylvania, registers from before the 1860s have often not survived"
+effect = "misleads"
+scope = "before the 1860s"
+instead = "For earlier generations use censuses, tax lists and land papers."
+basis = "reported"
+url = "https://www.jewishgen.org/databases/romania/romaniavitalrecords.html"
+quote = "pre-civil-registration records have not survived"
+checked = 2026-12-26

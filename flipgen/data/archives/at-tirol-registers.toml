@@ -1,0 +1,48 @@
+id = "at-tirol-registers"
+name = "Matriken Tirol Online (Tyrol church registers)"
+url = "https://matriken.tirol.gv.at/"
+publisher = "Tiroler Landesarchiv"
+countries = ["AT"]
+places = ["Tyrol", "Tirol", "Innsbruck"]
+records = ["baptism", "marriage", "burial", "church"]
+languages = ["de", "la"]
+access = "free"
+automation = "browser"
+automation_note = "A person must accept the terms of use before entering."
+summary = "Free church books for the Austrian state of Tyrol, on the state archive's own site. Look here before deciding that a Tyrolean parish is missing from Matricula."
+coverage = "Catholic parishes of Tyrol and the Protestant parish in Innsbruck, as far as the archive has them. Baptisms to 1925, marriages and deaths to 1938. South Tyrol is in Italy and is not covered by this description."
+coverage_url = "https://www.tirol.gv.at/kunst-kultur/landesarchiv/matriken-tirol-online"
+locator = "Tiroler Landesarchiv, parish, type of book, volume, years, page, image."
+control = "Check in the list of books for the parish that the years run on without a gap. Then read the neighbouring entries."
+see_also = ["matricula"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Until 1938 the churches kept the registers for the state. Registry offices took over in 1939."
+basis = "quoted"
+url = "https://www.tirol.gv.at/kunst-kultur/landesarchiv/matriken-tirol-online"
+quote = "ab 1939 wurden sie von zivilen Standesämtern in dieser Aufgabe abgelöst"
+checked = 2026-12-26
+
+[[issue]]
+id = "cut-off-years"
+title = "Baptisms after 1925 and later marriages are not shown"
+effect = "hides"
+scope = "baptisms after 1925, others after 1938"
+detail = "Marriages and deaths stop at 1938. The baptism limit moves forward each year."
+instead = "Ask the parish office, which also issues extracts from the old books."
+basis = "quoted"
+url = "https://www.tirol.gv.at/kunst-kultur/landesarchiv/matriken-tirol-online"
+quote = "bis einschließlich 1925 online einsehbar"
+checked = 2026-12-26
+
+[[issue]]
+id = "scans-come-from-old-films"
+title = "A page is hard to read or missing"
+effect = "hides"
+detail = "The Catholic books were scanned from films made since the 1970s. A page missed in filming will be missing online too."
+instead = "Ask the state archive or the parish to check the book itself."
+basis = "quoted"
+url = "https://www.tirol.gv.at/kunst-kultur/landesarchiv/matriken-tirol-online"
+quote = "Die Digitalisate basieren auf den Mikrofilmen der Kirchenbücher"
+checked = 2026-12-26

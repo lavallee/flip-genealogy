@@ -1,0 +1,67 @@
+id = "uk-pcc-wills"
+name = "Prerogative Court of Canterbury wills"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-1384-1858/"
+publisher = "The National Archives, Kew"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["probate"]
+years = [1384, 1858]
+languages = ["en"]
+access = "mixed"
+access_note = "Searching the catalogue is free. Copies are charged for when you are not at Kew."
+automation = "unknown"
+automation_note = "The wills are searched through the Discovery catalogue. See that record for its API and limits."
+summary = "Registered copies of wills from the church court that covered the south of England and Wales. Other church courts proved wills too, so a will that is not here may be in another court's records."
+coverage = "Wills proved in this court from 1384 to January 1858, as copies in series PROB 11. The Prerogative Court of York served the north and the Isle of Man. Smaller church courts kept their own wills, so ask the county record office. Letters of administration, for people who left no will, are in other PROB series."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-1384-1858/"
+locator = "PROB 11, piece number, folio, and the name and date of probate shown in the catalogue."
+search = "Fill in only a few fields. Use * for any letters and ? for one letter, as in Sm?th. Try the place and occupation when the name fails."
+control = "Search for the same parish or county and the same ten years with no surname. That shows what kind of entry this court has for the place."
+checked = 2026-12-26
+see_also = ["uk-probate-calendar", "uk-tna-discovery", "uk-scotlandspeople"]
+
+[[evidence]]
+says = "The area of each court."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-1384-1858/"
+quote = "The Prerogative Court of York covered York, Durham, Northumberland, Westmoreland, Cumberland, Lancashire, Cheshire, Nottinghamshire and the Isle of Man"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Where wills and administrations are filed."
+basis = "quoted"
+url = "https://beta.nationalarchives.gov.uk/catalogue/id/C1249/"
+quote = "Act books are in PROB 6, PROB 7, PROB 8 and PROB 9"
+checked = 2026-12-26
+
+[[issue]]
+id = "other-courts-not-included"
+title = "A will proved in any other court is not here"
+effect = "hides"
+scope = "before 1858"
+detail = "The court depended on where the person died, the value of the goods and where the goods lay."
+instead = "Search the York court and the local church courts for the place before recording that there was no will."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-1384-1858/"
+quote = "You will not find an entry if the will was not proved by the Prerogative Court of Canterbury"
+checked = 2026-12-26
+
+[[issue]]
+id = "copies-not-originals"
+title = "These are clerks' copies, so the handwriting and signature are not the person's own"
+effect = "misleads"
+instead = "For a signature, ask The National Archives which PROB series may hold the original will."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-1384-1858/"
+quote = "You will not find any original wills in this collection, as only registered copies are included"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-calendars-have-omissions"
+title = "The court's own indexes leave people out in parts of the 1600s"
+effect = "hides"
+scope = "parts of the seventeenth century"
+instead = "Use the printed British Record Society indexes named in the catalogue entry."
+basis = "quoted"
+url = "https://beta.nationalarchives.gov.uk/catalogue/id/C1249/"
+quote = "the inaccuracies and omissions odf the calendars covering various seventeenth century years"
+checked = 2026-12-26

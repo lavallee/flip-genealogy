@@ -1,0 +1,61 @@
+id = "cn-familysearch-jiapu"
+name = "Chinese clan genealogies (jiapu, 家谱) on FamilySearch"
+url = "https://www.familysearch.org/en/chinese/cms/jiapusearch"
+publisher = "FamilySearch"
+countries = ["CN", "HK", "TW"]
+records = ["tree", "book"]
+languages = ["zh"]
+access = "free-account"
+automation = "browser"
+automation_note = "The search page answered our script with 403. The help pages can be read."
+summary = "A very large set of scanned Chinese clan books. No person in them can be searched by name, so you must know the village."
+coverage = "Images only. Clans that did not keep or did not share a book are absent. We could not establish how the books are spread by province."
+coverage_url = "https://www.familysearch.org/en/help/helpcenter/article/honored-ancestor-ancestral-hall-keywords-and-generation-poem-in-a-jiapu"
+locator = "Title of the jiapu, surname, ancestral place, hall name, year of compilation, volume and page, with the image address."
+search = "Search by surname and county or village, then by hall name (堂號), first ancestor or generation poem."
+control = "Search the surname and the province alone. If no books come back, check the character and the place before narrowing."
+checked = 2026-12-26
+see_also = ["cn-shanghai-library-jiapu", "us-chinese-exclusion-files", "familysearch"]
+
+[[evidence]]
+says = "The books are found by clan details, not by a person's name."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/honored-ancestor-ancestral-hall-keywords-and-generation-poem-in-a-jiapu"
+quote = "The jiapu on FamilySearch are not indexed, which means you cannot search for the names of individual people who are listed in it"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch has said it holds more than 65,000 of them."
+basis = "reported"
+url = "https://www.familysearch.org/en/blog/find-chinese-family-tree-jiapu"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-not-indexed"
+title = "An ancestor's name returns nothing though the clan book is there"
+effect = "hides"
+instead = "Find the book by surname and ancestral village, then turn its pages by branch and generation."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/honored-ancestor-ancestral-hall-keywords-and-generation-poem-in-a-jiapu"
+quote = "you cannot search for the names of individual people"
+checked = 2026-12-26
+
+[[issue]]
+id = "jiapu-search-hidden-by-language"
+title = "The clan book search does not appear in an English browser"
+effect = "breaks"
+instead = "Go to Search, then Images, and enter China in the Place field."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/find-chinese-jiapu"
+quote = "If your browser is set to operate in a different language, enter China in the Place field"
+checked = 2026-12-26
+
+[[issue]]
+id = "surname-character-needed"
+title = "A search under the wrong character finds another clan"
+effect = "misleads"
+detail = "A FamilySearch class sheet, seen in a search extract, names the surname character and the ancestral village as the two things you need."
+instead = "Get the surname as a Chinese character before you search. A gravestone or a letter may show it."
+basis = "reported"
+url = "https://cms-z-assets.familysearch.org/57/51/6bece4a968df4e87d764b66f8950/chinese-jiapu-summers2025-syllabus.pdf"
+checked = 2026-12-26

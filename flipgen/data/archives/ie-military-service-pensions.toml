@@ -1,0 +1,56 @@
+id = "ie-military-service-pensions"
+name = "Military Service Pensions Collection (1916 to 1923)"
+url = "https://www.militaryarchives.ie/online-collections/military-service-pensions-collection/search-the-mspc"
+publisher = "Military Archives, Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["military"]
+years = [1916, 1923]
+languages = ["en", "ga"]
+access = "mixed"
+access_note = "The released pension files are free online. Medal application files are read in person in Dublin."
+automation = "open"
+automation_note = "robots.txt closes only system folders. We found no API and did not test the search by script."
+summary = "Pension and medal claims by people who took part in 1916 to 1923, and by their families. Files can give addresses, relatives and the claimant's own account. Many claims were refused, and refused files are here too."
+coverage = "Files are put online in stages; a release brought the names in the database to 23,062. Medal applicants (47,554 names) can be searched, but their files are only in the reading room. Lists of members of units (nominal rolls) are a separate search. Claimants lived in Northern Ireland, Britain and the United States too."
+coverage_url = "https://www.militaryarchives.ie/en/online-collections/military-service-pensions-collection/file-releases"
+locator = "Military Archives, MSPC, file reference (for example DP followed by a number), name, and page of the PDF. Say whether the claim succeeded."
+search = "Choose the right section first: applicants' files, nominal rolls, administration or medals. Search by address or county when the name is common. Look for a widow or mother under her own name."
+control = "Run the same section for a common surname in the county. Then repeat your search in the nominal rolls and the medals section."
+checked = 2026-12-26
+see_also = ["ie-nai-wills", "ie-census-1926"]
+
+[[evidence]]
+says = "The database had 23,062 individual entries at the release described."
+basis = "quoted"
+url = "https://www.militaryarchives.ie/en/online-collections/military-service-pensions-collection/file-releases"
+quote = "brings the total individual nominal entries on the MSPC online database to 23,062"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The medals section names 47,554 applicants."
+basis = "quoted"
+url = "https://www.militaryarchives.ie/online-collections/military-service-pensions-collection/search-the-mspc"
+quote = "This search contains the name of 47,554 applicants claiming for the 1916 Medal and the Service (1917-1921) Medal"
+checked = 2026-12-26
+
+[[issue]]
+id = "released-in-stages"
+title = "No result may mean the file has not been released"
+effect = "hides"
+detail = "Each release adds people, so note the date of your search."
+instead = "Check the release history, search the medals section and nominal rolls, and ask the archive."
+basis = "quoted"
+url = "https://www.militaryarchives.ie/en/online-collections/military-service-pensions-collection/file-releases"
+quote = "including some files added to previous releases"
+checked = 2026-12-26
+
+[[issue]]
+id = "a-claim-is-not-proof"
+title = "An application shows a claim, not accepted service"
+effect = "misleads"
+detail = "In that group of 391 applicants only 231 succeeded."
+instead = "Read the decision in the file, and give it with the claim. What counted as active service changed with each pension law."
+basis = "quoted"
+url = "https://www.militaryarchives.ie/en/online-collections/military-service-pensions-collection/file-releases"
+quote = "391 veterans applied under the Military Service Pensions Act, 1924"
+checked = 2026-12-26

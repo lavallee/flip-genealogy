@@ -1,0 +1,68 @@
+id = "nl-vital-records"
+name = "Newfoundland and Labrador vital records: The Rooms and Newfoundland's Grand Banks"
+url = "https://ngb.chebucto.org/"
+publisher = "The Rooms (Provincial Archives); Newfoundland's Grand Banks, a volunteer site"
+countries = ["CA"]
+places = ["Newfoundland and Labrador", "Newfoundland", "Labrador", "St. John's"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "cemetery"]
+languages = ["en"]
+access = "free"
+automation = "open"
+automation_note = "The volunteer site answers plain requests outside the folders its robots.txt closes. The Rooms opened some pages and refused others with 403."
+summary = "Copies of church registers before 1891 and civil records after it, typed free by volunteers. The early copies are mostly Protestant."
+coverage = "Baptisms and marriages copied from churches before 1891 to 1893, and civil records from 1891. The Rooms also has a database of deaths for 1950 to 1968. Not every community or year is typed."
+coverage_url = "https://therooms.ca/collections-records-and-research/genealogy-research"
+locator = "Community, church, event and date, then the volume in GN 30 or the film number, and page. Add the volunteer page's address if you used the typed copy."
+search = "Go by district and community, not only by name. The Rooms asks for the denomination and home before it will search."
+control = "Open the community's page and check that the church and years are there. Then find any entry for the same year."
+checked = 2026-12-26
+see_also = ["ns-vital-statistics"]
+
+[[evidence]]
+says = "Civil registration began in 1891. The Rooms holds films of births to 1899, marriages to 1922 and deaths to 1949."
+basis = "quoted"
+url = "https://therooms.ca/collections-records-and-research/genealogy-research"
+quote = "Births - 1891-1899 Marriages - 1891-1922 Deaths - 1891-1949"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Volunteers at Newfoundland's Grand Banks have typed many of these records."
+basis = "quoted"
+url = "https://ngb.chebucto.org/Vstats/pre-1891-registration-origin.shtml"
+quote = "These transcriptions may contain human errors"
+checked = 2026-12-26
+
+[[issue]]
+id = "pre-1891-set-is-mostly-protestant"
+title = "Catholic families are nearly absent from the 'pre-1891 vital statistics'"
+effect = "hides"
+scope = "before 1891"
+detail = "These books are copies made by clergy in the 1940s. Only 6 of the 124 are Roman Catholic, and many churches sent nothing."
+instead = "For Catholic families go to the parish registers. For others, check whether the church is in the list."
+basis = "quoted"
+url = "https://ngb.chebucto.org/Vstats/pre-1891-registration-origin.shtml"
+quote = "only 6 of the 124 volumnes are Roman Catholic"
+checked = 2026-12-26
+
+[[issue]]
+id = "burials-left-out"
+title = "Burials before 1891 were not asked for"
+effect = "hides"
+scope = "before 1891"
+detail = "The clergy were paid to copy baptisms and marriages. A few sent burials too."
+instead = "Use parish registers, headstones and newspapers for deaths before 1891."
+basis = "quoted"
+url = "https://ngb.chebucto.org/Vstats/pre-1891-registration-origin.shtml"
+quote = "Burial records were not requested, although a few churches did submit a number of these records"
+checked = 2026-12-26
+
+[[issue]]
+id = "all-births-is-not-all"
+title = "The film set called 'All Newfoundland births' is not all births"
+effect = "misleads"
+detail = "It is mostly people who could not find their baptism and had to prove their age later."
+instead = "Read the proof in the file. Do not take an absence from it as evidence."
+basis = "quoted"
+url = "https://ngb.chebucto.org/Research/nf-birth-fhc.shtml"
+quote = "this set is not all Newfoundland births"
+checked = 2026-12-26

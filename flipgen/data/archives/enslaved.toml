@@ -1,0 +1,57 @@
+id = "enslaved"
+name = "Enslaved.org: Peoples of the Historical Slave Trade"
+url = "https://enslaved.org/"
+publisher = "Matrix, Michigan State University, with partner projects"
+countries = ["*"]
+places = ["Atlantic world"]
+records = ["slavery", "baptism", "burial"]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "Whole files of the linked data (JSON and RDF) are offered for download at docs.enslaved.org. No robots.txt was found."
+summary = "Joins many scholars' datasets about named people in slavery. Each entry comes from one dataset with its own rules. Follow it to that dataset and to the document behind it."
+coverage = "The home page counted 731,500 people, 474,012 events and 3,940 sources on 2026-12-26. Coverage follows the datasets given, not places or years. Check the list of projects to see if your county or colony is in one."
+coverage_url = "https://enslaved.org/data"
+locator = "Name of the dataset and its article in the Journal of Slavery and Data Preservation, the original document it cites, and the Enslaved.org record address."
+search = "Search by first name with place and period. Many entries have no surname. Look up the enslaver as well."
+control = "Open the project list and find a dataset for your place and years. Search for one person you can see in that dataset. If no dataset covers the place, an empty search has no meaning."
+checked = 2026-12-26
+see_also = ["slavevoyages", "last-seen-ads", "us-freedmans-bank"]
+
+[[evidence]]
+says = "The data come from published datasets."
+basis = "quoted"
+url = "https://enslaved.org/data"
+quote = "All data found within Enslaved: Peoples of the Historical Slave Trade is published in the Journal of Slavery and Data Preservation"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Bulk files are offered."
+basis = "quoted"
+url = "https://enslaved.org/data"
+quote = "JSON and RDF files of the linked open data found on this site are available"
+checked = 2026-12-26
+
+[[issue]]
+id = "owners-are-listed-too"
+title = "A person listed here was not necessarily enslaved"
+effect = "misleads"
+scope = "people records"
+detail = "The same search returns enslaved people, owners and others who took part."
+instead = "Read the status given in the entry and in its source."
+basis = "quoted"
+url = "https://enslaved.org/"
+quote = "Explore or reconstruct the lives of individuals who were enslaved, owned slaves, or participated in the historical trade"
+checked = 2026-12-26
+
+[[issue]]
+id = "coverage-is-a-patchwork"
+title = "Places with no dataset give nothing"
+effect = "hides"
+scope = "all"
+detail = "Some datasets are narrow by design."
+instead = "Check the project list first. Then use county records."
+basis = "quoted"
+url = "https://enslaved.org/data"
+quote = "Some publications, however, may be narrow in focus"
+checked = 2026-12-26

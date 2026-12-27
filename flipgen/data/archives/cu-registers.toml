@@ -1,0 +1,77 @@
+id = "cu-registers"
+name = "Cuban civil and church registers"
+url = "https://www.cubangenclub.org/"
+publisher = "Guides by the Cuban Genealogy Club of Miami and CubaGenWeb; records at Cuban offices and parishes"
+countries = ["CU"]
+places = ["Cuba", "Havana"]
+records = ["birth", "marriage", "death", "baptism", "burial", "church"]
+years = [1584, 1960]
+languages = ["es", "en"]
+access = "mixed"
+automation = "browser"
+automation_note = "The guide pages open to plain requests. The records are ordered by a person in Cuba, or viewed on FamilySearch."
+summary = "Few Cuban records are online. Civil books start in the 1880s, church books long before, and most must be asked for on the island."
+coverage = "Civil records from the 1880s. FamilySearch has a growing set of church records from 1584 to 1960. The Slave Societies Digital Archive also has some."
+coverage_url = "https://www.cubangenclub.org/getting-started/"
+locator = "Office or parish, municipality, province, book (tomo), folio and entry number."
+search = "Birth and baptism entries usually name both sets of grandparents. Use them to step back a generation."
+control = "For FamilySearch, open the list of parishes in the collection and check that yours is there."
+checked = 2026-12-26
+see_also = ["slave-societies"]
+
+[[evidence]]
+says = "Civil registers began in the 1880s, at different times in each province."
+basis = "quoted"
+url = "https://www.cubangenclub.org/getting-started/"
+quote = "The Cuban Civil Registry was not in effect until the 1880s but the different provinces established this practice at different rates"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch has Cuban church records, mainly baptisms."
+basis = "reported"
+url = "https://www.familysearch.org/en/search/collection/4375851"
+checked = 2026-12-26
+
+[[issue]]
+id = "books-sealed"
+title = "A register may exist and still be closed because it is falling apart"
+effect = "hides"
+detail = "The club says many sets can no longer be used."
+instead = "Ask the parish and the civil office both, since each kept its own book."
+basis = "quoted"
+url = "https://www.cubangenclub.org/databases/civil-records/member-donated/"
+quote = "Many record sets in Cuba are no longer accessible because of their physical state"
+checked = 2026-12-26
+
+[[issue]]
+id = "extract-leaves-things-out"
+title = "A short certificate leaves things out"
+effect = "misleads"
+detail = "A partida literal copies the whole entry. An abstract can drop the father's work, the address and other clues."
+instead = "When you order a record, ask for the literal copy in those words."
+basis = "quoted"
+url = "https://www.cubangenclub.org/getting-started/"
+quote = "Always request a “partida literal”"
+checked = 2026-12-26
+
+[[issue]]
+id = "letters-abroad-fail"
+title = "Writing to a Cuban civil office from abroad seldom works"
+effect = "breaks"
+detail = "CubaGenWeb says it is a waste of time. Its page is old and may have changed."
+instead = "Ask a relative or a hired person in Cuba. For church records, write to the diocese or parish."
+basis = "quoted"
+url = "https://www.cubagenweb.org/sources.htm"
+quote = "Writing directly to the Civil Registers in Cuba is a waste of time"
+checked = 2026-12-26
+
+[[issue]]
+id = "provinces-renamed"
+title = "Records may be filed under one of the six old provinces"
+effect = "hides"
+detail = "Cuba had six provinces until 1978 and has fifteen now. A capital can share its name with the province."
+instead = "Write down the municipality and both provinces, old and new."
+basis = "quoted"
+url = "https://www.cubangenclub.org/getting-started/"
+quote = "There were 6 original provinces in Cuba until 1978"
+checked = 2026-12-26

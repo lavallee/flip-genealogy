@@ -1,0 +1,100 @@
+id = "antenati"
+name = "Portale Antenati (Ancestors Portal)"
+url = "https://antenati.cultura.gov.it/"
+publisher = "Direzione generale Archivi, Italian Ministry of Culture"
+countries = ["IT"]
+records = ["birth", "marriage", "death", "church", "military"]
+languages = ["it", "en"]
+access = "free"
+automation = "browser"
+automation_note = "The site answered 403 to our script on 2026-12-26, and tool authors report a bot check on the pages. The images use IIIF, but no public API terms were found. Use a person's browser and do not work around the check."
+summary = "Free images of civil registers held by Italy's State Archives. Most are found by town, year and type of act, not by name."
+coverage = "Close to two million registers from nearly a hundred archives, by the portal's own count. Best for the South, where civil records run from 1809 (Sicily 1820). In the North and Centre there is usually a gap from 1815 to 1866 or later, partly filled by some parish copies. Coverage differs by archive. A third-party list still showed Frosinone as not online, with no date."
+coverage_url = "https://antenati.cultura.gov.it/the-site/last-published-archives/?lang=en"
+locator = "State Archive, fonds (for example Stato civile della restaurazione), comune, type and year, act number, image number, and the ark link of the register. The act number survives if the image address changes."
+search = "Find the comune first. Search by register. For a marriage, also open the attached papers (allegati, or processetti in the South). They hold the papers the couple handed in, such as proof of birth. Series names: napoleonico, restaurazione, italiano."
+control = "Pick the comune and year and check that the register opens. Find any act you know, or the last act of the year, to prove that the volume is complete. For a name search, first tick the option for indexed registers and see whether your comune is there at all."
+checked = 2026-12-26
+see_also = ["it-nati-in-trentino", "it-military-lists", "it-surname-maps"]
+
+[[evidence]]
+says = "Only a minority of the registers are indexed by name. Seen in a search-result extract of the portal's own instructions."
+basis = "reported"
+url = "https://antenati.cultura.gov.it/the-site/instructions/?lang=en"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Civil registration came in three periods, with different dates by former state."
+basis = "quoted"
+url = "https://italyheritage.com/genealogy/archives/antenati-portal/"
+quote = "from 1809 to 1815 for the Kingdom of Naples, earlier for Northern Italy"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The portal refused our script."
+basis = "observed"
+how = "Asked for https://antenati.cultura.gov.it/robots.txt with an honest client. It answered HTTP 403, so we read no page of the portal directly."
+checked = 2026-12-26
+
+[[issue]]
+id = "name-search-covers-a-minority"
+title = "A name search finds nothing though the act is online"
+effect = "hides"
+detail = "The name search reads only registers that volunteers have indexed. The portal's instructions say that these are a minority. We saw this in a search-result extract."
+instead = "Use the register search: comune, year, type of act. Open the yearly index at the back of the register, or the ten-year index (indice decennale), and then the act."
+basis = "reported"
+url = "https://antenati.cultura.gov.it/the-site/instructions/?lang=en"
+checked = 2026-12-26
+
+[[issue]]
+id = "start-date-depends-on-old-state"
+title = "No civil record exists yet for that place and year"
+effect = "hides"
+detail = "The mainland South has civil records from 1809 and Sicily from 1820. After 1815 most of the North and Centre stopped. The kingdom's own system starts in 1866, about 1870 to 1871 in Lazio, and in 1871 in Veneto and Friuli. Trentino and Alto Adige came after the First World War. The dates for Sicily, Lazio, Veneto and the Alps come from extracts of the portal's pages."
+instead = "For the gap years use the parish registers. Sources differ by a year or so, so check the volume list for the comune."
+basis = "reported"
+url = "https://antenati.cultura.gov.it/the-site/faq/?lang=en"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-under-an-older-province"
+title = "A town's early registers are under another province"
+effect = "hides"
+scope = "before the 1920s"
+detail = "Some provinces date only from the 1920s. The older registers can stay with the archive of the province the town was in then."
+instead = "Search by the town's name across all archives. Then try the neighbouring older province."
+basis = "quoted"
+url = "https://italyheritage.com/genealogy/archives/antenati-portal/"
+quote = "older records (Napoleonic and Restoration) may be published under a previous province"
+checked = 2026-12-26
+
+[[issue]]
+id = "second-copy-not-everything"
+title = "Years are missing because the State Archive never received them"
+effect = "hides"
+detail = "The images are mostly the second copy, sent by the courts to the State Archives. The portal's FAQ says that series can have gaps. For Naples it says the 1865 to 1900 inventory has many gaps. For Palermo city the ten-year indexes 1865 to 1905 survive there without the registers. Seen in search-result extracts."
+instead = "Read the archive's page on the portal for its gaps. Then write to the comune, which keeps the first copy."
+basis = "reported"
+url = "https://antenati.cultura.gov.it/archivio/state-archives-of-palermo/?lang=en"
+checked = 2026-12-26
+
+[[issue]]
+id = "privacy-cut-off"
+title = "Recent births, marriages and deaths are not shown"
+effect = "hides"
+detail = "The portal shows births over 100 years old, and marriages and deaths over 70. Seen in a search-result extract of the FAQ."
+instead = "Ask the comune for an extract."
+basis = "reported"
+url = "https://antenati.cultura.gov.it/the-site/faq/?lang=en"
+checked = 2026-12-26
+
+[[issue]]
+id = "blank-image-looks-like-a-missing-page"
+title = "An image comes back empty or cut off"
+effect = "breaks"
+detail = "The image server can answer as if all is well and send an empty file. The authors of a download tool report this."
+instead = "Reload the page later. Do not record the page as missing."
+basis = "quoted"
+url = "https://raw.githubusercontent.com/gcerretani/antenati/master/TROUBLESHOOTING.md"
+quote = "sometimes answers with a successful status but an empty or cut-off image"
+checked = 2026-12-26

@@ -1,0 +1,46 @@
+id = "hu-census-1828"
+name = "Hungarian property tax census of 1828 (Jewish extracts)"
+url = "https://www.jewishgen.org/databases/hungary/Census1828.htm"
+publisher = "JewishGen, from films of the National Archives of Hungary"
+countries = ["HU", "SK", "RO", "RS", "HR", "UA"]
+places = ["Kingdom of Hungary"]
+records = ["tax", "census"]
+years = [1828, 1828]
+languages = ["la", "en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows the page. We found no terms for scripts."
+summary = "A tax list by head of household, often called a census. It leaves out everyone with nothing to tax."
+coverage = "The JewishGen file has 29,969 entries for people marked as Jewish, or thought to be, from the whole of old Hungary. The full list, for all religions, is on 319 films made by the Latter-day Saints."
+locator = "County, town as written in 1828, entry number, and film number."
+search = "Use the town name as it was written in 1828. Names were typed as they stand, with abbreviations."
+control = "Search the town alone. If it gives no one, check the spelling of the town as it was in 1828."
+checked = 2026-12-26
+see_also = ["jewishgen", "hu-macse"]
+
+[[evidence]]
+says = "The list has 14 columns, beginning with the head of the household."
+basis = "quoted"
+url = "https://www.jewishgen.org/databases/hungary/Census1828.htm"
+quote = "The original Census includes 14 columns of information"
+checked = 2026-12-26
+
+[[issue]]
+id = "taxpayers-only"
+title = "A family that lived there can be missing because it had no taxable property"
+effect = "hides"
+instead = "Do not write that they were elsewhere. Look at household lists of the same place."
+basis = "quoted"
+url = "https://www.jewishgen.org/databases/hungary/Census1828.htm"
+quote = "The Census included ONLY those people with taxable property"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-marked-jewish"
+title = "People the clerk did not mark as Jewish were left out of the extract"
+effect = "hides"
+instead = "Read the film for the town."
+basis = "quoted"
+url = "https://www.jewishgen.org/databases/hungary/Census1828.htm"
+quote = "transcribers would have omitted them unless the individual had a recognizable Jewish name"
+checked = 2026-12-26

@@ -1,0 +1,72 @@
+id = "findagrave"
+name = "Find a Grave"
+url = "https://www.findagrave.com/"
+publisher = "Find a Grave, part of Ancestry"
+countries = ["*"]
+records = ["cemetery", "burial", "photograph"]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes /memorial/search and shuts out many AI agents by name, those acting for a user included. The home page answered 403 to our script. The help site answered."
+summary = "A vast collection of grave pages made by volunteers. The photograph is evidence. The text around it is only as good as the person who typed it."
+coverage = "Worldwide, but uneven. A person may be missing because nobody added them, because there was never a stone, or because the cemetery is only partly done."
+locator = "Memorial number, name, cemetery, place, and the photographer if you rely on the photograph. Say whether you read the stone or the typed text."
+search = "Search with few fields. By default exact results come first and others follow."
+control = "Search the same cemetery for a common surname, and see what share of its memorials have photographs."
+checked = 2026-12-26
+see_also = ["billiongraves", "interment-net"]
+
+[[evidence]]
+says = "Any member can add a page, from many kinds of source."
+basis = "quoted"
+url = "https://support.findagrave.com/hc/en-us/articles/53933329266451"
+quote = "A memorial can be added by any Find a Grave member with information that might come from a cemetery record, a headstone, an obituary or other record"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search takes ? for one letter and * for any number."
+basis = "quoted"
+url = "https://support.findagrave.com/hc/en-us/articles/53933329331347-Memorial-Search"
+quote = "Use the ? or * wildcards in name fields"
+checked = 2026-12-26
+
+[[issue]]
+id = "maiden-name-needs-a-box"
+title = "A search for a maiden name does not look at maiden names unless you ask"
+effect = "hides"
+instead = "Open 'More search options' and tick 'Maiden name'. Then try the married name."
+basis = "quoted"
+url = "https://support.findagrave.com/hc/en-us/articles/53933329331347-Memorial-Search"
+quote = "To search in addition for maiden name, select Maiden name under 'More search options.'"
+checked = 2026-12-26
+
+[[issue]]
+id = "page-is-not-the-gravestone"
+title = "Dates and parents on the page may not be on the stone"
+effect = "misleads"
+instead = "Read the photograph. Cite the stone for what is carved on it. Treat the rest as a lead until you find where it came from."
+basis = "reported"
+url = "https://familytreemagazine.com/websites/fact-check-find-a-grave/"
+quote = "often contain details that weren’t inscribed on the tombstone"
+checked = 2026-12-26
+
+[[issue]]
+id = "cenotaph-is-not-a-burial"
+title = "A memorial can be for someone who is not buried there"
+effect = "misleads"
+detail = "One person can rightly have several memorials."
+instead = "Look for the word Cenotaph or Monument on the page. Look for a second memorial at the real grave, which holds the family links."
+basis = "quoted"
+url = "https://support.findagrave.com/hc/en-us/articles/53933375396243"
+quote = "placed in honor of a person whose remains are elsewhere"
+checked = 2026-12-26
+
+[[issue]]
+id = "bio-words-drop-short-pages"
+title = "A bio keyword hides every page with no life story"
+effect = "hides"
+instead = "Leave 'Bio keywords' empty when you are looking for a person."
+basis = "quoted"
+url = "https://support.findagrave.com/hc/en-us/articles/53933329331347-Memorial-Search"
+quote = "your search results will only include memorials that have those search terms in the bio field"
+checked = 2026-12-26

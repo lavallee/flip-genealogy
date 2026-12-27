@@ -1,0 +1,38 @@
+id = "steve-morse-one-step"
+name = "One-Step Webpages by Stephen P. Morse"
+url = "https://stevemorse.org/"
+publisher = "Stephen P. Morse"
+countries = ["US", "*"]
+records = ["immigration", "census", "map"]
+languages = ["en"]
+access = "mixed"
+access_note = "The forms are free. Some send you to sites that need an account or subscription."
+automation = "refused"
+automation_note = "The site showed a bot check and answered 403 on 2026-12-26. Use a browser."
+summary = "Better search forms for other people's databases, above all New York arrivals and census districts. It holds no records of its own, so an empty result can come from the site behind it."
+coverage = "Search forms, tools to turn an address into a census enumeration district, and tools to open a passenger list by film roll and frame. We could read only the older copy of the help pages kept by JewishGen, so which forms work today is not established."
+coverage_url = "https://jewishgen.org/databases/EIDB/faqg.htm"
+locator = "Never cite this site as the source. Cite the record it leads to, with film, roll and frame."
+search = "If a passenger's link opens the wrong ship or nothing, use the ship lists form to get the roll and frame. Then step through the film."
+control = "Run the same form with a passenger you already found on the target site. If it fails, the link between the two sites is broken."
+checked = 2026-12-26
+see_also = ["ellis-island", "castle-garden", "us-census-1950"]
+
+[[evidence]]
+says = "One form covers all New York arrivals."
+basis = "quoted"
+url = "https://jewishgen.org/databases/EIDB/faqg.htm"
+quote = "which covers all arrivals from 1820 to 1957"
+checked = 2026-12-26
+
+[[issue]]
+id = "image-exists-link-missing"
+title = "A passenger list can exist online with no working link to it"
+effect = "hides"
+scope = "New York lists"
+detail = "The image may be there although the database gives no link, or links to the wrong ship."
+instead = "Go to the film by roll and frame, and step forward page by page."
+basis = "quoted"
+url = "https://jewishgen.org/databases/EIDB/faqg.htm"
+quote = "the image using my missing manifests page"
+checked = 2026-12-26

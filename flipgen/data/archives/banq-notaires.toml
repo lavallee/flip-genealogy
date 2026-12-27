@@ -1,0 +1,86 @@
+id = "banq-notaires"
+name = "Greffes de notaires du Québec (Quebec notaries' records) and the Parchemin index"
+url = "https://numerique.banq.qc.ca/"
+publisher = "Bibliothèque et Archives nationales du Québec; Parchemin is by Archiv-Histo"
+countries = ["CA"]
+places = ["Quebec", "New France"]
+records = ["notarial", "marriage", "probate", "land"]
+years = [1626, 1971]
+languages = ["fr", "en"]
+access = "mixed"
+access_note = "Images on BAnQ numérique are free. Parchemin needs a subscription or a BAnQ account held by a Quebec resident."
+automation = "browser"
+automation_note = "robots.txt allows the pages, but after a few pages the site's bot manager answered every request with a block page (2026-12-26). Search by hand."
+summary = "Marriage contracts, sales, gifts, inventories after death and wills made before Quebec notaries. They often name parents when the parish register is lost or silent, but they are filed by notary."
+coverage = "Notaries' papers from the 1600s on, open after 80 years. Not all were digitized when BAnQ last described the project. We could not establish which notaries' papers are lost, or which are still only at the archive."
+locator = "Notary's name, act number, kind of act, date, then BAnQ, judicial district, call number, image. Example: Notary A. Exemple, no. 1204, contrat de mariage, 12 January 1764."
+search = "Use a marriage contract when the church record is missing or does not name the parents. PRDH's researchers did the same. For a death that left children, look for the inventaire après décès."
+control = "Look up an act you already know from the same notary and year. If the notary's répertoire shows act numbers just before and after yours, his papers for that date survive and are online."
+checked = 2026-12-26
+see_also = ["banq", "prdh"]
+
+[[evidence]]
+says = "BAnQ's notarial records run from 1635 to 1971 and open after 80 years."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "1635-1971 • Pour l'ensemble du Québec • Accessibles après 80 ans"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Digitizing was still under way when BAnQ gave the talk."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "Numérisation en cours"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The ways in are the notary's register, the index, Parchemin and Ancestry."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "Répertoire • Index • Parchemin (base de données) • Ancestry (base de données)"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-by-notary"
+title = "Searching a family name finds nothing, because the papers are filed by notary"
+effect = "hides"
+detail = "A notary's papers stayed together and went to the court of his district when he stopped work. The way in is the notary's name, not the family's."
+instead = "List every notary who worked within a day's travel of the parish in those years. Then read each one's répertoire (register of acts)."
+basis = "quoted"
+url = "https://www.americanancestors.org/sites/default/files/2022-07/class%203%20french%20canadian%20handout.pdf"
+quote = "the records are often arranged by judicial district and thereunder by the name of the notary"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-may-be-by-act-type"
+title = "An alphabetical index can be sorted by kind of act, not by surname"
+effect = "hides"
+detail = "A répertoire is usually in date order. Where it is alphabetical, 'M' may hold mariages and marchés, not surnames in M."
+instead = "Read the first page to see how it is sorted. Look under the kind of act (contrat de mariage, vente, donation, inventaire) as well as the name."
+basis = "quoted"
+url = "https://www.americanancestors.org/sites/default/files/2022-07/class%203%20french%20canadian%20handout.pdf"
+quote = "it is more likely arranged by the type of record rather than the names of the parties involved"
+checked = 2026-12-26
+
+[[issue]]
+id = "parchemin-end-date"
+title = "Guides disagree about where the Parchemin index stops"
+effect = "misleads"
+scope = "after 1799"
+detail = "The Drouin Institute's 2026 lesson says 1647 to 1834. Other guides say it ends in 1799 or 1801. An empty search after 1800 may only mean the index does not reach that notary."
+instead = "Before writing 'no contract', look up in Parchemin whether your notary and years are included. After its end, use the répertoires."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "Parchemin (summaries of notarial deeds drawn up between 1647 and 1834)"
+checked = 2026-12-26
+
+[[issue]]
+id = "quebec-residents-only"
+title = "Parchemin from home is for Quebec residents with a BAnQ account"
+effect = "breaks"
+detail = "It is a subscription database that BAnQ pays for. People elsewhere need another library that subscribes, or a visit."
+instead = "Ask a genealogical society or library near you if it subscribes. The notaries' own papers on BAnQ numérique are free to all."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "Québec residents with a BAnQ numérique account can access several genealogical databases remotely, free of charge"
+checked = 2026-12-26

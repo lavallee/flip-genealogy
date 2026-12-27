@@ -1,0 +1,80 @@
+id = "jp-koseki"
+name = "Japanese family registers (koseki 戸籍 and closed registers, joseki 除籍)"
+url = "https://www.moj.go.jp/MINJI/minji04_00082.html"
+publisher = "Ministry of Justice of Japan; each city, town and village"
+countries = ["JP"]
+records = ["population-register", "birth", "marriage", "death"]
+languages = ["ja"]
+access = "pay-per-record"
+access_note = "Open to the person, spouse and direct line. Others need a legitimate reason."
+automation = "unknown"
+automation_note = "There is no public search to automate. A person must apply and prove who they are."
+summary = "The main family record of Japan, open only to the family. Registers closed before about 1930 may have been thrown away."
+coverage = "Registers are held by the municipality of the registered domicile. Some registers have been lost, and the ministry has a procedure for that in inheritance cases. We did not find a national list of losses, or a page on the registers of 1872 for family history."
+coverage_url = "https://www.moj.go.jp/MINJI/minji04_00082.html"
+locator = "Municipality, registered domicile, head of household, type of register, and the dates it was opened and closed. Do not publish living people's entries."
+search = "Work back one register at a time. Ask each office for everything it holds on your direct line."
+control = "Ask the office to state in writing whether the register was never held, was discarded or was lost."
+checked = 2026-12-26
+see_also = []
+
+[[evidence]]
+says = "Any town office can now supply registers held elsewhere, to the person, spouse and direct line."
+basis = "quoted"
+url = "https://www.moj.go.jp/MINJI/minji04_00082.html"
+quote = "ほしい戸籍の本籍地が … 全国各地にあっても … １か所の市区町村の窓口でまとめて請求できます"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Anyone else must show a legitimate reason."
+basis = "quoted"
+url = "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/shoumei/jyoseki/mado.html"
+quote = "正当な理由があると … 認められない場合は … 証明書を発行することができません"
+checked = 2026-12-26
+
+[[evidence]]
+says = "An office can certify that an old register was discarded, with the householder and domicile."
+basis = "quoted"
+url = "https://gentosha-go.com/articles/-/7882"
+quote = "この場合は廃棄証明書を発行してもらうことができます … 廃棄した戸籍の戸主や本籍地 … 廃棄した年月日などが記されています"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Closed registers are now kept for 150 years."
+basis = "quoted"
+url = "https://www.mc-law.jp/kigyohomu/17566"
+quote = "除籍簿、改製原戸籍簿の保存期間 … 平成22年の戸籍法施行規則改正により … （１５０年）に変更され"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-registers-discarded"
+title = "The office says the old register no longer exists"
+effect = "hides"
+scope = "closed before May 1930"
+detail = "Until 2010 the rule was 80 years, so registers closed before about May 1930 may be gone. The certificate can still give the householder and the registered domicile."
+instead = "Ask for a certificate of disposal (廃棄証明書). Then try the temple's death register, graves and relatives' copies."
+basis = "quoted"
+url = "https://www.mc-law.jp/kigyohomu/17566"
+quote = "昭和５年５月以前に … 除籍・改製事由に該当しているものは … 既に廃棄されている可能性がある"
+checked = 2026-12-26
+
+[[issue]]
+id = "brother-or-agent-refused"
+title = "A brother, sister or agent is refused at another town's office"
+effect = "breaks"
+detail = "The refusal is for the nationwide service. It also does not take requests by post."
+instead = "A direct descendant must go in person. Others should write to the office of the registered domicile (本籍地)."
+basis = "quoted"
+url = "https://www.city.funabashi.lg.jp/kurashi/koseki/004/p123623.html"
+quote = "きょうだい … 代理人は … 請求できません"
+checked = 2026-12-26
+
+[[issue]]
+id = "uncomputerised-left-out"
+title = "A register is missing from the set given by the nationwide service"
+effect = "hides"
+instead = "Write to the town of the registered domicile and ask for registers not yet computerised."
+basis = "quoted"
+url = "https://www.moj.go.jp/MINJI/minji04_00082.html"
+quote = "コンピュータ化されていない … 一部の戸籍・除籍を … 除きます"
+checked = 2026-12-26

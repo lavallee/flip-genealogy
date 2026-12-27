@@ -1,0 +1,52 @@
+id = "wikimedia-commons-wikisource"
+name = "Wikimedia Commons and Wikisource"
+url = "https://commons.wikimedia.org/"
+publisher = "Wikimedia Foundation and volunteers"
+countries = ["*"]
+records = ["book", "photograph", "map", "manuscript"]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "Ordinary pages may be read by script. robots.txt closes /w/ and /api/ to crawlers, and the documented API has its own rules, which we did not read."
+summary = "Free scans of books, maps and photographs, with some books typed out. Check the page status before trusting the text."
+coverage = "Works out of copyright or freely licensed, as volunteers chose them. There is no plan of coverage."
+coverage_url = "https://en.wikisource.org/wiki/Help:Page_Status"
+locator = "Original work, edition and page. Then the file name on Commons and the date read."
+search = "Search the title of a local history or a place, and look in its categories."
+control = "Take a phrase you can read in a scan and search for it. If it is not found, that page has no checked text."
+checked = 2026-12-26
+see_also = ["internetarchive", "hathitrust"]
+
+[[evidence]]
+says = "Each page of text shows how far it has been checked."
+basis = "quoted"
+url = "https://en.wikisource.org/wiki/Help:Page_Status"
+quote = "Not Proofread is the default value"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Commons does not vouch for descriptions."
+basis = "quoted"
+url = "https://commons.wikimedia.org/wiki/Commons:General_disclaimer"
+quote = "WIKIMEDIA COMMONS MAKES NO GUARANTEE OF VALIDITY"
+checked = 2026-12-26
+
+[[issue]]
+id = "text-not-proofread"
+title = "A transcribed name is wrong on a page that looks finished"
+effect = "misleads"
+instead = "Look at the colour of the page's status and compare with the scan beside it. 'Validated' means two people checked it."
+basis = "quoted"
+url = "https://en.wikisource.org/wiki/Help:Page_Status"
+quote = "Validated means proofread by two contributors"
+checked = 2026-12-26
+
+[[issue]]
+id = "caption-by-uploader"
+title = "The person or date in a photograph's description is wrong"
+effect = "misleads"
+instead = "Follow the source link on the file page to the archive that owns the picture."
+basis = "quoted"
+url = "https://commons.wikimedia.org/wiki/Commons:General_disclaimer"
+quote = "nothing found here has necessarily been reviewed by professionals"
+checked = 2026-12-26

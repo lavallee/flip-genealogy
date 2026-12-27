@@ -1,0 +1,48 @@
+id = "lac-first-world-war"
+name = "Library and Archives Canada, Personnel Records of the First World War"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/military-history/first-world-war/fww-personnel.html"
+publisher = "Library and Archives Canada"
+countries = ["CA"]
+places = ["Newfoundland"]
+records = ["military"]
+years = [1914, 1918]
+languages = ["en", "fr"]
+access = "free"
+automation = "browser"
+automation_note = "Collection Search answered a script with a security check (403)."
+summary = "Digitized service files for Canadians of the First World War. The joining form gives birth date and place and next of kin."
+coverage = "Files of the Canadian Expeditionary Force, with some other groups mixed in. The birth date is what the recruit said. Navy men have a different reference (Accession 1992-93/170), and only their ledger sheets are included. Library and Archives Canada says elsewhere that digitizing the main series is complete. We read those last points in search-result extracts."
+locator = "Name, regimental number, then RG 150, Accession 1992-93/166, box and file number, and the page of the PDF."
+search = "Search by regimental number if you have it. Otherwise use surname with place of birth or joining."
+control = "Search the surname McCrae. The publisher says it should return 33 results."
+checked = 2026-12-26
+see_also = ["lac-census"]
+
+[[evidence]]
+says = "A file usually has 25 to 75 pages, from joining up to discharge or death."
+basis = "quoted"
+url = "https://thediscoverblog.com/2024/03/07/accessing-personnel-records-of-the-first-world-war-a-new-database-at-library-and-archives-canada/"
+quote = "These files are generally between 25 and 75 pages in length"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-only-the-cef"
+title = "A name in this database did not always serve overseas, or at all"
+effect = "misleads"
+detail = "It also holds men who volunteered and were rejected, militia, and Royal Newfoundland Regiment and Forestry Corps records."
+instead = "Read the file's title and reference before writing that someone served in the Canadian Expeditionary Force."
+basis = "quoted"
+url = "https://thediscoverblog.com/2024/03/07/accessing-personnel-records-of-the-first-world-war-a-new-database-at-library-and-archives-canada/"
+quote = "Non-Permanent Active Militia, Rejected CEF Volunteers, and Royal Newfoundland Regiment and Forestry Corps records"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-database-replaced"
+title = "Links to the older personnel database may stop working"
+effect = "breaks"
+detail = "A new database opened in November 2023, and the old one is no longer kept up."
+instead = "Cite the regimental number and archive reference as well as the web address."
+basis = "quoted"
+url = "https://thediscoverblog.com/2024/03/07/accessing-personnel-records-of-the-first-world-war-a-new-database-at-library-and-archives-canada/"
+quote = "the older web application that hosts the standalone CEF database is no longer sustainable to maintain"
+checked = 2026-12-26

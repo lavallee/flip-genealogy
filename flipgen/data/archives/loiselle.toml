@@ -1,0 +1,57 @@
+id = "loiselle"
+name = "Fichier Loiselle (Loiselle marriage index)"
+url = "https://www.familysearch.org/search/catalog/818735"
+publisher = "Compiled by Father Antonin Loiselle; filmed copies at libraries and FamilySearch"
+countries = ["CA", "US"]
+places = ["New Brunswick", "Quebec", "Madawaska", "Manchester, New Hampshire"]
+records = ["marriage"]
+years = [1642, 1963]
+languages = ["fr"]
+access = "mixed"
+access_note = "Films at some libraries. FamilySearch lists the films. Généalogie Québec has the cards by subscription."
+automation = "browser"
+automation_note = "Images of cards, read by eye. We did not test FamilySearch from a script."
+summary = "A card for each bride and each groom in about a million Quebec marriages, with the parents' names. It helps for marriages after PRDH ends."
+coverage = "520 Quebec parishes, about 1642 to 1963. It is not all parishes, and the years covered differ by parish. A parish list accompanies the film at the Toronto Reference Library."
+locator = "Loiselle index, film number, surname and first name on the card, spouse, parish and date. Then cite the marriage register."
+search = "A card also names the parish where the parents married when it was a different one. Follow that to the generation before."
+control = "Check that the parish is on the list of those covered. Then find another marriage from the same parish and decade."
+checked = 2026-12-26
+see_also = ["genealogie-quebec", "prdh"]
+
+[[evidence]]
+says = "It covers 520 Quebec parishes, with six in New Brunswick and two in New Hampshire."
+basis = "quoted"
+url = "https://blogs.tpl.ca/local-history-genealogy/2017/10/guide-to-loiselle-card-index-for-marriages-in-quebec-and-adjacent-areas/"
+quote = "over one million marriage records for 520 parishes in Québec"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The marriages run from 1642 to 1963."
+basis = "quoted"
+url = "https://blogs.tpl.ca/local-history-genealogy/2017/10/guide-to-loiselle-card-index-for-marriages-in-quebec-and-adjacent-areas/"
+quote = "only marriages from 1642 to 1963 are cover in the Index"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-cross-references"
+title = "Other spellings and 'dit' names are filed apart, with nothing to tell you"
+effect = "hides"
+detail = "A card is filed under one spelling only."
+instead = "Write down every spelling and 'dit' name first, and look up each one."
+basis = "quoted"
+url = "https://blogs.tpl.ca/local-history-genealogy/2017/10/guide-to-loiselle-card-index-for-marriages-in-quebec-and-adjacent-areas/"
+quote = "There are no “see references” to direct you from one spelling of a name to another"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-runs-of-names"
+title = "Dubeau and Therrien are filed in two separate places"
+effect = "hides"
+scope = "surnames Dubeau and Therrien"
+detail = "The guide says these are the only two surnames split this way."
+instead = "For these two surnames, check both runs of cards."
+basis = "quoted"
+url = "https://blogs.tpl.ca/local-history-genealogy/2017/10/guide-to-loiselle-card-index-for-marriages-in-quebec-and-adjacent-areas/"
+quote = "there are two separate listings for the last names Dubeau and Therrien"
+checked = 2026-12-26

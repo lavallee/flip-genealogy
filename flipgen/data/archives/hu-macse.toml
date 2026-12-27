@@ -1,0 +1,58 @@
+id = "hu-macse"
+name = "MACSE register databases"
+url = "https://cms.macse.hu/anyakonyv"
+publisher = "Magyar Családtörténet-kutató Egyesület (Hungarian Society for Family History Research)"
+countries = ["HU", "SK", "RO", "RS", "HR", "UA"]
+places = ["Kingdom of Hungary", "Transylvania"]
+records = ["birth", "marriage", "death", "church"]
+languages = ["hu"]
+access = "subscription"
+access_note = "Searching is for members and for volunteers who help to index."
+automation = "browser"
+automation_note = "robots.txt allows public pages. The databases need a login."
+summary = "Volunteer name indexes to civil and church registers of old Hungary. The society also lists registers that are destroyed or filmed in the wrong place."
+coverage = "Civil registers from 1 October 1895 and a smaller set of church registers from the whole former kingdom. Neither is complete. Each database has a page of counts and a map. For images use FamilySearch."
+coverage_url = "https://cms.macse.hu/anyakonyv"
+locator = "Place and its county at the time, event, year, entry number, then the film and image where you read it."
+search = "Search by the village name of 1895 and its county at that date. Many places are now in another country."
+control = "Open the map or the counts for the place and years. Then search a common surname there."
+checked = 2026-12-26
+see_also = ["sk-church-and-synagogue-books", "hu-census-1828", "ro-genealogica"]
+
+[[evidence]]
+says = "Civil registration became compulsory on 1 October 1895, and the index is unfinished."
+basis = "quoted"
+url = "https://cms.macse.hu/anyakonyv"
+quote = "Az állami anyakönyvezés 1895. október 1-jétől lett kötelező. A feldolgozás még nem teljes"
+checked = 2026-12-26
+
+[[issue]]
+id = "civil-registers-start-in-1895"
+title = "There is no civil birth, marriage or death before October 1895"
+effect = "misleads"
+instead = "For earlier events go to the church or synagogue register of the parish."
+basis = "quoted"
+url = "https://cms.macse.hu/anyakonyv"
+quote = "1895. október 1-jétől lett kötelező"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-elsewhere-on-the-film"
+title = "A register can be on the film but not where the catalogue says"
+effect = "hides"
+instead = "Read on to the end of the film. Then check the national archive’s database and the Kálniczky catalogue, which the society links."
+basis = "quoted"
+url = "https://cms.macse.hu/anyakonyv"
+quote = "az anyakönyv bizonyos része nem a várt helyen található a filmen"
+checked = 2026-12-26
+
+[[issue]]
+id = "jewish-registers-start-about-1850"
+title = "Jewish registers in Hungary begin only about 1850"
+effect = "misleads"
+scope = "before about 1850"
+instead = "For earlier years look at censuses. The society also collects rare Jewish entries in Christian registers."
+basis = "quoted"
+url = "https://cms.macse.hu/anyakonyv"
+quote = "Az izraelita felekezet anyakönyvezése 1850-55 között kezdődött"
+checked = 2026-12-26

@@ -1,0 +1,62 @@
+id = "br-arquivo-nacional"
+name = "Arquivo Nacional do Brasil: SIAN and Entrada de Estrangeiros"
+url = "https://sian.an.gov.br/"
+publisher = "Arquivo Nacional"
+countries = ["BR"]
+places = ["Rio de Janeiro", "Brazil"]
+records = ["immigration", "catalog"]
+years = [1875, 1987]
+languages = ["pt"]
+access = "free-account"
+automation = "browser"
+automation_note = "SIAN needs a login, so we did not test it. It has no robots.txt."
+summary = "Brazil's national archive. Its ship lists are filed by ship, and only arrivals at Rio from 1875 to 1910 have a name database."
+coverage = "Records of foreigners' entry and stay from 1875 to 1987, and much else we did not check."
+coverage_url = "https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases"
+locator = "Fonds name, item reference, title, date and image."
+search = "Tick 'Arquivo Digital' to see only items with images. Leave it off to learn what exists on paper."
+control = "In the name database, search by a ship known to have reached Rio in your year."
+checked = 2026-12-26
+see_also = ["br-museu-imigracao"]
+
+[[evidence]]
+says = "A name database covers more than 200,000 immigrants who landed at Rio de Janeiro from 1875 to 1910."
+basis = "quoted"
+url = "https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases"
+quote = "mais de duzentos mil imigrantes do período de 1875 a 1910"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The archive keeps records of foreigners' entry and stay from 1875 to 1987."
+basis = "quoted"
+url = "https://www.gov.br/pt-br/servicos/consultar-registros-de-entrada-de-estrangeiros-do-acervo-do-arquivo-nacional"
+quote = "registram a entrada e permanência de estrangeiros no Brasil de 1875 a 1987"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The archive's main search, SIAN, needs a login."
+basis = "quoted"
+url = "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/pesquise-o-acervo-do-arquivo-nacional-a-pesquisa-simples-no-sian"
+quote = "Se ainda não for cadastrado, realize cadastro clicando em \"Não tenho cadastro\""
+checked = 2026-12-26
+
+[[issue]]
+id = "ship-lists-by-ship"
+title = "A passenger's name does not find the ship list"
+effect = "hides"
+detail = "In SIAN the lists for 1875 to 1964 are described by ship and date. You need the ship's name first. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Look for the ship in a naturalization file, a foreigner's registration card or family papers. For Rio before 1911, try the name database."
+basis = "reported"
+url = "https://portaldori.com.br/2018/08/15/arquivo-nacional-auxilia-pessoas-que-requerem-a-dupla-cidadania/"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-database-is-rio-to-1910"
+title = "The foreigners' entry database is one port and 35 years"
+effect = "hides"
+detail = "It does not cover Santos, other ports or later years."
+instead = "For Santos and São Paulo use the state archive and the Museu da Imigração."
+basis = "quoted"
+url = "https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases"
+quote = "As relações de passageiros desembarcados no porto do Rio de Janeiro"
+checked = 2026-12-26

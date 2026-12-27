@@ -1,0 +1,52 @@
+id = "ie-church-of-ireland-registers"
+name = "List of Church of Ireland Parish Registers (RCB Library)"
+url = "https://www.churchofireland.org/library"
+publisher = "Representative Church Body (RCB) Library, Dublin, with the Irish Genealogical Research Society"
+countries = ["IE", "GB-NIR"]
+records = ["baptism", "marriage", "burial", "church", "catalog"]
+languages = ["en"]
+access = "free"
+access_note = "The list is free. The registers are read at the RCB Library, PRONI, the National Archives or the parish."
+automation = "refused"
+automation_note = "churchofireland.org answered 403 to our reader on 2026-12-26, for the library page and the list alike."
+summary = "A colour-coded list of every Church of Ireland register known to have existed, saying whether it survives, where, and whether a copy exists. About two thirds of the books before 1871 were in the Record Office in 1922 and burned."
+coverage = "All parishes in Ireland. It also notes copies and extracts of destroyed registers, with links to online versions. It is a list of registers, not of people. The latest edition was reported as July 2025. We read about it on other sites because the publisher's site refused us."
+locator = "Parish, diocese, event and years, with the holding place and its reference. For a destroyed book, cite the copy and say who made it."
+search = "Find the parish by its Church of Ireland name, which usually matches the civil parish. Read the notes for transcripts as well as the colour."
+control = "Before saying a person was not baptised or married in a parish, note from the list whether the register for that year survives."
+checked = 2026-12-26
+see_also = ["gb-nir-proni-church-records", "ie-virtual-record-treasury"]
+
+[[evidence]]
+says = "The list records what survives, for what dates, and where."
+basis = "quoted"
+url = "https://www.irishancestors.ie/rcb-library-list-of-surviving-church-of-ireland-parish-records-99"
+quote = "noting what survives, the dates covered, and where they are located"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Around two thirds of older records were in the Record Office."
+basis = "quoted"
+url = "https://www.irishtimes.com/culture/heritage/irish-roots-1.1861964"
+quote = "around two-thirds of all pre-1871 records were in the PRO"
+checked = 2026-12-26
+
+[[issue]]
+id = "destroyed-is-not-the-end"
+title = "A register marked destroyed may survive as a copy"
+effect = "hides"
+instead = "Read the comments for transcripts and extracts. Many clergy copied their books before sending them to Dublin."
+basis = "quoted"
+url = "https://www.irishtimes.com/culture/heritage/irish-roots-1.1861964"
+quote = "quite a few had made copies before depositing the originals"
+checked = 2026-12-26
+
+[[issue]]
+id = "extracts-are-by-surname"
+title = "Some copies are extracts for chosen surnames, not the whole register"
+effect = "misleads"
+instead = "Find out what the copyist took down. A name missing from an extract may have been in the register."
+basis = "quoted"
+url = "https://nationalarchives.ie/help-with-research/research-guides/guide-to-church-of-ireland-parish-registers/"
+quote = "The Thrift Abstracts are the best example of collections indexed according to surname"
+checked = 2026-12-26

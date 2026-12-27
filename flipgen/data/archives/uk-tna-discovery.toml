@@ -1,0 +1,79 @@
+id = "uk-tna-discovery"
+name = "Discovery, the catalogue of The National Archives (UK)"
+url = "https://discovery.nationalarchives.gov.uk/"
+publisher = "The National Archives, Kew"
+countries = ["GB"]
+records = ["catalog", "military", "court", "probate", "immigration", "naturalization", "tax", "land", "map", "occupation"]
+languages = ["en"]
+access = "mixed"
+access_note = "Searching is free. Many digital copies are charged for when you are not at Kew. Some are free."
+automation = "api"
+automation_note = "There is an API. You must ask for access by email and give your IP address. The guideline is 3,000 calls a day and one a second, with no storing of results. The site itself answered a script with an empty page and 503 on 2026-12-26, in the holiday period when services were reduced."
+summary = "Descriptions of records at The National Archives and more than 2,500 other archives. It searches descriptions, not the words inside the documents."
+coverage = "More than 37 million descriptions. Some series name each person. Most describe a box, a volume or a place. Birth, marriage and death certificates are not here. Records of other archives are included only as far as those archives sent descriptions."
+locator = "Department, series and piece, then the page or folio. Example: RG 12/1822, folio 156, page 5. For another archive, give its name before its reference."
+search = "Search words are matched to related words unless in quotation marks. Try 6 as well as 6th for a unit name. Use OR for spellings, * for any letters and ? for one. Leave the dates blank on a second try. Then browse the series."
+control = "Search within the same series for something you know it holds, such as a place or regiment. If that works, the series is described at that level."
+checked = 2026-12-26
+see_also = ["uk-manorial-documents-register", "uk-pcc-wills", "uk-ww1-army-service-records", "uk-tithe-survey"]
+
+[[evidence]]
+says = "The number of descriptions and archives."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/terms-and-conditions/discovery-for-developers-about-the-application-programming-interface-api/"
+quote = "holds more than 37 million descriptions of records held by The National Archives"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The request limit."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/terms-and-conditions/discovery-for-developers-about-the-application-programming-interface-api/"
+quote = "you should make no more than 3,000 API calls per day at a rate of no more frequently than one request per second"
+checked = 2026-12-26
+
+[[evidence]]
+says = "How to refer to a census page."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "The National Archives reference for this page, from the 1891 census, is RG 12/1822, Folio 156, Page 5"
+checked = 2026-12-26
+
+[[issue]]
+id = "documents-are-not-searched"
+title = "A name inside a digitised document is not found by the search"
+effect = "hides"
+instead = "Find the right series from a research guide, then read the pages."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/terms-and-conditions/discovery-for-developers-about-the-application-programming-interface-api/"
+quote = "Discovery can’t search the words within them – only their description and title"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-records-listed-by-name"
+title = "Most records cannot be found by a person's name at all"
+effect = "hides"
+instead = "Browse the series by date and place. Do not write \"no record at The National Archives\" after a name search."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/discovery-help/searching-for-records-using-discovery/"
+quote = "Only a small proportion of records can be searched for by name or place"
+checked = 2026-12-26
+
+[[issue]]
+id = "date-filter-drops-undated"
+title = "A date filter removes records whose description has no date"
+effect = "hides"
+instead = "Run the search again with no dates."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/discovery-help/searching-for-records-using-discovery/"
+quote = "Some records do not have covering dates in their catalogue description"
+checked = 2026-12-26
+
+[[issue]]
+id = "held-elsewhere"
+title = "A result may be a record in another archive"
+effect = "misleads"
+instead = "Read the \"Held by\" line before quoting the reference or ordering a copy."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manors/"
+quote = "keep your eye on the ‘Held by’ line which will indicate whether the record is held here or at another archive"
+checked = 2026-12-26

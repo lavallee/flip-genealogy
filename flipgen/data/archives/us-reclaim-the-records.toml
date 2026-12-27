@@ -1,0 +1,56 @@
+id = "us-reclaim-the-records"
+name = "Reclaim The Records"
+url = "https://www.reclaimtherecords.org/"
+publisher = "Reclaim The Records, a nonprofit"
+countries = ["US"]
+places = ["New York", "New York City", "New Jersey", "Missouri", "Nebraska", "Mississippi", "Connecticut", "Maryland", "Wyoming", "Washington"]
+records = ["birth", "marriage", "death", "divorce", "naturalization", "military"]
+years = [1852, 2017]
+languages = ["en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt allows all pages. Many sets are files on the Internet Archive."
+summary = "A group that obtains government indexes by public records requests and gives them away. Look here for a free twentieth-century index before paying for one."
+coverage = "Mostly indexes, not certificates. Each request has its own page saying what was released, what is still in court and where the files are. Queens marriage licence images for 1971 and 1972 are missing from the New York City set."
+coverage_url = "https://www.reclaimtherecords.org/records-request/"
+locator = "Name of the index, state or city, year, volume or file, image number, and the address of the file. Then the certificate number, which is what you order with."
+control = "Open the set's own page and confirm that your place and year were released. Then find a common surname in the same volume."
+checked = 2026-12-26
+see_also = ["us-nyc-vital-records", "us-ny-vital-records", "us-nj-vital-records", "us-mo-vital-records", "internetarchive"]
+
+[[evidence]]
+says = "The New York State death index it won covers 1880 to 2017."
+basis = "quoted"
+url = "https://www.reclaimtherecords.org/records-request/32/"
+quote = "more than ten and a half million death records from the state of New York for the years 1880-2017"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Its other releases are listed one by one, with their state of progress."
+basis = "quoted"
+url = "https://www.reclaimtherecords.org/records-request/"
+quote = "We acquired and published the first public twentieth century vital records indices for New Jersey"
+checked = 2026-12-26
+
+[[issue]]
+id = "images-without-a-name-index"
+title = "Some sets are pictures only and a name search will not reach them"
+effect = "hides"
+scope = "New Jersey births 1901 to 1929, and other image sets"
+detail = "This is said of the New Jersey birth indexes for 1901 to 1929. The Internet Archive's own text search will find some typed names."
+instead = "Read the page for that set. If it is images only, open the volume and turn to the right letter, county or year yourself."
+basis = "quoted"
+url = "https://www.reclaimtherecords.org/records-request/29/"
+quote = "have not yet had a text transcription project to turn their contents into a searchable database"
+checked = 2026-12-26
+
+[[issue]]
+id = "licence-date-is-not-the-wedding"
+title = "New York City licence dates come before the wedding"
+effect = "misleads"
+scope = "New York City, from 1908"
+instead = "Record it as the licence date. Look inside the file for the certificate that gives the day of the marriage."
+basis = "quoted"
+url = "https://www.reclaimtherecords.org/records-request/1/"
+quote = "generally dated a few weeks before the actual marriage took place"
+checked = 2026-12-26

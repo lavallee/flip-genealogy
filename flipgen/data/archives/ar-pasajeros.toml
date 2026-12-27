@@ -1,0 +1,63 @@
+id = "ar-pasajeros"
+name = "Argentina, passenger arrivals: Archivo General de la Nación and CEMLA"
+url = "https://www.argentina.gob.ar/node/478702"
+publisher = "Archivo General de la Nación; Centro de Estudios Migratorios Latinoamericanos"
+countries = ["AR"]
+places = ["Buenos Aires", "Argentina"]
+records = ["immigration"]
+years = [1882, 1960]
+languages = ["es"]
+access = "free"
+automation = "browser"
+automation_note = "The state page allows robots with 10 seconds between requests, but its search is a form. CEMLA's search asks for a CAPTCHA and its robots.txt shuts out several AI crawlers."
+summary = "Two free searches for people who landed at Buenos Aires. The state archive's version can also give a scan of the page and a PDF statement."
+coverage = "Sea arrivals at Buenos Aires for 1882 to 1937 in the state search. CEMLA's own coverage is not explained on its site."
+coverage_url = "https://www.argentina.gob.ar/node/478702"
+locator = "Surname, first name, age, nationality, ship, port of departure and arrival date, then the book page if it is scanned."
+search = "Try the Spanish form of the first name, such as José for Giuseppe. Then search by ship and date only."
+control = "Search by ship and month with no name. If the ship is listed, its passengers were entered."
+checked = 2026-12-26
+see_also = ["br-arquivo-nacional"]
+
+[[evidence]]
+says = "The national archive's search covers sea arrivals at Buenos Aires from 1882 to 1937."
+basis = "quoted"
+url = "https://www.argentina.gob.ar/node/478702"
+quote = "ingresaron al país a través del Puerto de Buenos Aires entre 1882 y 1937"
+checked = 2026-12-26
+
+[[evidence]]
+says = "You can search by name, ship and dates, and no box is required."
+basis = "quoted"
+url = "https://www.argentina.gob.ar/node/478702"
+quote = "Ninguno de estos campos es obligatorio"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The CEMLA database is described as holding 4.4 million people."
+basis = "reported"
+url = "https://www.batimes.com.ar/news/argentina/new-ancestry-archive-allows-argentines-to-track-ancestors-arrival.phtml"
+quote = "This database comprises over 4.4 million people in total"
+checked = 2026-12-26
+
+[[issue]]
+id = "range-1800-1960-is-a-headline"
+title = "'1800 to 1960' does not mean every year is covered"
+effect = "misleads"
+detail = "One newspaper report gives that span for CEMLA, then says 'over 75 years of records up to 1960'. That points to a start in the 1880s. The state archive gives 1882 to 1937 for its own search. We found no list of missing years for either."
+instead = "Record which of the two you searched. Search by ship and month to see if that period has any entries."
+basis = "reported"
+url = "https://www.batimes.com.ar/news/argentina/new-ancestry-archive-allows-argentines-to-track-ancestors-arrival.phtml"
+quote = "a database spanning 160 years – from 1800 to 1960"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-port-only"
+title = "People who came by land or through another port are not in the archive's search"
+effect = "hides"
+detail = "It is built from the books of one port."
+instead = "Look for arrivals in neighbouring countries, and for Argentine records that state a birthplace."
+basis = "quoted"
+url = "https://www.argentina.gob.ar/node/478702"
+quote = "registradas en los Libros de entrada de pasajeros vía marítima"
+checked = 2026-12-26

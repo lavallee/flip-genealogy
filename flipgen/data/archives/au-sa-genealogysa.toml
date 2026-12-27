@@ -1,0 +1,76 @@
+id = "au-sa-genealogysa"
+name = "Genealogy SA online databases"
+url = "https://genealogysa.org.au/resources/online-database-search"
+publisher = "Genealogy SA, a family history society"
+countries = ["AU"]
+places = ["South Australia", "Adelaide"]
+records = ["birth", "marriage", "death", "burial", "cemetery", "church", "immigration", "newspaper"]
+years = [1826, 2021]
+languages = ["en"]
+access = "mixed"
+access_note = "Anyone can search. Members see full entries."
+automation = "unknown"
+automation_note = "We found no API and did not test the search."
+summary = "The main online index for South Australia, run by a society because the state registry offers no online search."
+coverage = "The State Library lists births 1842 to 1928, marriages 1842 to 1937 and deaths 1845 to 1993, with church, cemetery, ship and newspaper files. The society has no original death registrations after 1989, only index records."
+coverage_url = "https://genealogysa.org.au/resources/online-database-search"
+locator = "Genealogy SA database name, then the registration district, book and page of the entry."
+search = "Pick the database first. Use the year box with a few years either side."
+control = "Look at the database's year range and its last update, then search a common surname in it."
+checked = 2026-12-26
+see_also = ["au-trove"]
+
+[[evidence]]
+says = "The state registry gives no online index of its own."
+basis = "quoted"
+url = "https://guides.slsa.sa.gov.au/bdm"
+quote = "Most other Australian States have made early birth, death and marriage information available online. South Australia has not done this"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The society's site gives short extracts to everyone."
+basis = "quoted"
+url = "https://guides.slsa.sa.gov.au/bdm"
+quote = "For full access you must be a member"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-official-index"
+title = "The state registry's website has no search box for historic events"
+effect = "context"
+instead = "Use this society's databases, then order from the registry or ask for the district register."
+basis = "quoted"
+url = "https://guides.slsa.sa.gov.au/bdm"
+quote = "allowed brief records and indexes ONLY to be available at the State Library and other subscribing libraries"
+checked = 2026-12-26
+
+[[issue]]
+id = "free-view-is-partial"
+title = "A free result looks complete but leaves details out"
+effect = "misleads"
+detail = "The society says this of its newspaper births."
+instead = "Ask a member, or look at the index in the State Library, before saying that a detail is not recorded."
+basis = "quoted"
+url = "https://genealogysa.org.au/resources/online-database-search"
+quote = "non-members are provided with a limited view"
+checked = 2026-12-26
+
+[[issue]]
+id = "irish-list-not-all-irish"
+title = "A person in the 'Irish Born South Australians' list was not born in Ireland"
+effect = "misleads"
+instead = "Find the record behind the entry before you give a birthplace."
+basis = "quoted"
+url = "https://genealogysa.org.au/resources/online-database-search"
+quote = "Not all people found in IBSA are Irish"
+checked = 2026-12-26
+
+[[issue]]
+id = "still-being-built"
+title = "A database marked # is not finished"
+effect = "hides"
+instead = "Note the date of the last update beside a 'not found'."
+basis = "quoted"
+url = "https://genealogysa.org.au/resources/online-database-search"
+quote = "are \"works in progress\" and are continually being added to"
+checked = 2026-12-26

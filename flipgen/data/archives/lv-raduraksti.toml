@@ -1,0 +1,62 @@
+id = "lv-raduraksti"
+name = "Raduraksti"
+url = "https://raduraksti.arhivi.lv/"
+publisher = "Latvijas Valsts vēstures arhīvs (Latvian State Historical Archives)"
+countries = ["LV"]
+places = ["Riga", "Courland", "Kurzeme", "Livland", "Vidzeme", "Latgale"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "population-register", "displacement"]
+languages = ["lv", "de", "ru"]
+access = "free-account"
+automation = "browser"
+automation_note = "No robots.txt was found (404). The scans need a free account, so use a browser."
+summary = "Scanned Latvian church and synagogue books, tax head-counts, house books and the 1897 census. You browse by place and there is no general name search."
+coverage = "The home page lists church books, soul revisions, house registers, the 1897 census, passports of 1918 to 1940 and lists of deported people. A JewishGen guide says the Jewish vital records online run to 1909. Newer registers are elsewhere."
+locator = "Latvian State Historical Archives, fonds, inventory (apraksts), file (lieta), page, image. Give the parish and year too."
+search = "Choose the confession, then the parish under its present Latvian name. Jewish books are under \"Mozus ticīgie\", by rabbinate."
+control = "Open the parish in a year next to yours and turn to the first image."
+checked = 2026-12-26
+see_also = ["jewishgen", "ee-saaga"]
+
+[[evidence]]
+says = "The site groups its scans as church books, soul revisions, house books, census, passports and more."
+basis = "observed"
+how = "Opened the home page and read the list of collections. The menus were in Latvian."
+checked = 2026-12-26
+
+[[evidence]]
+says = "Places are listed under present Latvian names."
+basis = "reported"
+url = "https://latvia.jewishgen.org/research/archival-resources/raduraksti"
+quote = "Raduraksti records are categorized under the current Latvian names of the cities and towns"
+checked = 2026-12-26
+
+[[issue]]
+id = "german-and-russian-place-names"
+title = "The place on your paper may be German or Russian, and the site uses the Latvian name"
+effect = "hides"
+instead = "Find the present name in a gazetteer first. Turn off automatic translation in the browser, because it garbles the names of towns."
+basis = "reported"
+url = "https://latvia.jewishgen.org/research/archival-resources/raduraksti"
+quote = "Raduraksti records are categorized under the current Latvian names of the cities and towns"
+checked = 2026-12-26
+
+[[issue]]
+id = "riga-not-finished-in-the-index"
+title = "The JewishGen index of Latvian Jewish records is not complete for Riga"
+effect = "hides"
+scope = "Jewish records"
+instead = "For Riga, read the scanned books for each year. No result in the index is not enough."
+basis = "quoted"
+url = "https://jewishgen.org/databases/latvia/latviavitalrecords.html"
+quote = "Riga, with its large Jewish population, was one of the areas she did not complete"
+checked = 2026-12-26
+
+[[issue]]
+id = "familysearch-may-differ"
+title = "Raduraksti and FamilySearch do not hold exactly the same books"
+effect = "hides"
+instead = "Check both before you write that a year is missing."
+basis = "reported"
+url = "https://latvia.jewishgen.org/research/archival-resources/raduraksti"
+quote = "there may be discrepancies between the holdings on Raduraksti and on FamilySearch"
+checked = 2026-12-26

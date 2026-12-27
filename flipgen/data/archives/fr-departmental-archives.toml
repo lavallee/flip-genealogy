@@ -1,0 +1,80 @@
+id = "fr-departmental-archives"
+name = "Archives départementales (French departmental archives online)"
+url = "https://francearchives.gouv.fr/fr/annuaire/departements"
+publisher = "Each French department. FranceArchives, run by the Archives de France, keeps the directory"
+countries = ["FR"]
+records = ["birth", "baptism", "marriage", "divorce", "death", "burial", "church", "census", "military", "notarial", "land", "tax", "probate"]
+languages = ["fr", "la", "de"]
+access = "free"
+access_note = "The rules, and whether an account is needed, are set by each department."
+automation = "unknown"
+automation_note = "Each department has its own site and terms. The FranceArchives directory asks for JavaScript and cookies, so open it in a browser."
+summary = "There is no single French register site. Find the department of the commune first, then use that department's own website and read the register images."
+coverage = "Parish registers, civil registration, ten-year tables, censuses, army registers and more. What is scanned, and up to which year, differs by department. We did not establish a full list of gaps for each department. Paris is a special case and has its own record."
+locator = "Archive, commune, type of register, years, reference (cote), act number and image number. Give the date as written and the converted date."
+search = "Find the department in the directory. Open the ten-year table (table décennale) for the commune, get the date, then open the register. Convert dates in the republican calendar with a table and keep the original wording."
+control = "In the same register, find an act for another person that the ten-year table lists. This shows that you have the right commune, series and years."
+see_also = ["fr-paris-civil-registration", "fr-filae", "fr-geneanet", "fr-grand-memorial"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Ten-year tables may go online only after 100 years, though they can be read on site at once."
+basis = "quoted"
+url = "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE10420.pdf"
+quote = "sont soumises à ce délai de 100 ans pour la diffusion en ligne"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The republican calendar was in use from late 1793 to December 1805."
+basis = "quoted"
+url = "https://www.filae.com/ressources/guide/ou-chercher-les-sources-principales/les-registres-sous-la-revolution/"
+quote = "reste en usage jusqu'en décembre 1805"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriage-in-canton-town-1798-1800"
+title = "A marriage of 1798 to 1800 is missing from the couple's own commune"
+effect = "hides"
+scope = "30 August 1798 to 26 July 1800"
+detail = "A law of 13 fructidor year VI (30 August 1798) moved weddings to the chief town of the canton, on every tenth day. A decree of 7 thermidor year VIII (26 July 1800) ended it."
+instead = "Search the chief town of the canton for that period before writing that no marriage was found."
+basis = "quoted"
+url = "https://www.filae.com/ressources/guide/ou-chercher-les-sources-principales/les-registres-sous-la-revolution/"
+quote = "impose la célébration des mariages au chef-lieu de canton"
+checked = 2026-12-26
+
+[[issue]]
+id = "open-is-not-online"
+title = "A record that is open to the public is not on the website"
+effect = "hides"
+scope = "roughly the last 100 years"
+detail = "The time limit for reading a record on site and the limit for showing it on the web are different rules. This is a ministerial answer from 2013, so check the current limit. The same answer says that departments are not obliged to scan everything."
+instead = "Ask what the reading room and the town hall hold. Do not treat the last year online as the last year that exists."
+basis = "quoted"
+url = "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE10420.pdf"
+quote = "certains documents, quoique librement communicables, restent soumis à un délai supplémentaire de protection pour leur diffusion en ligne"
+checked = 2026-12-26
+
+[[issue]]
+id = "margin-notes-hidden"
+title = "The scan of a birth shows no later marriage or other margin note"
+effect = "misleads"
+scope = "births under 100 years old"
+detail = "Births may be shown online 75 years after the register closed, but only with the margin notes masked until 100 years. The page also says that the court's copy may lack later notes. The privacy authority marks this page as out of date."
+instead = "Read an empty or masked margin as unknown. Ask the commune for a full copy."
+basis = "quoted"
+url = "https://www.cnil.fr/fr/archives-publiques-sur-internet-quelles-sont-les-donnees-personnelles-concernees"
+quote = "qu'après occultation de toutes les mentions marginales sur l'image numérique"
+checked = 2026-12-26
+
+[[issue]]
+id = "revolutionary-place-names"
+title = "A place in a Revolution-era record cannot be found on a map"
+effect = "hides"
+scope = "about 1793 to 1800"
+detail = "Names with Saint, Duc or Roi were often replaced for a few years."
+instead = "Look first among nearby places, then in the Cassini list of communes (cassini.ehess.fr)."
+basis = "quoted"
+url = "https://www.filae.com/ressources/guide/ou-chercher-les-sources-principales/les-registres-sous-la-revolution/"
+quote = "les modifications temporaires que la Révolution a pu apporter aux noms de lieux"
+checked = 2026-12-26

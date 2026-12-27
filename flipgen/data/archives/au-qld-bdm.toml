@@ -1,0 +1,45 @@
+id = "au-qld-bdm"
+name = "Queensland family history research service"
+url = "https://www.qld.gov.au/law/births-deaths-marriages-and-divorces/family-history-research"
+publisher = "Registry of Births, Deaths and Marriages, Queensland"
+countries = ["AU"]
+places = ["Queensland", "Brisbane"]
+records = ["birth", "baptism", "marriage", "death", "burial"]
+years = [1829, 1995]
+languages = ["en"]
+access = "mixed"
+access_note = "Searching is free. Images and certificates are paid."
+automation = "browser"
+automation_note = "The service page is protected by reCAPTCHA. We found no API."
+summary = "The official Queensland index, which also sells images of the registers. A parent's name alone is enough to start a search."
+coverage = "Births 1829 to 1925, marriages 1829 to 1950, deaths 1829 to 1995, some church records before 1856, and some births and deaths at sea to 1920, as listed in September 2026. The end years move forward."
+coverage_url = "https://www.qld.gov.au/law/births-deaths-marriages-and-divorces/family-history-research/hints-and-tips"
+locator = "Queensland BDM, event, year, registration letter and number."
+search = "Enter at least one name, of the person or of a parent or spouse."
+control = "Search the same event and years for a common surname. Then look for a brother or sister by the parents' names only."
+checked = 2026-12-26
+see_also = ["au-nsw-bdm"]
+
+[[evidence]]
+says = "Birth records offered run from 1829 to 1925."
+basis = "quoted"
+url = "https://www.qld.gov.au/law/births-deaths-marriages-and-divorces/family-history-research/hints-and-tips"
+quote = "Birth records 1829 to 1925—images and certificates"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Deaths after 1979 have no image."
+basis = "quoted"
+url = "https://www.qld.gov.au/law/births-deaths-marriages-and-divorces/family-history-research/hints-and-tips"
+quote = "1980 to 1995—certificates only"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-changed-to-english"
+title = "A convict or migrant is registered under a changed name"
+effect = "hides"
+instead = "Search by a parent's or spouse's name as well, and try the formal form of a short name."
+basis = "quoted"
+url = "https://www.qld.gov.au/law/births-deaths-marriages-and-divorces/family-history-research/hints-and-tips"
+quote = "Convicts transported to Australia often changed the spelling of their names to hide their past"
+checked = 2026-12-26

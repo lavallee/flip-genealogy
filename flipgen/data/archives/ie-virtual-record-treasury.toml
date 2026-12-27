@@ -1,0 +1,51 @@
+id = "ie-virtual-record-treasury"
+name = "Virtual Record Treasury of Ireland"
+url = "https://virtualtreasury.ie/"
+publisher = "Trinity College Dublin with partner archives"
+countries = ["IE", "GB-NIR"]
+records = ["census", "probate", "land", "tax", "court", "church", "manuscript", "catalog"]
+languages = ["en", "la"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt allows everything, but the pages are built in the browser and a plain reader gets an empty page. A bot-protection script is present. We found no documented API."
+summary = "A free online rebuilding of the Public Record Office burned on 30 June 1922, using copies and extracts from more than 100 archives. Look here before writing that a record was destroyed."
+coverage = "Over 544,000 records in 2026, from the middle ages to 1922. They are copies, extracts and calendars, plus catalogue entries for things that burned. For families: the 1766 religious census (more than 50,000 names), pieces of the early censuses, and Registry of Deeds volumes. We could not read the site's help pages."
+locator = "The reference code on the item, the title, the archive that holds the original copy, and 'accessed through the Virtual Record Treasury of Ireland'. The site has stable addresses that contain ark:/75929/."
+search = "Search a place first, then a surname. Limit the results to items with images when you want something to read."
+control = "Search the parish for a well-covered set such as the 1766 religious census. Check on each result whether it is a surviving copy or only an entry for a lost item."
+checked = 2026-12-26
+see_also = ["ie-census-1821-1851", "ie-church-of-ireland-registers", "ie-nai-wills"]
+
+[[evidence]]
+says = "The records are transcripts and copies from partner archives."
+basis = "quoted"
+url = "https://www.tcd.ie/news_events/articles/2026/vrti-2026-release/"
+quote = "these replacement documents — transcripts and copies — were identified in more than 100 partner archives"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The 1766 census copies cover over half of Ireland."
+basis = "quoted"
+url = "https://nationalarchives.ie/help-with-research/research-guides/religious-census-1766/"
+quote = "copies, surviving originals and abstracts cover over half of Ireland"
+checked = 2026-12-26
+
+[[issue]]
+id = "entry-does-not-mean-survival"
+title = "A record listed here may be one that burned"
+effect = "misleads"
+detail = "From a search-result extract of the user guide on 2026-12-26; the page itself did not open for our reader."
+instead = "Look at the stamp on the item. Blue marks a lost record with replacements linked, grey one without."
+basis = "reported"
+url = "https://virtualtreasury.ie/help/user-guide"
+checked = 2026-12-26
+
+[[issue]]
+id = "replacements-are-copies"
+title = "What you read is usually a later copy or extract, not the original"
+effect = "misleads"
+instead = "Cite the copy, its maker and its archive. Allow for names left out or misread."
+basis = "quoted"
+url = "https://www.tcd.ie/news_events/articles/2026/vrti-2026-release/"
+quote = "working to digitally reconstruct the Public Record Office of Ireland"
+checked = 2026-12-26

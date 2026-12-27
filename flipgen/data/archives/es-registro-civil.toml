@@ -1,0 +1,49 @@
+id = "es-registro-civil"
+name = "Registro Civil (Spanish civil registration)"
+url = "https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil"
+publisher = "Ministerio de Justicia and local registry offices"
+countries = ["ES"]
+records = ["birth", "marriage", "death"]
+years = [1871, 2026]
+languages = ["es"]
+access = "free"
+access_note = "You order a certificate by office. There is no public name index that we could find."
+automation = "browser"
+automation_note = "Requests are made through the ministry's online office, by a person."
+summary = "Spain's civil records of birth, marriage and death from 1871. You must know the town and the approximate date."
+coverage = "All municipalities from 1871, less the books that were lost. No national list of losses was found. The ministry says that the registry is digitised in one database, but the years covered for each town were not established."
+locator = "Registry office, section (births, marriages or deaths), volume (tomo), page (folio) and entry."
+search = "Ask for a full copy of the entry, not an extract. Give a range of years."
+control = "Ask the office which years its books cover before you accept a negative answer."
+checked = 2026-12-26
+see_also = ["es-parish-registers", "es-pares"]
+
+[[evidence]]
+says = "Civil registration was created in 1871, after a first attempt in 1841."
+basis = "quoted"
+url = "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/archivos/nhn/destacados/jovenes-genealogistas.html"
+quote = "primer intento de creación de un Registro Civil en España en 1841, debemos dirigirnos a los archivos municipales"
+checked = 2026-12-26
+
+[[issue]]
+id = "earlier-registers-in-town-archives"
+title = "A birth in the 1840s to 1860s is in a town register, not in the Registro Civil"
+effect = "hides"
+scope = "1841 to 1870"
+detail = "Some towns kept civil registers from 1841. They are in municipal and some provincial archives, and are not part of the 1871 system."
+instead = "Ask the municipal archive for the Registro Civil of 1841 to 1870 before you rely only on the parish."
+basis = "quoted"
+url = "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/archivos/nhn/destacados/jovenes-genealogistas.html"
+quote = "los archivos municipales y algunos archivos históricos provinciales, cuyos cuadros de clasificación incorporan estas fuentes"
+checked = 2026-12-26
+
+[[issue]]
+id = "books-burned-with-the-church-books"
+title = "The office says that there is no entry because its books burned"
+effect = "hides"
+detail = "Registers were destroyed in the 1930s and in other fires. In one Valencian town the municipal, parish and civil archives burned on the same day in 1932."
+instead = "Ask the office for a negative certificate and the years its books survive. Then try the diocese, military lists, town padrones and later marriage papers."
+basis = "quoted"
+url = "https://www.eldebate.com/espana/20260626/archidiocesis-inventario-archivo-archivo-destruccion-registros-parroquiales-agujero-ley-nietos-no-puede-verifica_432784.html"
+quote = "ardieron a la vez tres archivos: el municipal, el parroquial y el del Registro Civil"
+checked = 2026-12-26

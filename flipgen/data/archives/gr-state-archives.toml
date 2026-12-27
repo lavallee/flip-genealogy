@@ -1,0 +1,65 @@
+id = "gr-state-archives"
+name = "Γενικά Αρχεία του Κράτους (General State Archives of Greece)"
+url = "https://arxeiomnimon.gak.gr/"
+publisher = "General State Archives of Greece, with regional offices"
+countries = ["GR"]
+records = ["birth", "marriage", "death", "military", "census", "notarial", "population-register", "school"]
+years = [1821, 1950]
+languages = ["el"]
+access = "free"
+automation = "unknown"
+automation_note = "The hosts did not answer our script properly on 2026-12-26."
+summary = "Free scans of male registers, voter lists and local books, by region. You need the village and the original surname in Greek."
+coverage = "Differs by regional office. Voter lists run from the 1840s and male registers mostly from 1878. Women are missing from both. Many town records are still at the town hall. A list of what each office has put online was not established."
+locator = "Regional office, fonds, book, municipality and village, year, entry number, and link."
+search = "Find the municipality the village belonged to at that date. Records are kept by municipality and village, not in one national list."
+control = "Find any known man of the village in the same register. If the village is not in the book, the municipality is wrong."
+checked = 2026-12-26
+see_also = []
+
+[[evidence]]
+says = "The male registers began in 1878 for military service, according to a Greek genealogist's guide."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/Civil_registrations_in_Greece"
+quote = "It started being kept in 1878 in the context of compulsory military service"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The archive's collections site did not answer us."
+basis = "observed"
+how = "Asked for https://arxeiomnimon.gak.gr/ on 2026-12-26 with an honest client. The connection failed, so the search was not tested."
+checked = 2026-12-26
+
+[[issue]]
+id = "scans-without-a-name-search"
+title = "A surname search on the archive's site finds nothing"
+effect = "hides"
+detail = "Most of the free scans are in Greek and are not indexed by name."
+instead = "Open the male register or voter list for the village and read it. Search in Greek letters."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/How_to_discover_your_Greek_heritage"
+quote = "most of its contents are in Greek only and are not name-searchable"
+checked = 2026-12-26
+
+[[issue]]
+id = "birth-years-differ"
+title = "A man's birth year in the male register does not match other records"
+effect = "misleads"
+detail = "The register was used for call-up, and its years often differ from those in other records."
+instead = "Give the year as approximate and name the source. Compare with the town register (dimotologio) and voter lists."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/Civil_registrations_in_Greece"
+quote = "there are often discrepancies between the years of birth listed in Male Registers and those listed in other types of records"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-civil-records-before-1925"
+title = "There is no civil birth record"
+effect = "hides"
+scope = "before about 1925"
+detail = "Civil acts were not kept steadily until the mid 1920s, with exceptions such as Corfu, Kefalonia, Lefkada and Samos."
+instead = "Use male registers, voter lists, town registers and church marriages."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/How_to_discover_your_Greek_heritage"
+quote = "the civil authorities did not keep vital records systematically until 1924"
+checked = 2026-12-26

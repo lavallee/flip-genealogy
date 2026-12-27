@@ -1,0 +1,50 @@
+id = "uk-welsh-newspapers"
+name = "Welsh Newspapers Online"
+url = "https://newspapers.library.wales/"
+publisher = "National Library of Wales"
+countries = ["GB-WLS"]
+records = ["newspaper"]
+years = [1804, 1919]
+languages = ["cy", "en"]
+access = "free"
+automation = "refused"
+automation_note = "The site and its robots.txt answered an honest script with 403 on 2026-12-26."
+summary = "Free newspapers from Wales in Welsh and English, from 1804 to 1919. Most stop at 1910."
+coverage = "More than 1.1 million pages from about 120 titles (count from 2016). Mostly to 1910, with a smaller set for 1914 to 1919. It holds what the National Library of Wales owns, so missing issues in its set are missing online."
+locator = "Newspaper title, date and page."
+search = "Search in both languages. Welsh papers use Welsh place names and forms of personal names. The machine-read text shown beside each article helps you see how a name was read."
+control = "List the issues of the title for that year before recording a miss."
+checked = 2026-12-26
+see_also = ["uk-british-newspaper-archive"]
+
+[[evidence]]
+says = "Size and years."
+basis = "quoted"
+url = "https://en.wikipedia.org/wiki/Welsh_Newspapers_Online"
+quote = "The years covered are from 1804 to 1919"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It mirrors one library's holdings."
+basis = "quoted"
+url = "https://aberssel.blogspot.com/2013/04/sources-for-courses-welsh-newspapers.html"
+quote = "This digital collection reflects the physical holdings of the National Library of Wales"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Most titles stop at 1910."
+basis = "quoted"
+url = "https://eresources.sl.nsw.gov.au/welsh-newspapers-online"
+quote = "generally up to 1910"
+checked = 2026-12-26
+
+[[issue]]
+id = "long-gaps-inside-a-title"
+title = "A title can be missing for decades in the middle of its run"
+effect = "hides"
+scope = "example: The Cambrian, 1847 to 1869"
+detail = "Read in a search-result extract of a review in Reviews in History. The page itself refused a script."
+instead = "Check other libraries and the British Newspaper Archive for the missing years."
+basis = "reported"
+url = "https://reviews.history.ac.uk/review/1800/print/"
+checked = 2026-12-26

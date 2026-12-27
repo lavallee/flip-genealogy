@@ -1,0 +1,78 @@
+id = "matricula"
+name = "Matricula Online"
+url = "https://data.matricula-online.eu/"
+publisher = "ICARUS, International Centre for Archival Research"
+countries = ["AT", "DE", "LU", "PL", "SI", "IT", "RS"]
+records = ["baptism", "marriage", "burial", "church"]
+languages = ["de", "en", "la"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the whole site to ClaudeBot and other named AI crawlers, and the search page to every robot. Give the address to a person and let them open it."
+summary = "Free images of church books, mostly Catholic, from Austria, Germany, Luxembourg and nearby. You browse by diocese and parish, and you need to know the parish first."
+coverage = "Depends on each diocese or archive. A parish or book that is missing may be held but not yet uploaded, still protected, lost, or on another site. Guides describe it as images to browse, without a name index for the portal. We did not test this, because the site refuses automated use."
+locator = "Diocese or archive, parish, book title and number, years, page number of the image, and the web address of the page."
+search = "Find the parish for the village in a gazetteer. Then open the parish, compare the list of books with the years you need, and use the index volume of a book if there is one."
+control = "There is no name search to test. Show instead that the book covers the year without a gap: read the entries just before and after the date, and look for a separate index or a second book."
+see_also = ["de-archion", "at-genteam", "at-tirol-registers", "lu-national-archives", "de-meyers-gazetteer"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The books put online are those whose protected period has ended, and dioceses add them in stages."
+basis = "quoted"
+url = "https://www.compgen.de/?p=68145"
+quote = "bei denen die archivischen Schutzfristen abgelaufen sind"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The portal shuts out named AI crawlers and closes its search page to all robots."
+basis = "observed"
+how = "Read robots.txt only. It disallows /*/suchen for every client and the whole site for ClaudeBot, GPTBot and others. We opened no other page."
+url = "https://data.matricula-online.eu/robots.txt"
+checked = 2026-12-26
+
+[[issue]]
+id = "diocese-half-uploaded"
+title = "A parish is missing because the diocese is uploading in alphabetical order"
+effect = "hides"
+detail = "The example is Würzburg in December 2024, with about 2,000 of 6,000 volumes online."
+instead = "Ask the diocesan archive which books it holds, and note the date you looked."
+basis = "quoted"
+url = "https://www.compgen.de/?p=68145"
+quote = "Die restlichen Bücher sollen schrittweise und in alphabetischer Reihenfolge bis Ende 2026 folgen"
+checked = 2026-12-26
+
+[[issue]]
+id = "tyrol-is-elsewhere"
+title = "Parishes in the Austrian state of Tyrol are not found"
+effect = "hides"
+scope = "Tyrol"
+detail = "The Tyrol state archive publishes them on its own site. We did not open Matricula to see whether it lists any Tyrolean parish."
+instead = "Use Matriken Tirol Online."
+basis = "quoted"
+url = "https://www.tirol.gv.at/kunst-kultur/landesarchiv/matriken-tirol-online"
+quote = "die Matriken (Personenstandsbücher) der katholischen Pfarren des Bundeslandes Tirol"
+checked = 2026-12-26
+
+[[issue]]
+id = "some-dioceses-use-archion"
+title = "A German Catholic diocese is not on Matricula"
+effect = "hides"
+scope = "Germany"
+detail = "In October 2021 only 13 of the 27 German dioceses used Matricula. More have joined since."
+instead = "Check Archion and the diocese's own website."
+basis = "quoted"
+url = "https://www.compgen.de/?p=42952"
+quote = "Das Bistumsarchiv Speyer meldet, dass die ersten Kirchenbücher bei Archion online gehen"
+checked = 2026-12-26
+
+[[issue]]
+id = "closed-years-differ"
+title = "Recent years are cut off at different dates in each diocese"
+effect = "hides"
+scope = "example: Eichstätt"
+detail = "This is the rule for Eichstätt in 2021. Tyrol, for example, uses 100 years for baptisms."
+instead = "Look up the rule of that diocese. Ask the parish or archive about later entries."
+basis = "quoted"
+url = "https://www.compgen.de/?p=42952"
+quote = "Taufeinträge, die jünger als 120 Jahre sind, und Trau- und Sterbeeinträge, die jünger sind als 100 Jahre, sind gesperrt"
+checked = 2026-12-26

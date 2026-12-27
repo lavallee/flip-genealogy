@@ -1,0 +1,65 @@
+id = "im-civil-parish-registers"
+name = "Isle of Man registers: ManxBMD, iMuseum and the Civil Registry"
+url = "https://www.manxbmd.com/"
+publisher = "ManxBMD (volunteers), Manx National Heritage and the Civil Registry, Douglas"
+countries = ["IM"]
+places = ["Isle of Man"]
+records = ["birth", "baptism", "marriage", "death", "burial", "probate", "newspaper"]
+years = [1598, 2015]
+languages = ["en"]
+access = "mixed"
+access_note = "ManxBMD needs a subscription. iMuseum people search and newspapers are free. Certificates cost a fee."
+automation = "browser"
+automation_note = "iMuseum and the island government's site rejected a script on 2026-12-26. ManxBMD's robots.txt leaves its public pages open, but its index is for subscribers."
+summary = "The Isle of Man is not in the England and Wales index. Births and deaths were registered by law only from 1878, so church registers matter much later here."
+coverage = "ManxBMD: births, marriages and deaths from the start to 2015. Anglican registers are on FamilySearch. Wills from about 1600. Newspapers 1792 to 1960 on iMuseum. The island is in the census with England and Wales. Chapel and Catholic registers are incomplete and have no name index."
+coverage_url = "https://manxnationalheritage.im/wp-content/uploads/2025/05/FH-factsheet-revision-April-2025.pdf"
+locator = "ManxBMD or Civil Registry: event, year, district and entry. Church registers: parish, event and date."
+search = "Search church registers for any birth or death before 1878. There are four districts: Ramsey, Peel, Douglas and Castletown."
+control = "Search for a common Manx surname in the same district and year."
+checked = 2026-12-26
+see_also = ["familysearch", "uk-census-england-wales"]
+
+[[evidence]]
+says = "When registration became law."
+basis = "quoted"
+url = "https://manxnationalheritage.im/wp-content/uploads/2025/05/FH-factsheet-revision-April-2025.pdf"
+quote = "compulsory registration of births and deaths began in 1878 and marriages in 1884"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The island is outside the English system."
+basis = "quoted"
+url = "https://www.manxbmd.com/"
+quote = "Civil registrations on the Isle of Man are therefore separate to England and Wales"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Newspapers."
+basis = "quoted"
+url = "https://manxnationalheritage.im/wp-content/uploads/2025/05/FH-factsheet-revision-April-2025.pdf"
+quote = "newspapers from 1792 to 1960"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-entry-before-1878"
+title = "A birth or death before 1878 is usually only in a church register"
+effect = "hides"
+scope = "before 1878"
+detail = "A few earlier entries exist from voluntary registration."
+instead = "Search the parish registers."
+basis = "quoted"
+url = "https://www.manxbmd.com/"
+quote = "Compulsory civil registration of births and deaths started in 1878, much later than England and Wales"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriages-indexed-by-groom"
+title = "For many years the official marriage index names only the groom"
+effect = "hides"
+scope = "marriages"
+instead = "Search for the groom, or use ManxBMD, which has added brides where it could."
+basis = "quoted"
+url = "https://www.manxbmd.com/"
+quote = "A significant number of years indexed only the groom"
+checked = 2026-12-26

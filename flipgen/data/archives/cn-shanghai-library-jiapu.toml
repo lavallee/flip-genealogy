@@ -1,0 +1,48 @@
+id = "cn-shanghai-library-jiapu"
+name = "Shanghai Library Chinese genealogy platform (上海图书馆家谱)"
+url = "https://jiapu.library.sh.cn/"
+publisher = "Shanghai Library"
+countries = ["CN"]
+places = ["Shanghai"]
+records = ["tree", "book", "catalog"]
+languages = ["zh"]
+access = "free"
+access_note = "What opens from abroad was not established."
+automation = "browser"
+automation_note = "The site answered our script with 412 and no text."
+summary = "Catalogue of perhaps the largest collection of Chinese clan books. It finds the book for a clan, seldom a person."
+coverage = "A joint catalogue and the library's own collection. We could not open the site, so this rests on press and papers about it."
+coverage_url = "https://www.sixthtone.com/news/1012694"
+locator = "Title, surname, place, hall name, compiler, year, volumes, and the library's shelf number."
+search = "Use the surname character with the present county name, then the older name of the county."
+control = "Search a surname common in that county. An empty answer means the place name or the character is wrong."
+checked = 2026-12-26
+see_also = ["cn-familysearch-jiapu"]
+
+[[evidence]]
+says = "The library holds nearly 40,000 different genealogies."
+basis = "quoted"
+url = "https://www.sixthtone.com/news/1012694"
+quote = "more than 300,000 volumes of nearly 40,000 different genealogies, totaling 456 surnames"
+checked = 2026-12-26
+
+[[issue]]
+id = "figures-count-holdings-not-scans"
+title = "The library's totals are taken as the number of books online"
+effect = "misleads"
+detail = "The figure describes what is on the shelves. We found no figure for what opens online."
+instead = "See whether the entry you find offers page images. If not, ask the library."
+basis = "quoted"
+url = "https://www.sixthtone.com/news/1012694"
+quote = "more than 300,000 volumes of nearly 40,000 different genealogies"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-books-destroyed"
+title = "A clan's older genealogy cannot be found anywhere"
+effect = "context"
+instead = "Look for a later edition, which often copies the older one, and for a copy abroad."
+basis = "quoted"
+url = "https://www.sixthtone.com/news/1012694"
+quote = "many volumes were sent to pulp mills"
+checked = 2026-12-26

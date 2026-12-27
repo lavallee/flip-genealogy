@@ -1,0 +1,35 @@
+id = "rtr-foundation"
+name = "Routes to Roots Foundation archive inventories"
+url = "https://www.rtrfoundation.org/"
+publisher = "Routes to Roots Foundation"
+countries = ["UA", "MD", "PL", "BY", "LT"]
+records = ["catalog", "birth", "marriage", "death", "census", "notarial", "school", "land"]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "No robots.txt was found (404). The site says it is for personal research only."
+summary = "A list, by town, of which Jewish and other records survive and in which archive. Use it to learn whether a book exists before you pay for a search."
+coverage = "Archives of Belarus, Lithuania, Moldova, Poland and Ukraine. It lists documents, not people. The page of sources was last updated on 15 May 2020, so newer finds may be missing."
+coverage_url = "https://www.rtrfoundation.org/archdta7.shtml"
+locator = "Archive, fonds, inventory, file and years, as printed in the table."
+search = "Search the town by its Russian name in Latin letters, then by the way it sounds."
+control = "Search the district town. If that is not found either, the spelling is the problem."
+checked = 2026-12-26
+see_also = ["ua-interarchive-portal", "by-niab", "litvaksig"]
+
+[[evidence]]
+says = "The database combines archives of five countries."
+basis = "quoted"
+url = "https://www.rtrfoundation.org/archdta1b.shtml"
+quote = "The database includes the combined archival holdings in Belarus, Lithuania, Moldova, Poland and Ukraine"
+checked = 2026-12-26
+
+[[issue]]
+id = "russian-spelling"
+title = "Towns are spelled from Russian, even where the present name is Ukrainian or Polish"
+effect = "hides"
+instead = "If nothing comes up, try the Russian form in Latin letters."
+basis = "quoted"
+url = "https://www.rtrfoundation.org/archdta9.shtml"
+quote = "it was ultimately determined to transliterate the locality/town names based upon the Russian language"
+checked = 2026-12-26

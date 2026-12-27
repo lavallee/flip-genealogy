@@ -1,0 +1,48 @@
+id = "au-wa-bdm"
+name = "Western Australian Online Index"
+url = "https://www.wa.gov.au/organisation/department-of-justice/online-index-search-tool"
+publisher = "Registry of Births, Deaths and Marriages, Western Australia"
+countries = ["AU"]
+places = ["Western Australia", "Perth", "Fremantle"]
+records = ["birth", "marriage", "death"]
+years = [1841, 1995]
+languages = ["en"]
+access = "mixed"
+access_note = "The index is free. Certificates are paid."
+automation = "browser"
+automation_note = "We found no API. The site reserves copyright in the index data."
+summary = "The free official index for Western Australia. Leave out apostrophes and extra details."
+coverage = "Registrations from 1841. Search extracts of the state's pages gave births to 1925, marriages to 1950 and deaths to 1995, with an update each January. We did not see those end years on the page itself."
+coverage_url = "https://www.wa.gov.au/media/27230/download"
+locator = "WA BDM, event, registration district, number and year."
+search = "Type the first letters of a surname if the spelling is unsure. An event late in a year may be registered in the next."
+control = "Search a common surname in the same district and years, then a relative whose certificate you hold."
+checked = 2026-12-26
+see_also = ["au-trove"]
+
+[[evidence]]
+says = "The tool is free."
+basis = "quoted"
+url = "https://www.wa.gov.au/organisation/department-of-justice/online-index-search-tool"
+quote = "using the free Online Index Search Tool"
+checked = 2026-12-26
+
+[[issue]]
+id = "apostrophes-left-out"
+title = "O'Example is not found when typed with its apostrophe"
+effect = "hides"
+instead = "Type the name without the apostrophe."
+basis = "quoted"
+url = "https://www.wa.gov.au/media/27230/download"
+quote = "Although this punctuation may be in the registration, it is not generally included in the online indexes"
+checked = 2026-12-26
+
+[[issue]]
+id = "extra-details-hide-records"
+title = "Filling in more boxes makes a real entry disappear"
+effect = "hides"
+instead = "Search a surname and a range of years only. Put % before a word to find it anywhere in the box."
+basis = "quoted"
+url = "https://www.wa.gov.au/media/27230/download"
+quote = "this approach may lead to relevant records not being displayed if an exact match is not found"
+checked = 2026-12-26

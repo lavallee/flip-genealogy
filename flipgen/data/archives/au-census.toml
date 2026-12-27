@@ -1,0 +1,74 @@
+id = "au-census"
+name = "Australian censuses and musters that survive"
+url = "https://guides.slv.vic.gov.au/earlycensus"
+publisher = "State Library Victoria (guide); state archives hold the records"
+countries = ["AU"]
+places = ["New South Wales", "Victoria", "Tasmania", "South Australia", "Western Australia", "Queensland"]
+records = ["census"]
+years = [1788, 1901]
+languages = ["en"]
+access = "mixed"
+access_note = "Varies by archive."
+automation = "unknown"
+automation_note = "The records sit in several archives, each with its own rules."
+summary = "Most Australian census returns with names were destroyed. The guide lists the few that survive and where."
+coverage = "Musters from 1788, the 1828 census of New South Wales, and scattered later returns. The library's list of the last year with names is: Victoria 1853, New South Wales 1901, Northern Territory 1921, Queensland 1841, South Australia 1841, Tasmania 1857, Western Australia 1837. A fire in 1882 destroyed several New South Wales censuses."
+coverage_url = "https://guides.slv.vic.gov.au/earlycensus/findpeople"
+locator = "Archive, series, item, district and page."
+search = "Find out first whether any return survives for that colony, district and year."
+control = "Look for a known householder of the same district in the same return."
+checked = 2026-12-26
+see_also = ["au-nsw-convict-indexes", "au-tas-names-index", "nz-census"]
+
+[[evidence]]
+says = "Later census returns with names do not exist."
+basis = "quoted"
+url = "https://guides.slv.vic.gov.au/earlycensus/findpeople"
+quote = "Many records of individuals have been lost, or deliberately destroyed for privacy reasons"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The 1828 census of New South Wales survives."
+basis = "quoted"
+url = "https://www.nla.gov.au/research-guides/finding-ship-and-passenger-records"
+quote = "is the only census to survive in full to the present day"
+checked = 2026-12-26
+
+[[evidence]]
+says = "New South Wales has names for a few later years."
+basis = "quoted"
+url = "https://mhnsw.au/guides/census-musters-guide"
+quote = "records of individuals' names are available only for the 1841, 1891 and 1901 censuses"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-census-to-search"
+title = "There is no Australian equivalent of the British or American census"
+effect = "context"
+scope = "Victoria 1854-1901"
+instead = "Use electoral rolls, directories, rate books and registrations. Do not record 'not in the census' as a finding."
+basis = "quoted"
+url = "https://guides.slv.vic.gov.au/earlycensus/vic"
+quote = "Victorian detailed household forms (census records which included the names of individuals) were destroyed once demographic data had been extracted"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-the-householder"
+title = "A wife, child or lodger is not in a surviving return"
+effect = "hides"
+instead = "Read the numbers beside the householder's name. They may count the person without a name."
+basis = "quoted"
+url = "https://guides.slv.vic.gov.au/earlycensus/findpeople"
+quote = "If records survive, they may only list the head of a household"
+checked = 2026-12-26
+
+[[issue]]
+id = "collectors-books-not-forms"
+title = "The 1901 New South Wales 'census' has only the collectors' books"
+effect = "misleads"
+scope = "New South Wales 1901"
+instead = "Expect a householder and a count, not ages and birthplaces."
+basis = "quoted"
+url = "https://mhnsw.au/guides/census-musters-guide"
+quote = "the only records created under the census that have survived are the Collectors' Books for household returns"
+checked = 2026-12-26

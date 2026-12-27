@@ -1,0 +1,77 @@
+id = "ca-metis-scrip"
+name = "Métis scrip records (Department of the Interior, RG 15)"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/indigenous-history/finding-metis-scrip.html"
+publisher = "Library and Archives Canada"
+countries = ["CA"]
+places = ["Saskatchewan", "Alberta", "Manitoba", "North-West Territories", "Red River"]
+records = ["indigenous", "land"]
+languages = ["en", "fr"]
+access = "free"
+automation = "browser"
+automation_note = "The search tool answered a script with a security check (403). The older guide on collectionscanada.ca opens."
+summary = "Claims by Métis people for land or money, often naming parents, spouse and children in one sworn statement. They are filed in a way that hides people from a name search."
+coverage = "Several commissions in Manitoba and the North-West under the treaties and land laws. The older guide says it is not complete. Not all files are online. A scrip file does not settle who is a citizen of a Métis nation today."
+coverage_url = "https://www.collectionscanada.ca/metis-scrip/index-e.html"
+locator = "Applicant, commission, date, then RG 15, series (such as D-II-8-b), volume, claim or file number, reel and image."
+search = "Try French and English spellings, and each part of a 'dit' name."
+control = "Search for an applicant with the same surname in the same commission. Then find a brother or sister, who may have applied under their own names."
+checked = 2026-12-26
+see_also = ["canadiana-heritage", "lac-census"]
+
+[[evidence]]
+says = "Applications give the birth date and place, parents, spouse and children."
+basis = "quoted"
+url = "https://www.collectionscanada.ca/metis-scrip/005005-3210-e.html"
+quote = "These records provide the name of the applicant, date and place of birth, the names of his/her parents and their origins"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Some files have been digitized."
+basis = "quoted"
+url = "https://www.collectionscanada.ca/metis-scrip/005005-1000-e.html"
+quote = "Some scrip files have been digitized, allowing you to view them online"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-by-number"
+title = "Most scrip papers are filed by number, not by name"
+effect = "hides"
+detail = "Only the affidavits and applications are in name order. Certificates and receipts are under a registration number."
+instead = "Find the person in the applications first. Use the numbers there, or the delivery registers, to reach the rest."
+basis = "quoted"
+url = "https://www.collectionscanada.ca/metis-scrip/005005-1000-e.html"
+quote = "The majority of the scrip records are filed under the document's registration number"
+checked = 2026-12-26
+
+[[issue]]
+id = "moved-to-case-files"
+title = "An application can be missing from its series because it was moved"
+effect = "hides"
+detail = "Clerks took many applications out and put them in case files."
+instead = "If a name is missing from the applications, search the Department of the Interior case files (RG 15) for the same name."
+basis = "quoted"
+url = "https://www.collectionscanada.ca/metis-scrip/005005-1000-e.html"
+quote = "many of the applications have been withdrawn and placed in case files"
+checked = 2026-12-26
+
+[[issue]]
+id = "women-under-another-name"
+title = "A woman's scrip may be under her father's, brother's or husband's name"
+effect = "hides"
+detail = "The publisher says so in its search advice. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Search her birth name, her married name and the names of her father and brothers. Leave out the word 'scrip' in one of the searches."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/indigenous-history/finding-metis-scrip.html"
+checked = 2026-12-26
+
+[[issue]]
+id = "missed-the-1885-commission"
+title = "No 1885 application does not mean a family was not Métis"
+effect = "misleads"
+scope = "1885"
+detail = "The fighting at Batoche kept many families from the commission. The guide says a person may have applied in later years."
+instead = "Search every later commission. Use the parish registers and the census as well."
+basis = "quoted"
+url = "https://www.collectionscanada.ca/metis-scrip/005005-3210-e.html"
+quote = "The armed conflict at Batoche prevented many"
+checked = 2026-12-26

@@ -1,0 +1,63 @@
+id = "newspapers"
+name = "Newspapers.com"
+url = "https://www.newspapers.com/"
+publisher = "Newspapers.com, part of Ancestry"
+countries = ["*"]
+records = ["newspaper"]
+access = "subscription"
+automation = "browser"
+automation_note = "robots.txt closes the site to a list of AI training robots, ClaudeBot and GPTBot among them, and reserves rights by content signals. We did not read the terms. Search by hand."
+summary = "A paid collection that claims over a billion pages from 32,200 newspapers. The whole site was read again by better software in 2026, so old searches should be repeated."
+coverage = "Titles and years differ greatly by town. We did not find a public account of which issues are missing, so check each paper by date."
+locator = "Newspaper title, city, date, page, column. Add the clipping address if you made one."
+search = "Use ? for one letter and * for several. Quotation marks keep words together. Staff say in a comment that \"John Smith\"~2 allows two words between. Try initials, and Mrs. with the husband's name."
+control = "Open the paper's own page and check that it has the month you need. Then search it for a word you can see in print on one of those pages."
+checked = 2026-12-26
+see_also = ["chroniclingamerica", "genealogybank", "us-fulton-history"]
+
+[[evidence]]
+says = "Every page is searched through text read by machine."
+basis = "quoted"
+url = "https://blog.newspapers.com/6-reasons-youre-not-getting-the-results-you-want-on-newspapers-com/"
+quote = "All the newspaper pages on our site have been indexed using Optical Character Recognition"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The whole site was read again by newer software in 2026."
+basis = "quoted"
+url = "https://blog.newspapers.com/unlocking-the-archive-what-newspapers-coms-full-site-re-ocr-means-for-your-research/"
+quote = "Newspapers.com has completed a full re-OCR process across the entire site"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-searches-are-out-of-date"
+title = "A 'not found' from before November 2026 no longer counts"
+effect = "hides"
+scope = "searches before 9 November 2026"
+detail = "The company announced it on 9 November 2026. Readers' comments under the notice complain of blurred images, so check the picture too."
+instead = "Run the search again and write down the new date."
+basis = "quoted"
+url = "https://blog.newspapers.com/unlocking-the-archive-what-newspapers-coms-full-site-re-ocr-means-for-your-research/"
+quote = "results that may have been hidden from previous searches are now visible"
+checked = 2026-12-26
+
+[[issue]]
+id = "filters-hide-other-towns"
+title = "A filter for place or date hides notices printed elsewhere"
+effect = "hides"
+instead = "Widen the filters one at a time. A death may be reported in a town where the person once lived."
+basis = "quoted"
+url = "https://blog.newspapers.com/6-reasons-youre-not-getting-the-results-you-want-on-newspapers-com/"
+quote = "any time you add filters to a search, you are excluding potential matches"
+checked = 2026-12-26
+
+[[issue]]
+id = "basic-plan-hides-newer-issues"
+title = "Some issues need the dearer 'Publisher Extra' plan"
+effect = "breaks"
+scope = "mostly after 1923"
+detail = "Seen in a search-result extract. It says issues still in copyright are in Publisher Extra, mostly after 1923. We did not check the present terms."
+instead = "If a page is locked, note the title, date and page. A library may have it."
+basis = "reported"
+url = "https://familytreemagazine.com/websites/newspapers-com-guide"
+checked = 2026-12-26

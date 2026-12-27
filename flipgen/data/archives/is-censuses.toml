@@ -1,0 +1,60 @@
+id = "is-censuses"
+name = "Manntal.is (Icelandic censuses)"
+url = "https://www.manntal.is/"
+publisher = "Þjóðskjalasafn Íslands (National Archives of Iceland)"
+countries = ["IS"]
+records = ["census"]
+years = [1703, 1920]
+languages = ["is"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the whole site to every script. Use it by hand."
+summary = "Free, searchable censuses of Iceland from 1703 to 1920. The 1703 census names nearly everyone in the country."
+coverage = "Fourteen or so censuses between 1703 and 1920. In 2014 some were not complete. The present state was not checked, because the site refuses scripts."
+locator = "Census year, county (sýsla), parish (sókn), farm (bær), and the person's place in the household."
+search = "Search by first name, patronymic and farm. Many farms share a name, so match the parish."
+control = "Search the farm alone in the same year to see that its parish is in the data."
+checked = 2026-12-26
+see_also = ["is-islendingabok"]
+
+[[evidence]]
+says = "The census years put online, according to an Icelandic research group in 2014."
+basis = "quoted"
+url = "https://icelandicroots.com/post/2014/04/10/iceland-census-records-online"
+quote = "1703, 1835, 1840, 1845, 1850, 1855, 1860, 1870, 1880, 1890, 1901, 1910, and 1920"
+checked = 2026-12-26
+
+[[issue]]
+id = "1870-three-counties-lost"
+title = "A family in the north or east is missing from 1870"
+effect = "hides"
+scope = "1870"
+detail = "The 1870 returns for Eyjafjörður, Þingeyjar and Múla counties were lost long ago."
+instead = "Use 1860 and 1880, and the parish's own yearly soul lists (sóknarmannatal)."
+basis = "quoted"
+url = "https://icelandicroots.com/post/2014/04/10/iceland-census-records-online"
+quote = "1870 information on Eyjafjarðar, Thingeyjar and Múla counties was lost a long time ago"
+checked = 2026-12-26
+
+[[issue]]
+id = "1816-partly-rebuilt"
+title = "Part of the 1816 census was rebuilt from other sources"
+effect = "misleads"
+scope = "1816"
+detail = "Some parish lists were lost and were put together again in the 1940s. The dates also run from 1816 to several years later."
+instead = "Read the note on the parish before you rely on an age or a household."
+basis = "quoted"
+url = "https://icelandicroots.com/post/the-1816-iceland-census"
+quote = "had reconstructed others, using available sources"
+checked = 2026-12-26
+
+[[issue]]
+id = "errors-kept-as-written"
+title = "A wrong age or place is left as it stands"
+effect = "context"
+detail = "The archive copied the census as it was and did not correct it, even where other sources show an error."
+instead = "Compare with the baptism."
+basis = "quoted"
+url = "https://icelandicroots.com/post/2014/04/10/iceland-census-records-online"
+quote = "the census information will not be corrected even though sources show that the information in the census is wrong"
+checked = 2026-12-26

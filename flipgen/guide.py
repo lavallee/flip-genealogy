@@ -93,6 +93,7 @@ def problems(records: list[dict]) -> list[str]:
     ids = [r.get("id") for r in records]
     for rec in records:
         rid = rec.get("id", rec.get("_file", "?"))
+        out += [f"{rid}: add {c!r} to COUNTRY_NAMES" for c in rec.get("countries") or [] if _COUNTRY.match(str(c)) and c not in COUNTRY_NAMES]
         if rec.get("_file") and rec["_file"] != f"{rid}.toml":
             out.append(f"{rid}: file is called {rec['_file']}")
         if not _ID.match(str(rid)):
@@ -204,10 +205,12 @@ def find(records: list[dict], *, words: str = "", place: str = "", record: str =
 
 
 COUNTRY_NAMES = {
+    "AM": "Armenia", "AZ": "Azerbaijan", "BD": "Bangladesh", "CY": "Cyprus", "GE": "Georgia", "GG": "Guernsey",
+    "IM": "Isle of Man", "JE": "Jersey", "KP": "North Korea", "KZ": "Kazakhstan", "MM": "Myanmar", "UZ": "Uzbekistan",
     "*": "Worldwide", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "BA": "Bosnia and Herzegovina",
     "BB": "Barbados", "BE": "Belgium", "BG": "Bulgaria", "BR": "Brazil", "BY": "Belarus", "CA": "Canada",
     "CH": "Switzerland", "CL": "Chile", "CN": "China", "CO": "Colombia", "CU": "Cuba", "CZ": "Czechia",
-    "DE": "Germany", "DK": "Denmark", "DO": "Dominican Republic", "EE": "Estonia", "ES": "Spain", "FI": "Finland",
+    "DE": "Germany", "DK": "Denmark", "DO": "Dominican Republic", "DZ": "Algeria", "EE": "Estonia", "ES": "Spain", "FI": "Finland",
     "FO": "Faroe Islands", "FR": "France", "GB": "United Kingdom", "GB-ENG": "England", "GB-NIR": "Northern Ireland",
     "GB-SCT": "Scotland", "GB-WLS": "Wales", "GR": "Greece", "HK": "Hong Kong", "HR": "Croatia", "HT": "Haiti",
     "HU": "Hungary", "IE": "Ireland", "IL": "Israel", "IN": "India", "IS": "Iceland", "IT": "Italy", "JM": "Jamaica",

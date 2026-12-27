@@ -1,0 +1,60 @@
+id = "lu-national-archives"
+name = "Archives nationales de Luxembourg, civil registration"
+url = "https://archives.services-publics.lu/"
+publisher = "Archives nationales de Luxembourg"
+countries = ["LU"]
+records = ["birth", "marriage", "death"]
+years = [1795, 1912]
+languages = ["fr", "de"]
+access = "free"
+automation = "unknown"
+automation_note = "The old catalogue address query.an.etat.lu now leads to archives.services-publics.lu. We did not read its terms."
+summary = "Scanned civil registers for Luxembourg, arranged by commune. There is a detailed official guide that names the missing years."
+coverage = "Copies from the district courts of Luxembourg and Diekirch, from 1795. The 2020 guide gives 1912 as the last year. We did not establish the last year online now. Church registers are on Matricula."
+coverage_url = "https://anlux.public.lu/dam-assets/actualites/2018/Guide-etat-civil.pdf"
+locator = "ANLux, court (Luxembourg or Diekirch), commune, type of register, years, reference, PDF page."
+search = "Go down the archive plan: courts, district court, civil registration, commune. Start with the ten-year tables (tables décennales)."
+control = "Read the guide's chapter 4 entry for the commune. Then open an act that the ten-year table lists."
+see_also = ["matricula", "be-state-archives"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "In 2020 most acts online ran from 1795 to 1912."
+basis = "quoted"
+url = "https://anlux.public.lu/dam-assets/actualites/2018/Guide-etat-civil.pdf"
+quote = "La plupart des actes de l’état civil mis en ligne remontent à 1795 et s’arrêtent en 1912"
+checked = 2026-12-26
+
+[[issue]]
+id = "pages-missed-in-filming"
+title = "A page or a whole register was never filmed"
+effect = "hides"
+detail = "The archive's guide lists missing years commune by commune in chapter 4."
+instead = "Look for the words 'en cours de numérisation' in the description. Then ask the commune for its copy."
+basis = "quoted"
+url = "https://anlux.public.lu/dam-assets/actualites/2018/Guide-etat-civil.pdf"
+quote = "Certains registres n’ont pas été microfilmés/numérisés en tout ou en partie"
+checked = 2026-12-26
+
+[[issue]]
+id = "declared-next-door"
+title = "A birth or death was declared in a neighbouring commune"
+effect = "hides"
+scope = "early 19th century"
+detail = "The guide says this happened above all in the early 1800s."
+instead = "Search the communes around, and the church registers on Matricula."
+basis = "quoted"
+url = "https://anlux.public.lu/dam-assets/actualites/2018/Guide-etat-civil.pdf"
+quote = "les personnes aient procédé aux déclarations dans une commune limitrophe"
+checked = 2026-12-26
+
+[[issue]]
+id = "communes-changed"
+title = "A village is filed under a commune that no longer exists"
+effect = "hides"
+detail = "Several communes joined the city of Luxembourg in 1920."
+instead = "Look up the history of the commune in the guide first."
+basis = "quoted"
+url = "https://anlux.public.lu/dam-assets/actualites/2018/Guide-etat-civil.pdf"
+quote = "la structure de la commune cible risque d’avoir varié au fil du temps"
+checked = 2026-12-26

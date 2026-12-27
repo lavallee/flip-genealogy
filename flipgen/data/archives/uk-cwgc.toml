@@ -1,0 +1,74 @@
+id = "uk-cwgc"
+name = "Commonwealth War Graves Commission casualty records"
+url = "https://www.cwgc.org/find-records/find-war-dead/"
+publisher = "Commonwealth War Graves Commission"
+countries = ["*"]
+records = ["death", "burial", "cemetery", "military"]
+years = [1914, 1947]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "The main site answered an honest script with 403 on 2026-12-26. The rules shown on its second address (admin.cwgc.org) close search results and exports to robots."
+summary = "Every person the Commission commemorates from the two world wars, with grave or memorial. It is a list of the commemorated, not of everyone who served or died."
+coverage = "About 1.7 million Commonwealth service people, and civilians killed by enemy action in the Second World War. Deaths must fall between 4 August 1914 and 31 August 1921, or 3 September 1939 and 31 December 1947."
+coverage_url = "https://admin.cwgc.org/find-records/frequently-asked-questions/"
+locator = "Name, rank, service number, unit, date of death, cemetery or memorial, and grave or panel number."
+search = "Records may have full names or only initials, so try both. Use the service number if you have it. Family details appear only where relatives returned a form."
+control = "Search for another name from the same unit and month, or list the cemetery."
+checked = 2026-12-26
+see_also = ["uk-ww1-army-service-records"]
+
+[[evidence]]
+says = "The dates of death covered."
+basis = "quoted"
+url = "https://admin.cwgc.org/find-records/frequently-asked-questions/"
+quote = "4 August 1914 and 31 August 1921 and"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Civilians covered."
+basis = "quoted"
+url = "https://admin.cwgc.org/find-records/frequently-asked-questions/"
+quote = "as a consequence of enemy action, Allied weapons of war or whilst in an enemy prison camp"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Relatives were asked to check details."
+basis = "quoted"
+url = "https://admin.cwgc.org/find-records/about-our-records/"
+quote = "the Commission sent out hundreds of thousands of verification forms to next of kin"
+checked = 2026-12-26
+
+[[issue]]
+id = "died-outside-the-dates"
+title = "A veteran who died of wounds after the end date is not listed"
+effect = "hides"
+scope = "after 31 August 1921 and 31 December 1947"
+detail = "Discharged people count only if the war caused the death and it fell inside the dates."
+instead = "Search civil death records and pension records."
+basis = "quoted"
+url = "https://admin.cwgc.org/find-records/frequently-asked-questions/"
+quote = "after they were discharged from a Commonwealth military force, if their death was caused by their wartime service"
+checked = 2026-12-26
+
+[[issue]]
+id = "local-memorial-differs"
+title = "A name on a town memorial may be absent here"
+effect = "misleads"
+instead = "Use the Imperial War Museums' War Memorials Register for local memorials."
+basis = "quoted"
+url = "https://admin.cwgc.org/find-records/frequently-asked-questions/"
+quote = "the names on a local memorial may be different to the individuals who are official war casualties commemorated by the CWGC"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-commemorated-equally"
+title = "Many African, Asian and other casualties were never named"
+effect = "hides"
+scope = "both wars, above all Africa and Asia"
+detail = "The Commission is still adding names. That Africa and Asia are most affected is our reading of its project pages."
+instead = "Do not read an absence as survival. Read the Commission's 2021 and 2025 reports and ask it."
+basis = "quoted"
+url = "https://admin.cwgc.org/non-commemoration/"
+quote = "This ongoing global effort will ensure all individuals that we have found not to have been commemorated equally will received the proper recognition they deserve"
+checked = 2026-12-26

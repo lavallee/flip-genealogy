@@ -1,0 +1,107 @@
+id = "prdh"
+name = "PRDH-IGD (Programme de recherche en démographie historique)"
+url = "https://www.prdh-igd.com/"
+publisher = "Université de Montréal and the Institut généalogique Drouin"
+countries = ["CA"]
+places = ["Quebec", "New France"]
+records = ["baptism", "marriage", "burial", "tree", "census"]
+years = [1621, 1871]
+languages = ["en", "fr"]
+access = "mixed"
+access_note = "A first search is free. Certificates, family files and couple files use up paid 'hits'."
+automation = "refused"
+automation_note = "The terms of service forbid robots. robots.txt closes the free search and asks for 10 seconds between pages. The site needs cookies."
+summary = "Quebec's Catholic families before 1862, already joined into parents, spouses and children by university researchers. It is an interpretation built on the registers, so use it to find the register entry."
+coverage = "Quebec Catholic baptisms, marriages and burials from 1621 to 1861, and marriages to 1871. Some censuses, marriage contracts and Protestant marriages are included. The site's pages disagree on whether the Protestant marriages stop in 1850 or 1862. Witnesses were typed only up to 1765."
+coverage_url = "https://www.prdh-igd.com/en/les-actes"
+locator = "PRDH-IGD, certificate, individual, family or couple number, with the date you looked. Then cite the register itself: parish, date and act number."
+search = "Use the couples directory when you know both spouses. Try each half of a 'dit' name."
+control = "Search a couple from the same parish and decade whose marriage you have already seen in the register. The free first search is enough for this."
+checked = 2026-12-26
+see_also = ["genealogie-quebec", "banq", "fichier-origine", "bms2000"]
+
+[[evidence]]
+says = "It holds Catholic baptisms, marriages and burials before 1862, with 26,000 Protestant marriages."
+basis = "reported"
+url = "https://www.prdh-igd.com/en/base-de-donnees"
+quote = "baptismal, marriage, and burial certificates registered in Catholic parishes prior to 1862"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Marriages of 1862 to 1871 were added in September 2025. About 15% of the people in them were not yet joined to their parents."
+basis = "reported"
+url = "https://www.prdh-igd.com/en/updates"
+quote = "The identification of the remaining 15% requires additional work"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It covers 1621 to 1861, with marriages to 1871."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "covering 1621 to 1861, with marriage records extending to 1871"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The terms forbid any program or robot that copies the site."
+basis = "reported"
+url = "https://www.prdh-igd.com/en/terms-of-service"
+quote = "Any use of a program, software, robot/bot or extension to systematically and automatically copy, save or download any element of the website is prohibited"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-death-late-period"
+title = "A family file with no death date does not mean the person lived on or left"
+effect = "misleads"
+scope = "born after 1794"
+detail = "Linking a person to a death takes decades of later records. In the researchers' own file to 1849, half or more of the people born after 1794 have no linked death. The website has since been extended to 1861, but the same limit applies near its end."
+instead = "For anyone born after about 1790, look for the burial yourself in Généalogie Québec, BMS2000 or the registers."
+basis = "quoted"
+url = "https://hlcs.nl/article/download/13984/15645/30698"
+quote = "50% or more of persons born after 1794 are not linked to a known date of death"
+checked = 2026-12-26
+
+[[issue]]
+id = "outside-the-catholic-registers"
+title = "People who left the Quebec Catholic registers disappear"
+effect = "hides"
+detail = "The project follows people through Catholic registers. Those who settled in Upper Canada or New England, and most Protestants, drop out. Their later children and their deaths are not here."
+instead = "If a couple's children stop suddenly, search Ontario, the border states, Protestant registers and notaries. Do not close the family from this file."
+basis = "quoted"
+url = "https://hlcs.nl/article/download/13984/15645/30698"
+quote = "The PRDH drew the line, however, at persons who did not appear in the Catholic parish register collection"
+checked = 2026-12-26
+
+[[issue]]
+id = "standard-names"
+title = "The name shown is a standard form, not what the priest wrote"
+effect = "misleads"
+detail = "Each surname is grouped under one form. The site says Charbonneau stands for 55 spellings. This helps searching. It also hides the spelling, and sometimes the 'dit' name, that proves which family it is."
+instead = "Search by the standard form. Then open the image of the register and copy the name as written. The site lists names used together with a 'dit' name before 1800."
+basis = "reported"
+url = "https://www.prdh-igd.com/en/noms-et-prenoms"
+quote = "each name is presented in a standard form that groups together all the variations found for this name in the documents"
+checked = 2026-12-26
+
+[[issue]]
+id = "baptism-date-for-birth"
+title = "The date given can be the baptism or burial, not the birth or death"
+effect = "misleads"
+scope = "1621 to 1849"
+detail = "For one act in five before 1850 the register gives no date for the event itself, only for the ceremony."
+instead = "Call it a baptism or burial date unless you have seen the register say 'né hier' or give the day."
+basis = "quoted"
+url = "https://hlcs.nl/article/download/13984/15645/30698"
+quote = "for 20% of acts between 1621 and 1849 the date of the demographic event is missing"
+checked = 2026-12-26
+
+[[issue]]
+id = "extra-births-1830s"
+title = "Some families show one child twice in the 1830s and 1840s"
+effect = "misleads"
+scope = "1830 to 1849"
+detail = "A birth worked out from another record was not always joined to the real baptism. The researchers warn of surplus births. We do not know how many remain on the website."
+instead = "Before adding a child with no baptism link, check whether a brother or sister of about the same age is the same person."
+basis = "quoted"
+url = "https://hlcs.nl/article/download/13984/15645/30698"
+quote = "a surplus of births associated with each parental file for the 1830s and 1840s"
+checked = 2026-12-26

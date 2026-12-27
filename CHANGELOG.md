@@ -4,10 +4,10 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
-## [0.6.0] - 2026-12-27
+## [0.6.0] - 2026-12-26
 
 ### Added
-- **The archive guide.** @N@ sources of family records in @P@ countries and nations, each with what it
+- **The archive guide.** 265 sources of family records in 79 countries and nations, each with what it
   holds, what it lacks, how to show that a search works, how to cite it, and the ways it is known to go
   wrong. A claim is quoted from the source, seen by us on a date, or marked as someone else's report.
   `flipgen archive find --place --record --year` and `flipgen archive show ID` read it; the same records
@@ -38,7 +38,8 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
   a date it cannot read as written, and says how many source citations it left behind.
 - GEDCOM export called every parent link a birth. It says so only when a record does.
 - `flipgen archive search chroniclingamerica` failed: the Library of Congress retired the old search. It
-  now uses loc.gov.
+  now uses loc.gov. A plain search worked against the live site. The state and year filters are tested only
+  against a saved reply, because the Library was answering 503 when we tried them.
 - `flipgen names search` ignored letters outside the Latin alphabet, so a search for a Cyrillic name matched
   every row.
 - `flipgen archive iiif --fetch` refuses a page of text sent in place of an image.

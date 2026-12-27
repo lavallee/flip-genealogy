@@ -1,0 +1,60 @@
+id = "dk-danish-family-search"
+name = "Danish Family Search"
+url = "https://www.danishfamilysearch.dk/"
+publisher = "Danish Family Search, volunteers"
+countries = ["DK"]
+records = ["census", "birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["da", "en"]
+access = "free-account"
+access_note = "Free. Registering gives the full features."
+automation = "browser"
+automation_note = "robots.txt asks for ten seconds between requests. Our script was sent to a privacy page on 2026-12-26."
+summary = "A free name search over volunteer copies of Danish censuses and some church books. It finds the parish; the scan at Arkivalieronline is the record."
+coverage = "Censuses 1787 to 1880 and parts of later ones. Church books only where volunteers have typed them. The current figure by parish could not be read."
+locator = "Give the census year, county, district, parish, place and household number, and cite the scan."
+search = "Set a parish or county and leave the year open. Try the patronymic, the first name and birth year, then the place."
+control = "Search a very common first name in the same parish and census year. No hits means it is not typed yet."
+checked = 2026-12-26
+see_also = ["dk-arkivalieronline", "dk-link-lives"]
+
+[[evidence]]
+says = "The site's census coverage as described by the Danish Genealogical Society."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "it includes the censuses from 1787 through 1880 plus some censuses in the period 1890-1906"
+checked = 2026-12-26
+
+[[issue]]
+id = "copenhagen-gaps"
+title = "A person in Copenhagen in the 1870s and 1880s is not found"
+effect = "hides"
+scope = "Copenhagen, late 1800s"
+detail = "The genealogical society says that the city's typed censuses have large gaps just when many people left the country."
+instead = "Use the city's police registration sheets and the census scans by street. Then search the birth parish."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "the censuses from Copenhagen have severe gaps"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-sites-two-sets"
+title = "The other volunteer census site has different entries"
+effect = "hides"
+detail = "Dansk Demografisk Database (ddd.dda.dk) has its own typists. A household can be in one and not the other."
+instead = "Search both before you say that a census entry is missing."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "the contents vary from danishfamilysearch.com"
+checked = 2026-12-26
+
+[[issue]]
+id = "maiden-name-until-1890"
+title = "A married woman is listed under her own name"
+effect = "hides"
+scope = "before 1890"
+detail = "Wives appear under their maiden name in censuses until 1890."
+instead = "Search for the wife by her own name, or for the husband and read the household."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "women did not adopt their husband’s surname"
+checked = 2026-12-26

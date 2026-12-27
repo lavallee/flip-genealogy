@@ -1,0 +1,46 @@
+id = "no-bygdeboker"
+name = "Bygdebøker (Norwegian farm and local history books)"
+url = "https://apps.library.und.edu/bygdebok/research-guide"
+publisher = "Many local authors and municipalities; guide by the University of North Dakota"
+countries = ["NO"]
+records = ["book", "tree", "land"]
+languages = ["no"]
+access = "on-site"
+access_note = "Mostly printed books. Some are online at the National Library of Norway; which ones open outside Norway was not established."
+automation = "unknown"
+automation_note = "There is no single site."
+summary = "Books that follow each farm in a district and the families on it, often back to the 1600s. They are excellent guides to where to look and are not proof by themselves."
+coverage = "Many rural districts, each in its own way. There is none for the big cities. Some districts have farm volumes only, and some have none."
+locator = "Author, title, volume, year, farm name and number, and page."
+search = "Look up the farm and the municipality as they were then. The same farm name occurs in many places."
+control = "Find a family you have already proven in the church books. See whether the book has them right and whether it covers tenants (husmenn)."
+checked = 2026-12-26
+see_also = ["no-digitalarkivet"]
+
+[[evidence]]
+says = "Bygdebøker cover rural places."
+basis = "quoted"
+url = "https://apps.library.und.edu/bygdebok/research-guide"
+quote = "They are not available for cities like Oslo"
+checked = 2026-12-26
+
+[[issue]]
+id = "library-copies-not-online"
+title = "A catalogue shows the book but there is no text to read"
+effect = "breaks"
+detail = "Large collections abroad hold the books on paper. The University of North Dakota says it does not have the right to digitise its set."
+instead = "Ask the library for a scan of the farm's pages. Many libraries will copy a short passage."
+basis = "quoted"
+url = "https://apps.library.und.edu/bygdebok/research-guide"
+quote = "UND’s collection of bygdebøker is not digitized, as we do not have the rights to do so"
+checked = 2026-12-26
+
+[[issue]]
+id = "compiled-not-original"
+title = "A printed family line is taken for a record"
+effect = "misleads"
+detail = "These are later compilations and there is no common rule for how they are made. One may trace every tenant, another only owners. The point about no common rule is from a reply on the National Archives' forum, seen in a search-result extract."
+instead = "Read the book's preface for its scope. Check each link in the church books and probate."
+basis = "reported"
+url = "https://forum.nasjonalarkivet.no/topic/91794-5837-bygdebok/"
+checked = 2026-12-26

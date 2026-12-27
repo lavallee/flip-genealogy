@@ -1,0 +1,60 @@
+id = "fr-anom-overseas"
+name = "Archives nationales d'outre-mer, civil registers (French overseas archives)"
+url = "https://recherche-anom.culture.gouv.fr/"
+publisher = "Archives nationales d'outre-mer, Aix-en-Provence"
+countries = ["DZ", "FR"]
+places = ["Algeria", "former French colonies"]
+records = ["birth", "marriage", "death", "military", "slavery"]
+languages = ["fr"]
+access = "free"
+automation = "browser"
+automation_note = "The search site showed our client a bot check on 26 December 2026. We stopped there."
+summary = "Scanned civil registers for French Algeria and former colonies. For Algeria they are copies with many gaps, so a miss often means a page that was never filmed."
+coverage = "Acts more than 100 years old that reached this archive. Newer ones are with the central civil status service in Nantes. Registers bound with later years wait until the whole volume is old enough. The help sheet we read is a copy kept by a library in Lyon and is not dated, so check it against the archive's own page."
+locator = "ANOM, territory, commune, year, type of act, act number, image."
+control = "Open the same commune and type of act for the years on each side, and check that the acts run on through the months you need."
+see_also = ["fr-departmental-archives"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "All civil registers held by this archive are scanned and online, according to its help sheet."
+basis = "quoted"
+url = "https://www.guichetdusavoir.org/upload/mediatheque/document/renseignement-site-anom-fiche-1-63d0f952d7e7e897165777.pdf"
+quote = "Tous les actes d’état civil conservés aux Archives nationales d’outre-mer sont numérisés"
+checked = 2026-12-26
+
+[[issue]]
+id = "algeria-gaps"
+title = "Whole months or years of acts are missing for a place in Algeria"
+effect = "hides"
+scope = "Algeria, from 1830"
+detail = "The archive holds copies filmed from 1967 to 1972, not the registers. Some registers could not be copied."
+instead = "Check each type of act and year. Then ask the central service in Nantes about later years and the authorities in Algeria about the rest."
+basis = "quoted"
+url = "https://www.guichetdusavoir.org/upload/mediatheque/document/renseignement-site-anom-fiche-1-63d0f952d7e7e897165777.pdf"
+quote = "les copies de registres peuvent contenir de nombreuses lacunes"
+checked = 2026-12-26
+
+[[issue]]
+id = "algeria-names-end-1904"
+title = "An Algerian act from 1905 on is not found by name"
+effect = "hides"
+scope = "Algeria from 1905"
+detail = "The name search covers 1830 to 1904. The help sheet adds that some names were indexed wrongly."
+instead = "Search by commune, type of act and year, and read the images."
+basis = "quoted"
+url = "https://www.guichetdusavoir.org/upload/mediatheque/document/renseignement-site-anom-fiche-1-63d0f952d7e7e897165777.pdf"
+quote = "A partir de 1905, l'indexation n'est plus nominative"
+checked = 2026-12-26
+
+[[issue]]
+id = "algerian-births-covered"
+title = "A birth of an Algerian person is covered by a white sheet"
+effect = "hides"
+scope = "Algeria"
+detail = "They were covered at the request of the Algerian authorities when the films were made."
+instead = "Do not read it as damage. Ask the town hall in Algeria."
+basis = "quoted"
+url = "https://www.guichetdusavoir.org/upload/mediatheque/document/renseignement-site-anom-fiche-1-63d0f952d7e7e897165777.pdf"
+quote = "Les actes de naissance concernant les autochtones ont dû être occultés"
+checked = 2026-12-26

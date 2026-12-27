@@ -1,0 +1,51 @@
+id = "us-passenger-lists"
+name = "Passenger arrival records at the National Archives (United States)"
+url = "https://www.archives.gov/research/immigration/passenger-arrival"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+records = ["immigration"]
+years = [1800, 1982]
+languages = ["en"]
+access = "mixed"
+access_note = "Free on FamilySearch. Ancestry and Fold3 need a subscription outside National Archives research rooms. Copies can be ordered."
+automation = "browser"
+automation_note = "The lists are read on partner sites and in the National Archives Catalog."
+summary = "The original ship and aircraft lists behind Ellis Island, Castle Garden and the paid sites. The federal lists start in 1820. An ancestor who came earlier will not be in them."
+coverage = "About 1820 to December 1982, with gaps, arranged by port. Before 1820 NARA has only New Orleans from 1813 and Philadelphia from 1800. Lists are closed for 75 years. Airport records from 1970 on are not kept."
+coverage_url = "https://www.archives.gov/research/immigration/passenger-arrival"
+locator = "Port, ship or flight, date of arrival, film publication and roll, list or page number, line."
+search = "Decide the port and year first, from a census or naturalization paper. Search the index for that port. If it fails, read the lists for the ship."
+control = "Pick a ship known to have arrived at that port in that month, from a newspaper. Check that its list is on the film. A documented example: the Carpathia at New York on 18 April 1912."
+checked = 2026-12-26
+see_also = ["ellis-island", "castle-garden", "us-naturalization"]
+
+[[evidence]]
+says = "Dates and gaps."
+basis = "quoted"
+url = "https://www.archives.gov/research/immigration/passenger-arrival"
+quote = "for arrivals to the United States from foreign ports between approximately 1820 and December 1982 (with gaps)"
+checked = 2026-12-26
+
+[[issue]]
+id = "nothing-federal-before-1820"
+title = "There are no federal passenger lists before 1820"
+effect = "hides"
+scope = "arrivals before 1 January 1820"
+detail = "Captains did not have to hand in a list."
+instead = "Use published indexes of early arrivals, and land and church records."
+basis = "quoted"
+url = "https://www.archives.gov/research/immigration/passenger-arrival"
+quote = "NARA does not have passenger lists of vessels arriving before January 1, 1820"
+checked = 2026-12-26
+
+[[issue]]
+id = "after-1957-hard-to-reach"
+title = "Lists after 1957 exist but are mostly not searchable"
+effect = "hides"
+scope = "1958 to 1982"
+detail = "The paper was destroyed and the film is fragile. A request needs the full name, exact date, port and ship or flight."
+instead = "Find the exact date from a passport or a letter before you ask."
+basis = "quoted"
+url = "https://www.archives.gov/research/immigration/passenger-arrival"
+quote = "access to the microfilm is limited until it can be transferred to a more suitable format"
+checked = 2026-12-26

@@ -1,0 +1,68 @@
+id = "bc-archives-genealogy"
+name = "BC Archives Genealogy Collection"
+url = "https://search-collections.royalbcmuseum.bc.ca/Genealogy"
+publisher = "BC Archives, Royal BC Museum"
+countries = ["CA"]
+places = ["British Columbia", "Vancouver Island"]
+records = ["birth", "marriage", "death", "baptism"]
+years = [1836, 2002]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "The search address did not answer us on 2026-12-26, so we could not read its rules."
+summary = "Free index and images for British Columbia registrations. Whole groups of people were left out by law in the early years."
+coverage = "Births after 120 years, marriages after 75 and deaths after 20, with some baptisms from 1836, according to library guides. We could not open the search itself."
+coverage_url = "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+locator = "Event, name, date, place, registration number, BC Archives film number (B number) and GR number."
+search = "An out-of-province death may be here if the body was brought home."
+control = "Search the same place and year for a common surname. For Indigenous families also check that the separate series is included."
+checked = 2026-12-26
+see_also = ["nctr"]
+
+[[evidence]]
+says = "Images of the registrations were joined to the index in 2012."
+basis = "quoted"
+url = "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+quote = "replaced in September 2012 with digital images of registrations attached to the index data"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The archives closed to visitors on 22 November 2026 to move."
+basis = "quoted"
+url = "https://royalbcmuseum.bc.ca/bc-archives"
+quote = "The BC Archives will close to the public on November 22, 2026"
+checked = 2026-12-26
+
+[[issue]]
+id = "indigenous-and-chinese-left-out"
+title = "Indigenous and Chinese people were left out of the early registers by law"
+effect = "hides"
+scope = "1872 to 1956"
+detail = "The 1872 Act excluded them, though not always in practice. The exclusion was removed for others by 1897. Registration of Indigenous people began in 1917, on separate forms kept apart until 1956."
+instead = "Use church registers, band and Indian agent records, and the separate series for 1917 to 1956."
+basis = "quoted"
+url = "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+quote = "specifically excluded Chinese and Indigenous populations from registration, although this exclusion was not always observed"
+checked = 2026-12-26
+
+[[issue]]
+id = "late-registration-hidden"
+title = "A late registration can be closed even when the birth year is open"
+effect = "hides"
+detail = "The index shows the date of the event and not when it was registered. A birth from 1890 registered in 1950 may still be held by the Vital Statistics Agency."
+instead = "If the event is old enough and the entry is missing, ask the Vital Statistics Agency."
+basis = "quoted"
+url = "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+quote = "If the event date falls within the publicly available records range but the actual registration date does not, contact the BC Vital Statistics Agency"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-body-no-registration"
+title = "People lost at sea or never found have no death registration"
+effect = "hides"
+detail = "The guide gives drowning as an example."
+instead = "Look for an inquest, a newspaper report or a probate file."
+basis = "quoted"
+url = "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+quote = "also excluded from death registrations are those persons for whom a body was never found or identified"
+checked = 2026-12-26

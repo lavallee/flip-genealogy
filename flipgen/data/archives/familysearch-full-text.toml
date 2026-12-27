@@ -1,0 +1,83 @@
+id = "familysearch-full-text"
+name = "FamilySearch full-text search"
+url = "https://www.familysearch.org/search/full-text"
+publisher = "FamilySearch International"
+countries = ["*"]
+records = ["land", "probate", "court", "notarial", "church", "tax", "military", "manuscript"]
+languages = ["en"]
+access = "free-account"
+automation = "browser"
+automation_note = "robots.txt closes record pages (/ark:/61903/1:), collection results and catalog results to every crawler. The terms page and the blog answered a script with 403 on 2026-12-26. Full-text search answered 429 (too many requests) when used fast on 2026-12-18."
+summary = "Searches machine-made transcripts of handwritten images. It finds witnesses, neighbours and heirs that no index lists. Two words typed without signs are searched as either word, so use quotation marks or plus signs."
+coverage = "Images that have been transcribed by machine. Not every film is included, and a published list by place and year could not be found. In the catalog, an icon of a document with a star marks films that are included."
+locator = "Image group number (DGS) and image number, the ark address of the image, then the title, volume and page written on the original. Say that you read the image, not only the transcript."
+search = "Put the name in quotation marks in the name field and leave the rest empty. Then filter by place, then by year. Use ? for one letter and * for several or none."
+control = "Choose a film you can browse. Read one clear name on a page, then search for that name in quotation marks with the place filter. If it is not returned, that film is not covered or the hand was read badly."
+checked = 2026-12-26
+see_also = ["familysearch", "familysearch-catalog"]
+
+[[evidence]]
+says = "It searches images that have no index."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/6b/95/6f6e03834340a39cc3f05176fdaf/handout-what-is-full-text-search-with-mike-davis-august-2025.pdf"
+quote = "Access to billions of un-indexed document images"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Only some films are included."
+basis = "reported"
+url = "https://community.familysearch.org/en/discussion/comment/594032/"
+checked = 2026-12-26
+
+[[evidence]]
+says = "A star icon in the catalog marks transcribed films."
+basis = "quoted"
+url = "https://www.familysearch.org/help/helpcenter/article/cuales-son-las-restricciones-en-las-imagenes-de-los-registros-historicos"
+quote = "This indicates that AI has been used to transcribe records in the collection"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-words-mean-either"
+title = "Two words without quotation marks find either word, not both"
+effect = "misleads"
+scope = "keyword and name fields"
+detail = "The FamilySearch handout gives a first name and surname typed plainly as \"first OR last\". The page fills with unrelated people."
+instead = "Use quotation marks for a name, or a plus sign before each word that must be on the image."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/6b/95/6f6e03834340a39cc3f05176fdaf/handout-what-is-full-text-search-with-mike-davis-august-2025.pdf"
+quote = "+Elijah +Taylor = Elijah AND Taylor on the same image"
+checked = 2026-12-26
+
+[[issue]]
+id = "plus-for-space-returns-nothing"
+title = "In a web address, a plus sign used for a space gives no results and no error"
+effect = "hides"
+scope = "searches built as a link"
+detail = "The plus sign has its own meaning here, so a link built the usual way quietly asks for something else."
+instead = "Write each space in the q.text part of the address as %20. Test the link with a name you know is there."
+basis = "observed"
+how = "On 2026-12-18 the same search was sent twice. With + between words it returned 0 hits and no message. With %20 it returned results."
+checked = 2026-12-18
+
+[[issue]]
+id = "title-years-not-the-document"
+title = "The years in a result title may not be the year of the document"
+effect = "misleads"
+scope = "results and year filter"
+detail = "The title describes the volume or film. A year filter can leave out a document that was copied into a later book."
+instead = "Search without a year first. Take the date from the page."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/6b/95/6f6e03834340a39cc3f05176fdaf/handout-what-is-full-text-search-with-mike-davis-august-2025.pdf"
+quote = "The years given in the record titles may not directly apply to the record match"
+checked = 2026-12-26
+
+[[issue]]
+id = "film-may-not-be-covered"
+title = "A film can be online and still be missing from full-text search"
+effect = "hides"
+scope = "all"
+detail = "Users report that some films answer and others do not."
+instead = "Look for the star icon beside the film in the catalog. If it is not there, browse the film."
+basis = "reported"
+url = "https://community.familysearch.org/en/discussion/comment/594032/"
+checked = 2026-12-26

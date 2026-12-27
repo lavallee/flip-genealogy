@@ -1,0 +1,51 @@
+id = "cz-regional-register-portals"
+name = "Czech regional archive register sites (Třeboň, Litoměřice, Zámrsk, Opava, Central Bohemia, Prague)"
+url = "https://cgsi.org/resources/using-archives"
+publisher = "State regional archives of the Czech Republic, each with its own site; guide by the Czechoslovak Genealogical Society International"
+countries = ["CZ"]
+places = ["Bohemia", "Silesia", "Prague", "South Bohemia", "North Bohemia", "East Bohemia", "Central Bohemia", "Opava"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census"]
+languages = ["cs", "de", "la"]
+access = "free"
+automation = "refused"
+automation_note = "Třeboň’s robots.txt closes the whole site. The Prague regional archive (ebadatelna) names AI crawlers and shuts them out. Opava answered our script with \"Přístup zablokován\" (access blocked). Send a person."
+summary = "Czech registers are free online but spread over about eight sites, one for each archive. The district decides which site you need."
+coverage = "Třeboň: digi.ceskearchivy.cz. Central Bohemia: ebadatelna.soapraha.cz. Litoměřice: vademecum.soalitomerice.cz. Zámrsk: aron.vychodoceskearchivy.cz. Opava: digi.archives.cz. City of Prague: katalog.ahmp.cz. Nearly all are image sites with no search by surname. We could not browse them, so their gaps are not described here."
+locator = "Archive, parish, book number, image, and the page written in the book."
+search = "Find the village, then its parish, then its present district, and only then the site."
+control = "Open the same parish for a year you know has a register. If the parish is not found, you may be on the wrong archive’s site."
+checked = 2026-12-26
+see_also = ["cz-acta-publica", "cz-porta-fontium", "cz-jewish-registers"]
+
+[[evidence]]
+says = "Parish registers are in the regional archives and nearly all are online."
+basis = "reported"
+url = "https://cgsi.org/resources/using-archives"
+quote = "are housed in the Regional Archives and are almost all available in digital format online"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Two of these sites close themselves to scripts."
+basis = "observed"
+how = "Read robots.txt for digi.ceskearchivy.cz, which said \"User-agent: * Disallow: /\", and for ebadatelna.soapraha.cz, which named ClaudeBot, GPTBot and Amazonbot. We went no further on either."
+checked = 2026-12-26
+
+[[issue]]
+id = "archive-borders-are-not-regional-borders"
+title = "The archive for a village may not be the one for its modern region"
+effect = "hides"
+instead = "Go by the district (okres). Vysočina, for one, is divided between three archives."
+basis = "reported"
+url = "https://www.wwjohnston.net/famhist/czech-research.htm"
+quote = "the archival boundaries do not necessarily follow the boundaries of the regions"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-searchable-indexes"
+title = "A surname search on these sites finds almost nobody"
+effect = "hides"
+instead = "Look for the handwritten index in or beside the book."
+basis = "reported"
+url = "https://www.wwjohnston.net/famhist/czech-research.htm"
+quote = "There are few Internet records of Czech and Moravian churches that have a computer-searchable index"
+checked = 2026-12-26

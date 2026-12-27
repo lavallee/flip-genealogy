@@ -1,0 +1,44 @@
+id = "geni"
+name = "Geni, World Family Tree"
+url = "https://www.geni.com/"
+publisher = "Geni"
+countries = ["*"]
+records = ["tree"]
+languages = ["en"]
+access = "mixed"
+access_note = "Which parts are free was not checked."
+automation = "refused"
+automation_note = "The terms of use forbid AI tools and robots. robots.txt also closes the API path and family trees."
+summary = "A shared world tree made by merging members' trees. Its terms forbid any use by AI tools, so a person must read it."
+coverage = "People added by members. Private and living profiles are hidden. We stopped at the terms, so coverage by country was not checked."
+locator = "Profile name and Geni profile number, the date read, and the source the profile cites."
+control = "Look for a relative you entered yourself, or a well-known person of the same family."
+checked = 2026-12-26
+see_also = ["wikitree"]
+
+[[evidence]]
+says = "AI tools may not be used on Geni."
+basis = "observed"
+url = "https://www.geni.com/company/terms_of_use"
+how = "Read the terms of use once. They say the use of AI agents, bots or automated systems to access or collect data from the site is 'strictly prohibited', and that lending an account to such a tool is too. We then stopped reading the site."
+checked = 2026-12-26
+
+[[issue]]
+id = "ai-tools-forbidden"
+title = "An agent offers to read a Geni tree for you"
+effect = "breaks"
+instead = "Look it up yourself in a browser. Do not give an agent your login."
+basis = "observed"
+url = "https://www.geni.com/company/terms_of_use"
+how = "Read the terms of use, which forbid access by AI tools and call an account used that way a 'gateway'."
+checked = 2026-12-26
+
+[[issue]]
+id = "merged-profiles-conflict"
+title = "A profile shows one birth date and hides another"
+effect = "misleads"
+detail = "Geni's blog says that data from a merge which do not match are kept for review, and one 'head' profile decides what shows until then."
+instead = "Look under 'Resolve Conflicting Data' and at the sources. One of the merged profiles was picked to show its facts."
+basis = "reported"
+url = "https://www.geni.com/blog/geni-tips-resolve-conflicting-data-after-a-merge-92612.html"
+checked = 2026-12-26

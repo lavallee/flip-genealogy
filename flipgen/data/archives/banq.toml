@@ -1,0 +1,86 @@
+id = "banq"
+name = "BAnQ, registres de l'état civil du Québec (Quebec civil status registers)"
+url = "https://www.banq.qc.ca/plateformes-numeriques/registres-de-letat-civil-du-quebec/"
+publisher = "Bibliothèque et Archives nationales du Québec"
+countries = ["CA"]
+places = ["Quebec", "New France"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1621, 1919]
+languages = ["fr", "en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows the pages, but after a few pages the site's bot manager answered every request with a block page (2026-12-26). Search by hand."
+summary = "Free images of Quebec's parish and other church registers, mostly the copy that was sent to the court. You must already know the parish and the year, because names are not searchable."
+coverage = "Registers of all denominations in Quebec to 1919, as BAnQ described them in a training talk. One more year is due to pass to the archives each year, so the end date may have moved. We could not read BAnQ's own list of missing registers, because the site blocked us. Check that list before you treat a missing year as lost."
+locator = "Parish, denomination, kind of act, act number if there is one, and date, then BAnQ, Cour supérieure, judicial district, call number, image. Example: Saint-Exemple, baptism, 3 May 1842, BAnQ, CE301,S99, image 14."
+search = "Where a register has its own index, read that first, as BAnQ advises."
+control = "Open the parish for the year before and the year after. If both open and your year does not, the year is missing from this copy. Then find an entry you already know from an index, to prove you have the right parish."
+checked = 2026-12-26
+see_also = ["banq-notaires", "prdh", "genealogie-quebec", "bms2000"]
+
+[[evidence]]
+says = "The registers online run from 1625 to 1919, for all of Quebec and all denominations."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "1625-1919 • Tout le Québec • Toutes les confessions"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Records under 100 years old are with the Directeur de l'état civil, older ones with the national archives."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "DEC : Moins de 100 ans • AN : plus de 100 ans"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Automated reading is blocked."
+basis = "observed"
+url = "https://www.banq.qc.ca/"
+how = "Opened the home page, then five other pages with an honest script. The home page and one PDF opened. The other pages returned 'Radware Bot Manager Block'."
+checked = 2026-12-26
+
+[[issue]]
+id = "no-name-search"
+title = "A name typed in the site's search box does not search the registers"
+effect = "hides"
+detail = "The parish registers are images. They are arranged by court district, parish and year, and nobody has typed the names for this collection."
+instead = "Find the parish and year in an index first (PRDH, Généalogie Québec, BMS2000, FamilySearch). Then open the register here. If you have no index entry, read the pages by hand."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "these records are not searchable by name. Researchers must browse the images manually to locate individual entries"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-copies-differ"
+title = "The same baptism, marriage or burial can read differently in another collection"
+effect = "misleads"
+scope = "about 1679 to 1993"
+detail = "From about 1679 each register was kept twice: one copy for the parish, one for the court. They were written out separately. BAnQ's series come from the courts, so this is usually the civil copy. A note added later can be on one copy only."
+instead = "When a name, date or signature matters, find the parish copy too. Say in the citation which copy you read. Do not treat a signature in the civil copy as the person's own hand until you have compared the two."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "they were handwritten separately and sometimes contain differences"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-by-court-district"
+title = "A parish seems to be missing because it is filed under its court district"
+effect = "hides"
+detail = "BAnQ describes the registers as records of the Cour supérieure (Superior Court), by judicial district. A parish near a boundary can sit under a district you do not expect."
+instead = "Search the parish name in the catalogue instead of walking down from the modern region. Note the call number, which begins with CE."
+basis = "quoted"
+url = "https://www.banq.qc.ca/sites/default/files/2023-06/Webinaire_SMD_Genealogie_06-04-27.pdf"
+quote = "Fonds Cour supérieure. District judiciaire de Québec. État civil (03Q,CE301,S3)"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-civil-births-before-1994"
+title = "There is no separate civil birth or death record before 1994"
+effect = "context"
+scope = "before 1994"
+detail = "For most of Quebec's history the church register was the civil register. A baptism entry usually gives the birth date, and a burial entry the death date."
+instead = "Look for a baptism, marriage or burial, in any denomination. Do not record 'no birth certificate' as a gap."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-1-introduction-to-quebec-genealogy"
+quote = "Until 1994, Québec’s civil registration was kept in religious registers"
+checked = 2026-12-26

@@ -1,0 +1,44 @@
+id = "lt-epaveldas-eais"
+name = "ePaveldas and EAIS: Lithuanian parish registers"
+url = "https://www.epaveldas.lt/"
+publisher = "Lithuanian national library and Lietuvos valstybės istorijos archyvas (Lithuanian State Historical Archives)"
+countries = ["LT", "BY"]
+places = ["Vilnius", "Kaunas", "Samogitia", "Suwałki"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["lt", "pl", "la", "ru"]
+access = "free"
+automation = "browser"
+automation_note = "ePaveldas draws its pages with JavaScript. The archive’s own site and EAIS answered our script with a browser check (403)."
+summary = "Scans of Lithuanian Catholic registers on two state sites. Newer scans go to the archive system EAIS, so look in both."
+coverage = "In a search extract the archive says it scanned 7,875 Catholic registers from 2018 to 2021 and put them in EAIS. Some are closed to the public. We could not open either catalogue to check parishes or years."
+locator = "LVIA, fonds, inventory, file, page. The first image is a cover sheet with these numbers."
+search = "Look up the parish, not the village, by its Lithuanian name. For Jewish records use LitvakSIG."
+control = "Open the parish for a neighbouring year on the same site. Then try the other site."
+checked = 2026-12-26
+see_also = ["litvaksig", "pl-geneteka"]
+
+[[evidence]]
+says = "The archive scanned 7,875 Catholic registers and placed them in EAIS."
+basis = "reported"
+url = "https://lvia.archyvai.lrv.lt/en/news/we-publish-information-about-digital-copies-of-parish-register-books-of-the-catholic-church-in-lithuania-that-are-preserved-in-the-archive-as-original-records-5cv"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-index-in-most-books"
+title = "Most of the books have no list of names"
+effect = "hides"
+instead = "Read the year page by page, or start with Geneteka, which indexes some Lithuanian parishes."
+basis = "reported"
+url = "https://lithuaniancatholicancestorsearch.com/view-online-lith-rcc-registers--newer-.html"
+quote = "the registers for most parishes often"
+checked = 2026-12-26
+
+[[issue]]
+id = "image-one-is-a-cover"
+title = "The first image is a modern cover sheet, so image and page numbers do not agree"
+effect = "misleads"
+instead = "Cite the page written in the book, with the image number beside it."
+basis = "reported"
+url = "https://lithuaniancatholicancestorsearch.com/view-online-lith-rcc-registers--newer-.html"
+quote = "Image 1 is always an LVIA reference page that is not actually part of the original parish register"
+checked = 2026-12-26

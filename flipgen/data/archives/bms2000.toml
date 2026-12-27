@@ -1,0 +1,75 @@
+id = "bms2000"
+name = "BMS2000"
+url = "https://www.bms2000.org/fr"
+publisher = "Groupe BMS2000, a cooperative of genealogical societies"
+countries = ["CA", "US"]
+places = ["Ontario", "New Brunswick", "Quebec", "New England", "eastern Ontario"]
+records = ["baptism", "marriage", "burial"]
+years = [1621, 2026]
+languages = ["fr", "en"]
+access = "mixed"
+access_note = "Free account and limited searches. Full entries are paid for one by one, or free at member societies."
+automation = "browser"
+automation_note = "robots.txt allows most pages and asks for 10 seconds between requests. Searching needs an account."
+summary = "Typed baptism, marriage and burial entries pooled by Quebec genealogical societies. It is useful after 1861, where PRDH stops, but coverage differs from parish to parish."
+coverage = "About 9 million baptisms, 3.9 million marriages and 4.8 million burials, from New France to recent times. It is not complete for any region that we could establish. The parish list shows what is included."
+coverage_url = "https://www.bms2000.org/fr/guide-dutilisation/recherche-sur-les-paroisses"
+locator = "BMS2000 version number, kind of act, names, parish, date. Then cite the register itself."
+search = "Fill at least two boxes with two letters each. '%' stands for any letters and '_' for one. Accents and capitals do not matter."
+control = "Look up the parish in the parish list and check that your years are covered. Then search a couple you already know from there."
+checked = 2026-12-26
+see_also = ["prdh", "genealogie-quebec", "banq"]
+
+[[evidence]]
+says = "In August 2026 version 30 held about 17.7 million entries."
+basis = "quoted"
+url = "https://www.bms2000.org/fr"
+quote = "La version 30 de BMS2000 compte maintenant 17,733,341 millions de fiches"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Including every act in Quebec is a goal, not the present state."
+basis = "quoted"
+url = "https://www.bms2000.org/fr"
+quote = "ambitionne d’inclure dans sa base de données TOUS les actes de baptême, de mariage et de sépulture"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Searching is free but limited. Full entries need paid vouchers."
+basis = "quoted"
+url = "https://www.bms2000.org/fr/guide-dutilisation/frequently-asked-questions"
+quote = "vous ne pouvez pas consulter une fiche complète de baptême, de mariage ou de sépulture"
+checked = 2026-12-26
+
+[[issue]]
+id = "five-hundred-cap"
+title = "A search shows only the first 500 results"
+effect = "hides"
+detail = "A common surname fills the list, and the rest are not shown. The act you want can be in the part you do not see."
+instead = "If you get 500, narrow by first name, place or years and search again in pieces."
+basis = "quoted"
+url = "https://www.bms2000.org/fr/guide-dutilisation/searching-baptisms"
+quote = "Si la recherche excède ce nombre, les 500 premiers résultats seront affichés"
+checked = 2026-12-26
+
+[[issue]]
+id = "surname-matches-from-the-start"
+title = "A 'dit' name entered second is not found by typing it alone"
+effect = "hides"
+detail = "The system adds a wildcard at the end of the surname box and does not allow one at the start. We infer that an entry typed as 'Roy dit Desjardins' will not come up for 'Desjardins'."
+instead = "Search each surname that the family used. Search 'Roy%Desjardins' in the surname box as well."
+basis = "quoted"
+url = "https://www.bms2000.org/fr/guide-dutilisation/r%C3%A8gles-de-recherche"
+quote = "sauf au début du champ « Nom » où leur utilisation n'est pas permise"
+checked = 2026-12-26
+
+[[issue]]
+id = "transcripts-by-many-societies"
+title = "The entries are typed cards from many societies, not images"
+effect = "context"
+detail = "More than twenty societies send in their own cards. Coverage follows the work each society has done."
+instead = "Use the free parish list to see which parishes and years are included. Then read the register itself."
+basis = "quoted"
+url = "https://www.bms2000.org/fr/guide-dutilisation/frequently-asked-questions"
+quote = "associant 23 sociétés de généalogie pour la confection d’une mégabase de données généalogiques"
+checked = 2026-12-26

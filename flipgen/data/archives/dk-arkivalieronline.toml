@@ -1,0 +1,69 @@
+id = "dk-arkivalieronline"
+name = "Arkivalieronline (Danish National Archives, records online)"
+url = "https://arkivalieronline.rigsarkivet.dk/"
+publisher = "Rigsarkivet"
+countries = ["DK", "FO"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "probate", "military", "land"]
+languages = ["da", "en"]
+access = "free"
+automation = "unknown"
+automation_note = "The host did not answer our script on 2026-12-26, so robots.txt and terms were not read."
+summary = "Free scans of Danish church books, censuses, probate and military rolls. You browse by county and parish; the images are not searched by name."
+coverage = "Parish books, some from the 1500s and most from later, kept in two copies from 1813. Census scans for the whole country. The Faroe censuses to 1977 are kept here too."
+coverage_url = "https://arkivalieronline.rigsarkivet.dk/en/collection/theme/1"
+locator = "County, district, parish, book type and years, page (opslag), and entry number."
+search = "Find the parish and its county at that date first. Books after 1812 have separate parts for boys, girls, marriages and deaths by sex."
+control = "Open the parish list and check that a volume covers the year and the event. Then find any entry for that year."
+checked = 2026-12-26
+see_also = ["dk-danish-family-search", "dk-copenhagen-emigration", "fo-history-fo"]
+
+[[evidence]]
+says = "Early parish books existed in one copy only, so not all survive."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "Therefore, you will find that not all parish registers are available"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-books-handed-over"
+title = "A parish's newer book is missing because it was never handed over or scanned"
+effect = "hides"
+detail = "Rigsarkivet says so in its guide to church books. We saw this in a search-result extract."
+instead = "Compare the volume list for the parish with the years you need. For a gap, ask Rigsarkivet or the parish office."
+basis = "reported"
+url = "https://www.rigsarkivet.dk/vejledning/kirkeboger-borgerlige-vielser-m-m/kirkeboeger-kom-godt-i-gang/"
+checked = 2026-12-26
+
+[[issue]]
+id = "margin-notes-blurred-from-1892"
+title = "The notes column is covered in birth lists from 1892"
+effect = "hides"
+scope = "1892 on"
+detail = "The notes can show adoption, a change of name or of faith. The archive covers them for 100 years. A blurred column does not mean that there was no note. Seen in a search-result extract."
+instead = "If a birth from 1892 on does not fit, ask the archive what the note says."
+basis = "reported"
+url = "https://www.rigsarkivet.dk/aabenhed-persondata-og-politikker/sloering-af-felt-i-kirkeboeger-paa-arkivalieronline-spoergsmaal-og-svar/"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-copy-before-1813"
+title = "There is no baptism before about 1813 because the only book burned"
+effect = "hides"
+scope = "before 1813"
+detail = "Until 1812 the vicar kept a single book. From then on two copies were kept in different buildings."
+instead = "Look for a loss before 1813 and use probate, land and military rolls. After that, look for the second copy (kontraministerialbog)."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "The vicar only kept one parish register, so if there was a fire in the vicarage the register was lost"
+checked = 2026-12-26
+
+[[issue]]
+id = "number-zero-means-born-elsewhere"
+title = "A birth numbered 0 in the home parish happened somewhere else"
+effect = "misleads"
+detail = "A child born in a town hospital is counted in the hospital's parish and noted with number 0 at home."
+instead = "Look for the full entry in the parish of the hospital."
+basis = "quoted"
+url = "https://slaegtsbibliotek.dk/923266.pdf"
+quote = "the child is only counted in the parish where it is born"
+checked = 2026-12-26

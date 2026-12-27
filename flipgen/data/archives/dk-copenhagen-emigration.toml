@@ -1,0 +1,47 @@
+id = "dk-copenhagen-emigration"
+name = "Københavns Politi, udvandringsprotokoller (Copenhagen police emigration lists)"
+url = "https://www.aalborgstadsarkiv.dk/UA.asp?UA=UAProtokol"
+publisher = "Det Danske Udvandrerarkiv and Aalborg Stadsarkiv; originals at Rigsarkivet"
+countries = ["DK"]
+records = ["emigration"]
+years = [1868, 1908]
+languages = ["da"]
+access = "free"
+automation = "unknown"
+automation_note = "Not checked."
+summary = "A searchable list of emigration contracts sold in Denmark. It gives the last residence and destination."
+coverage = "About 1868 or 1869 to 1908. Sources disagree on the first year and on the number of entries (about 386,000 or 394,000)."
+locator = "Contract number, date of registration, name, last residence, destination."
+search = "Search by first name and age as well as surname. Danish letters may be typed as ae, oe and aa. An older guide says that wildcards are _ and %."
+control = "Search a common surname for the same year. Then try a person you have already found in an arrival list."
+checked = 2026-12-26
+see_also = ["dk-arkivalieronline", "se-emihamn"]
+
+[[evidence]]
+says = "Both direct and indirect journeys were recorded."
+basis = "quoted"
+url = "https://www.jewishgen.org/scandinavia/emigration.htm"
+quote = "Records were kept for both the direct and the indirect traffic"
+checked = 2026-12-26
+
+[[issue]]
+id = "ticket-bought-abroad"
+title = "An emigrant whose ticket was sent from America is not listed"
+effect = "hides"
+detail = "The lists come from contracts sold by Danish agents. A prepaid ticket, or one bought in Hamburg, left no contract here."
+instead = "Look for the move in the parish's departure list (afgang), then in Hamburg lists and the arrival list."
+basis = "quoted"
+url = "https://www.jewishgen.org/scandinavia/emigration.htm"
+quote = "If they bought their tickets elsewhere or it was sent to them from relatives in America, they will not be listed in the police records"
+checked = 2026-12-26
+
+[[issue]]
+id = "contract-date-is-not-sailing-date"
+title = "The date is when police registered the contract"
+effect = "misleads"
+detail = "The ship is named only for direct sailings. The date is the registration."
+instead = "Use the date as a guide and find the voyage in the arrival lists."
+basis = "quoted"
+url = "https://www.jewishgen.org/scandinavia/emigration.htm"
+quote = "No. of the contract, date of police registration and - in the case of direct transportation from Denmark - the name of the ship"
+checked = 2026-12-26

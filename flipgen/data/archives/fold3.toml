@@ -1,0 +1,61 @@
+id = "fold3"
+name = "Fold3"
+url = "https://www.fold3.com/"
+publisher = "Ancestry.com"
+countries = ["US"]
+records = ["military", "naturalization", "indigenous", "newspaper", "directory", "photograph"]
+languages = ["en"]
+access = "subscription"
+access_note = "Some collections are free. Free in National Archives research rooms."
+automation = "browser"
+automation_note = "The site, its help and its blog all answered a script with 403 on 2026-12-26. robots.txt and the terms could not be read."
+summary = "Paid site for military records, much of it filmed by the National Archives. Browsing a collection by state, regiment and name often works where the search does not."
+coverage = "Revolutionary War pension files, Civil War service records and pension indexes, draft cards, Southern Claims files and more. Each collection's description says how complete it is. We could not read those descriptions with a script."
+locator = "National Archives film publication and roll, or series and NAID, then regiment or state, the name on the file, and the page. Add the Fold3 image number."
+search = "Choose one publication and read its description first. Search inside it, then browse to the letter or regiment."
+control = "Open the publication by hand and go to the unit or letter where the person should be. If other names are there and this one is not, the search result means something."
+checked = 2026-12-26
+see_also = ["ancestry", "us-pension-files", "us-southern-claims", "us-military-personnel-files"]
+
+[[evidence]]
+says = "Many indexes here lead to files that are not online."
+basis = "quoted"
+url = "https://familytreemagazine.com/websites/fold3-guide/"
+quote = "Fold3 has digitized index cards to War of 1812 and Civil War pensions, but doesn’t have all the pension applications online"
+checked = 2026-12-26
+
+[[issue]]
+id = "search-misses-browse-finds"
+title = "Browsing finds people the search misses"
+effect = "hides"
+scope = "name search"
+detail = "A large genealogy library in Indiana reports this from its own use."
+instead = "Browse the letter or the regiment before you write \"not found\"."
+basis = "quoted"
+url = "https://static.libnet.info/frontend-images/pdfs/acpl/Genealogy/Handout_Navigating_Fold3.pdf"
+quote = "I’ve found way more records by browsing within individual record publications than by searching"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-linked-to-next-card"
+title = "A name can open someone else's card"
+effect = "misleads"
+scope = "card collections"
+detail = "A writer found the right card one image before the one the index opened."
+instead = "Step a few images back and forward."
+basis = "quoted"
+url = "https://familytreemagazine.com/websites/fold3-guide/"
+quote = "Occasionally, a name in an index is linked to the wrong record"
+checked = 2026-12-26
+
+[[issue]]
+id = "titles-understate-contents"
+title = "A collection's title can hide what is in it"
+effect = "misleads"
+scope = "collection titles"
+detail = "The Civil War Pensions Index also covers the Spanish-American War and the Philippine conflict."
+instead = "Read the full description."
+basis = "quoted"
+url = "https://static.libnet.info/frontend-images/pdfs/acpl/Genealogy/Handout_Navigating_Fold3.pdf"
+quote = "Oftentimes the titles of these publications are misleading"
+checked = 2026-12-26

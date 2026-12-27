@@ -1,0 +1,54 @@
+id = "mx-parish-registers"
+name = "Mexican Catholic parish registers"
+url = "https://www.familysearch.org/en/search/collection/list?cqs=Mexico"
+publisher = "Mexican parishes and dioceses; images at FamilySearch and Ancestry"
+countries = ["MX"]
+places = ["Mexico", "New Spain"]
+records = ["baptism", "marriage", "burial", "church", "census"]
+languages = ["es"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center."
+summary = "The main source for Mexican families before 1859, and still needed after it. A name index covers only part of the images."
+coverage = "Books begin in the 16th century in some places. Gaps come from damp, insects, fire, flood and civil war. Many images have no name index."
+coverage_url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+locator = "State, town, parish, book title and years, page or folio, entry number, and image number."
+search = "Colonial parishes could keep separate books for Spaniards, for castas (people of mixed descent) and for Indigenous people. Check them all."
+control = "Open the parish as images for the year you need. If it opens, read the book even when the name search is empty."
+checked = 2026-12-26
+see_also = ["mx-registro-civil"]
+
+[[evidence]]
+says = "Church records reach back to the 16th century and some are lost."
+basis = "quoted"
+url = "https://www.ancestrycdn.com/support/mx/2023/10/Mexico_Research_Guide.pdf"
+quote = "These records begin in the 16th century, though record loss in some cities can create challenges"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch says its Mexican church collections have 56 million indexed records, of which about 14.6 million include images."
+basis = "reported"
+url = "https://www.familysearch.org/blog/en/mexico-records"
+checked = 2026-12-26
+
+[[issue]]
+id = "lost-may-be-misfiled"
+title = "Books called lost are sometimes only in the wrong place"
+effect = "hides"
+detail = "The research guide says many were misplaced or given the wrong name."
+instead = "Check the next parish, the diocese and the cathedral archive before you accept that a book is destroyed."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/Mexico.pdf"
+quote = "many records that are considered lost or destroyed have simply been misplaced or misidentified"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriage-investigation-skipped"
+title = "The fuller marriage record is in a different book"
+effect = "hides"
+detail = "The información matrimonial was opened some weeks before the wedding. It can tell more than the wedding entry."
+instead = "Look for this book in the same parish, and in the diocese for couples who were related."
+basis = "quoted"
+url = "https://www.ancestrycdn.com/support/mx/2023/10/Mexico_Research_Guide.pdf"
+quote = "Clergy opened an información matrimonial a few weeks before a marriage"
+checked = 2026-12-26

@@ -1,0 +1,45 @@
+id = "cz-jewish-registers"
+name = "Registers of Jewish religious communities, 1784 to 1949"
+url = "https://na.gov.cz/en/for-public/research-room/digital-research-room-archival-records-on-line/registers-of-jewish-religious-communities-from-1784-to-1949"
+publisher = "Národní archiv (National Archives), Prague"
+countries = ["CZ"]
+places = ["Bohemia", "Moravia", "Prague"]
+records = ["birth", "marriage", "death"]
+years = [1784, 1949]
+languages = ["de", "cs"]
+access = "free"
+automation = "unknown"
+automation_note = "The description page opened for our script. The scans are on vademecum.nacr.cz, which we did not test."
+summary = "The surviving Jewish registers of Bohemia and Moravia are kept together in Prague and scanned. They are not on the regional sites with the parish books."
+coverage = "All volumes held by the National Archives were scanned in 2011, about 4,000 volumes. Many registers were damaged at the end of the war. Copies kept by Catholic priests fill part of the gap."
+locator = "National Archives, Prague, fonds HBMa (originals) and inventory number, community, event, years, image."
+search = "Go by the town. In the file titles N is births, O is marriages and Z is deaths."
+control = "Find the town in the inventory and open one scan."
+checked = 2026-12-26
+see_also = ["cz-acta-publica", "cz-regional-register-portals", "jewishgen"]
+
+[[evidence]]
+says = "All of the archive’s volumes were digitised in 2011."
+basis = "quoted"
+url = "https://na.gov.cz/en/for-public/research-room/digital-research-room-archival-records-on-line/registers-of-jewish-religious-communities-from-1784-to-1949"
+quote = "all volumes of registries of Jewish religious communities housed in the National Archives were digitized"
+checked = 2026-12-26
+
+[[issue]]
+id = "badatelna-links-are-dead"
+title = "Guides send you to badatelna.eu, which is no longer an archive"
+effect = "breaks"
+instead = "Go through the National Archives page. Match the fonds and inventory numbers in the old link."
+basis = "observed"
+how = "Opened www.badatelna.eu. It is now a general blog with no registers. JewishGen’s Czech guide still sends readers there."
+checked = 2026-12-26
+
+[[issue]]
+id = "catholic-parish-rarely-has-them"
+title = "Jewish births are rarely in the Catholic parish book itself"
+effect = "misleads"
+instead = "Use the separate Jewish registers and the priests’ control copies."
+basis = "reported"
+url = "https://www.jewishgen.org/AustriaCzech/CzechGuide.html"
+quote = "Only rarely were Jewish births, deaths or marriages recorded directly in the Catholic parish register book"
+checked = 2026-12-26

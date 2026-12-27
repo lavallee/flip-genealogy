@@ -1,0 +1,112 @@
+id = "uk-scotlandspeople"
+name = "ScotlandsPeople"
+url = "https://www.scotlandspeople.gov.uk/"
+publisher = "National Records of Scotland"
+countries = ["GB-SCT"]
+records = ["birth", "baptism", "marriage", "divorce", "death", "burial", "church", "census", "probate", "land", "tax", "military", "map"]
+years = [1553, 2025]
+languages = ["en"]
+access = "mixed"
+access_note = "Most images cost credits (1 credit is 25p, most images 6 to 10 credits). Some records are free."
+automation = "refused"
+automation_note = "The terms forbid robots, crawlers and scraping to download content. robots.txt also closes /search/."
+summary = "The official site for Scottish civil registers from 1855, church registers before that, the census from 1841 to 1921, and wills. It holds images, not only an index."
+coverage = "Civil births, marriages and deaths from 1855. Online images stop at 100 years for births, 75 for marriages and 50 for deaths, and new ones are added each January. Church of Scotland registers from 1553 to 1854, Catholic registers from 1703, and some other Presbyterian churches, still being added. Census 1841 to 1921. Many parishes have gaps, and about 3,500 old parish registers survive."
+coverage_url = "https://www.nrscotland.gov.uk/learning-and-events/research-guides/coverage-of-the-old-parish-registers"
+locator = "For church registers give the parish and its number, for example OPR 351/1 (Errol). For civil registers give event, year, district name and number, and entry number. For the census give year, district number, book and page."
+search = "Choose the spelling option on purpose: exact, fuzzy, names that begin with, phonetic, or wildcards. Exact misses DOUGLASS when you type DOUGLAS. For Mc and Mac use M*C. If nothing is found, leave the surname blank and use the parish, year and forename."
+control = "Search the same parish and years with the surname left blank. If nothing at all comes back, the register is missing for those years."
+checked = 2026-12-26
+see_also = ["uk-freecen", "uk-freereg"]
+
+[[evidence]]
+says = "Registers surviving, and their quality."
+basis = "quoted"
+url = "https://www.nrscotland.gov.uk/learning-and-events/research-guides/old-parish-registers"
+quote = "Approximately 3500 of these Old Parish Register (OPR) volumes have survived"
+checked = 2026-12-26
+
+[[evidence]]
+says = "No parish is complete."
+basis = "quoted"
+url = "https://www.nrscotland.gov.uk/learning-and-events/research-guides/coverage-of-the-old-parish-registers"
+quote = "It's unlikely that any parish achieved 100% coverage"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Automated downloading is forbidden."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/terms-and-conditions"
+quote = "use robots, spiders, crawlers, scraping or other data extraction, data mining or automatic access tools to download Content from the website"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Images are added once a year."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/statutory-registers"
+quote = "images of statutory records are added in January of the following year"
+checked = 2026-12-26
+
+[[evidence]]
+says = "How exact search behaves."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/surnames"
+quote = "partial matches (where the search name is included in a longer name), for example DOUGLASS, will not be returned"
+checked = 2026-12-26
+
+[[issue]]
+id = "events-never-recorded"
+title = "Many births, marriages and deaths before 1855 were never written in a parish register"
+effect = "hides"
+scope = "before 1855, worst in growing towns"
+detail = "Registering cost money and was unpopular."
+instead = "Try the Catholic and other church registers, kirk session records and later censuses before recording \"not found\"."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/church-registers"
+quote = "as few as 30% of events actually occurring were being recorded for some urban parishes"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-church-at-a-time"
+title = "A church register search covers one church group only"
+effect = "hides"
+detail = "The groups have different parishes, so choosing a parish limits you to one group."
+instead = "Repeat the search for the Church of Scotland, the Roman Catholic Church and other churches in turn."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/church-registers"
+quote = "it is not possible to search across all three churches for one parish"
+checked = 2026-12-26
+
+[[issue]]
+id = "burials-in-birth-index"
+title = "The birth and baptism index also contains burials of unbaptised children"
+effect = "misleads"
+scope = "church registers"
+instead = "Open the image before treating an unnamed child as a birth or baptism."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/church-registers"
+quote = "the birth/baptismal indexes include burial records of children who were not baptised"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-date-not-explained"
+title = "The index does not say which event its date belongs to"
+effect = "misleads"
+scope = "church registers"
+detail = "The same holds for births and baptisms. Two parishes can show different dates for one marriage."
+instead = "Open the image. Record whether the date is birth, baptism, proclamation of marriage, death, burial or payment for the burial cloth."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/church-registers"
+quote = "There is no indication given in the index as to whether the entry alludes to a death or a burial or the mortcloth payment"
+checked = 2026-12-26
+
+[[issue]]
+id = "1841-books-lost"
+title = "Some 1841 census books for Fife and other counties are lost or empty"
+effect = "hides"
+scope = "1841 census"
+instead = "Read the list of missing 1841 parishes before recording a miss."
+basis = "quoted"
+url = "https://www.scotlandspeople.gov.uk/help-and-support/guides/census-returns"
+quote = "Some original 1841 Census records have not survived - mostly for parishes in Fife"
+checked = 2026-12-26

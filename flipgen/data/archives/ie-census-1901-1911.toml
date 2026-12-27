@@ -1,0 +1,83 @@
+id = "ie-census-1901-1911"
+name = "Census of Ireland 1901 and 1911"
+url = "https://nationalarchives.ie/collections/search-the-census/"
+publisher = "National Archives of Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["census"]
+years = [1901, 1911]
+languages = ["en", "ga"]
+access = "free"
+automation = "api"
+automation_note = "The site's own pages call a public JSON service at api-census.nationalarchives.ie. We found no documentation for it. Its robots.txt allows everything except /admin and asks for one second between requests."
+summary = "The two full Irish censuses open to everyone, with every household form as an image, for all 32 counties. Whole areas are missing from the search, above all for 1901."
+coverage = "Both years, all 32 counties, about 8.8 million people. At least 16 complete or part district electoral divisions (DEDs) of 1901 are absent from the database. A published list for 1911 shows areas filmed but not online, and returns never filmed. The older address census.nationalarchives.ie did not answer on 2026-12-26."
+coverage_url = "https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/"
+locator = "Year, county, DED, townland or street, house number, form (A is the household; B1, B2 and N are the enumerator's), and the image identifier such as nai001656608. Links to person numbers may change, so give the place as well."
+search = "Start with the surname and county. Counties use the names of the time: King's Co., Queen's Co., Londonderry. Search the townland alone and read all the houses. People in asylums, workhouses and police barracks may be given by initials only."
+control = "Search the townland or DED for that year with no name. It should list the whole place. If it lists nobody in 1901 but does in 1911, the 1901 returns are missing and the person cannot be called absent."
+checked = 2026-12-26
+see_also = ["ie-census-1926", "ie-census-1821-1851"]
+
+[[evidence]]
+says = "These are the only full censuses open besides 1926."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/about-the-census-collections/"
+quote = "The 1901 and 1911 censuses are the only surviving full censuses of Ireland open to the public"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The service held 4,434,939 people for 1901 and 4,395,137 for 1911."
+basis = "observed"
+how = "Asked https://api-census.nationalarchives.ie/census/query for census_year=1901 and 1911 with no name and read the counts returned."
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-divisions-1901"
+title = "Sixteen whole or part divisions are missing from the 1901 search"
+effect = "hides"
+scope = "1901; parts of Dublin, Kildare, Kilkenny, Roscommon and elsewhere"
+detail = "John Grenham compared the official printed totals with the database. We checked one, Carnalway in Kildare: nobody for 1901, 934 people for 1911."
+instead = "Check the list of missing townlands on the linked page. Use 1911 for the same place, and other records for 1901."
+basis = "quoted"
+url = "https://www.johngrenham.com/blog/2026/07/17/ghosts-of-1901/"
+quote = "16 complete or part DEDs are missing from NAI’s database, covering 201 townlands"
+checked = 2026-12-26
+
+[[issue]]
+id = "microfilm-gaps"
+title = "Gaps in the old microfilm became gaps in the online census"
+effect = "hides"
+instead = "Look at the published list of missing 1911 areas at johngrenham.com/browse/missing_1911.php, and at the Archives' list of corrections."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/"
+quote = "gaps in the microfilms resulted in missing townlands and district electoral divisions"
+checked = 2026-12-26
+
+[[issue]]
+id = "irish-language-returns"
+title = "Forms filled in Irish were only partly transcribed"
+effect = "hides"
+scope = "mostly 1911"
+instead = "Search the Irish form of the name, for example Ó Briain as well as O'Brien. Then browse the townland."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/"
+quote = "Many Irish language returns were only partially transcribed, particularly in the 1911 census"
+checked = 2026-12-26
+
+[[issue]]
+id = "prefix-with-a-space"
+title = "O'Brien, O Brien and Brien are three separate exact searches"
+effect = "hides"
+instead = "Search the root without its prefix using a contains search (Brien, Carthy). The site's guide also allows a star, as in Mich*."
+basis = "observed"
+how = "Compared counts from the JSON service for both years together. surname=O'Brien gave 38,174; 'O Brien' gave 9,267; 'Brien' gave 14,686. surname__icontains=Brien gave 63,739."
+checked = 2026-12-26
+
+[[issue]]
+id = "api-ignores-unknown-fields"
+title = "A misspelt field in the JSON service is ignored and returns everyone"
+effect = "misleads"
+instead = "For scripts: check that the count changes when you add a field. Use census_year, not year; surname__icontains, not a star; and read at most 1,000 rows a page."
+basis = "observed"
+how = "year=1901 gave the same 112,684 Murphys as no year at all, while census_year=1901 gave 56,720. An invented field returned all 8,830,105 people. surname=Murph* gave 0. limit=5000 returned 1,000 rows."
+checked = 2026-12-26

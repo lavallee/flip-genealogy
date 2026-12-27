@@ -1,0 +1,70 @@
+id = "us-draft-registrations"
+name = "United States draft registration cards, First and Second World Wars"
+url = "https://www.archives.gov/st-louis/selective-service"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+records = ["military", "birth"]
+years = [1917, 1947]
+languages = ["en"]
+access = "mixed"
+access_note = "Cards are on Ancestry, FamilySearch and Fold3. NARA sends copies of Second World War cards for a fee."
+automation = "browser"
+automation_note = "The cards are read on partner sites."
+summary = "Cards filled in by men who had to register, with birth date, birthplace, work and often a relative. A card shows that a man registered. It does not show that he served."
+coverage = "First World War: about 24 million cards from 1917 and 1918. Second World War: six registrations, nearly 38 million cards on Ancestry. For the older men registered in April 1942, cards no longer exist for at least eight states (listed in the issue below)."
+coverage_url = "https://www.archives.gov/st-louis/selective-service"
+locator = "Registration (for example \"WWI, first, 5 June 1917\"), state, county or draft board, name, serial number, film publication and roll."
+search = "Work out which registration the man's birth date puts him in. In cities find the draft board from the street, as New York alone had 189."
+control = "Search the same state and registration for a common surname. For the 1942 cards of older men, first check that the state's cards survive."
+checked = 2026-12-26
+see_also = ["us-military-personnel-files", "ancestry", "fold3"]
+
+[[evidence]]
+says = "Number of First World War cards."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/ww1/draft-registration"
+quote = "approximately 24,000,000 cards of men who registered for the draft"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Second World War cards online."
+basis = "quoted"
+url = "https://www.archives.gov/st-louis/selective-service"
+quote = "These nearly 38 million cards are available at Ancestry.com"
+checked = 2026-12-26
+
+[[issue]]
+id = "1942-cards-destroyed-in-some-states"
+title = "The 1942 cards for older men are gone for much of the South"
+effect = "hides"
+scope = "men born 1877 to 1897, registered April 1942"
+detail = "NARA lists Alabama, Florida, Georgia, Maine, Mississippi, North Carolina, South Carolina and Tennessee. Ancestry's note, as copied by a FamilySearch user, adds New Mexico."
+instead = "For these states write \"cards destroyed\". Try the 1917 and 1918 cards, as many of these men registered then too."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/ww2/draft-cards-fourth-registration.pdf"
+quote = "fourth registration draft cards for the following states no longer exist"
+checked = 2026-12-26
+
+[[issue]]
+id = "card-is-not-service"
+title = "A draft card is not proof of military service"
+effect = "misleads"
+scope = "both wars"
+detail = "A card is easily taken for a service record. It stops before the man reports to camp, and some soldiers never registered."
+instead = "Look for a service file, discharge or roster."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/ww1/draft-registration"
+quote = "not all of the men who registered for the draft actually served in the military"
+checked = 2026-12-26
+
+[[issue]]
+id = "registered-twice"
+title = "A man born from 1877 to 1900 may have two cards"
+effect = "context"
+scope = "both wars"
+detail = "The age groups overlap. The two cards can give different birth dates."
+instead = "Find both and compare."
+basis = "quoted"
+url = "https://www.archives.gov/st-louis/selective-service"
+quote = "some men may have registered twice and have both WWI and WWII draft records"
+checked = 2026-12-26

@@ -1,0 +1,46 @@
+id = "arolsen-archives"
+name = "Arolsen Archives online collection"
+url = "https://collections.arolsen-archives.org/en/search"
+publisher = "Arolsen Archives, International Center on Nazi Persecution (once the International Tracing Service)"
+countries = ["*"]
+records = ["displacement", "death", "emigration", "census", "occupation"]
+years = [1933, 1955]
+languages = ["en", "de"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows the site. The search runs in JavaScript, and we found no public API."
+summary = "Papers on concentration camps, forced labour and displaced persons, of every faith and nation. Ask the archive as well, because the online search is not the full one."
+coverage = "Camp, labour and displaced persons papers, much of them scanned. Some documents are not fully indexed. The Central Name Index is fully searched only in the archive’s own database."
+coverage_url = "https://arolsen-archives.org/en/archive/research/"
+locator = "Arolsen Archives, reference number and document ID, with the kind of card or list."
+search = "Search the surname alone in several spellings, then add the date of birth. The e-Guide explains each kind of card."
+control = "Search a common surname from the same town. For a true negative, send a free inquiry."
+checked = 2026-12-26
+see_also = ["yad-vashem-names", "ushmm-names"]
+
+[[evidence]]
+says = "Some documents can be reached only in the local database."
+basis = "quoted"
+url = "https://arolsen-archives.org/en/archive/research/"
+quote = "Documents that are not yet fully indexed can be accessed through our local database"
+checked = 2026-12-26
+
+[[issue]]
+id = "online-is-not-the-full-search"
+title = "An empty online search does not cover everything, including the Central Name Index"
+effect = "hides"
+instead = "Send the archive’s inquiry form before you write \"no record\"."
+basis = "quoted"
+url = "https://arolsen-archives.org/en/archive/research/"
+quote = "a full search of the entire digitized collection of the Arolsen Archives, including the Central Name Index (CNI), can currently only be carried out in our database"
+checked = 2026-12-26
+
+[[issue]]
+id = "false-causes-of-death"
+title = "The cause of death on a camp certificate may be invented"
+effect = "misleads"
+instead = "Record it as what the camp wrote, not as the cause."
+basis = "quoted"
+url = "https://eguide.arolsen-archives.org/en/archive/details/death-register-entry-for-deceased-concentration-camp-prisoners/"
+quote = "false diagnoses are sometimes written on the death certificates"
+checked = 2026-12-26

@@ -1,0 +1,56 @@
+id = "de-standesamt-i-berlin"
+name = "Standesamt I in Berlin and Landesarchiv Berlin: former eastern territories"
+url = "https://www.berlin.de/labo/buergerdienste/standesamt-i-in-berlin/"
+publisher = "Land Berlin"
+countries = ["DE", "PL", "RU"]
+places = ["East Prussia", "West Prussia", "Pomerania", "Silesia", "Posen", "Brandenburg east of the Oder"]
+records = ["birth", "marriage", "death"]
+years = [1874, 1945]
+languages = ["de"]
+access = "pay-per-record"
+automation = "browser"
+automation_note = "Requests go through an online form filled in by a person."
+summary = "Holds the civil registers from Germany's former eastern lands that reached Berlin. Only part survived, and many others are in Poland."
+coverage = "A partial collection. The older books are at the Landesarchiv Berlin. We did not find a list by town that we could open. The state archive's list and Archivportal-D stopped our client with a bot check or an error."
+coverage_url = "https://www.berlin.de/labo/_assets/standesamt-i/bestand-stand-i-10-2021.pdf"
+locator = "Archive (Standesamt I or Landesarchiv Berlin), original registry office, type of register, year, act number."
+control = "Before paying, ask or check whether the register for that office and year is held at all. Record that answer separately from the search for the person."
+see_also = ["de-civil-registration", "de-meyers-gazetteer", "pl-szukaj-w-archiwach", "pl-metryki"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "In 2021 its births for the former German territories ran from 1911 to 1945, with losses from the war."
+basis = "quoted"
+url = "https://www.berlin.de/labo/_assets/standesamt-i/bestand-stand-i-10-2021.pdf"
+quote = "Kriegsbedingte Lücken bei \"ehemalige deutsche Gebiete\""
+checked = 2026-12-26
+
+[[issue]]
+id = "older-books-moved"
+title = "The office says it has no record because the book has moved"
+effect = "hides"
+instead = "Send requests for births over 110, marriages over 80 and deaths over 30 years old to the Landesarchiv Berlin."
+basis = "quoted"
+url = "https://www.berlin.de/labo/buergerdienste/standesamt-i-in-berlin/urkundenanforderung/artikel.94831.php"
+quote = "Nach Ablauf dieser Fristen befinden sich die entsprechenden Register nicht mehr beim Standesamt I in Berlin"
+checked = 2026-12-26
+
+[[issue]]
+id = "negative-certificate"
+title = "A negative certificate is read as proof that no event took place"
+effect = "misleads"
+detail = "Seen in an extract from a search. The certificate is given when the registers of the original office are not in Berlin."
+instead = "Read it as 'this office does not hold the register'. Then search the Polish state archives and local registry offices."
+basis = "reported"
+url = "https://service.berlin.de/dienstleistung/326189/"
+checked = 2026-12-26
+
+[[issue]]
+id = "fee-even-if-nothing-found"
+title = "You pay even when nothing is found"
+effect = "context"
+instead = "Check first whether the books for that place survive in Berlin."
+basis = "quoted"
+url = "https://www.berlin.de/labo/buergerdienste/standesamt-i-in-berlin/urkundenanforderung/artikel.94831.php"
+quote = "Alle Suchgebühren sind erfolgsunabhängig"
+checked = 2026-12-26

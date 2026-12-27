@@ -1,0 +1,78 @@
+id = "pl-agad"
+name = "AGAD: registers of the former eastern borderlands"
+url = "https://agad.gov.pl/"
+publisher = "Archiwum Główne Akt Dawnych (Central Archives of Historical Records), Warsaw"
+countries = ["PL", "UA"]
+places = ["Galicia", "Lviv", "Lwów", "Ternopil", "Tarnopol", "Stanisławów", "Volhynia", "Volyn"]
+records = ["birth", "baptism", "marriage", "death", "church"]
+languages = ["pl", "la", "de", "ru", "uk"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt allows the site and the guide opened for our script. Take scans gently: no terms for scripts were found."
+summary = "Warsaw keeps many registers of parishes and Jewish communities that are now in western Ukraine. Look here before you write to an archive in Lviv."
+coverage = "Roman Catholic, Greek Catholic, Lutheran, Orthodox and Jewish registers, mostly from the Austrian part of Poland, with some from Volhynia. Jewish registers alone are fonds 300, with 4,170 units. Newer volumes are at the Warsaw registry office until they are old enough. Many others are in Lviv, Przemyśl and Ivano-Frankivsk."
+coverage_url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+locator = "AGAD, fonds number (for example 300 for Jewish, 301 for Roman Catholic), unit number, year, entry number, scan number."
+search = "Find the parish in the inventory for its religion, then open the scans. For Jewish entries start with JRI-Poland, and for Roman Catholic ones with Geneteka."
+control = "Find the parish in the inventory and open one scan in the right years."
+checked = 2026-12-26
+see_also = ["jri-poland", "gesher-galicia", "pl-geneteka", "pl-szukaj-w-archiwach"]
+
+[[evidence]]
+says = "The archive publishes a guide with its fonds and with other places to look."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+quote = "Zespół nr 300 – Księgi metrykalne gmin wyznania mojżeszowego"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The access limits are 100 years for births and 80 for marriages and deaths."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2021/02/GuideEN.pdf"
+quote = "births – after 100 years, marriages and deaths – after 80 years"
+checked = 2026-12-26
+
+[[issue]]
+id = "jewish-children-under-mothers-name"
+title = "A Jewish child may be entered under the mother’s surname and marked illegitimate"
+effect = "hides"
+scope = "Austrian Galicia"
+detail = "Most Jewish marriages were held before a rabbi and not confirmed by the state, so the children were written down as illegitimate. It says nothing about the family."
+instead = "Search the mother’s maiden name too, and read the remarks column for the father who acknowledged the child."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+quote = "mogła być zarejestrowana w księdze pod nazwiskiem matki"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-jewish-volhynia"
+title = "AGAD has no Jewish registers from Volhynia"
+effect = "hides"
+instead = "For Volyn and Rivne look in the state archives of Ukraine, not here."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2021/02/GuideEN.pdf"
+quote = "There are no Jewish Civil Registers from the former Wołyń province"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-copies-two-page-numbers"
+title = "A page number on an old extract may belong to the other copy of the book"
+effect = "hides"
+detail = "Registers were kept in at least two copies. AGAD has originals of some and copies of others."
+instead = "Search by date and entry, not by the volume and page on an extract from the 1920s or 1930s."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+quote = "mogą dotyczyć innego egzemplarza"
+checked = 2026-12-26
+
+[[issue]]
+id = "brothers-and-sisters-in-two-rites"
+title = "Brothers and sisters can be in registers of different churches"
+effect = "hides"
+scope = "Galicia"
+detail = "The custom was that sons followed the father’s rite and daughters the mother’s."
+instead = "When one parent was Roman Catholic and the other Greek Catholic, search both parishes."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+quote = "synowie idą za wiarą ojca, a córki za wiarą matki"
+checked = 2026-12-26

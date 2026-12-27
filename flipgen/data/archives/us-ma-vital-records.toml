@@ -1,0 +1,68 @@
+id = "us-ma-vital-records"
+name = "Massachusetts vital records (Massachusetts Archives and the towns)"
+url = "https://www.sec.state.ma.us/divisions/archives/collections/vital-records.htm"
+publisher = "Massachusetts Archives"
+countries = ["US"]
+places = ["Massachusetts", "Boston"]
+records = ["birth", "marriage", "death"]
+years = [1630, 1935]
+languages = ["en"]
+access = "mixed"
+access_note = "FamilySearch has many of the images with a free account. American Ancestors has indexes and images; some need membership."
+automation = "browser"
+automation_note = "The state's pages carry no text without JavaScript, and robots.txt closes many of its folders."
+summary = "The oldest statewide series in the country, from 1841. Before that, and often after, the town's own book is the original."
+coverage = "Towns kept records from the 1600s. State copies begin in 1841. The State Archives holds them to 1935; later years are at the Registry of Vital Records and Statistics. The printed 'Vital Records to 1850' cover many towns, not all. Older guides give earlier end years because the holdings move forward."
+locator = "Massachusetts, births or marriages or deaths, year, volume, page, line, town. For a printed book: town, title, volume, page."
+search = "Decide whether you are in the town's record, the state copy or the printed book. They are three sources for one event and can differ."
+control = "Search for any event in the same town and year. If the town has none in the 1840s, suspect the state copy and go to the clerk."
+checked = 2026-12-26
+see_also = ["us-state-vital-records", "hathitrust", "internetarchive"]
+
+[[evidence]]
+says = "Records for 1841 to 1935 are at both the town and the State Archives."
+basis = "reported"
+url = "https://guides.bpl.org/genrecords/vital"
+quote = "1841-1935: City or Town of Occurrence and Massachusetts State Archives"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Boston's own records run from 1630 to 1930 at the City Archives, with the towns it absorbed."
+basis = "quoted"
+url = "https://www.boston.gov/departments/archives-and-records-management/resources-boston-records"
+quote = "including those for Brighton, Charlestown, Dorchester, Hyde Park, Roxbury, and West Roxbury communities"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-certificate-before-1904-or-1918"
+title = "The state has no certificate for most of this period, only a line in a register"
+effect = "misleads"
+scope = "1841 to 1917"
+detail = "The guide says the state kept no certificates before 1904 for deaths, or before 1918 for births and marriages."
+instead = "Do not record that a certificate is missing. Cite the register volume, page and line. Compare the town's own entry, since the state's is a copy."
+basis = "reported"
+url = "https://www.jgsgb.org/wp/wp-content/uploads/Guide_Mass_Vital_Records.pdf"
+quote = "The state did not keep copies of birth"
+checked = 2026-12-26
+
+[[issue]]
+id = "printed-books-list-negroes-apart"
+title = "Printed town books can list Black families apart from everyone else"
+effect = "hides"
+scope = "printed Vital Records to 1850"
+detail = "We saw this for Salem. Other towns should be checked one by one."
+instead = "In the printed Vital Records to 1850, turn to the end of the births, the marriages and the deaths, and look for a separate heading."
+basis = "observed"
+how = "Read the printed Vital Records of Salem. Black families were under the heading 'Negroes' at the end of each part, outside the main alphabet."
+checked = 2026-12-21
+
+[[issue]]
+id = "towns-joined-in-late"
+title = "Not every town sent copies to the state at first"
+effect = "hides"
+scope = "1841 to about 1850"
+detail = "A search-result extract of the Archives' own page said that not all towns complied at once with the 1841 law. The page gave no text to our script. A RootsWeb guide, also seen only as an extract, says Boston is absent from the state books until 1848."
+instead = "For the 1840s, search the town or city clerk's records too. For Boston, use the City Archives."
+basis = "reported"
+url = "https://www.sec.state.ma.us/arc/arcvitalrecords/vitalrecordsidx.htm"
+checked = 2026-12-26

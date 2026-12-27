@@ -1,0 +1,99 @@
+id = "genealogie-quebec"
+name = "Généalogie Québec (Drouin Institute), with the LAFRANCE index and the Drouin Collection"
+url = "https://www.genealogiequebec.com/en/"
+publisher = "Institut généalogique Drouin"
+countries = ["CA", "US"]
+places = ["Ontario", "New Brunswick", "Quebec", "Acadia", "eastern Ontario", "New England"]
+records = ["baptism", "marriage", "burial", "death", "church", "notarial", "census", "cemetery", "directory"]
+years = [1621, 2026]
+languages = ["en", "fr"]
+access = "subscription"
+automation = "refused"
+automation_note = "The terms of service forbid robots. robots.txt closes the search pages and the LAFRANCE records."
+summary = "The largest set of Quebec church register images, with a name index over part of it. An empty search is weak evidence after 1861, because many images have no index."
+coverage = "Images of Quebec registers from 1621 to the 1940s, with some later. Catholic baptisms are fully indexed to 1861. The site's own pages give different end years for indexed marriages, from 1913 to 1919. Parts of Ontario, Acadia, New Brunswick and the northeastern United States are included."
+coverage_url = "https://blog.genealogiequebec.com/en/article/search-engine-content-overview"
+locator = "Généalogie Québec, collection or folder path (Fonds Drouin or Registres paroissiaux), parish, year, image, then act number and date. For LAFRANCE, give the record number too."
+search = "Start with 'similar' or 'extended' and both spouses. Check the star rating of each collection: three stars means no source document."
+control = "Open the folder for the parish and year and pick any marriage. Search for that couple by name. If the search finds them, the index covers that parish and year."
+checked = 2026-12-26
+see_also = ["prdh", "banq", "bms2000", "loiselle"]
+
+[[evidence]]
+says = "The Drouin images cover Quebec's registers from 1621 to the 1940s."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/search-engine-content-overview"
+quote = "contains the entirety of Quebec’s civil registry from 1621 to the 1940s"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Several databases inside the site come from members' research, without the source document."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/search-engine-content-overview"
+quote = "Information gathered from various sources, source documents not available"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The terms forbid robots that copy the site."
+basis = "reported"
+url = "https://www.genealogiequebec.com/en/terms-of-service"
+quote = "Any use of a program, software, robot/bot or extension to systematically and automatically copy, save or download any element of the website is prohibited"
+checked = 2026-12-26
+
+[[issue]]
+id = "images-without-index"
+title = "The search engine misses acts whose images are on the site"
+effect = "hides"
+scope = "baptisms after 1861"
+detail = "The name index is complete for Catholic baptisms to 1861 only. Later baptisms are indexed in part. The Drouin images are reached through folders, not through the search box."
+instead = "After an empty search, open the Drouin Collection folders and read the parish for those years."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "coverage of later baptisms varies among the collections the search engine draws on"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-copies-two-folders"
+title = "The site has two copies of the same register, and they can differ"
+effect = "misleads"
+scope = "1621 to 1876"
+detail = "'Fonds Drouin' is the civil copy. 'Registres paroissiaux 1621-1876' is the parish copy and stops in 1876."
+instead = "Compare both when a name or date is doubtful, and say which one you cite."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/lesson-3-undertaking-genealogical-research-in-quebec"
+quote = "The civil copy can be found in the \"Fonds Drouin\" collection and the parish copy in the \"Registres paroissiaux 1621–1876\""
+checked = 2026-12-26
+
+[[issue]]
+id = "exact-is-not-exact"
+title = "'Exact' search still returns people with only one of the names"
+effect = "misleads"
+detail = "With two first names or two surnames, a record that has just one of them still counts as exact."
+instead = "Read each result. For a 'dit' name, search each surname on its own so you know which one matched."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/how-to-use-genealogy-quebecs-new-search-engine"
+quote = "the exact search does not prevent the display of results in which only one of the first names or surnames searched for is listed"
+checked = 2026-12-26
+
+[[issue]]
+id = "year-box-is-birth"
+title = "Typing the marriage year in the year box pushes the marriage out of the results"
+effect = "hides"
+detail = "The basic search expects a birth year and works out a likely span from it."
+instead = "Type an estimated birth year. To search by event year, use the date filter or add an event in the advanced search."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/how-to-use-genealogy-quebecs-new-search-engine"
+quote = "it is important to enter the exact or approximate year of birth , not the year of marriage or death"
+checked = 2026-12-26
+
+[[issue]]
+id = "deaths-1926-1997-no-image"
+title = "Deaths of 1926 to 1997 are an index with no form behind them"
+effect = "context"
+scope = "1926 to 1997"
+detail = "The marriage forms can be viewed. The death forms cannot, and the entry gives where the person lived, not the parish of burial."
+instead = "For deaths before 1941, look for the burial in the Drouin registers near the home address. Later, use obituaries and cemeteries."
+basis = "quoted"
+url = "https://blog.genealogiequebec.com/en/article/marriages-and-deaths-1926-1997"
+quote = "the original form isn’t available in the 1926-1997 collection"
+checked = 2026-12-26

@@ -1,0 +1,67 @@
+id = "br-museu-imigracao"
+name = "Museu da Imigração, Acervo Digital (São Paulo immigrant hostel registers)"
+url = "https://museudaimigracao.org.br/en/collection-and-research/acervo"
+publisher = "Museu da Imigração do Estado de São Paulo, with the state archive"
+countries = ["BR"]
+places = ["São Paulo", "Santos", "Brás"]
+records = ["immigration", "photograph", "map", "newspaper"]
+years = [1882, 1965]
+languages = ["pt"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt allows everything. We read the guide but did not test the search."
+summary = "Free search of the registers of São Paulo's immigrant hostels. It covers people the state helped to settle, not every arrival."
+coverage = "Registers of the Bom Retiro hostel from 1882 to mid 1887, then the Brás hostel, about 1.6 million entries. There are also ship lists for 1888 to 1965. The original books are at the state archive."
+coverage_url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+locator = "Book number, page, family number, date of entry, ship, and name of the head of the family."
+search = "You can search by surname, first name, nationality, date and ship. Not every box is needed."
+control = "Search the ship and date alone. If the ship appears, its families were entered."
+checked = 2026-12-26
+see_also = ["br-arquivo-nacional"]
+
+[[evidence]]
+says = "The registers are only part of what the hostel created. Read in the museum's PDF guide."
+basis = "reported"
+url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+quote = "o que está presente em nosso site é somente uma parte do acervo da antiga Hospedaria"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The entries do not add up to everyone who stayed there. Read in the museum's PDF guide."
+basis = "reported"
+url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+quote = "o que não corresponde ao total das pessoas que passaram pela Hospedaria"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-never-stayed-there"
+title = "An immigrant to São Paulo may never have been at the hostel"
+effect = "hides"
+detail = "Those who paid their own fare, were not farm workers or settled in a town usually went straight on. The museum names Syrians, Lebanese, Jews and many Portuguese. We read this in the museum's PDF guide on 2026-12-26."
+instead = "Use ship lists for Santos and Rio, and the foreigner registration files. Do not take an absence here as proof against arrival."
+basis = "reported"
+url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+quote = "a Hospedaria não era um meio exclusivo e obrigatório de passagem para as pessoas que entravam em nosso país"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-the-head-has-a-surname"
+title = "Wives and children are often entered without a surname"
+effect = "hides"
+detail = "In the museum's own example only the head of the family has a full name. The head is the oldest man fit to work, not always the grandfather. We read this in the museum's PDF guide on 2026-12-26."
+instead = "Search for the head of the family. Then read the whole group."
+basis = "reported"
+url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+quote = "somente o chefe da família (Giuseppe) foi registrado com nome e sobrenome"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-as-spoken"
+title = "Names were written as the clerk heard them"
+effect = "hides"
+detail = "The details came from what the person said, with no fixed rule. We read this in the museum's PDF guide on 2026-12-26."
+instead = "Search the Portuguese form of the first name and several spellings of the surname. Use fewer boxes."
+basis = "reported"
+url = "https://museudaimigracao.org.br/uploads/portal/avulso/arquivos/ebook-acervo-digital-no-mi-2026-31-08-2026-17-59.pdf"
+quote = "não havia padronização rigorosa, podendo ocorrer variações na grafia de nomes e sobrenomes"
+checked = 2026-12-26

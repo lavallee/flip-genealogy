@@ -1,0 +1,49 @@
+id = "fi-katiha"
+name = "Katiha (Karelia database)"
+url = "https://katiha.kansallisarkisto.fi/"
+publisher = "Kansallisarkisto (National Archives of Finland)"
+countries = ["FI", "RU"]
+places = ["Karelia", "Viipuri", "Vyborg"]
+records = ["baptism", "birth", "marriage", "burial", "death", "church", "population-register"]
+years = [1680, 1950]
+languages = ["fi"]
+access = "free"
+automation = "unknown"
+automation_note = "No robots rule was seen. The terms were not read."
+summary = "A name database for the Finnish parishes in the Karelia lost to the Soviet Union. Unlike HisKi, it also includes confirmation and children's books."
+coverage = "Around 70 parishes from the late 1600s to 1949. The recent years are closed for births. The guide used here is old, so the present totals may be larger."
+locator = "Parish, event or book, date, village, then the church book and page."
+search = "In Finnish only. Try both Finnish and Swedish forms of first names."
+control = "Search one parish for a common first name in the same decade."
+checked = 2026-12-26
+see_also = ["fi-hiski", "fi-church-books"]
+
+[[evidence]]
+says = "About 70 parish registers of ceded Karelia are being stored."
+basis = "quoted"
+url = "https://www.fsd.tuni.fi/lehti/en/29/karjala.html"
+quote = "Demographic data from about 70 parish registers of the ceded Karelia are being stored in the database"
+checked = 2026-12-26
+
+[[issue]]
+id = "deaths-later-than-births"
+title = "Deaths are found much later than births"
+effect = "context"
+scope = "1900s"
+detail = "The online version kept to a 100-year limit, but burials were open to 1950. A missing birth may only be closed."
+instead = "For a birth inside the limit, ask the National Archives. Use the death entry to learn the birth date."
+basis = "quoted"
+url = "https://www.fsd.tuni.fi/lehti/en/29/karjala.html"
+quote = "the personal records of the deceased and buried are available to the year 1950"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-typed"
+title = "A register that survives is not in the database yet"
+effect = "hides"
+detail = "When this was written about two million entries were left to type, mostly in hard handwriting of the 1700s and 1800s. That figure dates from about 2009."
+instead = "Read the scanned book for the parish."
+basis = "quoted"
+url = "https://www.fsd.tuni.fi/lehti/en/29/karjala.html"
+quote = "there are still a couple of million records left to be stored"
+checked = 2026-12-26

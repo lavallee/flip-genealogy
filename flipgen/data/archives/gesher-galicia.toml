@@ -1,0 +1,36 @@
+id = "gesher-galicia"
+name = "Gesher Galicia and the All Galicia Database"
+url = "https://www.geshergalicia.org/all-galicia-database/"
+publisher = "Gesher Galicia"
+countries = ["UA", "PL"]
+places = ["Galicia", "Lviv", "Ternopil", "Ivano-Frankivsk", "Kraków"]
+records = ["birth", "marriage", "death", "tax", "land", "school", "map", "displacement"]
+languages = ["en"]
+access = "mixed"
+access_note = "The main search is free. Members get more."
+automation = "browser"
+automation_note = "robots.txt closes addresses with a question mark and the members’ area. The search site did not answer our script."
+summary = "An index and map room for Austrian Galicia. It covers school, tax and land papers, and records in Ukrainian archives that JRI-Poland does not have."
+coverage = "Over half a million records, many from Lviv and other Ukrainian archives. Read the list of sources before you rely on a town."
+locator = "Archive, fonds, inventory and file from the source list, then the page or house number."
+search = "Search the surname, then the town in its Galician spelling. House numbers help to join families in land records."
+control = "Find the town in the list of sources, with its years, then search a surname you know from it."
+checked = 2026-12-26
+see_also = ["jri-poland", "pl-agad", "ua-interarchive-portal"]
+
+[[evidence]]
+says = "The indexers go for records outside AGAD and the Polish State Archives."
+basis = "reported"
+url = "https://www.jgscv.org/pdf/handouts/Gesher%20Galicia%20SIG%20Handout%202014.pdf"
+quote = "indexing Galician records that are not in AGAD or the Polish State Archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-indexes-two-sets"
+title = "JRI-Poland and this database hold different records"
+effect = "hides"
+instead = "Search both. An empty result in one says little about the other."
+basis = "reported"
+url = "https://www.jgssn.org/uploads/4/8/9/3/48938071/handout_galician_vital_records_jgssn_20230716_rev1.pdf"
+quote = "with few exceptions, brings researchers data not available at JRI-Poland"
+checked = 2026-12-26

@@ -1,0 +1,36 @@
+id = "cy-civil-and-church-records"
+name = "Cyprus civil and church records"
+url = "https://www.myheritage.com/wiki/Cypriot_birth_records"
+publisher = "Department of Civil Registry and Migration, State Archives and churches of Cyprus"
+countries = ["CY"]
+places = ["Cyprus"]
+records = ["birth", "marriage", "death", "church"]
+languages = ["el", "tr", "en"]
+access = "on-site"
+automation = "unknown"
+automation_note = "No online source of records was found."
+summary = "Cyprus has no open online index that we could find. Civil certificates come from the registry and district offices, and older events from the church."
+coverage = "Civil records from 1928 by one account. The north keeps its own records. What the State Archives hold for genealogy was not established."
+locator = "Office, district, village, year and number."
+search = "Find the village and its district, and the religion of the family, first."
+control = "Ask the office for the first and last year of its books for the village."
+checked = 2026-12-26
+see_also = ["gr-state-archives"]
+
+[[evidence]]
+says = "A guide gives 1928 as the start of civil registration."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/Cypriot_birth_records"
+quote = "The British administration established a civil registration system in 1928"
+checked = 2026-12-26
+
+[[issue]]
+id = "start-date-uncertain"
+title = "The start of civil registration is given as fact but may be wrong"
+effect = "context"
+detail = "The 1928 date is from one third-party guide. We could not confirm it with an official source."
+instead = "Ask the district office or the State Archives which years survive for the village."
+basis = "quoted"
+url = "https://www.myheritage.com/wiki/Cypriot_birth_records"
+quote = "For earlier records, church archives are invaluable resources"
+checked = 2026-12-26

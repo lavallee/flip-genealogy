@@ -1,0 +1,75 @@
+id = "ie-nai-wills"
+name = "Wills and calendars of wills, National Archives of Ireland"
+url = "https://nationalarchives.ie/help-with-research/types-of-research/how-to-find-a-will/"
+publisher = "National Archives of Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["probate", "military"]
+years = [1858, 1991]
+languages = ["en"]
+access = "mixed"
+access_note = "Calendars for 1923 to 1982 are free PDFs. The searchable 1858 to 1922 calendars were offline on 2026-12-26 and can be read in Dublin. Copies cost money."
+automation = "open"
+automation_note = "robots.txt allows everything on nationalarchives.ie. willcalendars.nationalarchives.ie did not answer."
+summary = "The yearly lists of wills and administrations from 1858, which give the date of death, address and next of kin. Most original wills before 1904 burned in 1922, but the calendars survive."
+coverage = "All Ireland to 1917; after that the 26 counties. The calendar is arranged by the year of the grant. Wills themselves survive mostly from 1904 for Dublin and 1900 for the districts. Over 9,000 soldiers' wills are separate, free in the online catalogue, and were never in the calendars."
+locator = "Calendar of Wills and Administrations, year of grant, surname, date of grant, registry, and page. For a will, add the National Archives reference."
+search = "Start at the year of death and read forward at least five years. Look for the widow or children too. For a soldier, search the catalogue by name."
+control = "Find a known grant in the same year's calendar, or check that the PDF runs from A to Z. For 1859, 1860 and 1918 to 1922 use the printed calendar, not the database."
+checked = 2026-12-26
+see_also = ["gb-nir-proni-wills", "ie-virtual-record-treasury"]
+
+[[evidence]]
+says = "The Archives advises searching five years."
+basis = "quoted"
+url = "https://nationalarchives.ie/help-with-research/types-of-research/how-to-find-a-will/"
+quote = "For Wills that were granted probate we recommend doing a 5-year search of the will calendars"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Original wills to the early 1900s were lost."
+basis = "quoted"
+url = "https://www.proni.gov.uk/publications/html-document/understanding-wills-and-probate"
+quote = "the original wills of the Principal Registry up to 1904 and of the district registries up to 1899 were lost in 1922"
+checked = 2026-12-26
+
+[[issue]]
+id = "calendar-site-retired"
+title = "The free will-calendar website for 1858 to 1922 is retired, so old links fail"
+effect = "breaks"
+instead = "Read the calendars in Dublin. For Armagh, Belfast and Londonderry use PRONI's database."
+basis = "quoted"
+url = "https://nationalarchives.ie/help-with-research/types-of-research/how-to-find-a-will/"
+quote = "These calendars were previously available through the National Archives’ genealogy microsite, which has now been retired"
+checked = 2026-12-26
+
+[[issue]]
+id = "database-skipped-1859-1860"
+title = "The database left out many wills of 1859 and all wills of 1860"
+effect = "hides"
+scope = "1859 from M'Wha to Z, and 1860"
+instead = "For these years use the printed calendar, also if the database returns or was copied elsewhere."
+basis = "quoted"
+url = "https://www.cigo.ie/pages/guide-to-wills-and-administrations/"
+quote = "has inadvertently skipped wills proved in 1859 for testators with surnames from M'Wha to the end of the alphabet"
+checked = 2026-12-26
+
+[[issue]]
+id = "title-says-1922-but-stops"
+title = "The database is titled 1858 to 1922 but has almost nothing for 1921 and 1922"
+effect = "hides"
+scope = "1918 to 1922"
+instead = "Check the printed calendars in Dublin and at PRONI for 1918 to 1922."
+basis = "quoted"
+url = "https://www.cigo.ie/pages/guide-to-wills-and-administrations/"
+quote = "it includes only one grant issued in 1921 and only two grants issued in 1922"
+checked = 2026-12-26
+
+[[issue]]
+id = "soldiers-wills-not-in-calendars"
+title = "Soldiers' wills do not appear in the calendars"
+effect = "hides"
+instead = "Search the National Archives catalogue for the soldier's name as well."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/soldiers-wills-collection/"
+quote = "These wills were never entered in the annual probate calendars"
+checked = 2026-12-26

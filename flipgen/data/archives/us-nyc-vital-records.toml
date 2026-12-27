@@ -1,0 +1,91 @@
+id = "us-nyc-vital-records"
+name = "NYC Historical Vital Records (New York City Municipal Archives)"
+url = "https://a860-historicalvitalrecords.nyc.gov/"
+publisher = "New York City Department of Records and Information Services"
+countries = ["US"]
+places = ["New York City", "Manhattan", "Brooklyn", "Bronx", "Queens", "Staten Island", "New York"]
+records = ["birth", "marriage", "death"]
+years = [1795, 1949]
+languages = ["en"]
+access = "free"
+access_note = "Images can be viewed and downloaded without an account. Certified copies cost money."
+automation = "browser"
+automation_note = "The site answered 403 to a plain script on 2026-12-26, including for its robots.txt. Use it by hand."
+summary = "Free colour images of New York City certificates. The city kept its own records apart from New York State, so a state search will not find them."
+coverage = "The Archives holds births to 1909, and deaths to 1948 and marriages to 1949 on its holdings list. Another city page speaks of records up to 1951. Start years differ by borough. When it opened in March 2022 it had about 9.3 million records and digitizing went on after that. We could not open the site's own chart of which years are online, so read it before you search. Later births and deaths are with the Health Department, later marriages with the City Clerk."
+coverage_url = "https://a860-historicalvitalrecords.nyc.gov/digital-vital-records"
+locator = "Type of record, borough, year, certificate number. Example: Death, Kings (Brooklyn), 1899, no. 1234. For marriages from 1908 say which series it is."
+search = "Find the certificate number first in a free index by the Italian or German Genealogical Group, then open it by borough, year and number. An index entry on Ancestry can join every person named on a record to one number, so check whose record it is."
+control = "Open the coverage chart for that borough, year and type. Then open any certificate number in the same year. If none opens, that set is not online."
+checked = 2026-12-26
+see_also = ["us-ny-vital-records", "us-reclaim-the-records", "us-state-censuses"]
+
+[[evidence]]
+says = "The Archives lists what it holds for each borough and year."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/historical-records/holdings.page"
+quote = "Birth, death and marriage records are filed and indexed according to the locality (Borough) in which the event occurred"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Not every certificate is online. The rest are on microfilm in the reading room."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/about/frequently-asked-questions-new.page"
+quote = "Microfilm of non-digitized vital records collections will be available for browsing during your appointment"
+checked = 2026-12-26
+
+[[issue]]
+id = "bronx-before-1898-under-manhattan"
+title = "Bronx events before 1898 are filed under Manhattan"
+effect = "hides"
+scope = "1874 to 1897"
+detail = "The city took in the area west of the Bronx River in 1874 and the area east of it later. The page prints that second year as 1985, which cannot be right for a rule that ends in 1897."
+instead = "For the Bronx before 1898, search Manhattan. For a part not yet joined to the city, look to the old town and to Westchester County."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/historical-records/holdings.page"
+quote = "For vital records in those areas after the date of annexation through 1897, request a search of Manhattan records"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-kings-county-towns-separate"
+title = "Flatbush, New Utrecht and other Kings County towns have their own books"
+effect = "hides"
+scope = "before 1898"
+detail = "The page names Flatbush, Flatlands, Gravesend, New Lots and New Utrecht. Queens and Staten Island also have separate town and village records before 1898."
+instead = "For a Brooklyn address before the mid 1890s, find which town it stood in, and ask for that town's records as well as Brooklyn's."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/historical-records/holdings.page"
+quote = "There are separate marriage and death records for Kings County Towns"
+checked = 2026-12-26
+
+[[issue]]
+id = "a-quarter-of-births-not-reported"
+title = "About one birth in four before 1910 was never reported"
+effect = "hides"
+scope = "before 1910"
+instead = "Treat a missing birth certificate as weak evidence. Go on to baptisms and to the federal and state censuses."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/about/frequently-asked-questions-new.page"
+quote = "Approximately 25 percent of all births prior to 1910 were not reported to New York City government"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-marriage-series"
+title = "A marriage from 1908 to 1937 may be in one of two series, or both"
+effect = "hides"
+scope = "1908 to 1937"
+instead = "Search both the Health Department certificates and the City Clerk licences. The licence file has the couple's own affidavit and says more."
+basis = "quoted"
+url = "https://www.nyc.gov/site/records/about/frequently-asked-questions-new.page"
+quote = "Couples who married between 1908 and 1937 may have filed records with both the Department of Health and City Clerk"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-year-is-the-reporting-year"
+title = "An event late in December can be in the next year's index"
+effect = "hides"
+instead = "Search the year after as well."
+basis = "reported"
+url = "https://jewishgen.org/infofiles/nycv-lds.html"
+quote = "Some events which happened at the end of a year were written up in the registers for the following year"
+checked = 2026-12-26

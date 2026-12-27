@@ -1,0 +1,47 @@
+id = "nl-delpher"
+name = "Delpher"
+url = "https://www.delpher.nl/"
+publisher = "Koninklijke Bibliotheek (National Library of the Netherlands)"
+countries = ["NL", "SR"]
+places = ["Indonesia", "Dutch East Indies"]
+records = ["newspaper", "book"]
+years = [1618, 2005]
+languages = ["nl"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the whole site to every client except a short list of named search engines."
+summary = "The main free search for Dutch newspapers. Family notices are its great value, but many regional papers are only on local archive sites."
+coverage = "1,750 newspaper titles in May 2023, plus books and magazines. Many titles have gaps. A list newer than 2023 was not found."
+coverage_url = "https://delpher-cms.kb.nl/sites/default/files/2023-06/newspaper-titles.pdf"
+locator = "Newspaper title, place, date, page, and the permanent address shown by Delpher."
+control = "Open one issue of the right newspaper in the right month, pick a clear name from a notice, and search for it. If the title or month is missing, a name search proves nothing."
+see_also = ["openarch", "nl-wiewaswie"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The title list of 25 May 2023 names 1,750 newspapers from 1618 to 2005."
+basis = "observed"
+how = "Opened the title list as a PDF. Its first page gives the date 25-05-2023, the period 1618 to 2005 and 1750 titles, with the number of issues beside each title."
+url = "https://delpher-cms.kb.nl/sites/default/files/2023-06/newspaper-titles.pdf"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-issues-of-a-title"
+title = "A newspaper is listed but only a few issues are there"
+effect = "hides"
+detail = "The list shows issue counts such as (x103) for one year of a daily paper. A title in the list is not a full run."
+instead = "Find the title in the list and compare the years with the number of issues beside it."
+basis = "quoted"
+url = "https://delpher-cms.kb.nl/sites/default/files/2023-06/newspaper-titles.pdf"
+quote = "[2005 - 2005] AD (x103)"
+checked = 2026-12-26
+
+[[issue]]
+id = "poor-text-recognition"
+title = "A family notice is not found by searching the name"
+effect = "hides"
+detail = "Seen in an extract from a search: the library says text recognition in Delpher is patchy because some newspaper scans are poor. The page refused our client."
+instead = "Search for the spouse, the street or the town, or read the family notices for the days after the event."
+basis = "reported"
+url = "https://www.kb.nl/en/over-ons/expertises/OCR"
+checked = 2026-12-26

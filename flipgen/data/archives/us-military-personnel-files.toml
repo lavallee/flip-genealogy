@@ -1,0 +1,70 @@
+id = "us-military-personnel-files"
+name = "Official Military Personnel Files (OMPF), St. Louis"
+url = "https://www.archives.gov/personnel-records-center/military-personnel"
+publisher = "National Archives and Records Administration, National Personnel Records Center"
+countries = ["US"]
+records = ["military"]
+years = [1885, 2026]
+languages = ["en"]
+access = "pay-per-record"
+access_note = "Copies of files open to the public cost 25 dollars for five pages or fewer and 70 dollars for more. Reading in St. Louis is free."
+automation = "browser"
+automation_note = "Files are requested by form and are not searchable online. NARA said on the date checked that online ordering was temporarily down."
+summary = "Service files of soldiers, sailors and airmen of the twentieth century. A fire in 1973 destroyed most Army files for men discharged from 1912 to 1959 and many Air Force files. The loss does not mean the man did not serve, and service can often be pieced together."
+coverage = "Files open to the public 62 years after the person left the service. For Navy enlisted men they start with discharges in 1885, Coast Guard 1898, Marine Corps 1905, Army 1912, Air Force 1947. Older files are in Washington. The list of losses in the fire names only the Army and the Air Force."
+coverage_url = "https://www.archives.gov/personnel-records-center/military-personnel/archival-holdings"
+locator = "Name, service number, branch, dates of service, \"Official Military Personnel File, National Archives at St. Louis\", and whether the file is an original, a burned file (B) or a reconstructed file (R)."
+search = "Send the full name as used in service, service number, branch, dates, and date and place of birth. For Army and Air Force add the place of entry, last unit and place of discharge."
+control = "There is no index to test. Ask for the reply to say whether the file was lost in the fire. Then check draft cards, unit rosters and morning reports for the same man."
+checked = 2026-12-26
+see_also = ["us-draft-registrations", "us-pension-files", "fold3"]
+
+[[evidence]]
+says = "The 62-year rule."
+basis = "quoted"
+url = "https://www.archives.gov/personnel-records-center/military-personnel/archival-holdings"
+quote = "become archival, 62 years after the service member's separation from the military"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Other records can replace a lost file."
+basis = "quoted"
+url = "https://www.archives.gov/personnel-records-center/military-personnel/ompf-archival-requests"
+quote = "often alternate record sources can be used to reconstruct the service of the veterans impacted by the fire"
+checked = 2026-12-26
+
+[[issue]]
+id = "army-files-burned"
+title = "Four in five Army files for 1912 to 1959 discharges burned"
+effect = "hides"
+scope = "Army, discharged 1 November 1912 to 1 January 1960"
+detail = "NARA estimates 80 percent lost. No copies, films or index existed, so there is no list of what was lost."
+instead = "Ask for a reconstruction from pay vouchers, morning reports and Veterans Administration claims. Never write \"no service\"."
+basis = "quoted"
+url = "https://www.archives.gov/personnel-records-center/fire-1973"
+quote = "No duplicate copies of these records were ever maintained, nor were microfilm copies produced"
+checked = 2026-12-26
+
+[[issue]]
+id = "air-force-loss-starts-at-hubbard"
+title = "Air Force losses depend on the surname"
+effect = "hides"
+scope = "Air Force, discharged 25 September 1947 to 1 January 1964"
+detail = "About 75 percent were lost, but only for names after \"Hubbard, James E.\" in the alphabet."
+instead = "If the surname comes earlier, expect the file to exist and press for a proper search."
+basis = "quoted"
+url = "https://www.archives.gov/personnel-records-center/fire-1973"
+quote = "with names alphabetically after Hubbard, James E."
+checked = 2026-12-26
+
+[[issue]]
+id = "sixty-two-years-moves"
+title = "Whether a stranger can see the file changes each year"
+effect = "context"
+scope = "people who left service within 62 years"
+detail = "NARA's own page still gave examples from past years when checked. The rule moves on by one year each year."
+instead = "Add 62 to the year of discharge. If that year has not come, only the veteran or close family can get the full file."
+basis = "quoted"
+url = "https://www.archives.gov/personnel-records-center/military-personnel/ompf-archival-requests"
+quote = "Records of individuals who left service less than 62 years ago are non-archival and remain in the legal custody of the Department of Defense"
+checked = 2026-12-26

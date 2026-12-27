@@ -1,0 +1,65 @@
+id = "au-ryerson-index"
+name = "The Ryerson Index"
+url = "https://www.ryersonindex.org/"
+publisher = "Ryerson Index Inc, a volunteer body"
+countries = ["AU"]
+records = ["death", "newspaper", "probate"]
+years = [1803, 2026]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes /search and asks for ten seconds between requests. In August 2026 the owners blamed AI bots for slow searches. Leave searching to a person."
+summary = "A free index of death notices in Australian newspapers, and the best way into the years after Trove stops."
+coverage = "Over ten million entries: death and funeral notices, some probate notices and obituaries, and funeral directors' websites since 2020. Coverage differs by paper and is listed for each source."
+coverage_url = "https://www.ryersonindex.org/papers.htm"
+locator = "Cite the newspaper, its date and page after seeing the notice. Give the index only as the finding aid."
+search = "Search surname and first name, then compare age and place. Then find the notice itself in Trove, a library or on film."
+control = "Check in the list of sources that the paper and the year are indexed. Then search a common surname for that paper."
+checked = 2026-12-26
+see_also = ["au-trove"]
+
+[[evidence]]
+says = "The index points to notices and does not reproduce them."
+basis = "quoted"
+url = "https://www.ryersonindex.org/"
+quote = "cannot by definition be considered a primary source of data, but is purely a research aid"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It covers notices from 1803 to last week."
+basis = "quoted"
+url = "https://www.ryersonindex.org/"
+quote = "from the Sydney Gazette of 1803 up to newspapers published within the last week or so"
+checked = 2026-12-26
+
+[[issue]]
+id = "strongest-for-new-south-wales"
+title = "A death outside New South Wales is less likely to be indexed"
+effect = "hides"
+instead = "Open the list of sources for the state and see which papers and dates are done."
+basis = "quoted"
+url = "https://www.ryersonindex.org/"
+quote = "its strength lies in notices from NSW papers"
+checked = 2026-12-26
+
+[[issue]]
+id = "notices-not-registrations"
+title = "A missing entry is taken to mean the person did not die there"
+effect = "misleads"
+detail = "The library quoted describes New Zealand papers. The same is true of any index of notices."
+instead = "A family need not place a notice. Check the state's death index and the cemetery."
+basis = "quoted"
+url = "https://my.christchurchcitylibraries.com/family-history/newspapers/"
+quote = "There is no requirement that a death notice be placed in a newspaper"
+checked = 2026-12-26
+
+[[issue]]
+id = "lookup-requests-lost"
+title = "A request for a lookup says 'Success' and no answer comes"
+effect = "breaks"
+scope = "noted November 2026"
+instead = "Use the e-mail address now given on the request page."
+basis = "quoted"
+url = "https://www.ryersonindex.org/"
+quote = "some requests do not reach us even though the requestor receives a \"Success\" message"
+checked = 2026-12-26

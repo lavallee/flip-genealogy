@@ -1,0 +1,46 @@
+id = "de-ortsfamilienbuecher"
+name = "Online-Ortsfamilienbücher (local family books) and GEDBAS"
+url = "https://ofb.genealogy.net/"
+publisher = "Verein für Computergenealogie (CompGen) and the author of each book"
+countries = ["DE", "PL", "CZ", "HU", "RO", "AT"]
+places = ["East Prussia", "Silesia", "Pomerania", "Banat"]
+records = ["tree", "birth", "baptism", "marriage", "death", "burial"]
+languages = ["de", "en"]
+access = "free"
+automation = "unknown"
+automation_note = "We did not read terms on automated use. CompGen's wiki shows a bot check."
+summary = "Whole villages worked out family by family from church books. An excellent guide to the right page, but it is someone's conclusion and not a record."
+coverage = "Only places that someone has worked on. Each book has its own years and sources. CompGen also hosts GEDBAS, which holds family trees sent in by users and needs the same caution."
+locator = "Title of the book, author, place, person's page address, date seen, and then the church book entry it cites."
+control = "Look up a family that you have already found in the same church book and years."
+see_also = ["de-archion", "matricula", "gov-gazetteer"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "1,233 books and 20.85 million personal entries at the end of 2024."
+basis = "quoted"
+url = "https://compgen.de/?p=68217"
+quote = "1.233 Online-Ortsfamilienbücher mit 20,85 Millionen Personendatensätzen"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-confession-only"
+title = "Half the village is missing"
+effect = "hides"
+detail = "Where Catholic and Protestant parishes shared a town, an author may have used only one."
+instead = "Read the start page of the book to see which church books were used. Then look in the books of the other church."
+basis = "quoted"
+url = "https://www.compgen.de/?p=38866"
+quote = "Dann kann es sein, dass Ortsfamilienbuchautoren nur ein bestimmtes Kirchspiel für ihre Arbeit berücksichtigt haben"
+checked = 2026-12-26
+
+[[issue]]
+id = "work-in-progress"
+title = "The years you need have not been entered yet"
+effect = "hides"
+detail = "The example is Eggesin in December 2024. Many books are published while still being written."
+instead = "Check the years done for baptisms, marriages and burials separately."
+basis = "quoted"
+url = "https://compgen.de/?p=68217"
+quote = "Aktuell sind Heiraten 1700–1787, Bestattungen 1700–1786 und Taufen 1700–April 1789 erfasst"
+checked = 2026-12-26

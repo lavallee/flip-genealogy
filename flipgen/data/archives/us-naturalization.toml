@@ -1,0 +1,70 @@
+id = "us-naturalization"
+name = "United States naturalization records"
+url = "https://www.archives.gov/research/naturalization"
+publisher = "National Archives and Records Administration (NARA), with state and county archives"
+countries = ["US"]
+records = ["naturalization", "immigration", "court"]
+years = [1790, 1991]
+languages = ["en"]
+access = "mixed"
+access_note = "Some indexes and papers are on FamilySearch, Ancestry and Fold3. Others must be ordered from the archive that holds them."
+automation = "browser"
+automation_note = "The records are spread over many archives and partner sites."
+summary = "Papers made when an immigrant became a citizen. Before 27 September 1906 any court could do it, and there is no national index. Find the court first."
+coverage = "The National Archives has papers of federal courts up to October 1991. Papers of state and county courts are mostly with state archives, counties or historical societies. From 27 September 1906 a copy also went to the immigration service (see uscis-genealogy)."
+coverage_url = "https://www.archives.gov/research/naturalization"
+locator = "Court and its place, document (declaration, petition or certificate), volume and page or petition number, date, and the archive that holds it."
+search = "List each place the person lived in the years after arrival. Search every court there, not only the federal one. For New York City before 1907 and for New England, the National Archives has indexes that cover many courts."
+control = "Ask which courts and years the index covers. Then search it for a common surname in that court. The papers of Maria von Trapp, shown on the National Archives site, are a known example of the forms."
+checked = 2026-12-26
+see_also = ["uscis-genealogy", "us-passenger-lists", "nara"]
+
+[[evidence]]
+says = "No national index."
+basis = "quoted"
+url = "https://www.archives.gov/research/naturalization"
+quote = "No central index exists"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Any court could naturalize before 1906."
+basis = "quoted"
+url = "https://www.archives.gov/research/naturalization"
+quote = "any \"court of record\" (municipal, county, state, or Federal) could grant United States citizenship"
+checked = 2026-12-26
+
+[[issue]]
+id = "negative-letter-covers-nara-only"
+title = "A \"no record\" letter from the National Archives covers only its own holdings"
+effect = "hides"
+scope = "all"
+detail = "The paper may sit in a county courthouse."
+instead = "Search the state and county courts too. For after 1906 ask USCIS."
+basis = "quoted"
+url = "https://www.archives.gov/research/naturalization"
+quote = "only indicates that a naturalization record was not found in the possession of the National Archives, not that it does not exist"
+checked = 2026-12-26
+
+[[issue]]
+id = "wives-have-no-record-of-their-own"
+title = "Many married women became citizens with no paper in their name"
+effect = "hides"
+scope = "1855 to 1922"
+detail = "A wife became a citizen through her husband. Before 27 September 1906 his record may not even mention her."
+instead = "Look for the husband's record and the marriage certificate. An empty search for the wife does not show that she stayed an alien."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1998/summer/women-and-naturalization-1.html"
+quote = "the woman may or may not be mentioned on the record which actually granted her citizenship"
+checked = 2026-12-26
+
+[[issue]]
+id = "certificate-is-not-at-nara"
+title = "The National Archives usually has no copy of the certificate"
+effect = "context"
+scope = "all"
+detail = "Its files hold the declaration and petition, which tell more than the certificate."
+instead = "Order the petition. For a certificate after 1906 ask USCIS."
+basis = "quoted"
+url = "https://www.archives.gov/research/naturalization"
+quote = "the National Archives will not have a copy of the certificate of citizenship"
+checked = 2026-12-26
