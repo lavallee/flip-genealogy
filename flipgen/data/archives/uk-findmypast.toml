@@ -1,0 +1,64 @@
+id = "uk-findmypast"
+name = "Findmypast"
+url = "https://www.findmypast.co.uk/"
+publisher = "Findmypast"
+countries = ["GB", "IE", "US"]
+records = ["baptism", "marriage", "burial", "birth", "death", "census", "military", "newspaper", "probate", "school", "occupation"]
+languages = ["en"]
+access = "subscription"
+access_note = "Searching is free. Records are paid. It is free at The National Archives, Kew."
+automation = "refused"
+automation_note = "Every page we tried, robots.txt included, answered an honest script with 403 on 2026-12-26. A help page of the Irish site, seen in a search result, forbids building a database by downloading pages or screen scraping."
+summary = "A paid site strong in English and Welsh parish registers, the 1921 census, the 1939 Register and British India. Each record set covers its own list of places and years, which the main search does not tell you."
+coverage = "Set by set. For parish records a county set may hold only some parishes, and some sets are typed text with no image. Read the page about each set for its list of places. We could not read those pages with a script, so this record gives no counts."
+locator = "Name of the original record, archive and reference, then \"Findmypast\", record set name and date viewed."
+search = "Open the list of all record sets and search inside one set. The fields differ from set to set. Use ? for one letter and * for any number, also inside a name. Use Latin forms for Catholic registers."
+control = "Find the parish in the set's own list. Then search the set for that parish and year with no name."
+checked = 2026-12-26
+see_also = ["uk-1939-register", "uk-census-england-wales", "uk-parish-registers", "uk-fibis", "uk-british-newspaper-archive"]
+
+[[evidence]]
+says = "Search inside one set."
+basis = "quoted"
+url = "https://acpl.libnet.info/images/pdfs/acpl/Genealogy/Strategic_Searching_on_Findmypast.pdf"
+quote = "explore the All Records Search for historical collections that may be of interest"
+checked = 2026-12-26
+
+[[evidence]]
+says = "What the wildcards do."
+basis = "quoted"
+url = "https://acpl.libnet.info/images/pdfs/acpl/Genealogy/Strategic_Searching_on_Findmypast.pdf"
+quote = "Use when you do not know if there are letters in that space at all"
+checked = 2026-12-26
+
+[[issue]]
+id = "volumes-missing-from-a-set"
+title = "Whole volumes can be missing from a set that seems complete"
+effect = "hides"
+scope = "shown for British India"
+instead = "Compare with FamilySearch, which filmed many of the same books."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Findmypast"
+quote = "some India Office Records will not be found in the Findmypast database, (for technical or other reasons) but may be found on FamilySearch"
+checked = 2026-12-26
+
+[[issue]]
+id = "variants-miss-latin-names"
+title = "The built-in name variants do not find every Latin form"
+effect = "hides"
+scope = "Catholic registers"
+instead = "Type the Latin name yourself, or use a wildcard."
+basis = "observed"
+how = "Searched parish registers for forenames with name variants switched on. Entries written in Latin were missed. A wildcard inside the name was accepted. From our research notes, which do not give the day; not repeated today because the site refuses scripts."
+checked = 2026-12-26
+
+[[issue]]
+id = "women-hidden-in-british-in-india"
+title = "The \"British in India\" set mostly finds men"
+effect = "hides"
+scope = "set \"British in India\""
+instead = "Search for the husband, father or brother and read the image."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Findmypast"
+quote = "The Search facility does not pick up the majority of the female names, only the male names"
+checked = 2026-12-26

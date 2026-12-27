@@ -1,0 +1,75 @@
+id = "ie-tithe-applotment"
+name = "Tithe Applotment Books"
+url = "https://www.familysearch.org/search/collection/1804886"
+publisher = "National Archives of Ireland and PRONI (originals); FamilySearch (index and film images)"
+countries = ["IE", "GB-NIR"]
+records = ["land", "tax", "church"]
+years = [1823, 1837]
+languages = ["en"]
+access = "free-account"
+access_note = "FamilySearch needs a free account. The National Archives' own free site was offline on 2026-12-26. PRONI's images are in its eCatalogue under FIN/5/A."
+automation = "browser"
+automation_note = "FamilySearch answered 403 to our reader on 2026-12-26. The National Archives' tithe site did not answer at all."
+summary = "Lists of people who farmed land liable to the church tax, made a generation before Griffith's Valuation. Towns, landless people and some farmland are left out."
+coverage = "Books of 1823 to 1837 for most rural parishes. The National Archives has the 26 counties and PRONI the six, and the two sets were digitised separately. Its index is reached through FamilySearch while the National Archives site is down."
+locator = "County, civil parish, townland, page, year of the book, and the reference: National Archives of Ireland tithe book reference, or PRONI FIN/5/A and number."
+search = "Search the parish and read all its townlands. Names of places were not yet fixed, so try the sound of the townland name. Note the date of the book."
+control = "Open the book for the parish and check that your townland is in it. A parish with no book may be under another parish's name."
+checked = 2026-12-26
+see_also = ["ie-griffiths-valuation", "ie-logainm"]
+
+[[evidence]]
+says = "Some land and all large towns are left out."
+basis = "quoted"
+url = "https://www.proni.gov.uk/files/proni/2026-08/23.%20Tithe%20Records.pdf"
+quote = "Firstly, not all land will be included"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The National Archives' collection is mainly the 26 counties."
+basis = "quoted"
+url = "https://www.irishgenealogynews.com/2012/11/tabs-missing-parishes-and-corrections.html"
+quote = "The NAI's Tithe Applotment Books collection covers primarily the 26 counties of the Republic"
+checked = 2026-12-26
+
+[[issue]]
+id = "archives-site-offline"
+title = "The National Archives' free tithe site is offline with no return date"
+effect = "breaks"
+instead = "Use FamilySearch, or the Reading Room in Dublin. Do not take a failed link as 'no record'."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/genealogy-website/"
+quote = "The microsites are offline to allow for essential maintenance and redevelopment"
+checked = 2026-12-26
+
+[[issue]]
+id = "parishes-under-wrong-county"
+title = "Parishes are filed under the wrong county or another parish's name"
+effect = "hides"
+detail = "The writer found books for a Leitrim and a Wicklow parish inside a Cavan parish."
+instead = "If a parish seems absent, look under its neighbours and across the county border."
+basis = "quoted"
+url = "https://timeline.ie/tithe-applotment-books-online/"
+quote = "This collection is not perfect, beware of missing and misclassified parishes"
+checked = 2026-12-26
+
+[[issue]]
+id = "northern-parish-inside-another"
+title = "A northern parish with no book may be inside an older, larger parish"
+effect = "hides"
+scope = "Northern Ireland"
+instead = "Use PRONI's introduction to FIN/5/A, or its guide that lists every townland."
+basis = "quoted"
+url = "https://www.proni.gov.uk/files/proni/2026-08/23.%20Tithe%20Records.pdf"
+quote = "Some parishes appear not to be represented in the applotment books"
+checked = 2026-12-26
+
+[[issue]]
+id = "few-names-may-be-complete"
+title = "A parish with very few names may be complete"
+effect = "misleads"
+instead = "Read the whole book, including the letters in it. In some parishes only the large holders were listed."
+basis = "quoted"
+url = "https://timeline.ie/tithe-applotment-books-online/"
+quote = "The minimal number of names in the database is not a reflection of the true population of the parish"
+checked = 2026-12-26

@@ -1,0 +1,104 @@
+id = "uk-gro"
+name = "General Register Office online index (England and Wales)"
+url = "https://www.gro.gov.uk/gro/content/certificates/"
+publisher = "General Register Office, part of HM Passport Office"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["birth", "death"]
+years = [1837, 2024]
+languages = ["en"]
+access = "free-account"
+access_note = "Searching is free with an account. Certificates, PDFs and digital images are charged for."
+automation = "browser"
+automation_note = "The index is behind a login. robots.txt did not answer within 25 seconds on 2026-12-26, so no rule could be read."
+summary = "The registrar's own index to births and deaths. It gives the mother's maiden name for births from 1837 and the age for deaths from 1837, which older indexes do not. It has no marriages."
+coverage = "Births 1837 to 1934 and deaths 1837 to 1957, then both from 1984 to about two years ago. Births from 1935 to 1983 and deaths from 1958 to 1983 are not in it. Marriages are not in it. The years move forward as records are added."
+coverage_url = "https://www.gro.gov.uk/gro/content/certificates/faq.asp"
+locator = "GRO index, event, year, quarter, registration district, volume, page. The office's own example is March 1954 2a 222. The reference is not printed on the certificate."
+search = "Surname, sex and year are required. The year can be widened by two years either side. The search is exact unless you choose a name variant. Results stop at 250. The year is the year of registration."
+control = "Search for an entry you have already found in FreeBMD in the same district and quarter. If it is absent here, the gap is in this index."
+checked = 2026-12-26
+see_also = ["freebmd", "uk-local-bmd"]
+
+[[evidence]]
+says = "The years covered."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/faq.asp"
+quote = "These cover birth records from 1837 to 1934, and 1984 up to two years ago"
+checked = 2026-12-26
+
+[[evidence]]
+says = "What the reference looks like."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CG4.pdf"
+quote = "for example 'March 1954 2a 222'"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Marriage indexes must be used elsewhere."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CG11.pdf"
+quote = "add in marriage indexes and further historical death data"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Results are capped."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CG11.pdf"
+quote = "250 returns should be sufficient to cover most searches"
+checked = 2026-12-26
+
+[[issue]]
+id = "blocks-of-entries-missing"
+title = "Thousands of entries in some volumes are missing or doubled"
+effect = "hides"
+scope = "reported examples: births Sep 1881 vol. 3B, Dec 1902 vol. 11A, Dec 1860 vol. 6C; deaths Mar 1863 vol. 1C"
+detail = "Reported in the years after the index opened in 2016. We could not establish which of these have since been repaired."
+instead = "Search FreeBMD, which was typed from the older printed index. A certificate can still be ordered with a reference found there."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/news/home-office-responds-after-genealogy-blogger-finds-records-are-missing-from-gro-indexes/"
+quote = "over 5,000 entries that should have appeared in 3B were missing"
+checked = 2026-12-26
+
+[[issue]]
+id = "phonetic-maiden-name-matches-blanks"
+title = "A \"phonetically similar\" maiden name search also returns every entry with no maiden name"
+effect = "misleads"
+scope = "births"
+instead = "Use the exact setting and try each spelling. Do not count a result with a dash as a match."
+basis = "observed"
+how = "Searched births with the mother's maiden name set to phonetically similar, using a nonsense name. Every entry with a blank maiden name came back."
+checked = 2026-12-21
+
+[[issue]]
+id = "infant-age-not-in-years"
+title = "An age at death of 9 may mean nine hours, days, weeks or months"
+effect = "misleads"
+scope = "deaths of babies"
+detail = "The office says it cannot tell which records are affected."
+instead = "Before ruling out a child who seems too old, check for a birth in the same year and order the entry."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CG11.pdf"
+quote = "in minutes, hours, days, weeks, or months (recorded this way on the original death registration) rather than in years"
+checked = 2026-12-26
+
+[[issue]]
+id = "maiden-name-is-first-marriage-name"
+title = "The maiden name shown is the one used when the mother first married"
+effect = "misleads"
+scope = "births"
+instead = "Check the parents' marriage before treating it as her birth surname."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CGIndexes.pdf"
+quote = "This is not necessarily the surname of the mother at her birth"
+checked = 2026-12-26
+
+[[issue]]
+id = "dash-means-not-captured"
+title = "A dash in place of the maiden name can simply mean nobody typed it"
+effect = "misleads"
+scope = "births"
+instead = "Do not read a dash as proof that the parents were unmarried. Look at the entry."
+basis = "quoted"
+url = "https://www.gro.gov.uk/gro/content/certificates/images/CG11.pdf"
+quote = "In some cases, Mother's Maiden Name was not data captured"
+checked = 2026-12-26

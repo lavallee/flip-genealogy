@@ -1,0 +1,34 @@
+id = "fr-gallica"
+name = "Gallica"
+url = "https://gallica.bnf.fr/"
+publisher = "Bibliothèque nationale de France (National Library of France)"
+countries = ["FR"]
+records = ["newspaper", "book", "directory", "map", "manuscript", "photograph", "military"]
+languages = ["fr"]
+access = "free"
+automation = "browser"
+automation_note = "Its robots.txt address answered a script with a 'Just a moment' check on 26 December 2026. The library runs a separate site for programmers, api.bnf.fr, which did not answer us that day."
+summary = "The French national library's scanned newspapers, directories, books and maps. Good for notices, directories and local history that no name index covers."
+coverage = "Holdings of the national library and its partners. Not every French newspaper is here. The library's other press site, RetroNews, is separate and partly paid, and its robots.txt shuts out AI agents by name."
+locator = "Title, date, page, and the permanent ark: address of the item, with the view number."
+control = "Open one page of the same title and year, choose a clearly printed name on it, and search for that name."
+see_also = ["fr-departmental-archives", "fr-memoire-des-hommes"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Text recognition quality depends on many things in the original and the scan."
+basis = "quoted"
+url = "https://www.bnf.fr/node/1296"
+quote = "la qualité de reconnaissance dépend malgré tout d’un grand nombre de facteurs liés tant au document original qu’à la numérisation elle-même"
+checked = 2026-12-26
+
+[[issue]]
+id = "bad-print-hides-names"
+title = "A name printed in a newspaper is not found by the text search"
+effect = "hides"
+detail = "The library says that printing faults, such as thick letters, smudges and ink showing through, make its text recognition worse."
+instead = "Search for another word likely to be nearby, such as the street or commune. Or open the issue for the date and read it."
+basis = "quoted"
+url = "https://www.bnf.fr/node/1296"
+quote = "diminuent la qualité de reconnaissance et de segmentation des mots"
+checked = 2026-12-26

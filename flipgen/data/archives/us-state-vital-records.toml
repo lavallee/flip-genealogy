@@ -1,0 +1,54 @@
+id = "us-state-vital-records"
+name = "United States birth, marriage and death records: where each state keeps them"
+url = "https://www.cdc.gov/nchs/w2w/index.htm"
+publisher = "National Center for Health Statistics, for the list of state offices"
+countries = ["US"]
+records = ["birth", "marriage", "death", "divorce"]
+languages = ["en"]
+access = "mixed"
+access_note = "The list is free. States charge for certificates and set their own privacy periods."
+automation = "browser"
+automation_note = "The list answered 403 to a plain script on 2026-12-26."
+summary = "The United States has no national register of births, marriages and deaths. Each state began in a different year, so find that year before you search."
+coverage = "'Where to Write for Vital Records' lists the office for each state and territory. We could not read it by script, so check its dates by hand. The Ancestor Hunt chart gives start years for births, taken from state sites and the FamilySearch Wiki. It leaves blank the dates it could not find. It covers births only; the same site has a separate sheet for deaths."
+coverage_url = "https://theancestorhunt.com/wp-content/uploads/2024/02/When-Were-State-Birth-Records-Started-and-Required.pdf"
+locator = "State, issuing office, type of record, certificate or file number, year. For a county book: county, office, book and page."
+search = "Settle the place first, then the year the state began, then the year reporting became usual. Marriages often stayed with the county long after births and deaths went to the state."
+control = "Find any certificate or index entry from the same state, county and year. If there is none at all, the gap is in the records and not in your family."
+checked = 2026-12-26
+see_also = ["us-ny-vital-records", "us-nyc-vital-records", "us-pa-vital-records", "us-nj-vital-records", "us-ma-vital-records", "us-tx-vital-records", "us-va-vital-records", "us-oh-death-records", "us-state-censuses"]
+
+[[evidence]]
+says = "Each state began at a different time, and the chart gives the year required, the year local records began and the year most people complied."
+basis = "reported"
+url = "https://theancestorhunt.com/wp-content/uploads/2024/02/When-Were-State-Birth-Records-Started-and-Required.pdf"
+quote = "Each state in the U.S. started requiring birth registrations in different years"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The National Archives does not hold these records."
+basis = "quoted"
+url = "https://www.archives.gov/research/vital-records"
+quote = "They are not considered Federal records; therefore they are not held by NARA"
+checked = 2026-12-26
+
+[[issue]]
+id = "start-year-is-not-complete-year"
+title = "A state's start year is not the year its records became complete"
+effect = "hides"
+detail = "The chart gives Texas 1903 as the required year. The Texas State Library says births were not consistently recorded until the 1930s."
+instead = "Look up both years: when the state began, and when most births were being reported. Between the two, a missing certificate proves little. Try the county, the church, the census and a delayed certificate."
+basis = "reported"
+url = "https://theancestorhunt.com/wp-content/uploads/2024/02/When-Were-State-Birth-Records-Started-and-Required.pdf"
+quote = "general compliance was not achieved by all entities for just a few years"
+checked = 2026-12-26
+
+[[issue]]
+id = "local-books-are-older"
+title = "Counties, cities and towns often kept books before the state did"
+effect = "hides"
+instead = "For an earlier event, ask the county, city or town. The state office may answer 'no record' for a year it never covered."
+basis = "reported"
+url = "https://theancestorhunt.com/wp-content/uploads/2024/02/When-Were-State-Birth-Records-Started-and-Required.pdf"
+quote = "records were created prior to the official state laws, either at the county, city, or town levels"
+checked = 2026-12-26

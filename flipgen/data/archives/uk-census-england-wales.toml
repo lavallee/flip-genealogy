@@ -1,0 +1,99 @@
+id = "uk-census-england-wales"
+name = "Census of England and Wales, 1841 to 1921"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+publisher = "The National Archives, Kew"
+countries = ["GB-ENG", "GB-WLS", "IM", "JE", "GG"]
+places = ["Isle of Man", "Channel Islands"]
+records = ["census"]
+years = [1841, 1921]
+languages = ["en"]
+access = "mixed"
+access_note = "Images are on Findmypast, Ancestry and other paid sites. FamilySearch has free indexes to 1911. Viewing is free at Kew."
+automation = "unknown"
+automation_note = "This record describes the census itself. The rules depend on the site where you read it."
+summary = "A list of who slept in each house on one night, every ten years. 1921 is the last one open to the public, because 1931 burned, 1941 was not taken and later ones are closed for 100 years."
+coverage = "1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911 and 1921. Earlier censuses did not collect names centrally. Pages are missing from every year, most of all 1861. The 1841 returns for Wrexham were found later and are at Denbighshire Archives. Scotland is separate."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+locator = "1851 to 1901: series, piece, folio, page (RG 12/1822, folio 156, page 5). 1841: add the book number (HO 107/1298, book 8, folio 10). 1911: RG 14/26288, schedule 227. 1921: RG 15/12199, ED 7, schedule 43."
+search = "If a name search fails on one site, try another site, because each typed its own index. Then use the full reference to reach the same page anywhere. Search for a child or lodger with a rarer name."
+control = "Find a neighbour from the same street or village in the same year. In the Discovery catalogue search the word \"missing\" within the series for that year."
+checked = 2026-12-26
+see_also = ["uk-1939-register", "uk-freecen", "uk-scotlandspeople", "uk-tna-discovery", "familysearch", "ancestry", "uk-findmypast"]
+
+[[evidence]]
+says = "The 1841 book reference and the later forms."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "so that a reference will be in the format RG 14/26288 Sch 227, for 1911, or RG 15/12199, ED 7, Sch 43, for 1921"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Wrexham in 1841."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "the original enumeration books for the town of Wrexham were discovered in a bookshop, and are now deposited in the Denbighshire Archives"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Different sites index the same page differently."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "when a person can be found using a name search on one site, but not on another, due to differences in transcription"
+checked = 2026-12-26
+
+[[issue]]
+id = "1931-burned-1941-not-taken"
+title = "There is no 1931 census for England and Wales to wait for, and none for 1941"
+effect = "hides"
+scope = "1931 and 1941"
+detail = "The loss was of the England and Wales returns."
+instead = "Use the 1939 Register for these years."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "the 1931 census for England and Wales was destroyed by fire in 1942, and no census was taken in 1941"
+checked = 2026-12-26
+
+[[issue]]
+id = "pages-missing-1861"
+title = "Whole parishes and single pages are missing, most often in 1861"
+effect = "hides"
+scope = "all years, 1861 worst"
+instead = "Search the word \"missing\" in series RG 9 of the Discovery catalogue before recording that a family was absent."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "There are some pages missing from all censuses, but 1861 has suffered most"
+checked = 2026-12-26
+
+[[issue]]
+id = "1841-ages-rounded"
+title = "Adult ages in 1841 were rounded down, usually to a multiple of five"
+effect = "misleads"
+scope = "1841"
+detail = "Some enumerators ignored the rule and wrote the real age."
+instead = "Read 25 in 1841 as 25 to 29. Do not reject a match on age alone."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "age (rounded down to the nearest five years for those aged 15 or over)"
+checked = 2026-12-26
+
+[[issue]]
+id = "in-law-can-mean-step"
+title = "\"Son-in-law\" or \"daughter-in-law\" can mean a stepchild"
+effect = "misleads"
+instead = "Look for an earlier marriage of either parent."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "can mean a stepchild, as well as the husband or wife of the head’s own children"
+checked = 2026-12-26
+
+[[issue]]
+id = "sailors-not-recorded"
+title = "Navy ships abroad are missing for 1891 and partly for 1901"
+effect = "hides"
+scope = "ships, 1851, 1891 and 1901"
+detail = "No ship schedules are known to survive from 1851. In 1901 there is a gap in the alphabetical run from HMS Amphion to HMS High Flyer."
+instead = "Use service records for a sailor who is absent from home."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+quote = "There are no surviving records for Royal Navy ships in foreign waters in 1891"
+checked = 2026-12-26

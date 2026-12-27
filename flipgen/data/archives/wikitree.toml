@@ -1,0 +1,72 @@
+id = "wikitree"
+name = "WikiTree"
+url = "https://www.wikitree.com/"
+publisher = "WikiTree and its volunteer members"
+countries = ["*"]
+records = ["tree"]
+languages = ["en"]
+access = "free"
+access_note = "Reading is free. Editing needs a free account."
+automation = "api"
+automation_note = "The API is documented on GitHub. Send an appId, because calls without one meet strict limits. The website itself gave our script an empty answer with status 202."
+summary = "One shared family tree edited by volunteers, with an open API. Use its sources, not its conclusions."
+coverage = "People whom members chose to add. Living people and private profiles show little. Coverage differs greatly by country."
+coverage_url = "https://github.com/wikitree/wikitree-api"
+locator = "WikiTree ID, such as Example-123, the date you read it, and above all the source the profile cites."
+search = "Search birth surname first, then other names, with a wide range of years."
+control = "Search a well-known person of the same surname or place. In the API, compare `total` with what you received."
+checked = 2026-12-26
+see_also = ["geni", "familysearch"]
+
+[[evidence]]
+says = "A read-only API gives public profiles."
+basis = "quoted"
+url = "https://raw.githubusercontent.com/wikitree/wikitree-api/main/README.md"
+quote = "The WikiTree API provides read-only access to much of the profile data on the site"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Members must give sources for what they add."
+basis = "reported"
+url = "https://www.wikitree.com/wiki/Help:Sources_FAQ"
+checked = 2026-12-26
+
+[[issue]]
+id = "private-profile-looks-empty"
+title = "A profile comes back with only a number and no error"
+effect = "hides"
+instead = "Count it as a private profile, not as missing. Ask the profile's manager."
+basis = "observed"
+url = "https://api.wikitree.com/api.php"
+how = "Called searchPerson for a public historical name with limit=2. It reported 229 matches. The first held an Id and nothing else, the second was full. The API's readme says a private profile gives no error, only limited data."
+checked = 2026-12-26
+
+[[issue]]
+id = "ten-results-by-default"
+title = "The API returns ten people and there seem to be no more"
+effect = "hides"
+instead = "Read `total` in the answer. Set `limit` up to 100 and move on with `start`."
+basis = "quoted"
+url = "https://raw.githubusercontent.com/wikitree/wikitree-api/main/searchPerson.md"
+quote = "Number of results to return (1-100, default 10)"
+checked = 2026-12-26
+
+[[issue]]
+id = "variants-added-to-search"
+title = "People with another surname appear in the results"
+effect = "misleads"
+instead = "Use the exact surname setting, or skipVariants in the API."
+basis = "quoted"
+url = "https://raw.githubusercontent.com/wikitree/wikitree-api/main/searchPerson.md"
+quote = "skip variant last names in matches, only match exact surname"
+checked = 2026-12-26
+
+[[issue]]
+id = "profile-is-a-claim"
+title = "A sourced-looking profile rests on an uploaded tree"
+effect = "misleads"
+detail = "A WikiTree member's guide, seen in a search extract, ranks such references near worthless."
+instead = "Open each cited record. If the only source is a family tree file or 'Ancestry.com', treat the profile as a hint."
+basis = "reported"
+url = "https://wikitree.com/wiki/Space:Sourcing_Primer_-_Instructional"
+checked = 2026-12-26

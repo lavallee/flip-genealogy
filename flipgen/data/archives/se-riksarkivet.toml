@@ -1,0 +1,79 @@
+id = "se-riksarkivet"
+name = "Riksarkivet, Digitala forskarsalen (Swedish National Archives, Digital Research Room)"
+url = "https://sok.riksarkivet.se/digitala-forskarsalen"
+publisher = "Riksarkivet"
+countries = ["SE"]
+records = ["birth", "baptism", "marriage", "death", "church", "census", "population-register", "probate", "tax", "military", "court", "map", "catalog"]
+languages = ["sv", "en"]
+access = "free"
+access_note = "Books 70 to 110 years old need a free account."
+automation = "api"
+automation_note = "The archive publishes APIs (metadata harvesting, search and IIIF images). But robots.txt on sok.riksarkivet.se closes the site to several named agents, including Claude's, and closes keyword searches to all. An AI agent of those names should not open that host."
+summary = "Free scans of Sweden's church books, tax lists, probate and military rolls. Most are found by parish and volume, not by a person's name."
+coverage = "Church books from most parishes, censuses, estate inventories, rolls and maps. Name databases exist for some counties and series only. Not established here: a full list of parishes whose books burned."
+coverage_url = "https://riksarkivet.se/genealogy"
+locator = "Parish church archive (kyrkoarkiv), series and volume, years, image id, and page number in the book. Give both image id and page: they differ."
+search = "Start from the parish and the county as it was then. Use the parish catalogues (sockenkataloger) to find which page of a household roll covers a farm."
+control = "In a name database, search a very common first name in the same county and decade. No hits means the place or years are not covered. For images, open the volume list for the parish and check the years."
+checked = 2026-12-26
+see_also = ["se-household-rolls", "se-arkivdigital", "se-emihamn"]
+
+[[evidence]]
+says = "Only limited parts of the holdings are digitised."
+basis = "quoted"
+url = "https://riksarkivet.se/utforska-och-bestall/sok-i-arkiv-och-samlingar/borja-forska-i-arkiven/vad-finns-online"
+quote = "Riksarkivet har än så länge bara digitiserat begränsade delar av sitt enorma arkivbestånd"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The birth name database covers six named counties."
+basis = "quoted"
+url = "https://riksarkivet.se/genealogy"
+quote = "Search database for Blekinge, Halland, Jämtland, Kritianstad, Malmöhus and Västernorrland counties"
+checked = 2026-12-26
+
+[[issue]]
+id = "volume-crosses-secrecy-line"
+title = "A whole church book is missing online because its last pages are too recent"
+effect = "hides"
+detail = "Records under 70 years old are not published. If one volume runs past that limit, or has later secret notes, the whole volume is held back, including its old pages."
+instead = "Find the volume in the catalogue list for the parish. If it exists but has no images, ask the archive for the page."
+basis = "quoted"
+url = "https://www.svenskakyrkan.se/frustuna/gamla-kyrkbocker"
+quote = "Om en volym sträcker sig över sekretessgränsen eller innehåller senare påförda uppgifter som är sekretessbelagda, publiceras inte volymen"
+checked = 2026-12-26
+
+[[issue]]
+id = "login-for-70-to-110-years"
+title = "Books 70 to 110 years old do not open without an account"
+effect = "hides"
+scope = "70 to 110 years ago"
+detail = "Older books open to anyone. The middle group needs a free login, so a visitor may think the images do not exist."
+instead = "Log in before you decide that a book is not online."
+basis = "quoted"
+url = "https://www.svenskakyrkan.se/frustuna/gamla-kyrkbocker"
+quote = "För att se material som är mellan 70 och 110 år gammalt behövs ett användarkonto"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-databases-cover-few-counties"
+title = "A name search finds nothing because the county was never indexed"
+effect = "hides"
+detail = "The birth, marriage and death databases list only certain counties, and the three lists are not the same. Gotland and Halland, for example, are not in all three."
+instead = "Check the county list first. For any other county, open the parish books and read them."
+basis = "quoted"
+url = "https://riksarkivet.se/genealogy"
+quote = "Search database for the counties of Blekinge, Gotland, Jämtland, Kritianstad, Malmöhus and Västernorrland"
+checked = 2026-12-26
+
+[[issue]]
+id = "scb-extract-taken-for-church-book"
+title = "A yearly birth, marriage or death list may be a shortened copy, not the church book"
+effect = "misleads"
+scope = "1860 to 1949"
+detail = "Parishes sent extracts for 1860 to 1949 to the statistics office. They hold fewer details than the original books, and they were often filmed in place of the originals."
+instead = "Look at the archive and series name. If it says SCB, look for the parish's own book as well."
+basis = "quoted"
+url = "https://skatteverket.se/privat/folkbokforing/attvarafolkbokford/folkbokforingenshistoria/sverigesforsamlingargenomtiderna/arkiv.4.18e1b10334ebe8bc80001236.html"
+quote = "Utdragen innehåller något färre uppgifter om förrättningarna än originalböckerna"
+checked = 2026-12-26

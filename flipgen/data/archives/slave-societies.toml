@@ -1,0 +1,44 @@
+id = "slave-societies"
+name = "Slave Societies Digital Archive"
+url = "https://www.slavesocieties.org/"
+publisher = "Vanderbilt University"
+countries = ["CU", "BR", "CO", "MX", "US"]
+places = ["Cuba", "Brazil", "Colombia", "Spanish Florida", "St. Augustine", "Matanzas"]
+records = ["baptism", "marriage", "burial", "church", "slavery"]
+languages = ["es", "pt", "en"]
+access = "free"
+automation = "open"
+automation_note = "The pages open to plain requests and there is no robots.txt."
+summary = "Free images of mostly church books that record Africans and their descendants in Cuba, Brazil, Colombia, Mexico and Florida."
+coverage = "Chosen parishes and archives, not whole countries. The books also record European, Indigenous and Chinese people."
+coverage_url = "https://www.slavesocieties.org/about"
+locator = "Country, place, church or archive, volume title and years, folio, and image number."
+search = "We did not test a name search. Browse by country, then place, then volume."
+control = "Open the volume list for the town. If the parish or the years are not listed, a search here cannot answer you."
+checked = 2026-12-26
+see_also = ["cu-registers", "slavevoyages", "slave-registers-1813-1834"]
+
+[[evidence]]
+says = "It holds more than 700,000 images from the 16th to the 20th century."
+basis = "quoted"
+url = "https://www.slavesocieties.org/"
+quote = "more than 700,000 digital images dating from the sixteenth through twentieth centuries"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The Florida records for African and Indigenous people are the oldest church records of their kind in the United States."
+basis = "quoted"
+url = "https://www.slavesocieties.org/about"
+quote = "the oldest ecclesiastical records for Africans and Indigenous people in what is today the United States"
+checked = 2026-12-26
+
+[[issue]]
+id = "people-counted-are-not-indexed"
+title = "'Four to six million people' is an estimate, not a list you can search"
+effect = "misleads"
+detail = "The home page estimates how many people the documents describe. The history page speaks of records for more than 750,000 in Cuba and Brazil. We found no page that says how many are typed or indexed."
+instead = "Choose the place and parish, and read the images. Do not take an empty name search as an answer."
+basis = "quoted"
+url = "https://www.slavesocieties.org/"
+quote = "document the lives of an estimated four to six million individuals"
+checked = 2026-12-26

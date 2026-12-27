@@ -1,0 +1,78 @@
+id = "de-civil-registration"
+name = "German civil registration (Standesamt registers)"
+url = "https://www.gesetze-im-internet.de/pstg/__5.html"
+publisher = "Local registry offices (Standesämter), town and state archives"
+countries = ["DE", "PL"]
+places = ["Prussia", "Bavaria", "Saxony", "Alsace-Lorraine"]
+records = ["birth", "marriage", "death"]
+languages = ["de"]
+access = "mixed"
+automation = "unknown"
+automation_note = "There is no national site. Each archive sets its own rules."
+summary = "Germany has no national index of births, marriages and deaths. You need the registry office and the year, and then the archive that holds that office's older books."
+coverage = "All of Germany from 1876 and earlier in some states. Births go to an archive after 110 years, marriages after 80 and deaths after 30. Some states and towns put scans online, others do not."
+coverage_url = "https://www.gesetze-im-internet.de/pstg/__5.html"
+locator = "Archive, registry office, type of register, year, act number, reference, image."
+control = "Find an act near the date in the same book, and check that the numbers run on without a gap."
+see_also = ["de-hessen-civil-registers", "de-standesamt-i-berlin", "de-meyers-gazetteer", "de-baden-wuerttemberg-registers"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Civil registration began on 1 October 1874 in Prussia and 1 January 1876 in the whole Empire."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/infoblatt_personenstandsarchiv.pdf"
+quote = "existierten seit 1.10.1874 in Preußen bzw. seit 1.1.1876 im Deutschen Reich"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Marriage registers stay with the registry office for 80 years. The same list gives 110 years for births and 30 for deaths."
+basis = "quoted"
+url = "https://www.gesetze-im-internet.de/pstg/__5.html"
+quote = "für Eheregister und Lebenspartnerschaftsregister 80 Jahre"
+checked = 2026-12-26
+
+[[issue]]
+id = "start-date-differs"
+title = "A search from 1876 misses earlier civil registers"
+effect = "hides"
+detail = "We did not check whether any area had earlier civil registers from the time of French rule."
+instead = "Check the start for the exact territory: Baden 1870, Prussia and Hohenzollern 1874, Württemberg 1876."
+basis = "quoted"
+url = "https://journals.wlb-stuttgart.de/index.php/an/article/download/18386/18408/35756"
+quote = "Die in Baden (ab 1870), Hohenzollern (ab 1874) und Württemberg (ab 1876) eingeführten"
+checked = 2026-12-26
+
+[[issue]]
+id = "office-covers-several-villages"
+title = "A village seems to have no civil registers"
+effect = "hides"
+detail = "Large towns were split into several offices and small villages shared one."
+instead = "Find which registry office (Standesamt) served the village in that year. Meyers Gazetteer names it for about 1912."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/infoblatt_personenstandsarchiv.pdf"
+quote = "auf dem Land konnten mehrere Gemeinden zu einem Standesamtsbezirk zusammengefasst sein"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-copies-differ"
+title = "The online copy has no later notes or name index"
+effect = "hides"
+scope = "second copies before 1928"
+detail = "Two copies were made. The second copy (Nebenregister), often the one scanned, may lack the index before 1928."
+instead = "Ask the town archive or registry office for the main register."
+basis = "quoted"
+url = "https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2026-02/infoblatt_personenstandsarchiv.pdf"
+quote = "ab 1928 müssen Namensverzeichnisse, die seit 1875 für die Hauptregister geführt werden müssen, auch für die Nebenregister angelegt werden"
+checked = 2026-12-26
+
+[[issue]]
+id = "in-town-archives-not-state"
+title = "The state archive does not have the register"
+effect = "hides"
+scope = "Baden-Württemberg"
+detail = "This is the rule in Baden-Württemberg. In Hesse a state archive holds the second copies."
+instead = "Ask the town archive, or the registry office if there is none."
+basis = "quoted"
+url = "https://journals.wlb-stuttgart.de/index.php/an/article/download/18386/18408/35756"
+quote = "Sie finden sich in den Archiven der Städte und Gemeinden bzw. in den Standesämtern"
+checked = 2026-12-26

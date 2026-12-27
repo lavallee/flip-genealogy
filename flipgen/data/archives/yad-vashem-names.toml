@@ -1,0 +1,45 @@
+id = "yad-vashem-names"
+name = "Central Database of Shoah Victims’ Names"
+url = "https://collections.yadvashem.org/en/names"
+publisher = "Yad Vashem, Jerusalem"
+countries = ["*"]
+records = ["displacement", "death", "photograph"]
+years = [1933, 1945]
+languages = ["en", "he", "ru", "de"]
+access = "free"
+automation = "browser"
+automation_note = "Yad Vashem’s main site refused our script (403), and the database draws its pages with JavaScript."
+summary = "Names of Jews murdered in the Holocaust, from lists and from Pages of Testimony written by relatives. The person who wrote a page can lead you to living family."
+coverage = "About five million victims by late 2025, by press and search extracts. More than a million are still unnamed. We could not open the official help pages."
+locator = "Yad Vashem, Central Database, item ID, and the source: Page of Testimony with its writer and date, or the name of the list."
+search = "Search surname, first name and town, each set to allow other spellings. Then search by the writer’s surname."
+control = "Search the town with a common surname, to see that lists from it are included."
+checked = 2026-12-26
+see_also = ["arolsen-archives", "ushmm-names", "jewishgen"]
+
+[[evidence]]
+says = "More than a million victims were still unnamed when this was reported."
+basis = "reported"
+url = "https://forward.com/news/543346/at-holocaust-museum-a-million-victims-are-still-nameless/"
+checked = 2026-12-26
+
+[[issue]]
+id = "survivors-among-the-names"
+title = "A page here is not proof that the person died"
+effect = "misleads"
+detail = "In a search extract, Yad Vashem’s own help says that since January 2021 the database also takes in names of survivors."
+instead = "Look for the person after 1945 in Arolsen and in passenger lists."
+basis = "reported"
+url = "https://forward.com/news/543346/at-holocaust-museum-a-million-victims-are-still-nameless/"
+quote = "names appear of people who survived the Holocaust"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-person-many-pages"
+title = "One person can appear several times with different details"
+effect = "misleads"
+instead = "Compare the parents, town and writer before you count two people."
+basis = "reported"
+url = "https://forward.com/news/543346/at-holocaust-museum-a-million-victims-are-still-nameless/"
+quote = "contains the same person recorded two or more times"
+checked = 2026-12-26

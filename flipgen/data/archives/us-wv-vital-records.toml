@@ -1,0 +1,66 @@
+id = "us-wv-vital-records"
+name = "West Virginia Vital Research Records"
+url = "https://archive.wvculture.org/vrr/"
+publisher = "West Virginia Archives and History"
+countries = ["US"]
+places = ["West Virginia", "Virginia"]
+records = ["birth", "marriage", "death"]
+years = [1780, 1972]
+languages = ["en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt does not close the search pages. The server often failed for us with error 522, so go slowly."
+summary = "Free images of county births, marriages and deaths, and state death certificates. It also serves for Virginia families from the counties that became West Virginia."
+coverage = "Births from 1853 to about a hundred years ago, marriages from as early as 1780 in some counties, and deaths from 1853. State death certificates begin in 1917. Each county has its own list of years. The list for deaths ran to 1972 on the date checked, and an old notice about blocked years is still on the page."
+coverage_url = "https://archive.wvculture.org/vrr/va_dcsearch.aspx"
+locator = "County, type of record, year, register page and line or certificate number, and the address of the image."
+search = "Use * for any letters and _ for one letter. Allow a few years either side."
+control = "Leave the name blank or use a common surname with the same county and year."
+checked = 2026-12-26
+see_also = ["us-va-vital-records"]
+
+[[evidence]]
+says = "Users can search and view images of the original records."
+basis = "quoted"
+url = "https://archive.wvculture.org/vrr/"
+quote = "search the records and view scanned images of the original"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search page lists the years held for each county."
+basis = "quoted"
+url = "https://archive.wvculture.org/vrr/va_dcsearch.aspx"
+quote = "Currently, death records are available for the following counties and years"
+checked = 2026-12-26
+
+[[issue]]
+id = "counties-have-missing-years"
+title = "Many counties have missing years, above all in the Civil War"
+effect = "hides"
+detail = "Clay is one example. Ritchie has no deaths before 1889, and Webster none before 1888."
+instead = "Read the list of years under the search form for that county and that type of record before recording 'not found'."
+basis = "quoted"
+url = "https://archive.wvculture.org/vrr/va_dcsearch.aspx"
+quote = "Clay: 1858 - 1861, 1866, 1868 - 1873, 1875 - 1878, 1880 - 1896, 1899 - 1972"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-surnames-in-one-field"
+title = "A woman's maiden and married names share one field, so an exact search misses her"
+effect = "hides"
+instead = "Put a star on both sides of the surname, as in *Miller*. Do this for each of her names."
+basis = "quoted"
+url = "https://archive.wvculture.org/vrr/va_dcsearch.aspx"
+quote = "Last names may include both maiden and married names"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-state-index-before-1917"
+title = "Before 1917 deaths were recorded only by the county"
+effect = "hides"
+scope = "before 1917"
+instead = "Search county by county, and include the neighbouring counties."
+basis = "quoted"
+url = "https://wvculture.org/wp-content/uploads/2021/03/AHquickguidetodeath.pdf"
+quote = "deaths recorded at the county level only. No statewide index exists"
+checked = 2026-12-26

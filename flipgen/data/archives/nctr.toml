@@ -1,0 +1,54 @@
+id = "nctr"
+name = "National Centre for Truth and Reconciliation Archives"
+url = "https://nctr.ca/records/view-your-records/"
+publisher = "National Centre for Truth and Reconciliation, University of Manitoba"
+countries = ["CA"]
+records = ["indigenous", "school", "death", "institution"]
+languages = ["en", "fr"]
+access = "mixed"
+access_note = "Some pages are public. Student records are released to Survivors and families on request."
+automation = "open"
+automation_note = "robots.txt closes only the site's admin folder. Requests are made by a person, by form."
+summary = "Records of Canada's residential schools, held for Survivors and their families. Ask through the centre's form, and take care with what you find."
+coverage = "Government and church records given to the centre, and Survivor statements. Some records have still not been handed over. These records can be painful to read. Talk with the family first, and ask what may be shared."
+locator = "School, record title, date and the centre's own reference number. Say how access was given."
+search = "Give every name the child used, the home community, the parents' names and all schools attended."
+control = "Check that the school is on the centre's list and find a general record for it in the same years."
+checked = 2026-12-26
+see_also = ["ca-metis-scrip", "bc-archives-genealogy"]
+
+[[evidence]]
+says = "Family members use a Third Party Inquiry Form."
+basis = "quoted"
+url = "https://nctr.ca/archives-and-collections/how-to-access-records/"
+quote = "To access your family member’s residential school records or request a copy of their statement, please fill out the Third Party Inquiry Form"
+checked = 2026-12-26
+
+[[evidence]]
+says = "A living Survivor must give consent."
+basis = "quoted"
+url = "https://nctr.ca/archives-and-collections/how-to-access-records/"
+quote = "If the Survivor is still living, we require their consent"
+checked = 2026-12-26
+
+[[issue]]
+id = "register-is-not-complete"
+title = "A child who is not on the memorial register may still have died at school"
+effect = "hides"
+detail = "The Truth and Reconciliation Commission found that a third of deaths were not recorded by the government or the schools. The centre keeps adding names."
+instead = "Ask the centre. Look also at provincial death registrations, church burials and hospital records near the school."
+basis = "reported"
+url = "https://www.oic-ci.gc.ca/en/proactive-disclosure/disclosure-briefing-materials/standing-senate-committee-indigenous-peoples-february-27-2024/backgrounder-produced-following-initial-invitation-discuss-records-not"
+quote = "one-third of student deaths were not recorded by government or school administrations"
+checked = 2026-12-26
+
+[[issue]]
+id = "public-pages-are-a-part"
+title = "What the public can see is a small part of the records"
+effect = "hides"
+detail = "Most records about students are given only on request, after a review."
+instead = "Send a request. Do not write that no record exists because the website shows none."
+basis = "quoted"
+url = "https://nctr.ca/archives-and-collections/how-to-access-records/"
+quote = "Requests for records not publicly available will be reviewed and processed based on the purpose and scope of their request"
+checked = 2026-12-26

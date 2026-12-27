@@ -1,0 +1,73 @@
+id = "au-naa-recordsearch"
+name = "National Archives of Australia, RecordSearch"
+url = "https://recordsearch.naa.gov.au/"
+publisher = "National Archives of Australia"
+countries = ["AU"]
+records = ["immigration", "naturalization", "military", "indigenous", "photograph", "catalog"]
+years = [1897, 1978]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt on recordsearch.naa.gov.au turns away several named AI agents. www.naa.gov.au did not answer our script at all."
+summary = "The catalogue of Australian federal records: service files, migrants after 1924 and naturalisation. State matters and most earlier ships are elsewhere."
+coverage = "Federal records, mostly from 1901. A file may be described by subject and not by name. We could not read the archive's own pages, so this record rests on the National Library's guide and on search extracts."
+coverage_url = "https://www.nla.gov.au/research-guides/finding-ship-and-passenger-records"
+locator = "National Archives of Australia: series number, control symbol, and item ID. Example: NAA: B0000, EXAMPLE A B."
+search = "Search surname alone, then add a service number, ship or place."
+control = "Look up a person whose file you know exists in the same series."
+checked = 2026-12-26
+see_also = ["au-tas-names-index", "au-trove", "au-nsw-convict-indexes"]
+
+[[evidence]]
+says = "Immigration records after 1924 are here, earlier ones are with the states."
+basis = "quoted"
+url = "https://www.nla.gov.au/research-guides/finding-ship-and-passenger-records"
+quote = "All immigration and naturalisation records after 1924 are held at and available through the National Archives of Australia"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The passenger index is built from series K269 and A1197."
+basis = "reported"
+url = "https://recordsearch.naa.gov.au/scripts/AutoSearch.asp?O=PAS"
+checked = 2026-12-26
+
+[[issue]]
+id = "before-1924-with-the-states"
+title = "A passenger who landed before 1924 is not in the national archives"
+effect = "hides"
+scope = "before 1924"
+instead = "Search the archives of the colony or state where the ship landed. Fremantle lists are the main exception and start in the 1890s."
+basis = "quoted"
+url = "https://www.nla.gov.au/research-guides/finding-ship-and-passenger-records"
+quote = "Before 1924, the administration and recording of shipping and passenger arrivals was the responsibility of each Australian colony or state"
+checked = 2026-12-26
+
+[[issue]]
+id = "initial-or-no-given-name"
+title = "A passenger is not found when the full given name is typed"
+effect = "hides"
+detail = "A search extract said about 41% of index entries have no given name or only one initial. We could not open the archive's own fact sheet."
+instead = "Search the surname with the ship or the year, then with an initial."
+basis = "reported"
+url = "https://www.naa.gov.au/sites/default/files/2020-05/fs-220-passenger-arrivals-index.pdf"
+checked = 2026-12-26
+
+[[issue]]
+id = "steerage-not-named"
+title = "Newspaper and passenger lists may count steerage passengers without naming them"
+effect = "hides"
+instead = "Treat a list with a bare number of passengers as silent, not as proof that the person was not aboard."
+basis = "quoted"
+url = "https://www.nla.gov.au/research-guides/finding-ship-and-passenger-records"
+quote = "Steerage passengers may not be named with only the total number of persons provided"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-search-is-not-everything"
+title = "NameSearch leaves out files that are listed under a subject or a place"
+effect = "hides"
+detail = "Seen in a search extract of the archive's help page."
+instead = "Repeat the search in the advanced screens by series and keyword."
+basis = "reported"
+url = "https://www.naa.gov.au/help-your-research/getting-started/recordsearch-overview/namesearch"
+checked = 2026-12-26

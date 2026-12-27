@@ -1,0 +1,81 @@
+id = "us-state-censuses"
+name = "United States state and territorial censuses"
+url = "https://www.census.gov/about/history/census-records-family-history/family-records/genealogical-resources/state-censuses.html"
+publisher = "United States Census Bureau, for the list; each state archives, for the records"
+countries = ["US"]
+places = ["New York", "New Jersey", "Iowa", "Kansas", "Minnesota", "Wisconsin", "Illinois", "Massachusetts", "Rhode Island", "Florida", "Michigan", "South Dakota"]
+records = ["census"]
+years = [1774, 1945]
+languages = ["en"]
+access = "mixed"
+access_note = "Many are free on FamilySearch or a state archives site. Others are on Ancestry."
+automation = "open"
+automation_note = "The list is a plain web page. The images are on other sites with their own rules."
+summary = "Many states counted their people between the federal censuses. The list shows which years to look for, including years near the lost 1890 census."
+coverage = "The list gives years, not survival. For Connecticut, Ohio, Pennsylvania, Kentucky and several others it says no state census is known. The Bureau took it from a printed guide, so ask the state archives about newer finds."
+coverage_url = "https://www.census.gov/about/history/census-records-family-history/family-records/genealogical-resources/state-censuses.html"
+locator = "State census, year, county, town or ward, election or enumeration district, page, line or household number."
+search = "Find the people in the federal census before and after, then look in the state census in the same town. For New York City you may need the ward and district."
+control = "Confirm that the county survives for that year, then find a neighbour from the federal census."
+checked = 2026-12-26
+see_also = ["us-nj-vital-records", "us-nyc-vital-records", "city-directories"]
+
+[[evidence]]
+says = "The Census Bureau lists the years for each state."
+basis = "quoted"
+url = "https://www.census.gov/about/history/census-records-family-history/family-records/genealogical-resources/state-censuses.html"
+quote = "The following list of state and territorial censuses was compiled by Ann S. Lainhart's State Census Records"
+checked = 2026-12-26
+
+[[evidence]]
+says = "They can stand in for lost federal censuses, above all 1890."
+basis = "quoted"
+url = "https://www.census.gov/about/history/census-records-family-history/family-records/genealogical-resources/state-censuses.html"
+quote = "State censuses often can serve as substitutes for some of the missing federal census records"
+checked = 2026-12-26
+
+[[issue]]
+id = "new-york-1892-missing-counties"
+title = "The 1892 New York census is lost for about twenty counties, Manhattan and the Bronx among them"
+effect = "hides"
+scope = "New York, 1892"
+detail = "Ancestry's list includes New York, Bronx, Richmond, Suffolk, Orange, Ulster and Rensselaer."
+instead = "Check the county list first. For Manhattan try the 1890 'police census' at the Municipal Archives. Elsewhere use directories and the censuses either side."
+basis = "quoted"
+url = "https://search.ancestry.com/search/db.aspx?dbid=3212"
+quote = "There are no known copies of the following counties"
+checked = 2026-12-26
+
+[[issue]]
+id = "new-york-state-copies-burned"
+title = "The state's own copies of New York censuses to 1905 burned in 1911"
+effect = "hides"
+scope = "New York, 1825 to 1905"
+instead = "What survives is the county's copy. Ask which wards and towns that county still has."
+basis = "reported"
+url = "https://www.newyorkfamilyhistory.org/sites/default/files/Session%203%20-%20NYS%20Census.pdf"
+quote = "A devastating 1911 fire destroyed all the state copies through that date"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-ones-name-heads-only"
+title = "Some state censuses name only the head of the household"
+effect = "misleads"
+scope = "Illinois 1825 to 1865, New York before 1855"
+detail = "This is said of Illinois. New York named everyone from 1855 on."
+instead = "Read the form for that state and year. Do not take a missing wife or child to mean they were not there."
+basis = "reported"
+url = "https://www.newberry.org/collection/research-guide/illinois-genealogy"
+quote = "Only heads of household are listed by name in the state census schedules"
+checked = 2026-12-26
+
+[[issue]]
+id = "listed-year-may-not-survive"
+title = "A year on the list does not mean the pages survive"
+effect = "hides"
+detail = "New Jersey's archives, for instance, call their 1855, 1865 and 1875 censuses incomplete."
+instead = "Ask the state archives what is left for the county before you plan a search."
+basis = "quoted"
+url = "https://www.census.gov/about/history/census-records-family-history/family-records/genealogical-resources/state-censuses.html"
+quote = "While not all states took their own censuses, and some have not survived"
+checked = 2026-12-26

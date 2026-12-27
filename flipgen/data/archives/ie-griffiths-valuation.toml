@@ -1,0 +1,83 @@
+id = "ie-griffiths-valuation"
+name = "Griffith's Valuation (Primary Valuation of Ireland)"
+url = "https://griffiths.librariesireland.ie/"
+publisher = "Libraries Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["land", "tax", "map", "directory"]
+years = [1847, 1864]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows general reading, but says content must not be used to train AI and closes the site to several AI crawlers by name. Plain searches answered our reader; keep any use light and personal."
+summary = "The printed tax list of who held every piece of property in Ireland, 1847 to 1864. It is the main substitute for the lost censuses, but it lists occupiers and landlords, not families."
+coverage = "All 32 counties. More than 1.4 million recorded occupiers. Lodgers, servants, adult children and labourers without a holding usually do not appear. It moved from askaboutireland.ie, which now redirects to the new address. The site also has Thom's directories, place-name books and town plans."
+coverage_url = "https://griffiths.librariesireland.ie/about"
+locator = "Griffith's Valuation, county, barony, poor law union, civil parish, townland, page, and the map reference beside the name (for example 7Ab). Give the printed date of the volume."
+search = "Type McCarthy, not MacCarthy or M'Carthy, and O'Brien with its apostrophe. Tick 'Include similar names' for the root without a prefix. Then use the place search and read the whole townland."
+control = "Use the place search for the townland and read every occupier. We have seen an entry printed in the book that the name search did not find."
+checked = 2026-12-26
+see_also = ["ie-valuation-revision-books", "gb-nir-proni-valuation-revision", "ie-tithe-applotment", "ie-logainm"]
+
+[[evidence]]
+says = "Only people who held property are listed."
+basis = "quoted"
+url = "https://griffiths.librariesireland.ie/about"
+quote = "Adult children, lodgers, farm servants and labourers without a holding of their own will usually not appear"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The site counts more than 1.4 million occupiers."
+basis = "quoted"
+url = "https://griffiths.librariesireland.ie/"
+quote = "Find a surname among more than 1.4 million recorded occupiers"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-must-be-typed-one-way"
+title = "MacCarthy, M'Carthy and O Brien give zero results"
+effect = "hides"
+detail = "The site then says 'Nothing found' and suggests the person was not a householder."
+instead = "Use McCarthy and O'Brien. Also search Carthy and Brien, and tick 'Include similar names'. A star does not work."
+basis = "observed"
+how = "Ran name searches. McCarthy gave 8,206; MacCarthy, M'Carthy and Mac Carthy gave 0. O'Brien gave 10,467; OBrien gave 2; O Brien gave 0. Donnelly gave 3,766; Donn* gave 0."
+checked = 2026-12-26
+
+[[issue]]
+id = "short-first-names"
+title = "Patrick, Pat and Patk are different people to the search"
+effect = "hides"
+instead = "Leave the first name blank, or try the short and long forms."
+basis = "observed"
+how = "Donnelly with first name Patrick gave 362 results, with Pat 2, and with Patk 0."
+checked = 2026-12-26
+
+[[issue]]
+id = "maps-are-later"
+title = "The maps shown are not the maps of the printed valuation"
+effect = "misleads"
+detail = "The publisher's own help says the exact year of each map version could not be identified."
+instead = "Match by townland and lot number, and expect differences. Use dated revision books to follow changes."
+basis = "quoted"
+url = "https://www.irishtimes.com/culture/heritage/irish-roots-floundering-with-valuation-maps-1.2440692"
+quote = "The maps first used on the site date from several decades after the publication of the valuation"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-in-order-are-not-neighbours"
+title = "Two names printed together were not always neighbours"
+effect = "misleads"
+scope = "rural townlands"
+instead = "Find the two lot numbers on the map before calling people neighbours. Street numbers in towns are different and do show neighbours."
+basis = "quoted"
+url = "https://askaboutireland.ie/reading-room/history-heritage/irish-genealogy/understanding-the-valuati/"
+quote = "the fact that two names appear beside each other does not mean that the individuals were neighbours"
+checked = 2026-12-26
+
+[[issue]]
+id = "county-value-ignored"
+title = "A county the site does not know is ignored in a web address"
+effect = "misleads"
+instead = "For scripts and saved links: use the values in the site's list, such as QUEEN'S, and check that the count drops."
+basis = "observed"
+how = "Donnelly with county=LAOIS gave all 3,766 results for Ireland. With county=QUEEN'S it gave 68."
+checked = 2026-12-26

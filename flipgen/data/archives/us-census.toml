@@ -1,0 +1,108 @@
+id = "us-census"
+name = "United States federal population census, 1790 to 1940"
+url = "https://www.archives.gov/research/census"
+publisher = "National Archives and Records Administration (NARA); taken by the Census Bureau and its forerunners"
+countries = ["US"]
+records = ["census", "slavery", "indigenous"]
+years = [1790, 1940]
+languages = ["en"]
+access = "mixed"
+access_note = "The records are public. NARA sends readers to FamilySearch (free), Ancestry (subscription) and, for some years, its own Catalog."
+automation = "browser"
+automation_note = "Depends on the site you read it on. NARA offers its Catalog as a bulk download, which includes some census years."
+summary = "A count of households every ten years. Whole states are missing from the early years, scattered counties later, and nearly all of 1890. Check the list of losses for the county before you say a family was not there."
+coverage = "1790 to 1840 name only the head of the household. From 1850 each free person is named. 1850 and 1860 list enslaved people in separate schedules under the owner. No schedules survive for: 1790 Delaware, Georgia, Kentucky, New Jersey, Tennessee, Virginia; 1800 Georgia, Kentucky, New Jersey, Tennessee, Virginia, Mississippi Territory; 1810 District of Columbia, Georgia, Indiana, Michigan, Mississippi, New Jersey, Ohio, most of Tennessee; 1820 Arkansas, Missouri, New Jersey and parts of other states. NARA lists the missing counties year by year."
+coverage_url = "https://www.archives.gov/research/genealogy/census/about"
+locator = "Year, state, county, township or ward, enumeration district where there is one, sheet or page, line or family number, NARA film publication and roll."
+search = "If a name search fails, find the address or township and read the pages. Search for neighbours and for children with unusual first names."
+control = "First read the NARA page for that census year, under \"Are some census records missing?\". Then search a common surname in the same county and year to show that the county is indexed."
+checked = 2026-12-26
+see_also = ["us-census-1950", "familysearch", "ancestry"]
+
+[[evidence]]
+says = "Before 1850 only the head of household is named."
+basis = "quoted"
+url = "https://www.archives.gov/research/genealogy/census/about"
+quote = "From 1790 to 1840, only the head of household is listed by name"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Whole states are missing for 1790."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1790"
+quote = "There are no schedules for Delaware, Georgia, Kentucky, New Jersey, Tennessee, and Virginia"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Whole states and territories are missing for 1810."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1810"
+quote = "There are no schedules for the District of Columbia, Georgia, Illinois Territory (except Randolph County), Indiana Territory"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Counties are missing for 1830."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1830"
+quote = "Montgomery, Prince George's, Saint Mary's, Queen Anne's, and Somerset Counties"
+checked = 2026-12-26
+
+[[issue]]
+id = "counties-with-no-schedules"
+title = "Some counties have no schedules, and search sites do not say so"
+effect = "hides"
+scope = "1790 to 1870"
+detail = "Examples: San Francisco, Contra Costa and Santa Clara in 1850; Bienville Parish in Louisiana and four Mississippi counties in 1860. NARA adds that single pages may be lost elsewhere."
+instead = "Open the NARA page for the census year and check the county. Use tax lists and state censuses for the gap."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1850"
+quote = "Counties of Contra Costa, San Francisco, or Santa Clara"
+checked = 2026-12-26
+
+[[issue]]
+id = "1890-nearly-all-gone"
+title = "Almost nothing of the 1890 census survives"
+effect = "hides"
+scope = "1890"
+detail = "A little over 6,160 people remain from ten states and the District of Columbia. The fire of 1921 is only half the story: the rest was destroyed by the Census Bureau in the 1930s."
+instead = "Check the short list of surviving places. Then try the 1890 schedules of Union veterans and widows, city directories and state censuses."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1890/1890.html"
+quote = "Over 6,160 persons are included in the surviving fragments of the general population census schedules"
+checked = 2026-12-26
+
+[[issue]]
+id = "1890-veterans-states-missing"
+title = "The 1890 veterans schedules are missing for states from Alabama to Kansas"
+effect = "hides"
+scope = "1890, Union veterans and widows"
+detail = "About half of Kentucky is missing too. Later states in the alphabet survive."
+instead = "Look for the state in NARA's list before you search. Use pension indexes for the missing states."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1996/spring/1890-census-1.html"
+quote = "Nearly all of these schedules for the states of Alabama through Kansas and approximately half of those for Kentucky appear to have been destroyed"
+checked = 2026-12-26
+
+[[issue]]
+id = "1870-counted-twice"
+title = "Some cities were counted twice in 1870"
+effect = "misleads"
+scope = "1870: New York, Philadelphia, Indianapolis and others"
+detail = "The same family can appear in both counts with other ages or at another address. It is not a second family. For some places only the second count survives."
+instead = "Look for both counts. Note which one you are citing."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1870"
+quote = "In some cases, both enumerations are extant and included in National Archives Microfilm Publication M593"
+checked = 2026-12-26
+
+[[issue]]
+id = "reservation-indians-not-counted"
+title = "Most Native Americans were left out before 1890"
+effect = "hides"
+scope = "1860 to 1880"
+detail = "People on reservations were \"not taxed\" and not counted. NARA's article puts the share counted at 13 percent in 1860, 8 percent in 1870 and 22 percent in 1880."
+instead = "Use agency rolls and tribal records for these years."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/2006/summer/indian-census.html"
+quote = "Indians living on reservations were not taxed and, therefore, not counted"
+checked = 2026-12-26

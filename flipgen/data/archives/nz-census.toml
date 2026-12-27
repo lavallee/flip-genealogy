@@ -1,0 +1,66 @@
+id = "nz-census"
+name = "New Zealand census (destroyed) and electoral rolls in its place"
+url = "https://my.christchurchcitylibraries.com/family-history/electoral-rolls/"
+publisher = "Christchurch City Libraries (guide)"
+countries = ["NZ"]
+records = ["census", "directory"]
+years = [1853, 2010]
+languages = ["en"]
+access = "mixed"
+access_note = "Rolls are on film in libraries and on subscription sites. FamilySearch has a set."
+automation = "unknown"
+automation_note = "Depends on the site that holds the rolls."
+summary = "There is no surviving household census for the public to search. Electoral rolls are the usual substitute, and they leave out many people."
+coverage = "Electoral rolls from 1853. Early voters were mostly men who owned or leased property."
+coverage_url = "https://my.christchurchcitylibraries.com/family-history/electoral-rolls/"
+locator = "Electoral roll, year, electorate, page and roll number."
+search = "Find the electorate for the town in that year first, because boundaries changed."
+control = "Look for a neighbour from a directory of the same street and year."
+checked = 2026-12-26
+see_also = ["nz-bdm-historical", "nz-papers-past", "au-census"]
+
+[[evidence]]
+says = "Census forms from 1858 to 1966 no longer exist for the general population."
+basis = "reported"
+url = "https://fyi.org.nz/request/16949-historical-census-records"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Women could not vote before 1893 and are not on the general rolls before then."
+basis = "quoted"
+url = "https://my.christchurchcitylibraries.com/family-history/electoral-rolls/"
+quote = "The electors were all men, women not being enfranchised till 1893"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-census-to-search"
+title = "No household census can be searched for New Zealand"
+effect = "context"
+scope = "1858-1966"
+detail = "Stats NZ said so in answer to an information request: forms were routinely destroyed. We read an extract only, because the site turns away AI agents. Some Māori returns survive."
+instead = "Use electoral rolls, directories, school lists and newspapers. Do not write 'not in the census'."
+basis = "reported"
+url = "https://fyi.org.nz/request/16949-historical-census-records"
+checked = 2026-12-26
+
+[[issue]]
+id = "maori-not-on-rolls"
+title = "A Māori voter is not on the electoral roll"
+effect = "hides"
+scope = "before 1949"
+instead = "Try the 1908 and 1919 Māori rolls, then rolls from 1949."
+basis = "quoted"
+url = "https://my.christchurchcitylibraries.com/family-history/electoral-rolls/"
+quote = "Māori were not required to register before voting and Māori electoral rolls were not produced until 1949"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-man-several-entries"
+title = "The same man is on several rolls in one year"
+effect = "misleads"
+scope = "provincial period, 1853-1876"
+instead = "Before you count two people, compare occupation and property. A man with land in several places could vote in each."
+basis = "quoted"
+url = "https://my.christchurchcitylibraries.com/family-history/electoral-rolls/"
+quote = "those who had land in several parts of the province had more than one vote"
+checked = 2026-12-26

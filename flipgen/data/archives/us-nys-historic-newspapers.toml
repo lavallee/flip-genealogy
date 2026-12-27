@@ -1,0 +1,52 @@
+id = "us-nys-historic-newspapers"
+name = "NYS Historic Newspapers"
+url = "https://nyshistoricnewspapers.org/"
+publisher = "Northern New York Library Network and the Empire State Library Network"
+countries = ["US"]
+places = ["New York State", "New York"]
+records = ["newspaper"]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the site to all general robots, and the home page answered 403 to our script."
+summary = "Free newspapers from every county in New York State. Start here for a small town, then try Fulton History."
+coverage = "Chosen runs for each county. Its counts change often. We could not open the site to read its present title list."
+locator = "Newspaper title, place, date, page, and the page address."
+search = "Choose the county first. Then browse by title and date when a name search fails."
+control = "Open the title, check 'Available Online', then search for a word you can read on a page from that year."
+checked = 2026-12-26
+see_also = ["us-fulton-history", "chroniclingamerica", "us-ny-vital-records"]
+
+[[evidence]]
+says = "The aim is long runs of papers for every county of the state."
+basis = "reported"
+url = "https://research.lib.buffalo.edu/nys-historic-newspapers"
+quote = "make freely available for research significant runs of historic newspapers for every county in the state"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It moved to new software and had 961 titles then."
+basis = "reported"
+url = "https://theancestorhunt.com/blog/ny-state-historical-newspapers-changes-to-veridian-platform/"
+quote = "There are currently 961 titles and over 12.8 million digitized pages"
+checked = 2026-12-26
+
+[[issue]]
+id = "years-printed-are-not-years-online"
+title = "The years a paper was printed are easily taken for the years online"
+effect = "misleads"
+instead = "On the title page, read 'Available Online' and ignore 'Years in Publication'. Then open the calendar for the month you need."
+basis = "quoted"
+url = "https://nnyln.org/nys-historic-newspaper-updates/"
+quote = "This information was available on the current site but visitors often confused these"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-issue-may-exist-on-film"
+title = "An issue that is not here may exist on film or paper"
+effect = "hides"
+instead = "Follow 'Physical Location Listing' on the title page to see which library has it."
+basis = "quoted"
+url = "https://nnyln.org/nys-historic-newspaper-updates/"
+quote = "If we don’t have a particular issue of this title, this is where you begin your hunt"
+checked = 2026-12-26

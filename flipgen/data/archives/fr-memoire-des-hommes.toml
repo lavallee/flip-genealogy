@@ -1,0 +1,71 @@
+id = "fr-memoire-des-hommes"
+name = "Mémoire des hommes (Memory of Men)"
+url = "https://www.memoiredeshommes.defense.gouv.fr/"
+publisher = "French Ministry of the Armed Forces"
+countries = ["FR"]
+records = ["military", "death", "burial"]
+languages = ["fr"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt closes /_arkotheque/ and /tags/. The FAQ says the name databases can be downloaded, which is better than repeated searching."
+summary = "Official army databases, best known for the cards of those who 'died for France'. It lists certain dead people, not everyone who served."
+coverage = "Cards for the dead of the First World War and later conflicts, resistance files, enrolment registers and unit war diaries. The First World War general file covers deaths from 2 August 1914 to 1919. Ordinary soldiers who came home are mostly not here."
+locator = "Mémoire des hommes, database name, name and birth date on the card, and the archive reference on the card (for example AC 21 P 11226)."
+search = "Type only the start of the surname or first name, and only a year. This is the site's own advice when a search finds nothing."
+control = "Take a name from a war memorial for the same commune and war, and check that the database finds it."
+see_also = ["fr-grand-memorial", "fr-departmental-archives"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The First World War file holds about 1,350,000 cards."
+basis = "quoted"
+url = "https://books.openedition.org/pur/48986"
+quote = "contient environ 1 350 000 fiches nominatives"
+checked = 2026-12-26
+
+[[issue]]
+id = "only-died-for-france"
+title = "A soldier who died is not in the database"
+effect = "hides"
+scope = "First World War"
+detail = "The main First World War set is of people given the official words 'Mort pour la France' (died for France). It is not a list of all the dead, and not of those who survived."
+instead = "Look at the war memorial, the army register (registre matricule) and the commune's death register. The defence archive at Caen may hold a file."
+basis = "quoted"
+url = "https://www.memoiredeshommes.defense.gouv.fr/presentation-du-site/foire-aux-questions-faq"
+quote = "soit parce qu'elle n’a pas obtenu la mention, soit parce qu'elle n’a pas de fiche à son nom"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-cards-say-died-for-france"
+title = "A card is taken as proof of the title 'Mort pour la France'"
+effect = "misleads"
+scope = "First World War"
+detail = "The file also has cards for men who were refused the title or whose case was not decided."
+instead = "Read the words on the card itself."
+basis = "quoted"
+url = "https://books.openedition.org/pur/48986"
+quote = "près de 100 000 fiches de militaires pour lesquels la mention n’a pas été attribuée ou traitée"
+checked = 2026-12-26
+
+[[issue]]
+id = "short-commune-names"
+title = "A commune with a very short name does not appear in the list"
+effect = "hides"
+detail = "Names of one to three letters are stored with the department in brackets."
+instead = "Type the name, a space and an opening bracket, then the department number."
+basis = "quoted"
+url = "https://www.memoiredeshommes.defense.gouv.fr/faq-vos-questions-les-plus-frequentes"
+quote = "suivi d'un espace, suivi de la parenthèse ouverte"
+checked = 2026-12-26
+
+[[issue]]
+id = "war-diaries-name-officers"
+title = "A soldier is not named in his unit's war diary"
+effect = "context"
+scope = "First World War"
+detail = "The unit diaries (JMO) usually name only officers."
+instead = "Use the diary for where the unit was. Do not use silence as evidence about one soldier."
+basis = "quoted"
+url = "https://www.memoiredeshommes.defense.gouv.fr/presentation-du-site/foire-aux-questions-faq"
+quote = "Les mentions nominatives restent ainsi, dans bien des cas, réduites aux seuls officiers"
+checked = 2026-12-26

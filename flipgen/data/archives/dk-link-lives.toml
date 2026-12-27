@@ -1,0 +1,34 @@
+id = "dk-link-lives"
+name = "Link-Lives"
+url = "https://link-lives.dk/"
+publisher = "Rigsarkivet, University of Copenhagen and Copenhagen City Archives"
+countries = ["DK"]
+records = ["census", "church", "burial", "tree"]
+years = [1787, 1968]
+languages = ["da", "en"]
+access = "free"
+automation = "unknown"
+automation_note = "Rigsarkivet offers some data files for download. The hosts did not answer our script on 2026-12-26."
+summary = "Computer-made links between Danish censuses, parish entries and Copenhagen burials. It is quick for suggesting where a person went next, and it is not a record."
+coverage = "Release 1: censuses 1787 to 1901, parish records 1813 to 1917, Copenhagen burials 1861 to 1912. Later releases are planned or out. The state of the live search was not established."
+locator = "Cite the underlying census or church entry, not the life course."
+search = "Start from a census entry with a birthplace."
+control = "Look up a person whose life you have already proven in the scans, and see whether the links agree."
+checked = 2026-12-26
+see_also = ["dk-danish-family-search", "dk-arkivalieronline"]
+
+[[evidence]]
+says = "The first release links censuses 1787 to 1901, parish records and Copenhagen burials. Seen in a search-result extract of the guide."
+basis = "reported"
+url = "https://en.rigsarkivet.dk/wp-content/uploads/2025/01/Link-lives-Guide-v.1.pdf"
+checked = 2026-12-26
+
+[[issue]]
+id = "a-link-is-a-calculation"
+title = "A life course joins records by calculation and can join two people"
+effect = "misleads"
+detail = "The project matches typed records by name, age and place. Its guide has sections on quality and known issues, but we could not open them, so no error rate is given here."
+instead = "Treat each link as a lead. Check both records in the scans, and read sections 4.2.3 and 4.3.2 of the guide."
+basis = "reported"
+url = "https://en.rigsarkivet.dk/wp-content/uploads/2025/01/Link-lives-Guide-v.1.pdf"
+checked = 2026-12-26

@@ -1,0 +1,82 @@
+id = "uscis-genealogy"
+name = "USCIS Genealogy Program"
+url = "https://www.uscis.gov/records/genealogy"
+publisher = "US Citizenship and Immigration Services (USCIS)"
+countries = ["US"]
+records = ["naturalization", "immigration"]
+years = [1906, 1975]
+languages = ["en"]
+access = "pay-per-record"
+access_note = "A fee for an index search and a fee for each record. Read the current fee schedule before ordering."
+automation = "browser"
+automation_note = "Requests are made by form. The index cannot be searched by the public."
+summary = "The government's own file on immigrants who have died, including a copy of every naturalization from 27 September 1906. Staff search the index for you for a fee."
+coverage = "Certificate files (27 September 1906 to 1 April 1956), visa files (July 1924 to March 1944), registry files (March 1929 to March 1944) and early alien files (A-Files). It has no passenger lists. Records are moving to the National Archives in stages."
+coverage_url = "https://www.uscis.gov/records/genealogy"
+locator = "File type and number (for example C-File number), name on the file, date, and \"USCIS Genealogy Program\" with your request number."
+search = "Give every spelling of the name, the birth date and country, and where the person lived. Look on the 1920 or later census and on the court petition for hints of the year."
+control = "You cannot test the index. Read the reply letter closely: it should say what was searched and whether a file once existed and is now gone."
+checked = 2026-12-26
+see_also = ["us-naturalization", "us-passenger-lists"]
+
+[[evidence]]
+says = "Naturalizations in any court are in the index."
+basis = "quoted"
+url = "https://www.uscis.gov/records/genealogy/searching-the-index"
+quote = "Were naturalized in any court (federal, state, territorial, or local) between September 27, 1906 and 1975"
+checked = 2026-12-26
+
+[[evidence]]
+says = "File types and dates."
+basis = "quoted"
+url = "https://public-inspection.federalregister.gov/2026-17119.pdf"
+quote = "Visa Files from July 1, 1924 to March 31, 1944; Registry Files from March 2, 1929 to March 31, 1944"
+checked = 2026-12-26
+
+[[issue]]
+id = "ar2-forms-moved"
+title = "The 1940s alien registration forms can no longer be ordered here"
+effect = "breaks"
+scope = "AR-2 forms, 1940 to 1944"
+detail = "The program page still lists them. USCIS stopped taking requests on 17 May 2024 and sent them to the National Archives."
+instead = "Ask the National Archives for AR-2 forms."
+basis = "quoted"
+url = "https://public-inspection.federalregister.gov/2026-17119.pdf"
+quote = "as of May 17, 2024, all AR-2s are available through NARA"
+checked = 2026-12-26
+
+[[issue]]
+id = "program-is-winding-down"
+title = "More record types will leave this program over time"
+effect = "context"
+scope = "all"
+detail = "A rule proposed in August 2026 says files will pass to the National Archives until the program ends. On the date checked we saw only the proposal, not a final rule."
+instead = "Read the notices on the program page before you pay."
+basis = "quoted"
+url = "https://public-inspection.federalregister.gov/2026-17119.pdf"
+quote = "requestors will no longer be able to access those records through the genealogy program"
+checked = 2026-12-26
+
+[[issue]]
+id = "indexed-file-may-be-gone"
+title = "The index lists files that no longer exist"
+effect = "misleads"
+scope = "all"
+detail = "A match in the index does not mean there is a file to read."
+instead = "Keep the index details from the letter. They may be all that is left."
+basis = "quoted"
+url = "https://www.uscis.gov/records/genealogy/searching-the-index"
+quote = "The indices contain many references to files that no longer exist"
+checked = 2026-12-26
+
+[[issue]]
+id = "declaration-without-citizenship"
+title = "Someone who only filed first papers may have no file here"
+effect = "hides"
+scope = "declarations after 27 September 1906"
+detail = "The immigration service destroyed its copies of declarations that expired. The court kept its own."
+instead = "Search the court records for the declaration."
+basis = "quoted"
+url = "https://www.uscis.gov/records/genealogy/genealogy-notebook/why-some-c-files-may-lack-a-declaration-of-intention"
+quote = "the US Naturalization Service destroyed their duplicate copy of any declarations that expired"
+checked = 2026-12-26

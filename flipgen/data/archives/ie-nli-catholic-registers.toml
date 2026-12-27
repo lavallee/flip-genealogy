@@ -1,0 +1,83 @@
+id = "ie-nli-catholic-registers"
+name = "Catholic Parish Registers at the National Library of Ireland"
+url = "https://registers.nli.ie/"
+publisher = "National Library of Ireland"
+countries = ["IE", "GB-NIR"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1655, 1915]
+languages = ["la", "en"]
+access = "free"
+automation = "refused"
+automation_note = "Pages answered 403 with a 'Just a moment' bot check on 2026-12-26. robots.txt allows general reading but closes the site to several AI crawlers by name."
+summary = "Free images of microfilmed Catholic registers for most parishes in Ireland, mostly to about 1880. There is no name search: you go to a parish and turn pages."
+coverage = "Over 1,000 parishes in all 32 counties, mostly to about 1880. Not every parish or every chapel was filmed, and some parishes hold earlier or later books than the film shows. Findmypast and Ancestry sell or give name indexes made from these same images, so they share the gaps. We could not read the site's own help pages."
+locator = "Diocese, parish, National Library microfilm number and item, event and date, and the image number. Example: Diocese of Tuam, parish name, microfilm 04219 / 05, baptisms, 3 May 1851, image 27 (invented)."
+search = "Find the parish by name or on the map; Catholic parishes often have other names than civil parishes. Use Filter Events/Dates to jump to a month. Read every register listed, as two chapels may have kept separate books for the same years."
+control = "Open the register and confirm entries exist for each month of the years you need. Write down any month that is blank, faint or missing. A clean run with no match is a real result; a gap is not."
+checked = 2026-12-26
+see_also = ["ie-rootsireland", "ie-irishgenealogy-church"]
+
+[[evidence]]
+says = "The images are not indexed or transcribed by the Library."
+basis = "quoted"
+url = "https://timeline.ie/catholic-parish-registers-online/"
+quote = "The registers have not been indexed or transcribed, these are images of each page"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The Library points to other sites for a name search."
+basis = "quoted"
+url = "https://www.nli.ie/family-history/further-research"
+quote = "Where a parish of origin or date is unknown, a search by name is available"
+checked = 2026-12-26
+
+[[issue]]
+id = "parishes-and-chapels-missed"
+title = "Whole parishes, or one chapel of a parish, were never filmed"
+effect = "hides"
+detail = "One parish is reported to have only one of its two chapels on film."
+instead = "Check a list of surviving registers for the parish. Ask the parish itself, or see whether RootsIreland has a transcript."
+basis = "quoted"
+url = "https://www.johngrenham.com/blog/2018/10/15/the-catholic-registers-are-rotting/"
+quote = "A few parishes were missed entirely"
+checked = 2026-12-26
+
+[[issue]]
+id = "earlier-books-not-on-film"
+title = "The first date on the film is not always the first register"
+effect = "hides"
+instead = "Compare the dates with RootsIreland's source list for the county before saying that no earlier records survive."
+basis = "quoted"
+url = "https://www.johngrenham.com/blog/2018/10/15/the-catholic-registers-are-rotting/"
+quote = "dozens of parishes have records earlier than those filmed by the Library"
+checked = 2026-12-26
+
+[[issue]]
+id = "indexes-made-from-poor-film"
+title = "Name indexes made from the film miss people where the film is out of focus"
+effect = "hides"
+instead = "When an index finds nothing, turn the pages of the register for those years."
+basis = "quoted"
+url = "https://www.johngrenham.com/blog/2018/10/15/the-catholic-registers-are-rotting/"
+quote = "some films are so out of focus as to be illegible"
+checked = 2026-12-26
+
+[[issue]]
+id = "overlapping-registers"
+title = "Two registers for the same parish can cover the same years"
+effect = "hides"
+instead = "Open every register in the parish list that overlaps your dates."
+basis = "quoted"
+url = "https://timeline.ie/catholic-parish-registers-online/"
+quote = "These may be registers for two different chapels within one large parish"
+checked = 2026-12-26
+
+[[issue]]
+id = "film-dates-leave-things-out"
+title = "The dates given for a film can leave out a section, and frames can jump decades"
+effect = "hides"
+detail = "Seen by this project earlier in December 2026 and not rechecked, because the site refused our reader today. One film labelled 1834 also held a parish census of 1860; some page spreads were filmed twice."
+instead = "Turn to the end of the film. Read the date on each page, not the date in the title."
+basis = "reported"
+url = "https://registers.nli.ie/"
+checked = 2026-12-26

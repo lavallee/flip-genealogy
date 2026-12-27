@@ -1,0 +1,61 @@
+id = "billiongraves"
+name = "BillionGraves"
+url = "https://billiongraves.com/"
+publisher = "BillionGraves Holdings"
+countries = ["*"]
+records = ["cemetery", "burial", "photograph"]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the whole main site to general robots."
+summary = "Gravestone photographs with a map position for each. Use it beside Find a Grave, since a stone may be on one and not on the other."
+coverage = "Worldwide but uneven. A cemetery may be only partly photographed, and photographs may wait a long time to be typed. The cemetery's map shows both."
+locator = "Record number, name, cemetery, place, map position, and the date of the photograph."
+search = "Start with the surname alone and the country or state. The phonetic filter uses only the consonants, so it is very broad."
+control = "Find the cemetery and look at its map. If it has no dots near the family's plot, the search proves nothing."
+checked = 2026-12-26
+see_also = ["findagrave", "interment-net"]
+
+[[evidence]]
+says = "It mixes gravestones placed on a map with other kinds of record."
+basis = "quoted"
+url = "https://support.billiongraves.com/support/solutions/articles/35000028517-what-are-search-filters-how-can-they-help-"
+quote = "BillionGraves GPS Headstone Records. Photos uploaded with the BG app"
+checked = 2026-12-26
+
+[[evidence]]
+says = "A last name is required for a search."
+basis = "quoted"
+url = "https://support.billiongraves.com/support/solutions/articles/35000020239-how-do-i-search-for-a-grave-"
+quote = "Fill in the Last Name (required field), and optional fields as appropriate"
+checked = 2026-12-26
+
+[[issue]]
+id = "photographed-but-not-typed"
+title = "A stone can be photographed and still not be found by name"
+effect = "hides"
+instead = "Open the cemetery's map. Green dots are photographs that nobody has typed yet. Look through those by eye."
+basis = "quoted"
+url = "https://blog.billiongraves.com/10-frequently-asked-questions-about-billiongraves/"
+quote = "Green dots indicate where GPS-linked photos have already been taken but the names and dates have not been transcribed yet"
+checked = 2026-12-26
+
+[[issue]]
+id = "exact-match-minds-capitals"
+title = "The exact filter treats capital and small letters as different"
+effect = "hides"
+instead = "Turn off 'Exact Match', or type the name with a capital first letter and also in capitals."
+basis = "quoted"
+url = "https://support.billiongraves.com/support/solutions/articles/35000028517-what-are-search-filters-how-can-they-help-"
+quote = "Search will match terms exactly (case sensitive)"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-every-result-is-a-grave"
+title = "A result may be a typed record with no gravestone"
+effect = "misleads"
+instead = "See which collection it is from. Social Security and obituary records are in the same list as stones."
+basis = "quoted"
+url = "https://support.billiongraves.com/support/solutions/articles/35000028517-what-are-search-filters-how-can-they-help-"
+quote = "Social Security Death Index: USA records that contain death dates"
+checked = 2026-12-26

@@ -1,0 +1,42 @@
+id = "za-dutch-reformed"
+name = "South Africa, Dutch Reformed Church Records (Stellenbosch Archive)"
+url = "https://familysearch.org/search/collection/1392488"
+publisher = "FamilySearch, from the Dutch Reformed Church Archive in Stellenbosch"
+countries = ["ZA"]
+places = ["Namibia", "Zimbabwe", "Zambia", "Botswana", "Malawi", "Stellenbosch"]
+records = ["baptism", "marriage", "death", "church"]
+years = [1690, 2011]
+languages = ["af", "nl", "en"]
+access = "free-account"
+automation = "browser"
+automation_note = "robots.txt closes record pages and collection results to crawlers, and it answered our script with 403. See the FamilySearch record."
+summary = "Images and index of Dutch Reformed registers from the church archive at Stellenbosch, covering more than South Africa."
+coverage = "Collection pages give 1690 to 2011. We could not open them, so how much is indexed and which congregations are missing was not established."
+locator = "Congregation, register, years, page or entry, then the FamilySearch image address."
+search = "Search the surname with the congregation. Then browse the congregation's own register."
+control = "Browse one page of the congregation's register and search for a child on it. If the child is not found, that register is not indexed."
+checked = 2026-12-26
+see_also = ["za-eggsa", "za-naairs", "familysearch"]
+
+[[evidence]]
+says = "Baptisms, marriages, memberships and deaths of Dutch Reformed churches from 1690."
+basis = "reported"
+url = "https://familysearch.org/search/collection/1392488"
+checked = 2026-12-26
+
+[[evidence]]
+says = "For a long time it was the only church allowed at the Cape."
+basis = "quoted"
+url = "https://eggsa.org/bdms/ChurchRegisters-inSA.html"
+quote = "the NGK was the only permitted church at the Cape"
+checked = 2026-12-26
+
+[[issue]]
+id = "covers-neighbouring-countries"
+title = "A family in Namibia, Zimbabwe or Zambia is filed under South Africa"
+effect = "hides"
+detail = "From a search extract of the collection page."
+instead = "Search this collection for Dutch Reformed families in Botswana, Malawi, Namibia, Zambia and Zimbabwe."
+basis = "reported"
+url = "https://familysearch.org/search/collection/1392488"
+checked = 2026-12-26

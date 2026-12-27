@@ -1,0 +1,68 @@
+id = "nl-wiewaswie"
+name = "WieWasWie (Who Was Who)"
+url = "https://www.wiewaswie.nl/en/"
+publisher = "CBG, Center for Family History"
+countries = ["NL"]
+records = ["birth", "baptism", "marriage", "death", "burial", "population-register"]
+languages = ["nl", "en"]
+access = "mixed"
+automation = "browser"
+automation_note = "robots.txt closes the search pages, and other pages showed our client an Anubis bot check on 26 December 2026."
+summary = "A shared index of Dutch civil and church records. The free search wants exact names, so a miss often comes from how the name was typed."
+coverage = "Records supplied by the archives that take part. Not every Dutch source is here. We could not read the site's own list of sources."
+locator = "Holding archive, type of record, place, date, act number and inventory number, as shown in the entry. Cite the act, not WieWasWie alone."
+control = "Search a common surname with the same place, source and years. Then repeat your own search in Open Archives."
+see_also = ["openarch", "nl-population-registers"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Dutch birth records become public after 100 years."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/birth-record/"
+quote = "birth records are only public after 100 years"
+checked = 2026-12-26
+
+[[issue]]
+id = "all-first-names-must-match"
+title = "A person with two first names is not found under one"
+effect = "hides"
+detail = "This describes the free search in 2016. The site has been rebuilt since and we could not open it to test."
+instead = "Leave the first name empty, or try every combination. Then repeat the search in Open Archives."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/why-you-are-not-finding-anything-in-wiewaswie/"
+quote = "The entire “first name” field has to match. If a person had multiple first names, they all have to match."
+checked = 2026-12-26
+
+[[issue]]
+id = "prefix-in-surname-box"
+title = "A name with de, van or van der gives no results"
+effect = "hides"
+detail = "Reported for the site as it was in 2016."
+instead = "Type only the main part, such as Vries, in the last name box."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/why-you-are-not-finding-anything-in-wiewaswie/"
+quote = "you have to put “Vries” as the last name, not “De Vries,”"
+checked = 2026-12-26
+
+[[issue]]
+id = "wildcards-are-paid"
+title = "Wildcards do not work without a subscription"
+effect = "hides"
+detail = "Reported for the site as it was in 2016."
+instead = "Use Open Archives, where wildcards are free."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/why-you-are-not-finding-anything-in-wiewaswie/"
+quote = "Without wildcards, you can’t search for"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-date-may-be-the-act-date"
+title = "The birth date in an index is a few days late"
+effect = "misleads"
+scope = "from 1811"
+detail = "A father had some days to report a birth."
+instead = "Open the act and read the date of birth in the text."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/birth-record/"
+quote = "Index sometimes refer to the document date instead of the birth date"
+checked = 2026-12-26

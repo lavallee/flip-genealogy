@@ -1,0 +1,43 @@
+id = "de-zeitungsportal"
+name = "Deutsches Zeitungsportal (German Newspaper Portal)"
+url = "https://www.deutsche-digitale-bibliothek.de/newspaper"
+publisher = "Deutsche Digitale Bibliothek"
+countries = ["DE", "PL"]
+records = ["newspaper"]
+languages = ["de", "en"]
+access = "free"
+automation = "browser"
+automation_note = "Pages show a bot check. The FAQ is said to describe a public API. We could not read its terms."
+summary = "One search over newspapers scanned by many German libraries. Regional libraries hold more, so a miss here is not a miss for Germany."
+coverage = "Depends on which libraries have joined. We could not establish the number of titles or the years. The same library runs Archivportal-D, a search over archive catalogues, with the same bot check."
+locator = "Newspaper title, date, edition, page, holding library, and the permanent link."
+control = "Check that the newspaper and month are in the portal. Then search for a name you can read on one of its pages."
+see_also = ["at-anno", "gov-gazetteer"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The help and FAQ pages stop scripts with a bot check."
+basis = "observed"
+how = "Asked for the FAQ and help pages of the newspaper portal. Both returned an Anubis check page. We stopped."
+url = "https://www.deutsche-digitale-bibliothek.de/content/newspaper/fragen-antworten?lang=en"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-papers-have-text"
+title = "The search box looks only in newspapers that have machine-read text"
+effect = "hides"
+detail = "Seen in an extract from a search: the portal's FAQ says that not all newspapers have searchable text. A later report gives about 90 percent."
+instead = "Find the title by place and date and turn the pages."
+basis = "reported"
+url = "https://www.deutsche-digitale-bibliothek.de/content/newspaper/fragen-antworten"
+checked = 2026-12-26
+
+[[issue]]
+id = "text-quality-varies"
+title = "The same word is found in one paper and missed in another"
+effect = "hides"
+detail = "Seen in an extract from a search: the portal takes the text from its partner libraries unchanged, so its quality differs."
+instead = "Try short words and other words from the same notice."
+basis = "reported"
+url = "https://www.deutsche-digitale-bibliothek.de/content/node/6991?lang=en"
+checked = 2026-12-26

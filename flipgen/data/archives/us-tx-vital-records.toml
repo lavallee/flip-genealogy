@@ -1,0 +1,66 @@
+id = "us-tx-vital-records"
+name = "Texas vital statistics and indexes"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+publisher = "Texas State Library and Archives Commission; certificates at the Texas Department of State Health Services"
+countries = ["US"]
+places = ["Texas"]
+records = ["birth", "marriage", "death", "divorce"]
+years = [1903, 2010]
+languages = ["en"]
+access = "mixed"
+access_note = "The indexes are read in Austin or borrowed on film. Certificates are bought. FamilySearch has death images with a free account."
+automation = "open"
+automation_note = "The guide page answered a plain script. The indexes themselves are on paper and film."
+summary = "Statewide births and deaths from 1903, but thin for the first thirty years. Marriages were not sent to the state until 1966."
+coverage = "Indexes to births and deaths from 1903 to 2010. Marriages before 1966 are only with the county clerk. Delayed birth registration by the state began in 1939, and the library indexes a small part of it."
+locator = "Texas, type, year, county, certificate file number, and whether you saw the index or the certificate."
+control = "Find any entry from the same county and year in the index."
+checked = 2026-12-26
+see_also = ["us-state-vital-records"]
+
+[[evidence]]
+says = "State birth registration began in 1903."
+basis = "quoted"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+quote = "Registration of births at the state level began in 1903"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The State Library has indexes and no certificates."
+basis = "quoted"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+quote = "We do not have the actual certificates"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-consistent-until-1930s"
+title = "Births and deaths were not regularly recorded until the 1930s"
+effect = "hides"
+scope = "1903 to the 1930s"
+instead = "A missing certificate before the 1930s means little. Try a delayed birth certificate, the county clerk, and the census."
+basis = "quoted"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+quote = "It was as late as the 1930s before births were consistently recorded"
+checked = 2026-12-26
+
+[[issue]]
+id = "babies-listed-as-inf-of"
+title = "Babies are listed as 'Inf of' and wives under the husband's name"
+effect = "hides"
+detail = "'Inf of' means 'infant of'. It stands where the first name should be in both birth and death indexes."
+instead = "Search for the father's name, and for 'Inf of' with the surname. Look for a married woman under her husband's first name."
+basis = "quoted"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+quote = "Women are sometimes listed under their husband's first name"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-deaths-in-a-supplement"
+title = "Some deaths before 1903 are in a supplement to the index"
+effect = "hides"
+scope = "before 1903"
+instead = "Look at the supplement to the 1903 to 1940 death index as well as the main list."
+basis = "quoted"
+url = "https://www.tsl.texas.gov/arc/vitalfaq"
+quote = "may be listed in the supplement to the cumulative death index for 1903 through 1940"
+checked = 2026-12-26

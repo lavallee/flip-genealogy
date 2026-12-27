@@ -1,0 +1,64 @@
+id = "hk-carl-smith"
+name = "Carl Smith Collection"
+url = "https://search.grs.gov.hk/en/searchcarl.xhtml"
+publisher = "Government Records Service, Hong Kong"
+countries = ["HK", "CN"]
+places = ["Macau"]
+records = ["catalog", "land", "church", "occupation", "newspaper"]
+languages = ["en", "zh"]
+access = "free"
+automation = "unknown"
+automation_note = "The search page opened for our script. We found no stated rules and did not search."
+summary = "A historian's card index to people and property in early Hong Kong. Each card is a pointer to a source."
+coverage = "People he came across in his reading, both Chinese and foreign. It was not made to cover everyone."
+coverage_url = "https://hongkong.library.utoronto.ca/collection/carl-t-smith-collection"
+locator = "Carl Smith Collection, card number, then the original source named on the card."
+search = "Try several romanised spellings, and the name of a firm or street."
+control = "Search a well-known firm or street of the same period."
+checked = 2026-12-26
+see_also = ["us-chinese-exclusion-files"]
+
+[[evidence]]
+says = "About 140,000 cards on people, land and firms are indexed online."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Hong_Kong"
+quote = "Search the Carl Smith Collection of 140,000 index cards"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The cards are one researcher's notes from original records."
+basis = "quoted"
+url = "https://hongkong.library.utoronto.ca/collection/carl-t-smith-collection"
+quote = "intensive research into a vast quantity of original records, newspapers and publications"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-names-need-and"
+title = "Typing two names returns thousands of results"
+effect = "breaks"
+detail = "A user's tip on a Hong Kong history site."
+instead = "Put the word AND in capitals between the names, in the keyword box."
+basis = "quoted"
+url = "https://gwulo.com/node/8211"
+quote = "Has to be CAPITAL \"AND\", not lowercase \"and\""
+checked = 2026-12-26
+
+[[issue]]
+id = "card-is-not-the-record"
+title = "A card is cited as if it were the original"
+effect = "misleads"
+instead = "Follow the reference on the card to the newspaper, land file or church book."
+basis = "quoted"
+url = "https://gwulo.com/node/8211"
+quote = "quite often the Carl Smith cards will refer to another reference point of interest"
+checked = 2026-12-26
+
+[[issue]]
+id = "scans-cut-or-faint"
+title = "The last words of a card cannot be read"
+effect = "hides"
+instead = "The original cards are at the Hong Kong Central Library, in the Royal Asiatic Society's collection."
+basis = "quoted"
+url = "https://gwulo.com/node/8211"
+quote = "the images on the PRO scans are sometimes incomplete or faint"
+checked = 2026-12-26

@@ -1,0 +1,61 @@
+id = "ua-interarchive-portal"
+name = "Міжархівний пошуковий портал (Inter-archive Search Portal)"
+url = "https://searcharchives.net.ua/"
+publisher = "State Archival Service of Ukraine and Archium"
+countries = ["UA"]
+places = ["Lviv", "Kyiv", "Poltava", "Khmelnytskyi", "Galicia", "Volhynia", "Podolia"]
+records = ["catalog", "birth", "marriage", "death", "church", "census", "court", "land"]
+languages = ["uk", "ru", "en"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt closes nothing and the page opened for our script. No API was found. The archives’ own sites (TsDIAK and TsDIAL) refused our script."
+summary = "One search over the finding aids of several Ukrainian archives, with millions of scans. It searches the titles of files, not the names in them."
+coverage = "On 2026-12-26 it counted 65,406 fonds, 1,285,992 files and 25,442,223 images. Only some archives take part, among them the central historical archives in Kyiv and Lviv and the state archives of Lviv, Poltava, Kirovohrad, Kyiv and Khmelnytskyi regions. We could not establish what the war has destroyed or closed."
+locator = "Archive, fonds (фонд), inventory (опис), file (справа), leaf (аркуш). An invented example: ф. 100, оп. 1, спр. 25, арк. 5."
+search = "Search in Ukrainian for the village and \"метрична книга\". Try the Russian form too, because many old titles are in Russian."
+control = "Check that the archive is on the list of those taking part. Then search for the name of the district."
+checked = 2026-12-26
+see_also = ["rtr-foundation", "pl-agad", "gesher-galicia", "jri-poland"]
+
+[[evidence]]
+says = "The portal counts its holdings and lists the archives that take part."
+basis = "observed"
+how = "Opened the home page. It showed 65,406 fonds, 81,138 inventories, 1,285,992 files and 25,442,223 images."
+checked = 2026-12-26
+
+[[evidence]]
+says = "By the end of 2025 about 4 per cent of the national archives was digitised."
+basis = "reported"
+url = "https://interfax.com.ua/news/general/1135667.html"
+quote = "в Україні оцифровано 4% від усього Національного архівного фонду"
+checked = 2026-12-26
+
+[[issue]]
+id = "titles-not-names"
+title = "The search reads finding aids, so an ancestor’s name will rarely be found"
+effect = "hides"
+instead = "Search for the parish and year, then read the book."
+basis = "quoted"
+url = "https://searcharchives.net.ua/"
+quote = "здійснюється за повними текстами довідкового апарату"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-archives-missing"
+title = "Most regional archives are not in this portal"
+effect = "hides"
+instead = "Go to the site of the regional archive, FamilySearch and the volunteer lists on Ukrainian Wikisource."
+basis = "observed"
+how = "Read the list of archives taking part. It named two central historical archives and a few regions, not all of them."
+checked = 2026-12-26
+
+[[issue]]
+id = "scans-elsewhere-on-familysearch"
+title = "New scans of registers may appear on FamilySearch and not here"
+effect = "hides"
+detail = "The government reported in 2023 that 20 state archives had agreements to scan genealogical records. Check who published each set."
+instead = "Search the FamilySearch catalogue for the archive and fonds number as well."
+basis = "quoted"
+url = "https://www.kmu.gov.ua/news/dvadtsiat-derzhavnykh-arkhiviv-pidpysaly-uhody-pro-masovane-otsyfruvannia"
+quote = "підписано вже 20 договорів з державними архівами України"
+checked = 2026-12-26

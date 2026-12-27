@@ -1,0 +1,65 @@
+id = "kr-jokbo"
+name = "Korean clan genealogies (jokbo 족보)"
+url = "https://jokbo.skku.edu/"
+publisher = "Clan associations; Sungkyunkwan University, National Library of Korea and FamilySearch hold copies"
+countries = ["KR", "KP"]
+records = ["tree", "book"]
+languages = ["ko", "zh"]
+access = "mixed"
+access_note = "Some copies are free online, others are in libraries or with the clan."
+automation = "unknown"
+automation_note = "The university's site did not answer our script. FamilySearch refused it."
+summary = "Printed clan genealogies, the usual start for Korean families. Later editions took in many unrelated lines."
+coverage = "Mostly the male line of a clan with one seat (bongwan). Early books listed daughters' lines too. FamilySearch's Korean collection was not opened, so its indexing is not established."
+coverage_url = "https://encykorea.aks.ac.kr/Article/E0052821"
+locator = "Clan and seat, title, edition year, branch, volume, page, and generation number."
+search = "Know the surname in Chinese characters, the clan seat and the generation character (dollimja) first."
+control = "Find a well-documented member of the clan, such as an examination graduate, in the same edition."
+checked = 2026-12-26
+see_also = ["cn-familysearch-jiapu", "familysearch"]
+
+[[evidence]]
+says = "Descendants of clerks and of secondary sons were added in large numbers in the early 1900s."
+basis = "quoted"
+url = "https://encykorea.aks.ac.kr/Article/E0052821"
+quote = "20세기 전반의 족보에 이들의 편입이 급증하게 된다"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Sungkyunkwan University has a searchable database of early books."
+basis = "reported"
+url = "https://jokbo.skku.edu/ENG/intro/introduction.jsp"
+checked = 2026-12-26
+
+[[issue]]
+id = "joined-later"
+title = "A line is attached to a famous clan in an edition of the 1800s or 1900s"
+effect = "misleads"
+scope = "19th and 20th centuries"
+detail = "The National Archives of Korea says that once the old order fell, the checks went with it and many more people are thought to have entered such books."
+instead = "Find the earliest edition that has your line. Compare it with household registers (hojeok) and examination lists."
+basis = "quoted"
+url = "https://www.archives.go.kr/archivesdata/upFile/palgan/1388996957375.pdf"
+quote = "최소한의 검증 시스템이 사라지면서"
+checked = 2026-12-26
+
+[[issue]]
+id = "chosen-and-inflated"
+title = "The offices and virtues listed are taken as plain fact"
+effect = "misleads"
+instead = "Treat them as what the family wished to pass on. Look for the office in official lists."
+basis = "quoted"
+url = "https://www.archives.go.kr/archivesdata/upFile/palgan/1388996957375.pdf"
+quote = "부풀린 결과물이라는 점을 잊어서는 안 될 것이다"
+checked = 2026-12-26
+
+[[issue]]
+id = "people-left-out"
+title = "A person of low standing, or a line that had lost its standing, is not in the book"
+effect = "hides"
+detail = "The encyclopedia says county clerks and commoners were kept out, and that fallen lines may have been deleted."
+instead = "Absence from the clan book does not show that the person did not exist. Try the household register."
+basis = "quoted"
+url = "https://encykorea.aks.ac.kr/Article/E0052821"
+quote = "향리층과 상민도 배제되었다"
+checked = 2026-12-26

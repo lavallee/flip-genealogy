@@ -1,0 +1,66 @@
+id = "us-oh-death-records"
+name = "Ohio death records (Ohio History Connection and the probate courts)"
+url = "https://ohiohistory.libguides.com/vital/death"
+publisher = "Ohio History Connection"
+countries = ["US"]
+places = ["Ohio", "Columbus", "Cleveland", "Cincinnati"]
+records = ["death"]
+years = [1867, 1970]
+languages = ["en"]
+access = "mixed"
+access_note = "FamilySearch has certificates for 1908 to 1953 with a free account. The Ohio History Connection takes orders for copies."
+automation = "browser"
+automation_note = "The index at resources.ohiohistory.org answered 403 to a script, and robots.txt closes its death search. The guide page answered."
+summary = "One date divides everything: 20 December 1908. Before it, a line in a county ledger. After it, a state certificate."
+coverage = "The Ohio History Connection has probate death books for only 24 of the 88 counties. For the rest, ask the county. Deaths from 1971 are with the state health department. No law required death records before 1867. This record does not cover births."
+locator = "Before: county, probate court, record of deaths, volume, page. After: Ohio Department of Health, year, certificate number."
+control = "Find another death in the same county and year in the same index or book."
+checked = 2026-12-26
+see_also = ["us-state-vital-records"]
+
+[[evidence]]
+says = "From 1867 to 19 December 1908 the probate court of each county kept one line for each death."
+basis = "quoted"
+url = "https://ohiohistory.libguides.com/vital/death"
+quote = "Each county's probate court was responsible for recording the death as a single line entry in a ledger book"
+checked = 2026-12-26
+
+[[evidence]]
+says = "State certificates for 20 December 1908 to 1970 are at the Ohio History Connection."
+basis = "quoted"
+url = "https://ohiohistory.libguides.com/vital/death"
+quote = "We hold Ohio Department of Health death certificates from December 20, 1908 through 1970"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-index-before-december-1908"
+title = "Deaths before 20 December 1908 have no statewide index"
+effect = "hides"
+scope = "1867 to 1908"
+instead = "Find the county first, from the census, a will or a newspaper. Then ask for that county's probate court book."
+basis = "quoted"
+url = "https://ohiohistory.libguides.com/vital/death"
+quote = "There is no statewide index to these records before December 20, 1908"
+checked = 2026-12-26
+
+[[issue]]
+id = "parents-blank-for-adults"
+title = "Early entries leave the parents blank for adults"
+effect = "misleads"
+scope = "1867 to 1908"
+instead = "A blank does not mean the parents were unknown. Look to a will, an obituary or a marriage record."
+basis = "quoted"
+url = "https://ohiohistory.libguides.com/vital/death"
+quote = "these fields were typically filled out only for the deaths of children"
+checked = 2026-12-26
+
+[[issue]]
+id = "stillborn-filed-apart"
+title = "Stillborn children are filed apart in most years"
+effect = "hides"
+scope = "1908 to 1953"
+instead = "Ask for the separate series for 1918 to 1919 and 1922 to 1953. In the other years they are with the main certificates."
+basis = "quoted"
+url = "https://ohiohistory.libguides.com/vital/death"
+quote = "The stillborn death certificates of 1918-1919 and 1922-1953 are filed separately"
+checked = 2026-12-26

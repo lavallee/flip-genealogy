@@ -1,0 +1,69 @@
+id = "ancestry"
+name = "Ancestry"
+url = "https://www.ancestry.com/"
+publisher = "Ancestry.com"
+countries = ["*"]
+records = ["birth", "marriage", "death", "census", "probate", "military", "immigration", "naturalization", "newspaper", "directory", "school", "slavery", "indigenous", "tree"]
+languages = ["en"]
+access = "subscription"
+access_note = "Free on computers at any National Archives research room in the United States, and at some public libraries."
+automation = "refused"
+automation_note = "The terms bar access by any manual, automated or programmatic method beyond normal human use, and bar using the content to train AI. robots.txt also closes many record pages."
+summary = "A very large paid site with strong indexes to United States records. It ranks results by likeness and mixes records with members' family trees, so the first result is a suggestion and not an answer."
+coverage = "Censuses, passenger lists, draft cards, wills, city directories and much else, collection by collection. Each collection page says what it holds and where the originals are. A total list of gaps does not exist on the site as far as we could find."
+coverage_url = "https://www.ancestry.com/search/collections/catalog/"
+locator = "The original record first: archive, series, roll or box, page and line. Then the Ancestry collection title and the image number. A link to a search result is not a citation."
+search = "Find the collection in the Card Catalog and search inside it. Read its description and source before you trust a gap. Tick \"Exact\" on one or two fields at most."
+control = "In the same collection, search a common surname with the same place and years. If the collection offers browsing, open the place and year to see that the images exist."
+checked = 2026-12-26
+see_also = ["fold3", "familysearch"]
+
+[[evidence]]
+says = "Access beyond ordinary human use is not allowed."
+basis = "quoted"
+url = "https://www.ancestry.com/c/legal/termsandconditions"
+quote = "any manual, automated, or programmatic method that exceeds the intended standard human use of the Services"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Ancestry and Fold3 are free in National Archives research rooms."
+basis = "quoted"
+url = "https://www.archives.gov/research/immigration/passenger-arrival"
+quote = "Free access to Ancestry.com and Fold3.com is available in all research rooms at the National Archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "member-trees-unchecked"
+title = "Members' family trees are not checked by anyone"
+effect = "misleads"
+scope = "trees and hints based on them"
+detail = "Many trees repeat one another. Ten trees that agree can all come from one guess."
+instead = "Follow a tree to the record it cites. If it cites only other trees, it proves nothing."
+basis = "quoted"
+url = "https://help.ancestry.com/hc/en-us/articles/53933304179347-Searching-Public-Family-Trees"
+quote = "Trees created by Ancestry members are not checked for accuracy"
+checked = 2026-12-26
+
+[[issue]]
+id = "exact-place-drops-wider-places"
+title = "\"Exact to this place\" drops records that name only the county"
+effect = "hides"
+scope = "location filter"
+detail = "A record that gives the county and not the town is left out when the town is set to exact."
+instead = "Use the county or state setting, or leave the place inexact and filter afterwards."
+basis = "quoted"
+url = "https://help.ancestry.com/hc/en-us/articles/53933347309331-Ancestry-Search-Tips"
+quote = "a record with just Alameda, California, USA"
+checked = 2026-12-26
+
+[[issue]]
+id = "wildcard-pages-disagree"
+title = "Ancestry's own help pages disagree on how wildcards work"
+effect = "hides"
+scope = "names with * or ?"
+detail = "One page asks for at least three ordinary letters and says the first and last character cannot both be wild. Another says one letter is enough anywhere. Both say wildcards do not work with Soundex."
+instead = "Keep three or more real letters, and test the pattern on a name you know is in the collection."
+basis = "quoted"
+url = "https://help.ancestry.com/hc/en-us/articles/53933334751763-Searching-with-Wild-Cards"
+quote = "All searches containing wild cards must contain at least 3 non-wild card letters"
+checked = 2026-12-26

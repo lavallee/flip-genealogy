@@ -1,0 +1,58 @@
+id = "at-genteam"
+name = "GenTeam"
+url = "https://www.genteam.eu/"
+publisher = "GenTeam, volunteers led by Felix Gundacker"
+countries = ["AT", "CZ", "SK", "SI", "DE"]
+places = ["Vienna", "Lower Austria", "Bohemia", "Moravia", "South Tyrol"]
+records = ["baptism", "marriage", "death", "burial", "occupation", "gazetteer"]
+languages = ["de", "en"]
+access = "free-account"
+automation = "browser"
+automation_note = "Searching needs an account that a person approves. No robots.txt file. Another project reports that the terms ban automated reading. We did not find the wording."
+summary = "Free name indexes made by volunteers, strongest for Vienna. They give the book and page, which you then open on Matricula or elsewhere."
+coverage = "Many separate databases with different years. The place directory covers about 76,000 places in Austria, Czechia, Slovakia and Slovenia, with their parishes in 1938."
+coverage_url = "https://www.genteam.eu/de/faq-menu-de"
+locator = "GenTeam, database name, entry, and then the register: parish, book, page."
+search = "Start with the overall search only for rare names. Then search in the single database, which has more fields."
+control = "In the same database, search a common surname for the same parish and year."
+see_also = ["matricula", "at-lehmann", "at-anno"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "More than 23 million entries, free after registration."
+basis = "quoted"
+url = "https://www.genteam.at/index.php?lang=en"
+quote = "The collection currently contains more than 23 million entries"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-wildcards"
+title = "A search with * or ? finds nothing"
+effect = "hides"
+instead = "Choose 'contains' or 'begins with', and type only the letters you are sure of."
+basis = "quoted"
+url = "https://www.genteam.eu/de/faq-menu-de"
+quote = "Die Platzhalter * und ? können bei der Suche auf GenTeam nicht verwendet werden"
+checked = 2026-12-26
+
+[[issue]]
+id = "is-means-exactly"
+title = "Searching Maria does not find Anna Maria"
+effect = "hides"
+detail = "The option 'is' matches the exact letters only. 'Contains' also finds old female forms such as Hoferin."
+instead = "Use 'contains' for first names."
+basis = "quoted"
+url = "https://www.genteam.eu/de/faq-menu-de"
+quote = "findet ausschließlich Einträge für \"Maria\", aber keine Einträge für \"Marie\""
+checked = 2026-12-26
+
+[[issue]]
+id = "indexed-years-differ-by-parish"
+title = "A Vienna parish is included but your years are not"
+effect = "hides"
+detail = "For Vienna Protestants, for example, one update added deaths for 1870 to 1876 and 1880 to 1889, with a break between."
+instead = "Open 'Hilfe/Info' in the database and read which years are indexed for the parish."
+basis = "quoted"
+url = "https://www.genteam.eu/de/faq-menu-de"
+quote = "welche Pfarren bzw. Kultusgemeinden für welchen Zeitraum indiziert sind"
+checked = 2026-12-26

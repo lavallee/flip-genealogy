@@ -24,12 +24,16 @@ COVERAGE_STATUSES = ("read", "not_read", "not_online")
 
 # --- Name normalization & local name index ---------------------------------
 
+# Letters that carry no separate accent to take off. Other alphabets are kept as they are.
+_LETTERS = str.maketrans({"ł": "l", "ø": "o", "đ": "d", "ð": "d", "ß": "ss", "æ": "ae", "œ": "oe", "þ": "th", "ı": "i"})
+
+
 def normalize_name(text: str) -> str:
     """Fold accents, case, punctuation, j/y/i, and doubled letters for surname
     and given-name matching across historical spellings."""
-    flat = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
-    flat = flat.lower()
-    flat = re.sub(r"[^a-z0-9\s]", " ", flat)
+    flat = unicodedata.normalize("NFKD", (text or "").lower().translate(_LETTERS))
+    flat = "".join(c for c in flat if not unicodedata.combining(c))
+    flat = re.sub(r"[^\w\s]|_", " ", flat)
     flat = flat.replace("j", "i").replace("y", "i")
     flat = re.sub(r"([a-z])\1+", r"\1", flat)
     return " ".join(flat.split())
@@ -83,6 +87,8 @@ def search_name_index(
     """Search all local name-index JSONL files with normalized phonetic/variant matching."""
     q_tokens = normalize_name(query).split()
     p_norm = normalize_name(place) if place else ""
+    if query.strip() and not q_tokens:
+        return []  # nothing to look for is not the same as everything
     hits: list[dict] = []
     for row in load_name_entries(root):
         haystack = normalize_name(

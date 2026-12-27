@@ -1,0 +1,59 @@
+id = "ru-yandex-archives"
+name = "Поиск по архивам (Yandex archive search)"
+url = "https://yandex.ru/archive"
+publisher = "Yandex, with Russian state archives"
+countries = ["RU"]
+places = ["Moscow", "Astrakhan", "Orenburg", "Irkutsk"]
+records = ["birth", "baptism", "marriage", "death", "church", "census", "newspaper", "directory"]
+years = [1700, 1920]
+languages = ["ru"]
+access = "free-account"
+access_note = "A Yandex account may be needed to see the pages. We did not test this."
+automation = "browser"
+automation_note = "robots.txt allows the front page and closes the image service."
+summary = "A full-text search of old Russian handwriting, read by a computer. It can find a name in a register that nobody has indexed."
+coverage = "The help page counts more than 23 million sheets from the 18th to the early 20th century. Only archives that have handed over scans are included. Check the list for your province."
+coverage_url = "https://yandex.ru/archive/help"
+locator = "Archive, fonds, inventory, file, leaf. Do not cite only the Yandex link."
+search = "Type the name in Russian letters with the village. Try short forms and other spellings."
+control = "Search for the parish or village alone and check that files from it appear for your years."
+checked = 2026-12-26
+see_also = ["ua-interarchive-portal", "ru-obd-memorial"]
+
+[[evidence]]
+says = "The service has more than 23 million sheets."
+basis = "quoted"
+url = "https://yandex.ru/archive/help"
+quote = "более 23 миллионов листов архивных документов"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-yet-digitised"
+title = "No result may only mean the archive has not handed over the papers"
+effect = "hides"
+instead = "Check that files for the parish are here. If not, ask the regional archive."
+basis = "quoted"
+url = "https://yandex.ru/archive/help"
+quote = "возможно, нужные вам документы ещё не оцифрованы в архиве или не переданы для публикации на сервисе"
+checked = 2026-12-26
+
+[[issue]]
+id = "patronymic-looks-like-surname"
+title = "What looks like a surname can be the father’s name"
+effect = "misleads"
+instead = "Do not build a line on the surname alone. A man called Ivan Petrov may be Ivan, son of Pyotr."
+basis = "quoted"
+url = "https://yandex.ru/archive/help"
+quote = "раньше отчества часто заканчивались на «-ов»"
+checked = 2026-12-26
+
+[[issue]]
+id = "julian-dates"
+title = "Dates before February 1918 are in the old calendar"
+effect = "misleads"
+scope = "before February 1918"
+instead = "Copy the date as written and mark it \"old style\". Add 12 days in the 1800s or 13 in the 1900s to compare it."
+basis = "reported"
+url = "https://script.byu.edu/russian-handwriting/tools/calendars"
+quote = "before 1918, the Russian Empire used the Julian calendar"
+checked = 2026-12-26

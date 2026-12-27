@@ -1,0 +1,71 @@
+id = "channel-islands-civil-registration"
+name = "Channel Islands civil registers (Guernsey, Jersey, Alderney, Sark)"
+url = "https://www.priaulxlibrary.co.uk/articles/article/civil-records-guernsey"
+publisher = "The Greffe and Priaulx Library, Guernsey; Superintendent Registrar, Jersey"
+countries = ["GG", "JE"]
+places = ["Channel Islands", "Guernsey", "Jersey", "Alderney", "Sark"]
+records = ["birth", "marriage", "death"]
+years = [1840, 2026]
+languages = ["en", "fr"]
+access = "on-site"
+access_note = "Guernsey: indexes and film at the Priaulx Library. Jersey: by appointment, or paid research. Findmypast lists Guernsey civil sets."
+automation = "unknown"
+automation_note = "The registers are used in person. The Priaulx Library site asks robots to wait 10 seconds between pages."
+summary = "Each island keeps its own registers, and none of them is in the England and Wales index. Guernsey files women under their maiden names."
+coverage = "Guernsey from 1840, Jersey from 1842, Alderney from 1850. Sark from 1915. In Guernsey all marriages are in the civil register only from 1920."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/birth-marriage-death-channel-islands-and-man/"
+locator = "Island, register office, event, date and entry number."
+search = "For Guernsey deaths search the woman's maiden name. Look up Le, De and similar names under the main part of the name. Entries mix French and English, so Jean and John can be one man."
+control = "Search for a brother or sister born in the same ten years. If none is there, use the church registers."
+checked = 2026-12-26
+see_also = ["uk-census-england-wales"]
+
+[[evidence]]
+says = "The start in Alderney and Guernsey."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/birth-marriage-death-channel-islands-and-man/"
+quote = "Visit the Priaulx Library for civil records for Guernsey from 1840, Alderney from 1850"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Jersey's holdings."
+basis = "quoted"
+url = "https://gov.je/Government/Departments/JusticeHomeAffairs/OfficeSuperintendentRegistrar/FamilyHistoryResearch/Pages/home.aspx"
+quote = "stillbirth, death and marriage records in Jersey from 1842 to present day"
+checked = 2026-12-26
+
+[[evidence]]
+says = "How names with Le and De are filed."
+basis = "quoted"
+url = "https://www.priaulxlibrary.co.uk/articles/article/civil-records-guernsey"
+quote = "Surnames beginning with Le, De etc. are indexed under the main element of the name"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The start on each island."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/birth-marriage-death-channel-islands-and-man/"
+quote = "Guernsey in 1840, Jersey in 1842, Alderney in 1850 and Sark in 1915"
+checked = 2026-12-26
+
+[[issue]]
+id = "women-under-maiden-name"
+title = "A married woman's death in Guernsey is filed under her maiden name"
+effect = "hides"
+scope = "Guernsey, until about the 1950s"
+instead = "Search deaths under the surname she was born with."
+basis = "quoted"
+url = "https://www.priaulxlibrary.co.uk/articles/article/civil-records-guernsey"
+quote = "will be indexed on the death register under her maiden name alone"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-registration-patchy"
+title = "Many early births and deaths in Guernsey were not registered"
+effect = "hides"
+scope = "Guernsey, 1840 to about 1870"
+instead = "Check church baptisms for births before 1870, and church burials for deaths."
+basis = "quoted"
+url = "https://www.priaulxlibrary.co.uk/articles/article/civil-records-guernsey"
+quote = "it was at least twenty years before the system was running satisfactorily"
+checked = 2026-12-26

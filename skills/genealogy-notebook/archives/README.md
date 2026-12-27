@@ -1,9 +1,20 @@
-# Archive Playbooks & Site-Specific Expediters
+# Archives: the guide and the playbooks
 
-Each guide below gives an agent the practical hints needed to search, locate,
-capture, and cite records responsibly without wasting tokens or tripping rate
-limits. Run `flipgen archive sites` for the machine-readable catalog and
-`flipgen archive parse <url-or-citation>` to extract normalized origin fields.
+Start with the guide. It has a record for each source: what it holds, what it
+lacks, how to show that a search works, how to cite it, and the ways it is known
+to hide or misstate a record.
+
+```bash
+flipgen archive find --place Ireland --record baptism --year 1840
+flipgen archive show freebmd
+```
+
+The same guide is on the web at <https://lavallee.github.io/flip-genealogy/archives/>.
+A place that is missing has not been written up yet; that says nothing about
+whether records exist. Every claim there is quoted from the source, seen by us, or
+marked as reported. If you find one that is wrong, trust the archive and say so.
+
+`flipgen archive parse <url-or-citation>` turns an address or citation into origin fields.
 
 ## Reasonable Use (applies to every archive)
 
@@ -19,9 +30,7 @@ limits. Run `flipgen archive sites` for the machine-readable catalog and
 
 ## Guides
 
-For a country not listed here, [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy/tree/main/archives)
-by Matt Prusak (MIT) has guides to about twenty more, among them Ireland, Scotland, Hungary, Mexico, Australia and
-Jewish genealogy. We have not checked them; confirm access and coverage at the archive itself.
+The pages below are about working method, not coverage.
 
 - [FamilySearch](familysearch.md) — DGS/film/image URLs, catalog vs. indexed search, affiliate/FHC access flags, register calibration
 - [Québec & French-Canadian (BAnQ, PRDH, Drouin)](quebec-banq-prdh.md) — notarial cotes (`CN/TL/TP`), dit names, PRDH vs. original register leaves

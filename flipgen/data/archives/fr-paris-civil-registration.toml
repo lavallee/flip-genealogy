@@ -1,0 +1,61 @@
+id = "fr-paris-civil-registration"
+name = "Archives de Paris: civil registration and reconstituted acts"
+url = "https://archives.paris.fr/"
+publisher = "Archives de Paris"
+countries = ["FR"]
+places = ["Paris"]
+records = ["birth", "baptism", "marriage", "death", "burial", "cemetery", "census", "military"]
+languages = ["fr"]
+access = "free"
+automation = "open"
+automation_note = "robots.txt closes /_arkotheque/ and /tags/ only. We read help pages, not the image viewer. Work slowly and by hand for images."
+summary = "Almost all Paris registers from before 1860 burned in 1871, and only about a third were rebuilt. Before 1860, failing to find someone is the normal result."
+coverage = "Rebuilt acts from the 16th century to 1859, with an index on cards, and the later registers by district (arrondissement). About 5 million earlier acts are lost. We did not check the last year now online."
+locator = "Archives de Paris, type of act, date, district or former parish, reference, act number, image. Say 'acte reconstitué' for a rebuilt act."
+search = "Before 1860: look in the index cards by type of act and name, then in the rebuilt acts by date. From 1860: find the district and use its tables."
+control = "Open the card drawer for a very common surname and check that the letters just before and after your name are there. Then test one card by opening its act."
+see_also = ["fr-departmental-archives", "fr-filae"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Of about 8 million acts burned, 2.7 million were rebuilt."
+basis = "quoted"
+url = "https://www.rfgenealogie.com/node/6708"
+quote = "2,7 millions d’actes ont été reconstitués sur les 8 millions qu’on estime partis en fumée"
+checked = 2026-12-26
+
+[[issue]]
+id = "most-pre-1860-acts-gone"
+title = "A Paris birth, marriage or death before 1860 cannot be found"
+effect = "hides"
+scope = "before 1860"
+detail = "Both copies of the registers burned in May 1871. About two in three acts were never rebuilt, so a miss says very little."
+instead = "Write that the act was not among the rebuilt ones. Try notarial records and the acts of children, and look for the surviving church copy."
+basis = "quoted"
+url = "https://www.filae.com/ressources/etat-civil-reconstitue-paris-collection-archives-departementales/"
+quote = "Après l’incendie, un tiers des actes a été reconstitué"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-card-is-not-the-act"
+title = "The rebuilt index card gives no parents and no spouse"
+effect = "misleads"
+scope = "16th century to 1859"
+detail = "The index cards (fichier) are very short. The act is a separate set of images."
+instead = "Use the card only to get the date, then open the rebuilt act for that date."
+basis = "quoted"
+url = "https://www.rfgenealogie.com/node/6708"
+quote = "elles ne donnent aucune information détaillée ni même la filiation ou le nom du conjoint"
+checked = 2026-12-26
+
+[[issue]]
+id = "rebuilt-from-family-papers"
+title = "A rebuilt act looks like an original but is not one"
+effect = "context"
+scope = "16th century to 1859"
+detail = "The rebuilt acts were made from copies held by families, notaries and churches."
+instead = "Cite it as a reconstituted act (acte reconstitué) and note which paper it was made from, if shown."
+basis = "quoted"
+url = "https://www.rfgenealogie.com/node/6708"
+quote = "réalisée à partir des copies détenues par les Parisiens"
+checked = 2026-12-26

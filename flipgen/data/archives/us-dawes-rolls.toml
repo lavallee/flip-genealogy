@@ -1,0 +1,83 @@
+id = "us-dawes-rolls"
+name = "Dawes Rolls of the Five Tribes"
+url = "https://www.archives.gov/research/native-americans/dawes"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+places = ["Oklahoma", "Indian Territory"]
+records = ["indigenous", "land", "slavery"]
+years = [1896, 1914]
+languages = ["en"]
+access = "free"
+access_note = "Free in the National Archives Catalog. Land files are on FamilySearch and Ancestry."
+automation = "api"
+automation_note = "The rolls, cards and applications are in the National Archives Catalog, which has an API and a bulk download."
+summary = "Lists of people accepted or refused as citizens of the Cherokee, Choctaw, Chickasaw, Creek and Seminole Nations. They cover only these five nations, in Indian Territory, from about 1898 to 1914."
+coverage = "The final rolls, family cards, applications with testimony, land files and maps. Freedmen, once enslaved by members of the nations, have their own lists, and their cards name former owners. Refused applicants have cards and applications but no land file."
+coverage_url = "https://www.archives.gov/research/native-americans/dawes"
+locator = "Nation, enrolment category, roll number, census card number, and the NAID of the series. The roll number and the card number are different numbers."
+search = "Find the name on the final roll and note the card number. Use the card number for the card and the application. Use the roll number for the land file."
+control = "The example on the National Archives page is William P. Rogers, Cherokee by blood, roll number 11384, card 4747. Find his card, then follow the same steps."
+checked = 2026-12-26
+see_also = ["us-indian-census-rolls", "nara", "familysearch"]
+
+[[evidence]]
+says = "Which nations."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/dawes"
+quote = "only pertain to the Cherokee, Choctaw, Chickasaw, Creek, and Seminole Nations in Indian Territory"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Freedmen cards name owners."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/dawes"
+quote = "Cards for Freedmen applicants include fields for “slave of,” “father’s owner,” and “mother’s owner” as well"
+checked = 2026-12-26
+
+[[issue]]
+id = "refused-cards-have-no-index"
+title = "People refused or doubted are mostly not indexed"
+effect = "hides"
+scope = "D and R cards, except some Cherokee"
+detail = "A search of the approved roll will not find them, though they may have left pages of testimony."
+instead = "Read the D and R cards for the nation. For Cherokee use film P2089."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/dawes"
+quote = "With the exception of some Cherokee applicants, there is no index to the “D” cards or the “R” cards"
+checked = 2026-12-26
+
+[[issue]]
+id = "wrong-number-wrong-file"
+title = "The roll number and the card number lead to different files"
+effect = "misleads"
+scope = "land files and applications"
+detail = "Land files are filed by roll number. Applications are filed by card number."
+instead = "Write down both and label them."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/dawes"
+quote = "arranged by enrollment number (not census card number)"
+checked = 2026-12-26
+
+[[issue]]
+id = "1896-applications-are-separate"
+title = "The 1896 applications were cancelled and are a separate set"
+effect = "context"
+scope = "1896 to 1897"
+detail = "Everyone had to apply again after 1898. A person who died or gave up in between is only in the first set."
+instead = "Search the 1896 series as well. No Seminole applications were made in it."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/dawes"
+quote = "even if they had submitted an 1896 application"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-on-the-roll-is-not-no-ancestry"
+title = "Absence from the rolls does not settle ancestry"
+effect = "misleads"
+scope = "all"
+detail = "No list of everyone with Native American ancestry was ever made. Tribes decide their own membership."
+instead = "Say only that the person is not on this roll."
+basis = "quoted"
+url = "https://www.archives.gov/research/native-americans/rolls"
+quote = "The U.S. Government has never created a list of all people who have Native American ancestry"
+checked = 2026-12-26

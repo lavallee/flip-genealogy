@@ -1,0 +1,58 @@
+id = "at-anno"
+name = "ANNO, AustriaN Newspapers Online"
+url = "https://anno.onb.ac.at/"
+publisher = "Österreichische Nationalbibliothek (Austrian National Library)"
+countries = ["AT"]
+places = ["Vienna", "Austria-Hungary"]
+records = ["newspaper"]
+languages = ["de", "en"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt leaves the main pages open. We did not test the search by script or find terms on it."
+summary = "Free Austrian newspapers and magazines. Useful for death notices, business news and court reports from Vienna and the old empire."
+coverage = "28 million pages and more than 1,600 titles in December 2026. Titles can have gaps, and new years are added through the year."
+coverage_url = "https://anno.onb.ac.at/node/37"
+locator = "Newspaper title, date, page, and the ANNO web address of the page."
+search = "AND, NOT and OR must be in capitals. * stands for any letters."
+control = "Open an issue of the same newspaper from the same month, choose a name you can read, and search for it."
+see_also = ["at-lehmann", "at-genteam"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "More than 90 percent of the collection can be searched by text."
+basis = "quoted"
+url = "https://anno.onb.ac.at/node/37"
+quote = "more than 90% of our digital collection is searchable"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-text-searchable"
+title = "A newspaper can be read but not searched"
+effect = "hides"
+detail = "A page that can be searched has a 'text' button at the upper right."
+instead = "Find the title in the alphabetical list and turn the pages for the date."
+basis = "quoted"
+url = "https://anno.onb.ac.at/node/37"
+quote = "doesn't yet include the whole inventory of digitised newspapers"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-reading-errors"
+title = "A death notice is not found by name"
+effect = "hides"
+detail = "The text was read by machine from old print."
+instead = "Use wildcards and other words from the notice. Then open the issues for the week after the death."
+basis = "quoted"
+url = "https://anno.onb.ac.at/node/37"
+quote = "a high error rate may occur in some texts"
+checked = 2026-12-26
+
+[[issue]]
+id = "title-filter-is-loose"
+title = "Choosing a newspaper title also brings in other papers"
+effect = "misleads"
+instead = "Add the title filter on the left of the results."
+basis = "quoted"
+url = "https://anno.onb.ac.at/node/37"
+quote = "the search does not automatically only take place in the selected title"
+checked = 2026-12-26

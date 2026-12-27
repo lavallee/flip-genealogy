@@ -1,0 +1,47 @@
+id = "ru-obd-memorial"
+name = "ОБД Мемориал (OBD Memorial)"
+url = "https://obd-memorial.ru/html/"
+publisher = "Ministry of Defence of the Russian Federation"
+countries = ["RU", "UA", "BY", "KZ", "GE", "AM", "AZ", "MD", "UZ", "LV", "LT", "EE"]
+records = ["military", "death", "burial", "cemetery"]
+years = [1941, 1945]
+languages = ["ru"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows the site. Its sister site Pamyat Naroda answered our script with a robot check."
+summary = "Red Army dead, missing and captured of 1941 to 1945, with scans of the reports. It covers the whole Red Army, so look here for men from any Soviet republic."
+coverage = "Nearly 17 million scans and 20 million named entries about losses. It says some hospital and wounded lists are still to be found and scanned. For the path of a man’s unit, look at the sister site Pamyat Naroda."
+coverage_url = "https://obd-memorial.ru/html/about.htm"
+locator = "TsAMO (or other archive), fonds, inventory, file, and the entry number on the site."
+search = "Search in Russian letters with surname and year of birth. Then try with only first name, patronymic and village."
+control = "Take a name from a war memorial of the same village and search for it."
+checked = 2026-12-26
+see_also = ["ru-yandex-archives", "arolsen-archives"]
+
+[[evidence]]
+says = "The database has nearly 17 million scans and 20 million entries."
+basis = "quoted"
+url = "https://obd-memorial.ru/html/about.htm"
+quote = "содержит почти 17 млн цифровых копий документов о безвозвратных потерях и 20 млн именных записей"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-man-many-entries"
+title = "One man can have several entries that disagree"
+effect = "misleads"
+detail = "The guide warns that men who lived were sometimes reported killed."
+instead = "Open every scan. Compare the relative’s name and the village, not only the date."
+basis = "reported"
+url = "https://meduza.io/cards/kak-uznat-bolshe-o-voevavshih-rodstvennikah"
+quote = "Потому что в военных документах встречаются ошибки"
+checked = 2026-12-26
+
+[[issue]]
+id = "hospital-lists-missing"
+title = "A man who died of wounds may not be here yet"
+effect = "hides"
+instead = "Ask the Ministry’s archive about its card index of the wounded as well."
+basis = "quoted"
+url = "https://obd-memorial.ru/html/about.htm"
+quote = "еще предстоит найти и оцифровать списки и картотеки ранений, дела санчастей и медсанбатов"
+checked = 2026-12-26

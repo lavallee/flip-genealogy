@@ -1,0 +1,73 @@
+id = "pl-geneteka"
+name = "Geneteka"
+url = "https://geneteka.genealodzy.pl/index.php?op=se&lang=eng"
+publisher = "Polskie Towarzystwo Genealogiczne (Polish Genealogical Society)"
+countries = ["PL", "UA", "BY", "LT"]
+places = ["Warsaw", "Mazovia", "Galicia", "Podlasie", "Volhynia"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["pl", "en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt allows pages but asks for 120 seconds between requests. That is a request to search by hand, not by script."
+summary = "The largest volunteer index to Polish parish and civil registers, with about 69 million entries. It lists only the registers volunteers have typed, so check the coverage of the parish before you trust an empty result."
+coverage = "On 2026-12-26 the home page counted 69,476,350 entries from 6,393 parishes in the modern Polish provinces, Ukraine, Belarus and Lithuania. Coverage is very uneven: over 12 million entries for mazowieckie, under 5,000 for zachodniopomorskie. A parish that is not in the list has not been indexed here."
+coverage_url = "https://geneteka.genealodzy.pl/rejestry.php?lang=eng"
+locator = "Geneteka, province, parish, event, year, act number. Then the register itself: archive, fonds, unit and scan, from the icons in the remarks column."
+search = "Start with the surname page, which counts hits in every province. Then open the parish. Hover over the i icon for notes that are not in the columns. Use * for unknown letters."
+control = "Open the parish with no name typed and read the bar that shows the indexed years for that event. Then search a common local surname in the same parish and years."
+checked = 2026-12-26
+see_also = ["pl-metryki", "pl-szukaj-w-archiwach", "pl-poznan-project", "pl-agad"]
+
+[[evidence]]
+says = "The home page gives the number of entries and parishes in each province."
+basis = "observed"
+how = "Opened the home page. The total line read 6393 parishes, 16389 registers and 69 476 350 entries."
+checked = 2026-12-26
+
+[[evidence]]
+says = "Only parishes with indexed records are listed."
+basis = "reported"
+url = "https://gfo.org/file_download/inline/b3a6a743-a2e1-435a-b82a-13983ea6f365"
+quote = "only the parishes that geneteka has records for are listed"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-province-at-a-time"
+title = "\"All locations\" means all locations in one province, not all of Geneteka"
+effect = "hides"
+detail = "Warsaw has its own entry beside the province around it. Ukraine, Belarus and Lithuania are separate too."
+instead = "Repeat the search in each likely province. Use the surname page first, because it shows counts for all of them side by side."
+basis = "observed"
+how = "Opened the mazowieckie search form. The parish list offers \"all locations\" under one chosen province, and Warsaw is a separate choice from mazowieckie."
+checked = 2026-12-26
+
+[[issue]]
+id = "nearby-parishes-needs-a-parish"
+title = "The 15 km \"nearby parishes\" box does nothing when all locations is chosen"
+effect = "hides"
+detail = "This comes from a society handout, not from Geneteka itself."
+instead = "Pick one parish, then tick the nearby box."
+basis = "reported"
+url = "https://gfo.org/file_download/inline/b3a6a743-a2e1-435a-b82a-13983ea6f365"
+quote = "this filter does not work when “All locations” is selected"
+checked = 2026-12-26
+
+[[issue]]
+id = "year-ranges-hide-gaps"
+title = "The register list shows a first and last year, not the gaps between"
+effect = "hides"
+detail = "A line that runs from 1774 to 1908 does not promise every year in between."
+instead = "Use the coverage bar on the parish page, not the list. Then browse the register for years with no entries."
+basis = "observed"
+how = "Read the public list of about 16,000 registers. Nearly all parishes have one line for each event, such as a first and last year, and only a few lines spell out separate runs of years."
+checked = 2026-12-26
+
+[[issue]]
+id = "placeholder-years"
+title = "Some registers are listed with no year, or with year 0 or 1"
+effect = "hides"
+detail = "We take 0 and 1 to be stand-ins for an unknown year. A search limited by year may leave such entries out. We did not test that."
+instead = "If a parish seems to have nothing in your years, search it again with the year boxes empty."
+basis = "observed"
+how = "In the public list of about 16,400 registers, some 450 had no year at all, and three began with year 0 and 1, for example \"0, 1-1849\"."
+checked = 2026-12-26

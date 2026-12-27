@@ -1,0 +1,67 @@
+id = "us-sanborn-maps"
+name = "Sanborn fire insurance maps, Library of Congress"
+url = "https://www.loc.gov/collections/sanborn-maps/"
+publisher = "Library of Congress"
+countries = ["US"]
+records = ["map"]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "A data package is offered for bulk use. The website showed a bot check, and robots.txt closes /search."
+summary = "Street plans that show each house, its shape, use and number, for thousands of American towns. Most maps after 1922 are not online here."
+coverage = "Atlases published before 1923, and later ones whose copyright was not renewed. Not every town was mapped."
+coverage_url = "https://data.labs.loc.gov/sanborn/README.html"
+locator = "Town, county, state, month and year, volume, sheet number, and the library's item address."
+search = "Find the town and edition, then use the street index on the first sheet."
+control = "Find a public building you know, such as the courthouse, on the same edition."
+checked = 2026-12-26
+see_also = ["david-rumsey", "city-directories", "us-newberry-county-boundaries"]
+
+[[evidence]]
+says = "About 69% of the library's atlases are online."
+basis = "quoted"
+url = "https://data.labs.loc.gov/sanborn/README.html"
+quote = "approximately 69% of the atlases in the collection are digitized and freely available online"
+checked = 2026-12-26
+
+[[issue]]
+id = "late-1920s-not-online"
+title = "A town has no map online after 1922"
+effect = "hides"
+scope = "1923-1928"
+instead = "Look at the library's checklist for the edition. Then try a state library or a subscription set."
+basis = "quoted"
+url = "https://data.labs.loc.gov/sanborn/README.html"
+quote = "those published between 1923 and 1928) have not been digitized, with the exception of a small number"
+checked = 2026-12-26
+
+[[issue]]
+id = "pasted-corrections"
+title = "A building on the sheet is later than the date of the map"
+effect = "misleads"
+detail = "This applies to the volumes that came from the Bureau of the Census."
+instead = "Look for pasted slips and a date of correction before you date a building."
+basis = "quoted"
+url = "https://data.labs.loc.gov/sanborn/README.html"
+quote = "include updates in the form of printed, paste-on corrections"
+checked = 2026-12-26
+
+[[issue]]
+id = "parts-of-town-left-out"
+title = "A street does not appear on any sheet"
+effect = "hides"
+instead = "Check the key map. The makers left out some districts, so the street may still have existed."
+basis = "quoted"
+url = "https://data.labs.loc.gov/sanborn/README.html"
+quote = "not all cities were surveyed completely"
+checked = 2026-12-26
+
+[[issue]]
+id = "bot-check"
+title = "The collection page shows a bot check to a script"
+effect = "breaks"
+instead = "Use the library's data package, or a browser."
+basis = "observed"
+url = "https://www.loc.gov/collections/sanborn-maps/about-this-collection/"
+how = "Asked for the 'about this collection' page and got a bot check. The data package's readme opened normally."
+checked = 2026-12-26

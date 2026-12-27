@@ -1,0 +1,70 @@
+id = "fi-hiski"
+name = "HisKi"
+url = "https://hiski.genealogia.fi/hiski?en"
+publisher = "Suomen Sukututkimusseura (Genealogical Society of Finland)"
+countries = ["FI"]
+records = ["baptism", "birth", "marriage", "burial", "death", "church"]
+languages = ["fi", "sv", "en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt allows ordinary clients but shuts out named AI agents, including Claude-User."
+summary = "A free name index to baptisms, marriages and burials in Finnish Lutheran parishes. It is strongest before 1850 and is a finding aid, not the record."
+coverage = "Lists by parish, with the years typed for each book. The aim was the whole country to 1850. Confirmation books are not included. Orthodox parishes were not checked."
+coverage_url = "https://www.genealogia.fi/en/webservices/hiski/"
+locator = "Parish, event, date and village from HisKi, then the church book, years and page from the scan."
+search = "The site adds a wildcard at the end of each word by itself. Give few details. Older entries are in Swedish, so try Swedish first names and farm names."
+control = "Select the parish alone and check that the event and year are inside the years shown. Then search a common first name."
+checked = 2026-12-26
+see_also = ["fi-church-books", "fi-katiha"]
+
+[[evidence]]
+says = "Many parishes are thinly covered after 1850."
+basis = "quoted"
+url = "https://www.genealogia.fi/en/webservices/hiski/"
+quote = "for many parishes, information has been entered sparsely"
+checked = 2026-12-26
+
+[[issue]]
+id = "after-1850-is-thin"
+title = "Nothing is found after 1850"
+effect = "hides"
+scope = "after 1850"
+detail = "The first plan was to type the whole country to 1850. Later years were added for some parishes only."
+instead = "Open the parish and read the years shown beside each book. For years outside them, use the scanned church books."
+basis = "quoted"
+url = "https://www.genealogia.fi/en/webservices/hiski/"
+quote = "the aim was to enter information for the entire country to 1850"
+checked = 2026-12-26
+
+[[issue]]
+id = "surnames-only-partly-standard"
+title = "A surname search misses the same name in another form"
+effect = "hides"
+detail = "First names are mostly made uniform. Surnames and places are not. The inflected form of a name can be missed."
+instead = "Use a wildcard inside the name (? for one letter, * for several) and also search by first names and place."
+basis = "quoted"
+url = "https://www.genealogia.fi/en/webservices/hiski/"
+quote = "the standardization of surnames and geographical names in particular is still incomplete"
+checked = 2026-12-26
+
+[[issue]]
+id = "both-parents-loses-children"
+title = "Giving the mother's full name hides some of the children"
+effect = "hides"
+detail = "In some baptisms the mother has only a first name, so a search with her patronymic skips them."
+instead = "Search by the father and village, then by the mother's first name alone."
+basis = "quoted"
+url = "https://www.genealogia.fi/en/webservices/hiski/"
+quote = "the mother has only her first name recorded in the original baptismal record"
+checked = 2026-12-26
+
+[[issue]]
+id = "copy-of-a-copy"
+title = "An entry can be a copy of a copy"
+effect = "misleads"
+detail = "Much of the older data was typed from handwritten copies made in the 1920s to 1940s, not from the church books."
+instead = "Check date, village and parents in the scanned book before you cite."
+basis = "quoted"
+url = "https://www.genealogia.fi/en/webservices/hiski/"
+quote = "HisKi's entries are often the result of a three part copying process"
+checked = 2026-12-26

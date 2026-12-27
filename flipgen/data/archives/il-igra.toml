@@ -1,0 +1,36 @@
+id = "il-igra"
+name = "IGRA All Israel Database"
+url = "https://genealogy.org.il/AID/"
+publisher = "Israel Genealogy Research Association"
+countries = ["IL"]
+places = ["Palestine", "Jerusalem", "Haifa", "Tel Aviv"]
+records = ["birth", "marriage", "divorce", "death", "census", "naturalization", "immigration", "school", "newspaper"]
+languages = ["he", "en"]
+access = "mixed"
+access_note = "Some results and images are for paid members."
+automation = "browser"
+automation_note = "robots.txt closes nothing for ordinary pages, but results need a login."
+summary = "A name index made from many lists of people who lived in or came to Israel and the land before 1948."
+coverage = "Many small lists, each described on its own page. We did not measure the years or the size."
+locator = "Name of the data set, the archive that holds the original, and the file or page."
+search = "Search in Hebrew letters as well as Latin ones, and look for a new Hebrew surname."
+control = "Find the data set in the list and search a common surname in it."
+checked = 2026-12-26
+see_also = ["jewishgen", "yad-vashem-names"]
+
+[[evidence]]
+says = "Data stays in the language of the source."
+basis = "quoted"
+url = "https://genealogy.org.il/AID/_includes/faq.php"
+quote = "The data is in the original language"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-image-may-be-membership"
+title = "No image may only mean you are not a paid member"
+effect = "hides"
+instead = "Check the note for the data set before you write that no image exists."
+basis = "quoted"
+url = "https://genealogy.org.il/AID/_includes/faq.php"
+quote = "Either you need to be a paid member or the image is not available"
+checked = 2026-12-26

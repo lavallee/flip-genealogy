@@ -1,0 +1,58 @@
+id = "us-freedmens-bureau"
+name = "Freedmen's Bureau records"
+url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+publisher = "National Archives and Records Administration (NARA); images on FamilySearch"
+countries = ["US"]
+records = ["slavery", "marriage", "school", "institution", "court", "land", "military"]
+years = [1861, 1878]
+languages = ["en"]
+access = "free-account"
+access_note = "Images are on FamilySearch. NARA warns that viewing there may be restricted."
+automation = "browser"
+automation_note = "The images are on FamilySearch, whose robots.txt closes record pages."
+summary = "Papers of the office that dealt with freed people after the Civil War. They can name people five years before the 1870 census. Find the local field office first, because much of the material is letters and registers."
+coverage = "Bureau work ran mostly from June 1865 to December 1868. Records cover the former Confederate states, border states and Washington, DC. Marriage records run from 1861 to 1869. State head office papers are mostly reports. Field office papers name the most people. How much is indexed by name could not be established."
+coverage_url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+locator = "Record Group 105, film publication (for example M1913 for Virginia field offices), roll, field office, volume or box, page, date."
+search = "Find the field office for the county. Look for contracts, rations, complaints, hospital and school lists. Search the names of employers and former owners too."
+control = "Open the film for the field office and read one page. Search for a clear name from that page. If it is not found, the film is not indexed and must be browsed."
+checked = 2026-12-26
+see_also = ["us-freedmans-bank", "last-seen-ads", "us-southern-claims", "familysearch"]
+
+[[evidence]]
+says = "When most of the work was done."
+basis = "quoted"
+url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+quote = "the bulk of its work was conducted from June 1865 to December 1868"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Field offices hold the personal detail."
+basis = "quoted"
+url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+quote = "The records are rich with names and personal information of individuals"
+checked = 2026-12-26
+
+[[issue]]
+id = "head-office-papers-are-reports"
+title = "The better known head office films name few freed people"
+effect = "hides"
+scope = "headquarters and state assistant commissioner films"
+detail = "They are mainly orders, letters and statistics. A fruitless search there says little."
+instead = "Use the field office films for the county."
+basis = "quoted"
+url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+quote = "These records are primarily official and statistical, but may contain some information on individuals at the local level"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriages-in-two-places"
+title = "The marriage film is only part of the marriages"
+effect = "hides"
+scope = "marriages 1861 to 1869"
+detail = "Film M1875 holds papers sent to Washington. The amount differs from state to state. Marriage certificates also turn up in field office papers."
+instead = "Check M1875, the field office, and the county's own registers."
+basis = "quoted"
+url = "https://www.archives.gov/research/african-americans/freedmens-bureau"
+quote = "Record type and quantity varies with each state"
+checked = 2026-12-26

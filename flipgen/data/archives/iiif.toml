@@ -1,0 +1,64 @@
+id = "iiif"
+name = "IIIF image archives"
+url = "https://iiif.io/"
+publisher = "IIIF Consortium (the standard); each archive runs its own service"
+countries = ["*"]
+records = ["manuscript", "church", "census", "map", "newspaper", "book", "photograph"]
+languages = ["en"]
+access = "mixed"
+access_note = "Set by each archive."
+automation = "api"
+automation_note = "The standard is made for programs. Each archive still has its own terms, speed limits and robots.txt. The one we tested asks for 30 seconds between requests."
+summary = "Many archives share one system for page images. Learn it once and you can fetch, enlarge and cite pages from all of them."
+coverage = "A way to deliver images, not a collection. It holds no index of names. A manifest lists the pages of one volume in order."
+coverage_url = "https://iiif.io/api/presentation/3.0/"
+locator = "Archive, collection, volume, page label, image number, and the manifest and canvas addresses."
+search = "Find the volume in the archive's own catalogue, then open its manifest. Look for the label, not the position."
+control = "Count the images in the manifest against the page count in the catalogue, then open the first and last page."
+checked = 2026-12-26
+see_also = ["antenati", "internetarchive"]
+
+[[evidence]]
+says = "IIIF is a standard way for archives to serve images by address."
+basis = "quoted"
+url = "https://iiif.io/api/image/3.0/"
+quote = "The URI can specify the region, size, rotation, quality characteristics and format of the requested image"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Labels name a view and are free text."
+basis = "quoted"
+url = "https://iiif.io/api/cookbook/recipe/0009-book-1/"
+quote = "It usually gives the page or folio numbers, or any other appropriate term"
+checked = 2026-12-26
+
+[[issue]]
+id = "three-page-numbers"
+title = "The image number, the file number and the printed page differ"
+effect = "misleads"
+instead = "Cite the page label and the image number, and say which is which. Save the canvas address too."
+basis = "observed"
+url = "https://iiif.wellcomecollection.org/presentation/v2/b18035723"
+how = "Opened a manifest of the Wellcome Collection. The 11th image is labelled page 9 and its file ends in 0012."
+checked = 2026-12-26
+
+[[issue]]
+id = "listed-size-is-small"
+title = "The image is too small to read the handwriting"
+effect = "hides"
+detail = "A server may still set a lower limit of its own."
+instead = "Read the image's info.json for its full size. Ask for size `max`, or for one region at a time."
+basis = "observed"
+url = "https://iiif.wellcomecollection.org/presentation/v2/b18035723"
+how = "In the same manifest the image offered was 1338 pixels wide, while the service gave the page as 2411 wide."
+checked = 2026-12-26
+
+[[issue]]
+id = "max-is-not-always-full"
+title = "The largest image you can get is smaller than the original"
+effect = "hides"
+instead = "Ask for the page in regions, or order a copy."
+basis = "quoted"
+url = "https://iiif.io/api/image/3.0/"
+quote = "unless it is constrained to a smaller size by maxWidth , maxHeight , or maxArea"
+checked = 2026-12-26

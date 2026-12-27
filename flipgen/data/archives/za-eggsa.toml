@@ -1,0 +1,79 @@
+id = "za-eggsa"
+name = "eGGSA registers, graves and newspaper extracts"
+url = "https://www.eggsa.org/"
+publisher = "eGGSA, the online branch of the Genealogical Society of South Africa"
+countries = ["ZA"]
+places = ["Cape Town", "Stellenbosch", "Grahamstown", "Graaff-Reinet"]
+records = ["baptism", "marriage", "burial", "cemetery", "church", "newspaper", "slavery"]
+years = [1665, 1920]
+languages = ["en", "af", "nl"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt allows the pages. Commercial use of the data is not allowed. We did not script the search."
+summary = "Free volunteer transcripts of South African church registers, graves and newspapers. Each church has only certain years."
+coverage = "Selected Dutch Reformed (NGK) and Anglican registers, listed with years at the top of each search page. Muslim communities at the Cape appear not to have kept registers, and marriages by their rites were not recognised."
+coverage_url = "https://www.eggsa.org/bdms/Baptisms.html"
+locator = "Church, register, date and entry number, then 'eGGSA transcription'. For Cape Town give the archive's G1 register number."
+search = "Search a fixed part of the surname, and use the box for father, mother or witness."
+control = "Choose the town and search a common surname. The years that come back show what is loaded."
+checked = 2026-12-26
+see_also = ["za-naairs", "za-dutch-reformed"]
+
+[[evidence]]
+says = "The baptism database is unfinished and lists its registers."
+basis = "quoted"
+url = "https://www.eggsa.org/bdms/Baptisms.html"
+quote = "Cape Town (NGK) 1713-1720; Colesberg (NGK) 1827-1843"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Free for personal use, closed to commerce."
+basis = "quoted"
+url = "https://www.eggsa.org/bdms/Baptisms.html"
+quote = "This information is free to all, but may not be used in or by any commercial enterprise"
+checked = 2026-12-26
+
+[[issue]]
+id = "short-runs-per-church"
+title = "A church is listed but only a few of its years are done"
+effect = "hides"
+detail = "Other Cape Town years are transcribed as documents on the society's records site, outside this search."
+instead = "Read the years beside each church name. Cape Town's Dutch Reformed baptisms here are 1713 to 1720 only."
+basis = "quoted"
+url = "https://www.eggsa.org/bdms/Baptisms.html"
+quote = "Cape Town (NGK) 1713-1720"
+checked = 2026-12-26
+
+[[issue]]
+id = "slave-baptisms-in-later-sections"
+title = "An enslaved child is not found among the baptisms of a year"
+effect = "hides"
+scope = "Cape Town 1713-1756"
+detail = "The register has one section for free Christian children, one for children of company slaves, and one for children enslaved by burghers and company servants."
+instead = "Go to the second and third sections at the back of the volume."
+basis = "quoted"
+url = "https://sarecords.eggsa.org/index.php/church-registers/cape-town-ngk-1665-to-1695/177-cape-town-baptisms-1713-1742"
+quote = "a series of baptisms of the slave children of the Free Burgers and company servants"
+checked = 2026-12-26
+
+[[issue]]
+id = "years-with-no-company-slave-baptisms"
+title = "No company slave baptism is found for 1749 to 1755"
+effect = "context"
+scope = "Cape Town, company slaves"
+instead = "Record that none were entered. The transcriber did not find missing pages."
+basis = "quoted"
+url = "https://sarecords.eggsa.org/index.php/church-registers/cape-town-ngk-1665-to-1695/178-cape-town-baptisms-1743-1756"
+quote = "There are no baptisms recorded for the period 1749 to 1755"
+checked = 2026-12-26
+
+[[issue]]
+id = "ij-written-for-y"
+title = "A surname with y is written ij in Dutch registers"
+effect = "hides"
+detail = "The page gives examples of parts to search."
+instead = "Search a part of the name that does not change, using 'appears anywhere in the surname'."
+basis = "quoted"
+url = "https://www.eggsa.org/bdms/Baptisms.html"
+quote = "was usuall spelled IJ in registers compiled in Dutch"
+checked = 2026-12-26

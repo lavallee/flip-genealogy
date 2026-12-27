@@ -1,0 +1,54 @@
+id = "world-historical-gazetteer"
+name = "World Historical Gazetteer"
+url = "https://whgazetteer.org/"
+publisher = "University of Pittsburgh World History Center"
+countries = ["*"]
+records = ["gazetteer", "map"]
+languages = ["en"]
+access = "free"
+access_note = "Most API calls need a free token."
+automation = "api"
+automation_note = "The API is documented, and most calls need a token. The guide also describes a route for AI assistants."
+summary = "Joins many scholars' lists of historical place names. Good for old names in Asia and the ancient world, thin for small modern villages."
+coverage = "Data sets given by researchers. Part of the FAQ is still a draft for version 4. A small village may be absent."
+coverage_url = "https://docs.whgazetteer.org/content/v4/user-guide/troubleshooting/faq.html"
+locator = "Place name, the place's number in the gazetteer, and the data set it came from."
+search = "Search the name alone, then limit by country and period."
+control = "Search a large town of the same region and period."
+checked = 2026-12-26
+see_also = []
+
+[[evidence]]
+says = "Coverage depends on what scholars gave."
+basis = "quoted"
+url = "https://docs.whgazetteer.org/content/v4/user-guide/troubleshooting/faq.html"
+quote = "The temporal range depends on contributed data - some regions/periods are better covered than others"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It is strongest for the ancient Mediterranean, East Asia and medieval Europe."
+basis = "quoted"
+url = "https://docs.whgazetteer.org/content/v4/user-guide/troubleshooting/faq.html"
+quote = "Coverage is strongest for: Classical Mediterranean (via Pleiades) East Asia (via CHGIS)"
+checked = 2026-12-26
+
+[[issue]]
+id = "country-in-query-ignored"
+title = "A query of 'town, country' returns places in other countries"
+effect = "misleads"
+detail = "The API guide shows this with a query that ended in 'Syria'."
+instead = "Send the name alone and set the country in its own field."
+basis = "quoted"
+url = "https://docs.whgazetteer.org/content/technical/apis.html"
+quote = "returns three places called Bego — in the Democratic Republic of the Congo, Turkey and Indonesia"
+checked = 2026-12-26
+
+[[issue]]
+id = "451-is-not-a-login-problem"
+title = "The API answers 451 for a place that is in the index"
+effect = "breaks"
+instead = "Go to the source gazetteer named in the record. A key will not help."
+basis = "quoted"
+url = "https://docs.whgazetteer.org/content/technical/apis.html"
+quote = "No API token, account, tier or affiliation changes the answer"
+checked = 2026-12-26

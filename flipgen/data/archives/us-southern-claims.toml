@@ -1,0 +1,64 @@
+id = "us-southern-claims"
+name = "Southern Claims Commission files"
+url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+places = ["Southern states"]
+records = ["court", "slavery", "military"]
+years = [1871, 1880]
+languages = ["en"]
+access = "mixed"
+access_note = "Images are on Fold3 and partly on Ancestry. Both are free in National Archives research rooms."
+automation = "browser"
+automation_note = "The files are read on Fold3 and Ancestry."
+summary = "Southerners loyal to the Union asked to be paid for goods the army took. Neighbours and formerly enslaved people gave evidence, so read the claims of a whole county and not only those in your family's name."
+coverage = "22,298 claims, of which 7,092 met the tests. The files are split between record groups by result. Those later moved to the Court of Claims have many gaps. Ancestry has allowed claims only for Alabama, Georgia, Virginia and West Virginia."
+coverage_url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+locator = "Claimant, state and county, office number and report number, result (allowed, disallowed, barred), record group and series or film."
+search = "Look up the claimant in the index on film M87, roll 14. It gives the result, and the result tells you where the file is. Then look at other claims from the same county."
+control = "An approved claim shown by the National Archives is that of Samuel Ball, number 48612 (NAID 59854573). Find it, then use the same steps."
+checked = 2026-12-26
+see_also = ["fold3", "ancestry", "us-freedmens-bureau", "us-freedmans-bank"]
+
+[[evidence]]
+says = "How many claims."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+quote = "Of the 22,298 claims, only 7,092 satisfied the rigid tests of sworn statement and cross-examination"
+checked = 2026-12-26
+
+[[issue]]
+id = "result-decides-the-place"
+title = "A claim can be missing because you searched the wrong set"
+effect = "hides"
+scope = "all"
+detail = "Allowed claims are in one record group, disallowed and barred claims in another. Each has its own database on Fold3 and Ancestry."
+instead = "Check the consolidated index first, then the right set."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+quote = "The case files are found in different record groups, depending on the SCC's decision in the case"
+checked = 2026-12-26
+
+[[issue]]
+id = "ancestry-has-four-states-allowed"
+title = "Ancestry's allowed claims cover four states only"
+effect = "hides"
+scope = "Ancestry, allowed claims"
+detail = "For other states an empty search means nothing."
+instead = "Use Fold3 or the National Archives for the other states."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+quote = "Ancestry.com also features allowed claim files for Alabama, Georgia, West Virginia, and Virginia"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-is-by-claimant"
+title = "The index does not list witnesses"
+effect = "hides"
+scope = "index on film M87"
+detail = "Freed people and neighbours appear in the evidence and not in the index."
+instead = "Read the claims for the county."
+basis = "quoted"
+url = "https://www.archives.gov/research/military/civil-war/southern-claims-commission"
+quote = "The index is arranged alphabetically by the petitioner’s name"
+checked = 2026-12-26

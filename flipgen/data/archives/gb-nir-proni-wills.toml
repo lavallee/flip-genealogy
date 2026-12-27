@@ -1,0 +1,55 @@
+id = "gb-nir-proni-wills"
+name = "PRONI Will Calendars"
+url = "https://www.proni.gov.uk/will-calendars"
+publisher = "Public Record Office of Northern Ireland (PRONI)"
+countries = ["IE", "GB-NIR"]
+places = ["Antrim", "Armagh", "Down", "Fermanagh", "Londonderry", "Tyrone", "Donegal", "Louth", "Monaghan"]
+records = ["probate"]
+years = [1858, 1965]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "The search form opened for our reader, and apps.proni.gov.uk has no robots.txt (404). We did not find terms on automated use, and did not run searches."
+summary = "A free index of wills and administrations from the Armagh, Belfast and Londonderry registries, with images of many copied wills. Because the copies stayed in the north, wills lost in Dublin in 1922 can often be read here."
+coverage = "The three northern registries 1858 to 1965. Copied wills: Armagh 1858 to 1918, Belfast 1858 to 1909, Londonderry 1858 to 1899. Before 1922 the area reached beyond Northern Ireland: Louth and Monaghan under Armagh, Donegal under Londonderry. Later calendars, to 2009, are on site."
+locator = "PRONI Will Calendars, name, date of death, date of grant, registry (Armagh, Belfast or Londonderry). For the copied will add the PRONI reference and image."
+search = "Part of a name is enough: Brown also finds Browne. Search the full text for a townland to find a person named only in someone else's entry. Set the date of grant wide, as it can be years after death."
+control = "Search the townland or parish in the full-text field for the same decade. If other people from there appear, the search works."
+checked = 2026-12-26
+see_also = ["ie-nai-wills", "gb-nir-proni-church-records"]
+
+[[evidence]]
+says = "The database covers three registries, 1858 to 1965."
+basis = "quoted"
+url = "https://www.proni.gov.uk/will-calendars"
+quote = "for the district probate registries of Armagh, Belfast and Derry/Londonderry from 1858 to 1965"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Copies survived although the originals burned."
+basis = "quoted"
+url = "https://www.proni.gov.uk/publications/html-document/understanding-wills-and-probate"
+quote = "copies of wills that were made by the district registries survived"
+checked = 2026-12-26
+
+[[issue]]
+id = "dublin-grants-left-out"
+title = "Before 1922 a northern will proved in Dublin is not here"
+effect = "hides"
+scope = "1858 to 1921"
+instead = "Search the all-Ireland calendars too. Anyone could apply to the Principal Registry in Dublin."
+basis = "quoted"
+url = "https://www.cigo.ie/pages/guide-to-wills-and-administrations/"
+quote = "this database does not note any grants issued by the Principal Registry"
+checked = 2026-12-26
+
+[[issue]]
+id = "pre-1858-in-another-tool"
+title = "Wills before 1858 are in Name Search, and usually only as an index"
+effect = "context"
+scope = "before 1858"
+instead = "Search PRONI Name Search for the earlier years. Check there whether the original survives."
+basis = "quoted"
+url = "https://www.proni.gov.uk/name-search"
+quote = "this page will also note if the original record has survived"
+checked = 2026-12-26

@@ -1,0 +1,90 @@
+id = "familysearch"
+name = "FamilySearch historical records (indexed search)"
+url = "https://www.familysearch.org/search/"
+publisher = "FamilySearch International, a nonprofit of The Church of Jesus Christ of Latter-day Saints"
+countries = ["*"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "probate", "land", "military", "immigration", "naturalization", "tree"]
+languages = ["en"]
+access = "free-account"
+access_note = "Some images open only at a FamilySearch center or affiliate library, or on a partner site that may charge."
+automation = "browser"
+automation_note = "robots.txt closes record pages (/ark:/61903/1:), collection results and catalog results to every crawler. The terms page and the blog answered a script with 403 on 2026-12-26."
+summary = "The largest free index to records worldwide. The name search covers only what has been indexed, which is a part of what has been filmed. Treat an empty search as the start of the work."
+coverage = "Indexed names from many countries, with images where the owner allows. Filmed records that nobody has indexed do not appear in this search. Look for those in the catalog, in Images, and in full-text search. The share that is indexed could not be established from a page a script can read."
+locator = "Collection title, the event with its date and place, the ark address of the image, and the film or image group number (DGS) with the image number. Add the page and entry number written on the record itself."
+search = "Search each collection on its own once you know which one should hold the person. Add one fact at a time. If a place gives nothing, try it with an asterisk at the end."
+control = "Open the collection you expect to hold the record. Search it for a common surname in the same place and years. If that also gives nothing, the place or years are not indexed, and your empty search says nothing about your person."
+checked = 2026-12-26
+see_also = ["familysearch-full-text", "familysearch-catalog"]
+
+[[evidence]]
+says = "Not everything that is digitized is indexed."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/why-are-some-catalog-films-unindexed"
+quote = "digitization has outpaced the indexing process, meaning not all digitized records are indexed"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Signing in shows more records."
+basis = "quoted"
+url = "https://familysearch.org/en/help/helpcenter/article/search-tips-for-historical-records"
+quote = "Sign in to your FamilySearch account to access more records"
+checked = 2026-12-26
+
+[[issue]]
+id = "unindexed-films-not-searched"
+title = "Records on film do not appear in the name search until they are indexed"
+effect = "hides"
+scope = "all countries"
+detail = "Digitizing ran ahead of indexing. A parish or county can be fully photographed and still give no names."
+instead = "Look up the place in the catalog, note the films, and browse them or use full-text search before writing \"not found\"."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/why-are-some-catalog-films-unindexed"
+quote = "Despite this, most unindexed records are available for viewing"
+checked = 2026-12-26
+
+[[issue]]
+id = "collection-dates-are-not-record-dates"
+title = "The years under a name in the results are for the collection, not the record"
+effect = "misleads"
+scope = "search results"
+detail = "A result can show \"1800-1950\" beside the person. That is the span of the whole collection."
+instead = "Take dates from the events column, then from the image."
+basis = "quoted"
+url = "https://familysearch.org/en/help/helpcenter/article/search-tips-for-historical-records"
+quote = "The dates are for the collection, not the record"
+checked = 2026-12-26
+
+[[issue]]
+id = "any-event-year-matches-birth"
+title = "A year filter set to any event can match a birth year in a passenger list"
+effect = "misleads"
+scope = "search filters"
+detail = "The filter does not say which event it matched, so an arrival search can be answered by the year of birth."
+instead = "Open the record and see which event carries the year. Filter by the named event where the form allows it."
+basis = "observed"
+how = "On 2026-12-19 a search for an arrival year with an any-event filter returned passengers whose birth year, not arrival year, was in the range."
+checked = 2026-12-19
+
+[[issue]]
+id = "date-from-another-event"
+title = "The date shown can belong to a different event in the same record"
+effect = "misleads"
+scope = "indexed records"
+detail = "A probate date was shown as a death date, and a lease date as probate. One index carried the same wrong year across sixteen images in a row."
+instead = "Read the date on the image. Do not copy it from the index."
+basis = "observed"
+how = "Compared index entries with their images on 2026-12-19 and found dates attached to the wrong event."
+checked = 2026-12-19
+
+[[issue]]
+id = "access-changes-without-notice"
+title = "An image that opened last year may now be blocked"
+effect = "breaks"
+scope = "restricted images"
+detail = "Access follows contracts and privacy rules, and these change. The record still exists."
+instead = "Try a FamilySearch center or affiliate library, then the archive that owns the record. Save your own copy and full citation when you first see an image."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/why-are-there-access-restrictions-on-historical-records"
+quote = "access to collections may change based on contractual agreements, privacy laws, or technology requirements"
+checked = 2026-12-26

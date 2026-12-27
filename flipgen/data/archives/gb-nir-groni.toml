@@ -1,0 +1,54 @@
+id = "gb-nir-groni"
+name = "GRONI online (General Register Office for Northern Ireland)"
+url = "https://geni.nidirect.gov.uk/"
+publisher = "General Register Office for Northern Ireland"
+countries = ["GB-NIR"]
+records = ["birth", "marriage", "death"]
+years = [1845, 1976]
+languages = ["en"]
+access = "pay-per-record"
+access_note = "A free name search gives only the number of matches. Seeing index entries needs an account holding at least one credit. A credit cost 0.50 pounds on 2026-12-26."
+automation = "browser"
+automation_note = "No robots.txt was found (404). Results need a login and paid credits, so a person should search."
+summary = "Civil births, marriages and deaths for the six counties of Northern Ireland, including those before 1922. Use it for 1922 onward, and as a second copy to check for earlier years."
+coverage = "The six counties of Antrim, Armagh, Down, Fermanagh, Londonderry and Tyrone. Non-Catholic marriages from 1845; everything else from 1864. Online: births over 100 years old, marriages over 75, deaths over 50. More recent records need a visit or a certificate."
+coverage_url = "https://www.nidirect.gov.uk/services/go-groni-online"
+locator = "Event, name, date, registration district, and any reference number shown on the record. Say whether you read the enhanced transcription or the register image."
+search = "Use the free name search first to see whether a five-year span has any matches. Then log in and narrow before spending credits."
+control = "Run the free name search for a common surname in the same event and five years. It should return a large count. Then run yours."
+checked = 2026-12-26
+see_also = ["ie-civil-registration", "gb-nir-proni-church-records"]
+
+[[evidence]]
+says = "Only historic records are online."
+basis = "quoted"
+url = "https://www.nidirect.gov.uk/services/go-groni-online"
+quote = "only Northern Ireland historic registration records are available to search online"
+checked = 2026-12-26
+
+[[evidence]]
+says = "GRONI has the local registers from the start of registration."
+basis = "quoted"
+url = "https://irishheritagenews.ie/irish-civil-records-whats-online-and-whats-not/"
+quote = "GRONI also holds all local register books for the region from 1845"
+checked = 2026-12-26
+
+[[issue]]
+id = "free-search-gives-counts-only"
+title = "The free search shows a number, not names"
+effect = "misleads"
+instead = "Treat a count as a hint. Log in to see the entries before saying who was or was not registered."
+basis = "quoted"
+url = "https://geni.nidirect.gov.uk/"
+quote = "If you use the free name search it will return the number of matches in each registration type"
+checked = 2026-12-26
+
+[[issue]]
+id = "credits-expire"
+title = "Unused credits are lost after 24 months without activity"
+effect = "breaks"
+instead = "Buy few credits, and save a copy of each record you pay for. Results stay in your account for only 72 hours."
+basis = "quoted"
+url = "https://www.nidirect.gov.uk/services/go-groni-online"
+quote = "If you do not use or top up credits for a period of 24 consecutive calendar months, your account will be closed"
+checked = 2026-12-26

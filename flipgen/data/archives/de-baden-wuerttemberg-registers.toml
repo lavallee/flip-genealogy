@@ -1,0 +1,49 @@
+id = "de-baden-wuerttemberg-registers"
+name = "Landesarchiv Baden-Württemberg: duplicate church books and Standesbücher"
+url = "https://www.landesarchiv-bw.de/"
+publisher = "Landesarchiv Baden-Württemberg"
+countries = ["DE"]
+places = ["Baden", "Württemberg", "Hohenzollern"]
+records = ["birth", "baptism", "marriage", "death", "burial"]
+years = [1808, 1875]
+languages = ["de"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt closes only an admin path. The site did not answer us on every try, so the terms were not read."
+summary = "Free scans of the 19th-century state copies of church registers for all of today's Baden-Württemberg. They cover Protestants, Catholics and Jews."
+coverage = "Baden 1810 to 1870, Württemberg and Hohenzollern 1808 to 1875. For earlier years use the parish's own books, on Archion for Protestants or with the dioceses."
+locator = "Archive branch (Karlsruhe, Freiburg, Sigmaringen and so on), collection, volume number, place, years, image."
+control = "Check that the volume covers the village and not only the main parish. Then read the entries on each side of the date."
+see_also = ["de-archion", "matricula", "de-civil-registration"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The Protestant duplicate church books of Württemberg and Hohenzollern, 1808 to 1875, are online free."
+basis = "quoted"
+url = "https://www.compgen.de/?p=38255"
+quote = "Damit stehen die Personenstandsregister der evangelischen, katholischen und israelitischen Religionsgemeinschaft aus dem 19. Jahrhundert flächendeckend"
+checked = 2026-12-26
+
+[[issue]]
+id = "stops-when-civil-registration-starts"
+title = "No births are found after 1870 or 1875"
+effect = "hides"
+scope = "after 1870 to 1876"
+detail = "Civil registration began in Baden in 1870, in Hohenzollern in 1874 and in Württemberg in 1876."
+instead = "Ask the town archive or registry office for the civil registers."
+basis = "quoted"
+url = "https://journals.wlb-stuttgart.de/index.php/an/article/download/18386/18408/35756"
+quote = "staatlichen Personenstandsregister werden – mit wenigen Ausnahmen – nicht im Landesarchiv"
+checked = 2026-12-26
+
+[[issue]]
+id = "duplicates-not-originals"
+title = "The scan is a yearly copy and not the priest's own book"
+effect = "misleads"
+scope = "1808 to 1875"
+detail = "The words 'still available' also mean that some duplicates are lost."
+instead = "Cite it as a duplicate (Zweitschrift). Compare it with the parish's own book where the point matters."
+basis = "quoted"
+url = "https://www.compgen.de/?p=38255"
+quote = "hat alle noch verfügbaren Zweitschriften der evangelischen Kirchenbücher aus Württemberg und Hohenzollern digitalisiert"
+checked = 2026-12-26

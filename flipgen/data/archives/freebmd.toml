@@ -1,0 +1,120 @@
+id = "freebmd"
+name = "FreeBMD"
+url = "https://www.freebmd.org.uk/"
+publisher = "Free UK Genealogy, a charity"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["birth", "marriage", "death"]
+years = [1837, 2000]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "The terms allow access only by hand through the search page, and robots.txt closes the search (/cgi/) to every crawler."
+summary = "A volunteer transcription of the civil registration index for England and Wales. It points to a certificate and is not one."
+coverage = "Births, marriages and deaths registered from the September quarter of 1837 to the end of 2000. Not every quarter is finished. The coverage charts show an estimate for each year and event. Scotland, Ireland, the Isle of Man and the Channel Islands have their own registration and are not in this index."
+coverage_url = "https://www.freebmd.org.uk/progress.shtml"
+locator = "GRO index, event, quarter and year, registration district, volume, page. Example: Births, Mar 1871, Leeds, 9b, 412."
+search = "Start with few fields: surname, first given name and a few quarters either side. The quarter is when the event was registered, so late registrations fall in the next quarter or later. Births give the mother's maiden name only from the September quarter of 1911, and marriages give the spouse's surname only from 1912. Deaths give an age from 1866 and a date of birth from April 1969. Use * for any letters and ? for one letter. Restrict by district only when you must."
+control = "Search the same district and quarter for a common surname. Then open the coverage chart for that event and year."
+checked = 2026-12-26
+see_also = ["uk-gro", "uk-local-bmd"]
+
+[[evidence]]
+says = "The index is not completely transcribed."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/progress.shtml"
+quote = "as such the whole index has not yet been transcribed"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The years covered."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "The FreeBMD database covers the period September 1837 to the end of 2000"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Late registrations fall in a later quarter."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "The quarter refers to the date the event was registered not the date it occurred"
+checked = 2026-12-26
+
+[[evidence]]
+says = "When the mother's maiden name starts."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "Only records from the September quarter 1911 onwards contain the mothers maiden name"
+checked = 2026-12-26
+
+[[evidence]]
+says = "When the spouse's surname starts."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "From 1912 onwards the records contain the spouse's surname and a search is done on this"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Only searches by hand are allowed."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/terms.html"
+quote = "Access to the data held by FreeBMD is only permitted manually via the search page"
+checked = 2026-12-26
+
+[[issue]]
+id = "full-coverage-is-an-estimate"
+title = "A quarter shown as 100% complete can still be missing entries"
+effect = "hides"
+scope = "all years"
+detail = "The percentages compare the entries typed so far with yearly totals that are themselves rounded or estimated."
+instead = "Before writing that someone was not registered, look at the page of the original index, or search the GRO's own index for the same years."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/progress.shtml"
+quote = "a value of 100% does not guarantee that all entries have been transcribed"
+checked = 2026-12-26
+
+[[issue]]
+id = "middle-names-as-initials"
+title = "Searching with a full middle name misses years that were indexed with initials only"
+effect = "hides"
+scope = "some years"
+detail = "Some quarters were typed from versions of the index that shorten every name after the first."
+instead = "Search on the first given name alone, or the first name and one initial."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "in the others the name would be recorded as James I"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-births-not-registered"
+title = "A birth before about 1875 may never have been registered"
+effect = "hides"
+scope = "1837 to 1875, mainly births"
+detail = "The local registration volunteers explain that registering was meant to be required from 1837 but was not enforced at first."
+instead = "Look for a baptism. Do not treat a missing entry as proof that a birth happened elsewhere."
+basis = "quoted"
+url = "https://www.ukbmd.org.uk/faq"
+quote = "it was not until 1875 that people were fined for not doing so"
+checked = 2026-12-26
+
+[[issue]]
+id = "same-page-is-not-a-couple"
+title = "Before 1912 two names on the same marriage page need not have married each other"
+effect = "misleads"
+scope = "marriages before 1912"
+detail = "A spouse search before 1912 only finds people whose volume and page numbers are the same. Each page holds more than one marriage."
+instead = "List everyone on the page, then confirm the couple from the certificate, a church register or a later census."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/search-help.shtml"
+quote = "Note that this does not mean that any pair of entries represent spouses"
+checked = 2026-12-26
+
+[[issue]]
+id = "district-is-not-the-town"
+title = "The registration district may not carry the name of the town where people lived"
+effect = "hides"
+detail = "Volunteers warn of special confusion around London. A district can also cross a county line, so a county search is only approximate."
+instead = "Leave the district blank first. If you need it, look up which district served the parish in that year."
+basis = "quoted"
+url = "https://www.freebmd.org.uk/GRO-Index.html"
+quote = "the district name may not be what you expect it to be"
+checked = 2026-12-26

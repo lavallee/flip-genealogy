@@ -1,0 +1,61 @@
+id = "mt-public-registry"
+name = "Public Registry of Malta"
+url = "https://certifikati.identita.gov.mt/"
+publisher = "Identità, Government of Malta"
+countries = ["MT"]
+records = ["birth", "marriage", "death"]
+years = [1863, 2026]
+languages = ["en", "mt", "it"]
+access = "pay-per-record"
+automation = "browser"
+automation_note = "Orders are placed by a person through a form. No API was found."
+summary = "Civil birth, marriage and death certificates for Malta from 1863. You order them by details, and no image is shown. Before 1863, and for many later events, the parish is the only source."
+coverage = "From 1863, with many events missing. Parish registers go back centuries. Some books at Vittoriosa were destroyed by bombing."
+locator = "Registry (Malta or Gozo), act type, year and act number."
+search = "Give both parents' names and the town. Names appear in Italian, Latin, Maltese or English forms."
+control = "Order or look up a sibling you know was registered in the same town and decade."
+checked = 2026-12-26
+see_also = []
+
+[[evidence]]
+says = "The registry's records go back to 1863."
+basis = "quoted"
+url = "https://certifikati.identita.gov.mt/en/Home/FAQ"
+quote = "Records held at the Public Registry date back to 1863"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-events-only-in-the-parish"
+title = "A birth or marriage after 1863 was never registered"
+effect = "hides"
+scope = "late 1800s to the First World War"
+detail = "The registry itself says that a considerable number were recorded only by the parish."
+instead = "Search the parish books even for the years after 1863."
+basis = "quoted"
+url = "https://certifikati.identita.gov.mt/en/Home/FAQ"
+quote = "were never registered with the Public Registry but instead were registered only with the local Parish Church"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriages-short-by-a-tenth"
+title = "A marriage is missing from the registry"
+effect = "hides"
+scope = "1863 to 1975"
+detail = "A researcher who traced some 16,000 Maltese marriages puts the missing share in the 1800s at a tenth or more. Notice was not required until 1975."
+instead = "Look in the bride's parish, then in others nearby."
+basis = "quoted"
+url = "https://www.um.edu.mt/library/oar/bitstream/123456789/18060/1/6.Guide%20to%20searching%20Maltese%20Ancestors.pdf"
+quote = "marriage notification was not compulsory until 1975 so that 10 % or more of marriages are missing"
+checked = 2026-12-26
+
+[[issue]]
+id = "gozo-is-separate"
+title = "A person from Gozo is not in the Malta index"
+effect = "hides"
+scope = "Gozo"
+detail = "Gozo has its own records and indexes."
+instead = "Ask for a search of the Gozo registry."
+basis = "quoted"
+url = "https://www.um.edu.mt/library/oar/bitstream/123456789/18060/1/6.Guide%20to%20searching%20Maltese%20Ancestors.pdf"
+quote = "The PR records for Gozo, including the indexes, are kept separat"
+checked = 2026-12-26

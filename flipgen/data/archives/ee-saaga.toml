@@ -1,0 +1,56 @@
+id = "ee-saaga"
+name = "Saaga"
+url = "https://www.ra.ee/dgs/explorer.php"
+publisher = "Rahvusarhiiv (National Archives of Estonia)"
+countries = ["EE"]
+places = ["Tallinn", "Tartu", "Livland", "Estland", "Reval", "Dorpat"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "population-register", "land", "court"]
+languages = ["et", "de", "ru", "en"]
+access = "free-account"
+automation = "browser"
+automation_note = "robots.txt allows the pages, but the scans need a free account."
+summary = "Scans of Estonian church books, soul revisions and many other papers. Coverage of the church books is close to complete."
+coverage = "The archive says all the church records it holds are here. Soul revisions run from 1782 to 1858. Civil registration took over on 1 July 1926. Tallinn’s church records are held by the Tallinn City Archives."
+coverage_url = "https://www.ra.ee/vau/index.php/en/page/article/index?menuId=16"
+locator = "National Archives, fonds.inventory.file (for example EAA.1234.1.56), page, and Saaga image number."
+search = "Find the parish, then the personal register (list of households). The help page also points to a surname search of the parish member lists indexed so far."
+control = "Look up the parish in the AIS catalogue. It shows whether the missing years survive at all."
+checked = 2026-12-26
+see_also = ["lv-raduraksti"]
+
+[[evidence]]
+says = "All church records in the National Archives are in Saaga."
+basis = "quoted"
+url = "https://www.ra.ee/vau/index.php/en/helpdesk/faq/index?btnAsk=1"
+quote = "all church records held by the National Archives of Estonia are digitized and available in Saaga"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-surnames-before-the-1820s"
+title = "Most Estonians had no surname at the start of the 1800s"
+effect = "hides"
+instead = "Search earlier generations by farm, village and father’s first name."
+basis = "quoted"
+url = "https://www.ra.ee/vau/index.php/en/page/article/index?menuId=16"
+quote = "Only a small minority of Estonians had family names, or surnames, at the beginning of the 19th century"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-year-two-meanings"
+title = "A missing year can be lost, or only not scanned"
+effect = "hides"
+instead = "Look the parish up in AIS before you write that the book is lost."
+basis = "quoted"
+url = "https://www.ra.ee/vau/index.php/en/helpdesk/faq/index?btnAsk=1"
+quote = "You can check whether the missing years are absent only from the Saaga collection or they have not been preserved at all"
+checked = 2026-12-26
+
+[[issue]]
+id = "tallinn-family-lists"
+title = "Tallinn’s church records and family lists are in the city’s own archive"
+effect = "hides"
+instead = "For Tallinn families of about 1926 to 1944, ask the Tallinn City Archives."
+basis = "quoted"
+url = "https://www.ra.ee/vau/index.php/en/page/article/index?menuId=16"
+quote = "The church records of Tallinn and the family lists (from ca 1926–1944) of Tallinn are held in the Tallinn City Archives"
+checked = 2026-12-26

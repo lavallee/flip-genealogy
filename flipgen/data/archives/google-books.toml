@@ -1,0 +1,62 @@
+id = "google-books"
+name = "Google Books"
+url = "https://books.google.com/"
+publisher = "Google"
+countries = ["*"]
+records = ["book", "directory"]
+access = "free"
+automation = "api"
+automation_note = "The Books API needs a key. robots.txt closes search pages and most book page addresses to robots."
+summary = "Good for discovering that a name is in a book. The date and title it shows are not safe to cite."
+coverage = "Books from libraries and publishers. How much you see depends on copyright and on your country. Google says a book may not be fully scanned."
+locator = "Cite the book from its title page: author, title, year, volume, printed page. Add the Google Books address only as the place you saw it."
+search = "Put the surname and a place in quotation marks. When a book is open in full, look for a better scan in the Internet Archive."
+control = "Search inside the book for a word you can see on one of its pages."
+checked = 2026-12-26
+see_also = ["hathitrust", "internetarchive"]
+
+[[evidence]]
+says = "For a book in copyright you see only a few lines."
+basis = "quoted"
+url = "https://www.google.com/googlebooks/common.html"
+quote = "shows you information about the book plus a few snippets"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Programs can use the Books API with a key."
+basis = "quoted"
+url = "https://developers.google.com/books/docs/v1/using"
+quote = "Requests to the Books API for public data must be accompanied by an identifier"
+checked = 2026-12-26
+
+[[issue]]
+id = "printed-date-is-often-wrong"
+title = "The year shown for a book can be wrong by decades"
+effect = "misleads"
+detail = "The critic wrote in 2009 and some errors have been mended. Many books were then dated 1899."
+instead = "Read the title page. If only a snippet shows, find the same volume in HathiTrust or a library catalogue."
+basis = "reported"
+url = "https://languagelog.ldc.upenn.edu/nll/?p=1701"
+quote = "these misdatings are spread out all over the place"
+checked = 2026-12-26
+
+[[issue]]
+id = "date-limits-lose-misdated-books"
+title = "A search limited by year loses books with a wrong year"
+effect = "hides"
+detail = "This follows from the wrong dates above. We did not test it."
+instead = "Run the search again with no dates."
+basis = "reported"
+url = "https://languagelog.ldc.upenn.edu/nll/?p=1701"
+quote = "suggests hundreds of thousands of dating errors"
+checked = 2026-12-26
+
+[[issue]]
+id = "snippet-is-not-the-page"
+title = "A snippet can hide who the sentence is about"
+effect = "misleads"
+instead = "Do not cite a snippet for a relationship. Ask a library for the page."
+basis = "quoted"
+url = "https://www.google.com/googlebooks/common.html"
+quote = "a few sentences of your search term in context"
+checked = 2026-12-26

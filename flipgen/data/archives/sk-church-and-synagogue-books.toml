@@ -1,0 +1,46 @@
+id = "sk-church-and-synagogue-books"
+name = "Slovakia, Church and Synagogue Books, 1592 to 1935"
+url = "https://www.familysearch.org/en/search/collection/1554443"
+publisher = "FamilySearch, from the Slovak State Archives"
+countries = ["SK"]
+places = ["Upper Hungary", "Bratislava", "Košice", "Prešov", "Nitra"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+years = [1592, 1935]
+languages = ["la", "hu", "sk", "de"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch answered our script with 403 on 2026-12-26."
+summary = "The main online home of Slovak parish and synagogue registers. It has all the images but only some of the names, so an empty name search proves little."
+coverage = "Catholic, Lutheran, Reformed and Jewish registers from the state archives. FamilySearch describes it as images and some indexes. We could not open the coverage table."
+locator = "State archive, parish, confession, event, years, page, then the FamilySearch film and image number."
+search = "Search under the Hungarian name of the village as well as the Slovak one. If the name search fails, open the parish in the catalogue and read the book."
+control = "Search the parish and event for any common surname. No hits at all means that book is not indexed."
+checked = 2026-12-26
+see_also = ["hu-macse", "familysearch", "familysearch-catalog"]
+
+[[evidence]]
+says = "A search result describes the collection as images with only some indexes. The page itself refused our script."
+basis = "reported"
+url = "https://www.familysearch.org/en/search/collection/1554443"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-may-be-a-tenth"
+title = "A collection with a count of names can still be mostly unindexed"
+effect = "hides"
+detail = "A Czech and Slovak society reports this from a talk by a FamilySearch manager. It adds that there is no way to see how complete an index is."
+instead = "Do not write \"not found\" from the index. Browse the images for the parish and years."
+basis = "reported"
+url = "https://cgsi.org/resources/intro-research/using-archives/using-familysearch"
+quote = "it may only be 10% complete"
+checked = 2026-12-26
+
+[[issue]]
+id = "some-images-only-in-a-centre"
+title = "Some images open only at a FamilySearch centre"
+effect = "breaks"
+instead = "Note the film as closed, not as empty. Try it again at a centre, or ask the state archive."
+basis = "reported"
+url = "https://cgsi.org/resources/intro-research/using-archives/using-familysearch"
+quote = "some records might only be accessible in a local Family History Center"
+checked = 2026-12-26

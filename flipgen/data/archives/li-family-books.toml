@@ -1,0 +1,34 @@
+id = "li-family-books"
+name = "Liechtenstein family books (Familienchroniken)"
+url = "https://www.compgen.de/?p=42669"
+publisher = "The communes of Liechtenstein. Overview by the Verein für Computergenealogie"
+countries = ["LI"]
+records = ["tree", "book", "birth", "marriage", "death"]
+languages = ["de"]
+access = "mixed"
+automation = "unknown"
+automation_note = "Mostly printed books. A few are online on different sites."
+summary = "Almost every Liechtenstein commune has printed its citizens' family trees. They are compiled works, so check key facts in the registers."
+coverage = "Books for Balzers, Eschen, Gamprin, Mauren, Planken, Ruggell, Schaan, Schellenberg, Triesen, Triesenberg and Vaduz. The 2021 overview marks Triesenberg and Ruggell as online. We could not establish which church registers are scanned."
+locator = "Author, title, commune, year, volume, page and family number."
+control = "Check that the book covers the years you need. Then look up another citizen family of the same commune."
+see_also = ["ch-surname-register"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Most communes have a published family book, some reaching the 17th century."
+basis = "quoted"
+url = "https://www.compgen.de/?p=42669"
+quote = "Liechtenstein ist reich an Familienchroniken mit Familienstämmen zurück bis ins 17. Jahrhundert"
+checked = 2026-12-26
+
+[[issue]]
+id = "citizens-only"
+title = "A family that lived in the commune is not in its family book"
+effect = "hides"
+detail = "The books and the foundations behind them deal with citizens of the commune. That residents from elsewhere are left out is our reading of the titles."
+instead = "Search the church registers of the parish, and the book of the family's own commune of citizenship."
+basis = "quoted"
+url = "https://www.compgen.de/?p=42669"
+quote = "die genealogischen Daten der Bürgerinnen und Bürger zu erheben"
+checked = 2026-12-26

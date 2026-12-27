@@ -1,0 +1,73 @@
+id = "uk-ww1-army-service-records"
+name = "British Army soldiers' records of the First World War"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-army-soldiers-of-the-first-world-war/"
+publisher = "The National Archives, Kew; images on Ancestry and Findmypast"
+countries = ["GB"]
+records = ["military"]
+years = [1892, 1920]
+languages = ["en"]
+access = "subscription"
+access_note = "Free in the reading rooms at Kew. Medal index cards are charged for on The National Archives' site."
+automation = "unknown"
+automation_note = "This record describes the series. The rules depend on the site where you read them. Findmypast refused a script on 2026-12-26."
+summary = "Service papers of ordinary soldiers. About two thirds were burned in 1940, so not finding a man is the normal result and proves nothing."
+coverage = "WO 363 holds what survived the fire. WO 364 holds men who claimed a disability pension. Campaign medal cards (WO 372) are far more likely to survive. Officers, the Guards regiments, men who stayed in the army after 1920 and the forces of Canada, New Zealand or South Africa are elsewhere."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-army-soldiers-of-the-first-world-war/"
+locator = "WO 363 or WO 364, piece number, soldier's name, regimental number and unit."
+search = "Search medal cards first for the number and regiment. Then search the service papers by number as well as by name."
+control = "Find the man's medal card. If he has a card and no service papers, the papers most likely burned."
+checked = 2026-12-26
+see_also = ["uk-cwgc", "uk-tna-discovery", "ancestry", "fold3"]
+
+[[evidence]]
+says = "How much was lost."
+basis = "quoted"
+url = "https://beta.nationalarchives.gov.uk/catalogue/id/C14567/"
+quote = "approximately two thirds of 6.5 million soldiers' documents for the First World War were destroyed"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Medal records survive better."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-army-soldiers-of-the-first-world-war/"
+quote = "far more likely to have survived than a service record and a reliable way to identify a soldier’s service number and unit"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Commonwealth armies are not included."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-army-soldiers-of-the-first-world-war/"
+quote = "They do not include the service records for soldiers serving in the armies of Commonwealth countries"
+checked = 2026-12-26
+
+[[issue]]
+id = "absence-is-normal"
+title = "No service record does not mean he did not serve"
+effect = "hides"
+instead = "Use medal cards, pension cards, soldiers' effects ledgers, absent voter lists and unit war diaries."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-army-soldiers-of-the-first-world-war/"
+quote = "most service records for First World War soldiers were destroyed following bomb and fire damage at the record office"
+checked = 2026-12-26
+
+[[issue]]
+id = "files-out-of-order"
+title = "Some papers were filmed out of alphabetical order"
+effect = "hides"
+scope = "WO 363; WO 364 has its own misfiles"
+instead = "If you browse by surname, also browse the mis-sorted reels at the end of the series."
+basis = "quoted"
+url = "https://beta.nationalarchives.gov.uk/catalogue/id/C14567/"
+quote = "were filmed as a sequence of mis-sorts and placed at the end of the series"
+checked = 2026-12-26
+
+[[issue]]
+id = "pension-series-leaves-out-the-dead"
+title = "The pension papers rarely include men who were killed or simply sent home"
+effect = "hides"
+scope = "WO 364"
+instead = "Do not expect WO 364 to replace burned papers for these men."
+basis = "quoted"
+url = "https://beta.nationalarchives.gov.uk/catalogue/id/C14568/"
+quote = "were either killed in action and had no dependants or who were discharged as part of the demobilisation at the end of the war and did not claim a pension"
+checked = 2026-12-26

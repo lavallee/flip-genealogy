@@ -1,0 +1,81 @@
+id = "us-glo-land-patents"
+name = "General Land Office Records (federal land patents)"
+url = "https://glorecords.blm.gov/"
+publisher = "Bureau of Land Management (BLM), US Department of the Interior"
+countries = ["US"]
+records = ["land", "map", "military"]
+years = [1788, 2026]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "On 2026-12-26 the site's security certificate could not be verified by a script, so robots.txt and the terms were not read."
+summary = "Images of the papers by which the government first passed land to a person. The family details are in a separate file at the National Archives. A new system started on 13 July 2026, so older instructions no longer match."
+coverage = "More than five million title records for the public land states. The original thirteen states, Vermont, Kentucky, Tennessee, Maine, West Virginia, Texas and Hawaii gave out their own land and are not here. BLM says the site does not have every federal title."
+coverage_url = "https://www.blm.gov/services/land-records/glo"
+locator = "State, land office, patent or document number, accession number, date, and the legal description (township, range, section, meridian)."
+search = "In Advanced Search choose the state and press \"Update\", or the choice is ignored. Then add the county and part of the name. Take the document number to the National Archives and order the land entry file."
+control = "Search the same county with no name. If patents appear, the county is loaded. For Ohio use Advanced Search and not the map."
+checked = 2026-12-26
+see_also = ["nara", "us-pension-files"]
+
+[[evidence]]
+says = "Size of the site."
+basis = "quoted"
+url = "https://www.blm.gov/services/land-records/glo"
+quote = "images of more than five million federal land title records issued since 1788"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Which states are public land states."
+basis = "quoted"
+url = "https://www.archives.gov/research/land/accessing-land-entry-files"
+quote = "all states in the United States except the original 13 states, Vermont, Kentucky, Tennessee, Maine, West Virginia, Texas, and Hawaii"
+checked = 2026-12-26
+
+[[issue]]
+id = "unfinished-claims-not-indexed"
+title = "People who claimed land but did not finish are not in the index"
+effect = "hides"
+scope = "all"
+detail = "Only completed claims are indexed. Cancelled claims also left files, with the same kind of family detail."
+instead = "Search the land entry papers at the National Archives by state, land office and place."
+basis = "quoted"
+url = "https://www.archives.gov/research/land/accessing-land-entry-files"
+quote = "The site does not index cancelled land entries or expired leases"
+checked = 2026-12-26
+
+[[issue]]
+id = "ohio-not-on-map-search"
+title = "The map search gives nothing for Ohio"
+effect = "hides"
+scope = "Ohio, new system"
+detail = "BLM says the map search does not work for Ohio records. The records are there."
+instead = "Use Advanced Search with Ohio selected."
+basis = "quoted"
+url = "https://www.blm.gov/services/land-records/glo"
+quote = "The map search does not currently work for Ohio records"
+checked = 2026-12-26
+
+[[issue]]
+id = "state-choice-needs-update"
+title = "A state or county you picked is not used until you press Update"
+effect = "misleads"
+scope = "Advanced Search"
+detail = "Without it the county box stays closed."
+instead = "Press Update after the state, and again after the county."
+basis = "quoted"
+url = "https://www.blm.gov/services/land-records/glo"
+quote = "make sure that you click the \"Update\" button after you have selected the State(s) to lock in your selections"
+checked = 2026-12-26
+
+[[issue]]
+id = "homestead-papers-elsewhere"
+title = "The homestead application is not on this site"
+effect = "context"
+scope = "homesteads"
+detail = "The application file is at the National Archives, and some are on Ancestry, Fold3 and FamilySearch."
+instead = "Use the patent details to order the file."
+basis = "quoted"
+url = "https://www.blm.gov/services/land-records/glo"
+quote = "Homestead application records, however, are not"
+checked = 2026-12-26

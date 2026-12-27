@@ -1,0 +1,56 @@
+id = "ns-acadian-registers"
+name = "An Acadian Parish Remembered: registers of St. Jean-Baptiste, Annapolis Royal"
+url = "https://archives.novascotia.ca/acadian/"
+publisher = "Nova Scotia Archives"
+countries = ["CA"]
+places = ["Nova Scotia", "Acadia", "Annapolis Royal", "Port-Royal"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1702, 1755]
+languages = ["en", "fr"]
+access = "free"
+automation = "open"
+automation_note = "Plain pages and no robots.txt."
+summary = "Every entry in the two surviving parish registers of Annapolis Royal before the Deportation, typed and linked to images."
+coverage = "One parish, 1702 to 1755. Some families from other settlements appear when they came to Annapolis. A sister database covers Argyle from 1799 to 1849."
+coverage_url = "https://archives.novascotia.ca/acadian/background/"
+locator = "Parish of St. Jean-Baptiste, Annapolis Royal, register 1 (1702-1728) or 2 (1727-1755), page, date, and the archives' reference on the image page."
+search = "Use the surnames index to see the spellings the archives grouped together."
+control = "Open the surnames index and pick any family in it. Search that name and check that you reach an image."
+checked = 2026-12-26
+see_also = ["ns-vital-statistics"]
+
+[[evidence]]
+says = "The two books run from 1702 to 1755, for one parish."
+basis = "quoted"
+url = "https://archives.novascotia.ca/acadian/background/"
+quote = "together the two books serve as the official surviving record of baptisms, marriages and burials within the parish at Annapolis"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The database has 2,579 births, 552 marriages and 421 deaths, each linked to an image."
+basis = "quoted"
+url = "https://archives.novascotia.ca/acadian/background/?P=contents"
+quote = "2,579 births, 552 marriages, and 421 deaths within the parish"
+checked = 2026-12-26
+
+[[issue]]
+id = "other-parishes-not-here"
+title = "An Acadian family missing here may have lived in another parish"
+effect = "hides"
+detail = "In Nova Scotia only the Annapolis Royal books have stayed in the province. Grand-Pré, Beaubassin and the rest are not in this database."
+instead = "Look for registers kept outside the province, and for censuses. PRDH includes some acts from Acadian parishes."
+basis = "quoted"
+url = "https://archives.novascotia.ca/acadian/background/"
+quote = "the only associated materials to have survived and remained in the province are two original pre-Deportation parish registers from Annapolis Royal"
+checked = 2026-12-26
+
+[[issue]]
+id = "same-entry-two-spellings"
+title = "One entry can hold two spellings of the same surname"
+effect = "hides"
+detail = "The priest wrote one form and the witness signed another."
+instead = "Search the first four letters. Read the image for signatures."
+basis = "quoted"
+url = "https://archives.novascotia.ca/acadian/background/?P=language"
+quote = "there may be two or more different variations of the same surname"
+checked = 2026-12-26

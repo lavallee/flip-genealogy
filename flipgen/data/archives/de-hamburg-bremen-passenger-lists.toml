@@ -1,0 +1,69 @@
+id = "de-hamburg-bremen-passenger-lists"
+name = "Hamburg and Bremen passenger lists"
+url = "https://www.public-juling.de/passagierlisten/"
+publisher = "Staatsarchiv Hamburg (on Ancestry), Handelskammer and Staatsarchiv Bremen"
+countries = ["DE"]
+places = ["Hamburg", "Bremen", "Bremerhaven"]
+records = ["emigration"]
+years = [1832, 1939]
+languages = ["de", "en"]
+access = "mixed"
+access_note = "The Bremen database is free. Hamburg's index and images are on Ancestry, free only in the Hamburg state archive's reading room and at BallinStadt."
+automation = "unknown"
+automation_note = "The Bremen site has no robots.txt and its data is under CC BY 4.0. Ancestry has its own rules."
+summary = "Hamburg's emigrant lists survive for 1850 to 1934. Bremen's do not: almost everything before 1920 was destroyed."
+coverage = "Hamburg: 555 volumes. Bremen: 738,102 names, mainly 1920 to 1939, with parts of 1907 to 1908 and 1913 to 1914 and a few early ships. Gaps in the Hamburg series were not established."
+locator = "Hamburg: Staatsarchiv Hamburg, volume, page, ship, sailing date, passenger number. Bremen: ship, sailing date, list reference, passenger."
+search = "Bremen: search by ship and sailing date as well as by name. The site also offers a Soundex search."
+control = "Bremen: find the ship in the list of sailings first. Hamburg: search another passenger known from the arrival list of the same ship."
+see_also = ["ellis-island", "castle-garden", "us-passenger-lists", "ancestry"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Hamburg's lists cover 1850 to 1934 and about 5 million names."
+basis = "quoted"
+url = "https://compgen.de/2019/08/hamburger-passagierlisten-bei-ancestry"
+quote = "etwa 5 Millionen Namen in den 555 handschriftlichen Bänden"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Bremen's archive says nearly all lists from before 1907 are gone."
+basis = "quoted"
+url = "https://www.staatsarchiv.bremen.de/sixcms/media.php/13/Leitfaden%2BAuswanderungsquellen%2B2026-02-27.pdf"
+quote = "Leider wurden die älteren Bremer Auswanderungslisten vor 1907"
+checked = 2026-12-26
+
+[[issue]]
+id = "bremen-lists-destroyed"
+title = "An emigrant who sailed from Bremen in the 19th century is not found"
+effect = "hides"
+scope = "Bremen before 1920"
+detail = "The city destroyed its lists for lack of space, on a decision of 1875 followed until 1907. Later lists burned in the Second World War."
+instead = "Search the arrival lists of the country they went to. Do not record a failed search in Bremen as evidence."
+basis = "quoted"
+url = "https://www.public-juling.de/passagierlisten/"
+quote = "ihr Einverständnis mit der Vernichtung der Passagierlisten bis auf die der letzten drei Jahre"
+checked = 2026-12-26
+
+[[issue]]
+id = "bremen-1920-1939-not-complete"
+title = "A Bremen passenger of the 1920s or 1930s is not found"
+effect = "hides"
+scope = "Bremen, 1920 to 1939"
+detail = "The state archive's guide calls 1920 to 1939 a complete series. The database project says that about a third of the lists are missing."
+instead = "Check that the ship and sailing date are in the database before relying on a miss."
+basis = "quoted"
+url = "https://www.public-juling.de/passagierlisten/"
+quote = "heute 3017 von ursprünglich mehr als 4500 Passagierlisten aus den Jahren 1920 bis 1939"
+checked = 2026-12-26
+
+[[issue]]
+id = "hamburg-list-is-a-departure"
+title = "A Hamburg entry is taken as proof of arrival"
+effect = "context"
+detail = "The volumes are departure lists. That a passenger might not arrive, or might have moved before leaving, is our caution."
+instead = "Find the arrival list as well. Residence in the list is where the person said they came from."
+basis = "quoted"
+url = "https://compgen.de/2019/08/hamburger-passagierlisten-bei-ancestry"
+quote = "weitere Angaben wie Alter, Wohnort usw. und die Scans der Originalseiten"
+checked = 2026-12-26

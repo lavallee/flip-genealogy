@@ -1,0 +1,59 @@
+id = "de-ww1-casualty-lists"
+name = "German casualty lists of the First World War (Verlustlisten)"
+url = "https://des.genealogy.net/eingabe-verlustlisten/search?lang=en"
+publisher = "Verein für Computergenealogie (CompGen)"
+countries = ["DE", "PL", "FR"]
+places = ["German Empire", "Prussia", "Alsace-Lorraine"]
+records = ["military"]
+years = [1914, 1919]
+languages = ["de", "en"]
+access = "free"
+automation = "open"
+automation_note = "Plain search page. CompGen also offers the whole set as a download on Zenodo, which is better for large jobs."
+summary = "Name search over the official German loss lists, with a link to the printed page. It covers wounded, missing and captured men as well as the dead."
+coverage = "All German forces from 1914 to 1919. Men who were never reported as a loss are not in it. A separate CompGen index covers Austria-Hungary with 2.69 million entries."
+locator = "Deutsche Verlustlisten 1914-1919, date and number of the issue, page, name, home place, and the link to the page."
+search = "Read the whole printed page. The unit and list heading stand above the entry."
+control = "Search a common surname with a town near the soldier's home. Then try the same search for the wanted name with no place."
+see_also = ["fr-memoire-des-hommes", "gov-gazetteer"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Over 8.5 million entries, indexed by volunteers from 2011 to 2014."
+basis = "quoted"
+url = "https://zenodo.org/records/18330751"
+quote = "Über 8,5 Millionen Datensätze wurden auf diese Weise erschlossen"
+checked = 2026-12-26
+
+[[issue]]
+id = "listed-is-not-dead"
+title = "An entry is taken as a death"
+effect = "misleads"
+scope = "1914 to 1919"
+detail = "One village study found 96 entries of which 18 were deaths. One man can have several entries."
+instead = "Read the status on the page itself. It may say wounded, missing or prisoner. Look for later entries for the same man."
+basis = "quoted"
+url = "https://compgen.de/?p=2693"
+quote = "96 Einträge, davon 18 Tote"
+checked = 2026-12-26
+
+[[issue]]
+id = "list-date-is-not-event-date"
+title = "The date of the list is taken as the date of the loss"
+effect = "misleads"
+instead = "Write 'reported in the list of' with the date, and look for the death act."
+basis = "observed"
+how = "The search page has one date field for the birth date (Geburtsdatum) and a separate one for the date of the issue (Ausgabe Datum). It has none for the date of the loss."
+url = "https://des.genealogy.net/eingabe-verlustlisten/search"
+checked = 2026-12-26
+
+[[issue]]
+id = "place-names-as-read"
+title = "A soldier is not found by his home village"
+effect = "hides"
+detail = "Volunteers typed names and places from old print and are still correcting them."
+instead = "Search the surname with no place, and then with the district."
+basis = "quoted"
+url = "https://compgen.de/?p=2687"
+quote = "fehlerhafte Einträge werden kontinuierlich richtiggestellt"
+checked = 2026-12-26

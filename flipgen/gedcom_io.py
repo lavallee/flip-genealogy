@@ -24,18 +24,31 @@ _TAG_TO_EVENT = {
     "RESI": "residence", "WILL": "will", "PROB": "probate",
     "MARR": "marriage", "MARC": "marriage-contract",
 }
+_PEDI = {"BIRTH": "birth", "ADOPTED": "adoptive", "FOSTER": "foster"}
 _LINE_RE = re.compile(r"^(\d+)\s+(?:(@[^@]+@)\s+)?([A-Za-z0-9_]+)(?:\s(.*))?$")
 _PTR_RE = re.compile(r"^@[^@]+@$")
-_DATE_PT_RE = re.compile(r"^(?:(\d{1,2})\s+)?(?:([A-Z]{3})\s+)?(\d{4})$")
+_DATE_PT_RE = re.compile(r"^(?:(\d{1,2})\s+)?(?:([A-Z]{3})[A-Z]*\.?\s+)?(\d{4})(?:/(\d{2}|\d{4}))?$")
+_FULL_MONTHS = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "SEPT",
+                "OCTOBER", "NOVEMBER", "DECEMBER", *_MONTHS)
+# A quarter of a civil registration index: "JAN-FEB-MAR 1880", "Q1 1880", "MAR Q 1880".
+_QUARTERS = {"JAN-FEB-MAR": (1, 3), "APR-MAY-JUN": (4, 6), "JUL-AUG-SEP": (7, 9), "OCT-NOV-DEC": (10, 12),
+             "Q1": (1, 3), "Q2": (4, 6), "Q3": (7, 9), "Q4": (10, 12)}
 
 
 def _parse_ged_point(text: str) -> str | None:
     m = _DATE_PT_RE.match(text.strip().upper())
     if not m:
         return None
-    day, mon, year = m.groups()
-    if mon and mon not in _MONTHS:
+    day, mon, year, second = m.groups()
+    word = re.search(r"[A-Z]+", text.upper())
+    if mon and (mon not in _MONTHS or word.group(0) not in _FULL_MONTHS):
         return None
+    if second:
+        # "1731/32": the year began in March, so the second figure is the year as we count it.
+        later = int(second) if len(second) == 4 else int(year[:2] + second) + (100 if second == "00" else 0)
+        if later != int(year) + 1:
+            return None
+        year = str(later)
     out = year
     if mon:
         out += f"-{_MONTHS[mon]:02d}"
@@ -44,21 +57,37 @@ def _parse_ged_point(text: str) -> str | None:
     return out
 
 
+def _set_date(ev: dict, raw: str) -> None:
+    """Put a GEDCOM date on an event. Whatever the date field cannot say is kept in the note."""
+    date = gedcom_to_edtf(raw)
+    if date:
+        ev["date"] = date
+    if not date or re.search(r"/|@#DJ|JULIAN", raw.upper()):
+        ev["note"] = f"Date in the imported file: {raw.strip()}"
+
+
 def gedcom_to_edtf(raw: str) -> str | None:
     """Convert a GEDCOM date string to flipgen's EDTF subset, or None if unparseable."""
     s = " ".join((raw or "").strip().upper().split())
+    s = re.sub(r"^@#D(?:GREGORIAN|JULIAN)@\s*|^(?:GREGORIAN|JULIAN)\s+", "", s)
+    s = re.sub(r"^INT\s+(.+?)\s*\(.*\)$", r"ABT \1", s)
     if not s:
         return None
-    m = re.match(r"^BET\s+(.+?)\s+AND\s+(.+)$", s)
+    m = re.match(r"^(\S+)\s+(\d{4})$", s)
+    if m and m.group(1) in _QUARTERS:
+        lo, hi = _QUARTERS[m.group(1)]
+        s = f"BET {list(_MONTHS)[lo - 1]} {m.group(2)} AND {list(_MONTHS)[hi - 1]} {m.group(2)}"
+    m = re.match(r"^(?:BET\s+(.+?)\s+AND|FROM\s+(.+?)\s+TO)\s+(.+)$", s)
     if m:
-        a, b = _parse_ged_point(m.group(1)), _parse_ged_point(m.group(2))
+        a, b = _parse_ged_point(m.group(1) or m.group(2)), _parse_ged_point(m.group(3))
         if a and b:
-            cand = f"[{a}..{b}]"
+            cand = f"[{a}..{b}]" if m.group(1) else f"{a}/{b}"
             try:
                 edtf.parse(cand)
                 return cand
             except edtf.EDTFError:
                 return None
+    s = re.sub(r"^FROM\s+", "AFT ", re.sub(r"^TO\s+", "BEF ", s))
     for prefix, fmt in (("BEF ", "../{}"), ("AFT ", "{}/.."), ("ABT ", "{}~"), ("EST ", "{}~"), ("CAL ", "{}~")):
         if s.startswith(prefix):
             pt = _parse_ged_point(s[len(prefix):])
@@ -133,6 +162,8 @@ def parse_gedcom(text: str) -> dict:
             events = []
             refn = None
             famc, fams = [], []
+            kinds: dict[str, str] = {}
+            notes: list[str] = []
             for ch in rec["children"]:
                 t = ch["tag"]
                 if t == "NAME":
@@ -159,15 +190,18 @@ def parse_gedcom(text: str) -> dict:
                     refn = ch["value"]
                 elif t == "FAMC" and ch["value"]:
                     famc.append(ch["value"])
+                    how = next((c["value"].upper() for c in ch["children"] if c["tag"] == "PEDI"), "")
+                    if how in _PEDI:
+                        kinds[ch["value"]] = _PEDI[how]
+                elif t == "NOTE" and ch["value"]:
+                    notes.append(ch["value"])
                 elif t == "FAMS" and ch["value"]:
                     fams.append(ch["value"])
                 elif t in _TAG_TO_EVENT:
                     ev = {"type": _TAG_TO_EVENT[t]}
                     for sub in ch["children"]:
                         if sub["tag"] == "DATE" and sub["value"]:
-                            d = gedcom_to_edtf(sub["value"])
-                            if d:
-                                ev["date"] = d
+                            _set_date(ev, sub["value"])
                         elif sub["tag"] == "PLAC" and sub["value"]:
                             ev["place"] = sub["value"]
                         elif sub["tag"] == "AGE" and sub["value"]:
@@ -184,6 +218,8 @@ def parse_gedcom(text: str) -> dict:
                 "sex": sex,
                 "events": events,
                 "famc": famc,
+                "kinds": kinds,
+                "notes": notes,
                 "fams": fams,
             }
         elif tag == "FAM" and xref:
@@ -202,9 +238,7 @@ def parse_gedcom(text: str) -> dict:
                     ev = {"type": _TAG_TO_EVENT[t]}
                     for sub in ch["children"]:
                         if sub["tag"] == "DATE" and sub["value"]:
-                            d = gedcom_to_edtf(sub["value"])
-                            if d:
-                                ev["date"] = d
+                            _set_date(ev, sub["value"])
                         elif sub["tag"] == "PLAC" and sub["value"]:
                             ev["place"] = sub["value"]
                     events.append(ev)
@@ -213,7 +247,15 @@ def parse_gedcom(text: str) -> dict:
             title = next((c["value"] for c in rec["children"] if c["tag"] == "TITL"), xref)
             sources[xref] = {"xref": xref, "title": title}
 
-    return {"individuals": individuals, "families": families, "sources": sources}
+    shared = {r["xref"]: r["value"] for r in records if r["tag"] in ("NOTE", "SNOTE") and r["xref"]}
+    for ind in individuals.values():
+        ind["notes"] = [shared.get(n, "") if _PTR_RE.match(n) else n for n in ind["notes"]]
+        ind["notes"] = [n for n in ind["notes"] if n]
+
+    def cited(node: dict) -> int:
+        return (node["level"] > 0 and node["tag"] == "SOUR") + sum(map(cited, node["children"]))
+    return {"individuals": individuals, "families": families, "sources": sources,
+            "citations": sum(cited(r) for r in records if r["tag"] in ("INDI", "FAM"))}
 
 
 def _slug_for_indi(ind: dict, used: set[str]) -> str:
@@ -237,17 +279,38 @@ def _slug_for_indi(ind: dict, used: set[str]) -> str:
     return cand
 
 
-def _looks_living(ind: dict, today: dt.date | None = None) -> bool:
-    today = today or dt.date.today()
-    for ev in ind.get("events") or []:
-        if ev.get("type") in ("death", "burial"):
-            return False
-    for ev in ind.get("events") or []:
-        if ev.get("type") in ("birth", "baptism") and ev.get("date"):
-            m = re.search(r"(\d{4})", ev["date"])
-            if m:
-                return (today.year - int(m.group(1))) < 100
-    return False
+def born_by(parsed: dict) -> dict[str, int]:
+    """The latest year each person can have been born, where the file's dates say.
+
+    A person's own dates bound it, and so do their children's: a parent was
+    born at least twelve years before a child."""
+    out: dict[str, int] = {}
+    for xref, ind in parsed["individuals"].items():
+        years = [max(map(int, re.findall(r"\d{4}", ev["date"]))) for ev in ind.get("events") or [] if ev.get("date")]
+        for fam in ind.get("fams") or []:
+            years += [max(map(int, re.findall(r"\d{4}", ev["date"])))
+                      for ev in (parsed["families"].get(fam) or {}).get("events") or [] if ev.get("date")]
+        if years:
+            out[xref] = min(years)
+    for _ in range(len(parsed["individuals"])):
+        moved = False
+        for fam in parsed["families"].values():
+            kids = [out[c] - 12 for c in fam["children"] if c in out]
+            for px in (fam.get("husb"), fam.get("wife")):
+                if kids and px in parsed["individuals"] and min(kids) < out.get(px, 9999):
+                    out[px] = min(kids)
+                    moved = True
+        if not moved:
+            break
+    return out
+
+
+def looks_living(ind: dict, latest_birth: int | None, today: dt.date | None = None) -> bool:
+    """Nobody is taken for dead because the file is silent: with no death and no
+    date that puts the birth a century back, a person may be alive."""
+    if any(ev.get("type") in ("death", "burial") for ev in ind.get("events") or []):
+        return False
+    return latest_birth is None or (today or dt.date.today()).year - latest_birth < 100
 
 
 def diff_gedcom(nb: model.Notebook, text: str) -> dict:
@@ -319,6 +382,9 @@ def to_551(text: str) -> str:
         if tag == "PHRASE":
             if i and " DATE " in f" {lines[i - 1]} ":
                 out.append(f"{level - 1} NOTE Date as recorded: {value}")
+                continue
+            if i and lines[i - 1] == "2 PEDI OTHER":
+                out[-1] = f"2 NOTE Relationship to this family: {value}"  # 5.5.1 has no OTHER
             continue  # a name-type phrase has no 5.5.1 home; TYPE carries it
         if tag == "TYPE" and value == "OTHER" and i + 1 < len(lines) and " PHRASE " in lines[i + 1]:
             value = lines[i + 1].split(" PHRASE ", 1)[1]

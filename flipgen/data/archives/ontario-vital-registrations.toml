@@ -1,0 +1,67 @@
+id = "ontario-vital-registrations"
+name = "Ontario birth, marriage and death registrations"
+url = "https://www.archives.gov.on.ca/topic/birth-marriage-and-death/"
+publisher = "Archives of Ontario"
+countries = ["CA"]
+places = ["Ontario", "Upper Canada", "Canada West"]
+records = ["birth", "marriage", "death"]
+years = [1869, 1955]
+languages = ["en", "fr"]
+access = "mixed"
+access_note = "FamilySearch and Ancestry carry copies. The archives sells certified copies."
+automation = "browser"
+automation_note = "robots.txt allows the pages, but the site showed a CAPTCHA to a script after one page (2026-12-26)."
+summary = "Civil registration for Ontario from 1869. Many events in the first decades were never registered, so an empty search does not place someone outside Ontario."
+coverage = "Births to 1920, marriages to 1945 and deaths to 1955 were open in December 2026. More years open over time. We could not establish which years are fully indexed on which site."
+locator = "Event, year, registration number, county or district, then Archives of Ontario, RG 80 series number, reel."
+search = "Early entries can be on the wrong line or incomplete, so check the page and not only the index."
+control = "Search the same county and year for a common surname on the site you are using."
+checked = 2026-12-26
+see_also = ["onland", "genealogie-quebec"]
+
+[[evidence]]
+says = "The Archives of Ontario holds births to 1920, marriages to 1945 and deaths to 1955. We read this page once before the site began to ask for a CAPTCHA."
+basis = "reported"
+url = "https://www.archives.gov.on.ca/topic/birth-marriage-and-death/"
+quote = "births until 1920 marriages until 1945 deaths until 1955"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The site stops scripts."
+basis = "observed"
+url = "https://www.archives.gov.on.ca/"
+how = "Opened one page with an honest script. The next pages returned a 'Radware Captcha Page'."
+checked = 2026-12-26
+
+[[issue]]
+id = "early-years-not-registered"
+title = "Many Ontario births, marriages and deaths were never registered before the early 1900s"
+effect = "hides"
+scope = "1869 to about 1905"
+detail = "The archives says so. Registration began in 1869, but the law was not always followed. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Look for a church record and the census before you write that someone was born elsewhere. A guide on the same site says a birth not in the index was probably not registered or not in Ontario."
+basis = "reported"
+url = "https://www.archives.gov.on.ca/en/access/documents/research_guide_202_vital_statistics_EN.pdf"
+checked = 2026-12-26
+
+[[issue]]
+id = "late-registrations-apart"
+title = "A birth registered late is in its own series"
+effect = "hides"
+detail = "Delayed registrations were filmed apart from the ordinary books, under numbers beginning with 90. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Search again by the person's name with a wide span of years, and look for an index marked 'delayed'."
+basis = "reported"
+url = "https://archives.gov.on.ca/en/tracing/birth_registrations.aspx"
+quote = "Delayed Registrations of Births and Stillbirths, \"90\" Series"
+checked = 2026-12-26
+
+[[issue]]
+id = "county-not-town"
+title = "The early books give the county or district, not the town"
+effect = "misleads"
+detail = "The place of registration is often taken for the birthplace."
+instead = "Look for the informant's home in the entry. Check the census for the township."
+basis = "reported"
+url = "https://www.archives.gov.on.ca/topic/birth-marriage-and-death/"
+quote = "an exact city, town or township is normally not given in the earliest records"
+checked = 2026-12-26

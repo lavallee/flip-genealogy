@@ -1,0 +1,60 @@
+id = "it-nati-in-trentino"
+name = "Nati in Trentino (Born in Trentino)"
+url = "https://www.natitrentino.mondotrentino.net/"
+publisher = "Provincia autonoma di Trento and Archivio Diocesano Tridentino"
+countries = ["IT"]
+places = ["Trentino", "Trento", "Tyrol"]
+records = ["birth", "baptism", "church"]
+years = [1815, 1923]
+languages = ["it"]
+access = "free"
+automation = "browser"
+automation_note = "You must accept the terms before each search, and use is personal and non-commercial."
+summary = "A free name index of births in Trentino, which was Austrian until the First World War. It fills the time before Italian civil records exist there."
+coverage = "Baptisms and births 1815 to 1923 from the surviving parish registers. It has no marriages or deaths. It includes refugee camps in Bohemia and Moravia."
+coverage_url = "https://www.natitrentino.mondotrentino.net/I-registri-parrocchiali/I-registri-mancanti"
+locator = "Parish, year, name, parents and record number (scheda), then the parish register."
+search = "Search by surname and the father's name. Leave the parish empty at first."
+control = "Search a common local surname in the same parish and decade, then read the page of missing registers."
+checked = 2026-12-26
+see_also = ["antenati"]
+
+[[evidence]]
+says = "The index has about 1.28 million people from the parish registers."
+basis = "quoted"
+url = "https://www.natitrentino.mondotrentino.net/Istruzioni-e-termini-d-uso"
+quote = "contiene i dati di circa 1,28 milioni di persone nate e/o registrate in Trentino dal 1815 al 1923"
+checked = 2026-12-26
+
+[[issue]]
+id = "about-100-registers-lost"
+title = "A birth is missing because the parish's register was lost"
+effect = "hides"
+detail = "About 100 registers are gone, many through the First World War. The worst areas are Condino, Vallarsa and lower Valsugana."
+instead = "Read the site's list of gaps for the parish. Some years were rebuilt from copies."
+basis = "quoted"
+url = "https://www.natitrentino.mondotrentino.net/Istruzioni-e-termini-d-uso"
+quote = "di questi Registri sono andati perduti nel tempo per cause diverse"
+checked = 2026-12-26
+
+[[issue]]
+id = "accents-break-the-search"
+title = "A name typed with an accented letter is not found"
+effect = "hides"
+detail = "The search is sensitive to accents. It wants a plain letter and an apostrophe."
+instead = "Type the letter without an accent, followed by '."
+basis = "quoted"
+url = "https://www.natitrentino.mondotrentino.net/Istruzioni-e-termini-d-uso"
+quote = "non vanno usate le lettere accentate presenti sulla tastiera"
+checked = 2026-12-26
+
+[[issue]]
+id = "foundlings-left-out"
+title = "A child left at the Trento institute is not in the index"
+effect = "hides"
+detail = "Children registered at the Triplice Istituto delle Laste are not included."
+instead = "Ask the archive about the institute's own books."
+basis = "quoted"
+url = "https://www.natitrentino.mondotrentino.net/Istruzioni-e-termini-d-uso"
+quote = "non compaiono invece i dati dei bambini abbandonati registrati presso"
+checked = 2026-12-26

@@ -1,0 +1,58 @@
+id = "us-freedmans-bank"
+name = "Freedman's Savings and Trust Company registers (Freedman's Bank)"
+url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+records = ["slavery", "occupation"]
+years = [1865, 1874]
+languages = ["en"]
+access = "free-account"
+access_note = "Indexed on FamilySearch. The films are M816 (registers) and M817 (ledger indexes)."
+automation = "browser"
+automation_note = "The images are on FamilySearch, whose robots.txt closes record pages."
+summary = "Forms filled in when people opened an account at a bank set up for the formerly enslaved. Many name parents, brothers, sisters and children, including those sold away. The bank was separate from the Freedmen's Bureau."
+coverage = "Registers survive for 29 branches of about 37. The ledgers themselves are not at the National Archives. Early books sometimes name the former owner and plantation. The detail differs from branch to branch."
+coverage_url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+locator = "Branch, account number, name of depositor, date, film M816 and roll."
+search = "Search relatives as well as the person, since each form names a family. If there was no branch near the home, try branches in nearby towns and states."
+control = "An example printed by the National Archives: Dilla Warren, New Bern, North Carolina branch, 2 November 1869. If your search does not return that entry, the search is at fault."
+checked = 2026-12-26
+see_also = ["us-freedmens-bureau", "us-southern-claims", "familysearch"]
+
+[[evidence]]
+says = "Surviving branches."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+quote = "The surviving records of twenty-nine branches of the Freedman's Bank are reproduced on National Archives Microfilm Publication M816"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Number of branches."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+quote = "the Freedman's Bank opened some thirty-seven branch offices in seventeen states and the District of Columbia"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-index-leaves-people-out"
+title = "The bank's own indexes leave out depositors"
+effect = "hides"
+scope = "film M817"
+detail = "Some account numbers are missing and some differ from the register. The names are often grouped only by first letter."
+instead = "Read the whole register for the branch."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+quote = "Some indexes do not list all depositors whose surnames appear in the registers of signatures"
+checked = 2026-12-26
+
+[[issue]]
+id = "branches-without-registers"
+title = "Not every branch left a register"
+effect = "hides"
+scope = "branches missing from M816"
+detail = "With 29 of some 37 branches surviving, an empty search may only mean a lost book."
+instead = "Check the list of branches in the National Archives article before you conclude anything."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/1997/summer/freedmans-savings-and-trust.html"
+quote = "The surviving records of twenty-nine branches"
+checked = 2026-12-26

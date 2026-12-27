@@ -1,0 +1,74 @@
+id = "ie-rootsireland"
+name = "RootsIreland"
+url = "https://www.rootsireland.ie/"
+publisher = "Irish Family History Foundation and its county genealogy centres"
+countries = ["IE", "GB-NIR"]
+records = ["baptism", "marriage", "burial", "church", "birth", "death", "census", "cemetery"]
+languages = ["en"]
+access = "subscription"
+access_note = "24 hours to 12 months. Record views are limited: 500 for a day pass and 1,300 a month for a monthly subscription, seen on 2026-12-26."
+automation = "refused"
+automation_note = "The terms forbid bots, page-scrapers and AI assistants by name, and robots.txt lists AI agents. A person must search."
+summary = "The largest set of Irish church register transcripts, made by county centres from books in the parishes. It holds registers that were never filmed, but it shows no images and some areas are absent."
+coverage = "Varies by county; read the source list for each county. Not here: Cork city, a large part of west Cork, most of Dublin city, and the Tipperary town centre's 46 parishes of Cashel and Emly. Church records go to at least 1899, later than the filmed registers."
+coverage_url = "https://www.rootsireland.ie/help/counties-not-online/"
+locator = "RootsIreland, county centre, denomination, parish, event, date, names, and the date you looked. It is a transcript: add the National Library film and image once you have found the original entry."
+search = "Read the county's source list first. Search one parish and span of years. Try each spelling yourself; the surname matching does not join all variants of short names."
+control = "Search a common surname in the same parish, event and decade. If there are no results, the parish is not covered for those years."
+checked = 2026-12-26
+see_also = ["ie-nli-catholic-registers", "ie-irishgenealogy-church", "ie-church-of-ireland-registers"]
+
+[[evidence]]
+says = "Some registers here were never filmed, and others were never transcribed."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/help-church-records/"
+quote = "There are parish registers on this site that have never been microfilmed"
+checked = 2026-12-26
+
+[[evidence]]
+says = "AI assistants and bots are not allowed."
+basis = "quoted"
+url = "https://www.rootsireland.ie/terms-and-conditions/"
+quote = "You may not use bots, page-scrapes, crawlers, spiders, robots, deep-links, AI assistants"
+checked = 2026-12-26
+
+[[issue]]
+id = "areas-not-held"
+title = "Cork city, much of west Cork and most of Dublin city are not held"
+effect = "hides"
+instead = "Use IrishGenealogy.ie for these, and the Skibbereen Heritage Centre for west Cork."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/counties-not-online/"
+quote = "We do not hold records for a large area of West Cork"
+checked = 2026-12-26
+
+[[issue]]
+id = "film-can-be-earlier"
+title = "The National Library's film can have earlier years than the transcript"
+effect = "hides"
+instead = "If the parish starts late here, check the film's dates."
+basis = "quoted"
+url = "https://www.johngrenham.com/blog/2018/10/15/the-catholic-registers-are-rotting/"
+quote = "More than 100 parishes (many in Wexford) have earlier years on microfilm than in heritage centre transcript"
+checked = 2026-12-26
+
+[[issue]]
+id = "link-goes-to-the-register-not-the-page"
+title = "The link to the National Library opens the register, not the entry"
+effect = "context"
+instead = "Turn to the date yourself, and check the names and any note in the margin."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/help-church-records/"
+quote = "It will not bring you to the page on which the record was originally entered"
+checked = 2026-12-26
+
+[[issue]]
+id = "parish-and-ded-together"
+title = "In its census index, giving both parish and electoral division can hide a match"
+effect = "hides"
+scope = "census index"
+instead = "Search by one or the other."
+basis = "quoted"
+url = "https://www.rootsireland.ie/help/help-census-records/"
+quote = "you should search using either one, not both"
+checked = 2026-12-26

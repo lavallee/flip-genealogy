@@ -1,0 +1,44 @@
+id = "ie-valuation-revision-books"
+name = "Valuation Revision Books ('cancelled books'), Republic of Ireland"
+url = "https://tailte.ie/our-archives/collections/"
+publisher = "Tailte Éireann (formerly the Valuation Office)"
+countries = ["IE"]
+records = ["land", "tax", "map"]
+years = [1855, 1989]
+languages = ["en"]
+access = "on-site"
+access_note = "Free terminals in the Dublin public office. Staff will search by post or email for a flat fee of 30 euro, seen on 2026-12-26."
+automation = "unknown"
+automation_note = "The books are not on the open web, so there is nothing to search by script."
+summary = "The working copies of Griffith's Valuation, showing each change of occupier and landlord for over a century. They are the best way to follow one house or farm, but for the 26 counties you must visit or pay."
+coverage = "The 26 counties, from the mid-1850s. For homes, generally until the 1980s. The six counties of Northern Ireland are at PRONI, free online to 1933."
+locator = "Tailte Éireann Valuation Archive, county, electoral division, townland, book number and dates of the book, lot number, and the year written beside the change."
+search = "Bring the townland, electoral division and lot number from Griffith's Valuation. Ask for every book for that place in order, and follow the lot number."
+control = "Find the household from Griffith's Valuation in the first book, with the same lot number. If you cannot, you have the wrong place or book."
+checked = 2026-12-26
+see_also = ["ie-griffiths-valuation", "gb-nir-proni-valuation-revision"]
+
+[[evidence]]
+says = "The digital copies can only be seen in the office."
+basis = "quoted"
+url = "https://tailte.ie/our-archives/collections/"
+quote = "these records can only be viewed on one of our visitor terminals in our Public Office"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Domestic records run to about the 1980s."
+basis = "quoted"
+url = "https://tailte.ie/our-archives/collections/"
+quote = "For domestic properties, our records generally cover up until the 1980’s"
+checked = 2026-12-26
+
+[[issue]]
+id = "date-is-when-office-was-told"
+title = "The date beside a new name is when the office heard, not when it happened"
+effect = "misleads"
+detail = "Revisions were often two or three years apart, and longer in remote places."
+instead = "Use the year as a latest date for a death, sale or departure. Then look for the death or will in the years before it."
+basis = "quoted"
+url = "https://timeline.ie/revision-books/"
+quote = "are accompanied by the date that the Valuation Office were informed of the change in circumstances"
+checked = 2026-12-26

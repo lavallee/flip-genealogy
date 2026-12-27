@@ -1,0 +1,52 @@
+id = "ie-logainm"
+name = "Logainm and Townlands.ie (Irish place names)"
+url = "https://www.logainm.ie/en/"
+publisher = "Logainm: Dublin City University with the Placenames Branch. Townlands.ie: OpenStreetMap volunteers"
+countries = ["IE", "GB-NIR"]
+records = ["gazetteer", "map"]
+languages = ["en", "ga"]
+access = "free"
+automation = "api"
+automation_note = "Logainm has a documented API that needs a free key (docs.gaois.ie). Its robots.txt closes the website's search and map pages. Townlands.ie allows all reading."
+summary = "Two free gazetteers for finding which parish, barony and county a townland is in. Most Irish records are filed by these units, so settle the place here first."
+coverage = "Logainm is the State's database of place names, with Irish and English forms. Townlands.ie indexes 61,119 townlands across the 32 counties and shows the parish and barony of each. Neither gives the Catholic parish or registration district as we saw it."
+locator = "Logainm: the place's number, as in logainm.ie/1384618. Townlands.ie: townland, civil parish, barony, county, with the date you looked."
+search = "Search the name as heard, then list every match with its county and parish. Compare all of them with what else you know before choosing."
+control = "Search a townland you know. Then check that yours sits in the civil parish given by Griffith's Valuation."
+checked = 2026-12-26
+see_also = ["ie-griffiths-valuation", "ie-tithe-applotment"]
+
+[[evidence]]
+says = "Logainm is the State's place-name database."
+basis = "quoted"
+url = "https://www.logainm.ie/en/about"
+quote = "This is a comprehensive management system for the placenames data, records and research of the State"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The Townlands.ie index has 61,119 townlands."
+basis = "quoted"
+url = "https://www.townlands.ie/index/"
+quote = "This is a index of Irish Townlands from the OpenStreetMap project. It has 61,119 townlands"
+checked = 2026-12-26
+
+[[issue]]
+id = "townlands-not-updated"
+title = "Townlands.ie says it is updated daily, but its own date is April 2022"
+effect = "context"
+instead = "Use it as a fixed list of places. Take corrections and Irish names from Logainm."
+basis = "quoted"
+url = "https://www.townlands.ie/"
+quote = "Last update: April 24, 2022"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-books-use-other-names"
+title = "Books before the 1830s survey may use a local name that is in neither index"
+effect = "hides"
+scope = "before the Ordnance Survey"
+instead = "List the townlands around it and look for one missing from the old book. The lost name may be that place."
+basis = "quoted"
+url = "https://www.proni.gov.uk/files/proni/2026-08/23.%20Tithe%20Records.pdf"
+quote = "valuers often recorded the local or common name for a townland or parish"
+checked = 2026-12-26

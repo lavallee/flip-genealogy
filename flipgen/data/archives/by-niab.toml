@@ -1,0 +1,38 @@
+id = "by-niab"
+name = "NIAB: National Historical Archives of Belarus"
+url = "https://niab.by/newsite/"
+publisher = "Нацыянальны гістарычны архіў Беларусі (National Historical Archives of Belarus), Minsk"
+countries = ["BY"]
+places = ["Minsk", "Mogilev", "Vitebsk"]
+records = ["birth", "marriage", "death", "church", "census", "court", "land"]
+languages = ["be", "ru", "pl"]
+access = "on-site"
+access_note = "Reading room, or paid enquiries of a limited kind."
+automation = "unknown"
+automation_note = "The pages opened for our script. We found no terms for scripts."
+summary = "The main archive in Minsk for Belarusian families before 1917. It has stopped taking family history research orders, so plan another route."
+coverage = "We could not establish which registers are online. LitvakSIG says the archive in Vilnius holds household lists for the Disna, Lida, Oshmiany and Vileika districts. Geneteka lists 1,015 Belarusian registers."
+coverage_url = "https://niab.by/wp/?p=5184"
+locator = "NIAB, fonds, inventory, file, leaf."
+search = "Find which archive has the parish, using a guide such as Routes to Roots. Then ask about one named register and year."
+control = "Read the services page on the day you write, because the rules change."
+checked = 2026-12-26
+see_also = ["rtr-foundation", "litvaksig", "pl-geneteka"]
+
+[[evidence]]
+says = "New orders for genealogical research have been suspended since 18 January 2024."
+basis = "quoted"
+url = "https://niab.by/wp/?p=5184"
+quote = "на правядзенне генеалагічных даследаванняў з 18 студзеня 2024 года"
+checked = 2026-12-26
+
+[[issue]]
+id = "research-orders-suspended"
+title = "A refusal or silence from the archive does not mean it has no records"
+effect = "misleads"
+detail = "The archive still searches registers for a \"biographical request\"."
+instead = "Ask for a single biographical fact with a place and year, or have someone read in the reading room."
+basis = "quoted"
+url = "https://niab.by/wp/?p=5184"
+quote = "прыём заявак часова прыпынены"
+checked = 2026-12-26

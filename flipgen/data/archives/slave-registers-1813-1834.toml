@@ -1,0 +1,79 @@
+id = "slave-registers-1813-1834"
+name = "Slave Registers of former British Colonial Dependencies (T 71)"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/slavery-or-slave-owners/"
+publisher = "The National Archives (United Kingdom); index and images at Ancestry"
+countries = ["JM", "BB", "TT", "GB"]
+places = ["Jamaica", "Barbados", "Trinidad", "former British colonies"]
+records = ["slavery"]
+years = [1813, 1834]
+languages = ["en"]
+access = "mixed"
+access_note = "The National Archives says the Ancestry set is free to view. Kew-only volumes need a visit or a paid copy."
+automation = "browser"
+automation_note = "The search is on Ancestry. We did not test it from a script."
+summary = "Lists of enslaved people in British colonies, made about every three years from 1813 to 1834. You need the owner's name or estate to use them well."
+coverage = "Each colony started at a different date and used its own form. Barbados has 1817 to 1834. In Jamaica most entries do not name the estate."
+coverage_url = "https://lbs.ucl.ac.uk/lbs/project/estates-sources-notes"
+locator = "The National Archives, T 71, piece number, colony, parish, owner, year, page or folio."
+search = "Legacies of British Slavery (University College London) can lead from an owner to an estate."
+control = "Search for the owner, in the same colony and year. If the owner is not there, look for the attorney or the estate."
+checked = 2026-12-26
+see_also = ["slavevoyages", "jm-civil-registration"]
+
+[[evidence]]
+says = "The registers can be searched free on Ancestry by enslaved person, owner and colony."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/slavery-or-slave-owners/"
+quote = "Search on Ancestry.co.uk by enslaved person’s name, year of birth, owner’s name, colony and sometimes parish where resident"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Trinidad has nine series, from 1813 to 1834."
+basis = "quoted"
+url = "https://lbs.ucl.ac.uk/lbs/project/estates-sources-notes"
+quote = "Trinidad was the first colony for which Slave Registers were compiled"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-on-ancestry"
+title = "Some registers are only at Kew"
+effect = "hides"
+detail = "The National Archives says the online set is not the whole series."
+instead = "Search the catalogue for T 71 with the colony and parish. Compare the volumes with what is online."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/slavery-or-slave-owners/"
+quote = "T 71 , which includes some records unavailable on Ancestry.co.uk"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-surnames"
+title = "Most enslaved people are entered by one name"
+effect = "hides"
+detail = "A surname used after freedom is seldom in the register."
+instead = "Find the owner and estate first. Then match first name and age. Some later returns also name the mother of a child."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/slavery-or-slave-owners/"
+quote = "bear in mind that not all enslaved people had surnames"
+checked = 2026-12-26
+
+[[issue]]
+id = "name-in-index-may-be-an-agent"
+title = "The person named may be the one who filled in the form, not the owner"
+effect = "misleads"
+detail = "Attorneys, executors and guardians made many of the returns."
+instead = "Read the heading of the return to see in what role the person signed."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/slavery-or-slave-owners/"
+quote = "sometimes only include the name of the person who provided the information"
+checked = 2026-12-26
+
+[[issue]]
+id = "later-registers-show-changes-only"
+title = "A person missing from a later register may still have been there"
+effect = "hides"
+detail = "The first register lists everyone. Later ones often list only births, deaths, sales and purchases."
+instead = "Start from the first full register for the estate and follow the changes. Check the last one too, since in some colonies it is also a full list."
+basis = "quoted"
+url = "https://lbs.ucl.ac.uk/lbs/project/estates-sources-notes"
+quote = "Subsequent Registers then generally show the changes in the numbers of the enslaved in each location"
+checked = 2026-12-26

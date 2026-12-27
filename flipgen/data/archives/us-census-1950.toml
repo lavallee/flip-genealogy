@@ -1,0 +1,92 @@
+id = "us-census-1950"
+name = "1950 Census website (United States)"
+url = "https://1950census.archives.gov/"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US", "PR"]
+records = ["census", "indigenous", "map"]
+years = [1950, 1950]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "The full set of images and data is a public download on AWS (nara-1950-census). robots.txt asks for one second between requests."
+summary = "Every surviving page of the 1950 census, free and with no account. The name index was read from handwriting by machine. Search for the head of the household, because the others often have no surname on the page."
+coverage = "About 6.57 million population schedules, 33,360 Indian Reservation schedules, and maps and descriptions of enumeration districts, for the states and territories. The housing side of the form was never filmed. Lists of most Americans living overseas were not kept."
+coverage_url = "https://www.archives.gov/research/census/1950/faqs"
+locator = "1950 Census, state, county, enumeration district (for example 5-1), sheet number, line. Film publication T628."
+search = "Search the head of the household with state and county. Then try the first name alone if it is unusual, or a neighbour. If that fails, find the enumeration district from the address and read its pages."
+control = "Search the county with no name to list its enumeration districts. Open one page, pick a head of household you can read, and search for that name. If it is not returned, read the district page by page."
+checked = 2026-12-26
+see_also = ["us-census", "nara"]
+
+[[evidence]]
+says = "Size of the site."
+basis = "quoted"
+url = "https://1950census.archives.gov/"
+quote = "Approximately 6.57 million population schedules"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Bulk data is open."
+basis = "quoted"
+url = "https://registry.opendata.aws/nara-1950-census/"
+quote = "1950 Census Population Schedules, Enumeration District Maps, and Enumeration District Descriptions"
+checked = 2026-12-26
+
+[[issue]]
+id = "surname-only-on-head"
+title = "Wives and children often cannot be found by surname"
+effect = "hides"
+scope = "everyone except the head of household"
+detail = "The census taker wrote the surname once, on the head's line. The index copied the page as written."
+instead = "Search for the head of the household, or for the first name alone with state and county."
+basis = "quoted"
+url = "https://1950census.archives.gov/"
+quote = "the surname was written on the census form only on the line for the head of household"
+checked = 2026-12-26
+
+[[issue]]
+id = "machine-read-names"
+title = "The index reads names wrongly"
+effect = "hides"
+scope = "all"
+detail = "NARA gives the example of Gross read as Grass or Gress. The search also returns loose matches, so a long list does not mean the person is in it."
+instead = "Look at near spellings in the results. Then read the district."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1950/faqs"
+quote = "a surname like Gross might have been extracted as Grass or Gress"
+checked = 2026-12-26
+
+[[issue]]
+id = "results-count-pages"
+title = "The number of results counts pages, and most are only near matches"
+effect = "misleads"
+scope = "name search"
+detail = "A page is returned when some name on it is a little like the one typed."
+instead = "Read the highlighted name on each page. Do not treat the count as a number of people."
+basis = "observed"
+how = "Searched the site for a common English name in Esmeralda County, Nevada. It reported 20 results. Each was a whole page, and the first was offered for two names that only resembled the one typed. A nonsense name returned 0."
+checked = 2026-12-26
+
+[[issue]]
+id = "some-forms-not-indexed"
+title = "Names on household forms used in parts of Michigan and Ohio were not extracted"
+effect = "hides"
+scope = "selected counties in Michigan and Ohio"
+detail = "These test areas used other forms. NARA's index was made from the standard forms."
+instead = "For those counties, go straight to the enumeration district and browse."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1950/faqs"
+quote = "names were not extracted from other forms, such as Form P12A"
+checked = 2026-12-26
+
+[[issue]]
+id = "page-71-is-not-a-gap"
+title = "Page numbers jump to 71, and nothing is missing"
+effect = "misleads"
+scope = "all districts"
+detail = "People counted out of order were put on sheets from 71 onward."
+instead = "Read the sheets from 71 to the end as well. A family that was away may be there."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/1950/faqs"
+quote = "Persons enumerated out of order were counted on sheets beginning with the number"
+checked = 2026-12-26

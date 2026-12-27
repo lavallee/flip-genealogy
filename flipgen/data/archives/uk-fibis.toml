@@ -1,0 +1,78 @@
+id = "uk-fibis"
+name = "FIBIS database and India Office church returns"
+url = "https://search.fibis.org/"
+publisher = "Families in British India Society; originals at the British Library"
+countries = ["IN", "PK", "BD", "MM", "GB"]
+places = ["British India", "Bengal", "Madras", "Bombay", "Burma"]
+records = ["birth", "baptism", "marriage", "death", "burial", "probate", "military", "newspaper", "occupation", "immigration"]
+years = [1600, 1948]
+languages = ["en"]
+access = "mixed"
+access_note = "The FIBIS search is free, with a few files for members. Images of the church returns are on Findmypast, for subscribers."
+automation = "open"
+automation_note = "The search site served its page to a script and has no robots.txt. Its terms forbid copying without written permission, so read and cite but do not harvest."
+summary = "The best first search for British and Anglo-Indian families in India. FIBIS indexes many sources. The church returns sent to London (series IOR/N) are the main record of baptisms, marriages and burials."
+coverage = "Over 2 million names in the FIBIS database. The returns hold an estimated 70% of baptisms, marriages and burials, mainly Anglican. Some churches never sent copies. Registration by the state began in the 1860s, was mostly voluntary, and is kept locally."
+coverage_url = "https://wiki.fibis.org/w/Church_records"
+locator = "IOR/N, presidency number, volume and folio, for example IOR/N/1/186. N/1 is Bengal and N/2 is Madras. For FIBIS give the dataset name and its source."
+search = "On FIBIS enter first name and surname and choose a category. Then search the returns on Findmypast and on FamilySearch. Use \"Find a source\" for a ship or regiment."
+control = "Search for a common surname in the same category and presidency."
+checked = 2026-12-26
+see_also = ["uk-findmypast", "familysearch", "uk-tna-discovery"]
+
+[[evidence]]
+says = "Size of the database."
+basis = "quoted"
+url = "https://search.fibis.org/bin/index.php"
+quote = "Search our database of over 2 million names"
+checked = 2026-12-26
+
+[[evidence]]
+says = "What the government paid chaplains to send."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Baptisms"
+quote = "he had to send duplicates to the presidency ecclesiastical authorities"
+checked = 2026-12-26
+
+[[issue]]
+id = "three-in-ten-missing"
+title = "About three church events in ten have no surviving return in London"
+effect = "hides"
+instead = "Write to the church or diocese in India or Pakistan. Look at newspaper notices."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Church_records"
+quote = "An estimated 70% of all baptism, marriage and burial records have survived today in the India Office Records"
+checked = 2026-12-26
+
+[[issue]]
+id = "missions-did-not-send-copies"
+title = "Families of mission, Catholic and some other churches may be absent"
+effect = "hides"
+instead = "Look for the church's own registers."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Baptisms"
+quote = "were not obliged to send these returns, however some did so on a voluntary basis"
+checked = 2026-12-26
+
+[[issue]]
+id = "registrar-marriages-not-on-familysearch"
+title = "Civil marriages from 1852 are not in FamilySearch"
+effect = "hides"
+scope = "series N/11"
+instead = "Search the registrar marriages on FIBIS, then Findmypast."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Baptisms"
+quote = "FamilySearch has not filmed these records, so they are not included in the FamilySearch database"
+checked = 2026-12-26
+
+[[issue]]
+id = "recent-years-without-images"
+title = "The latest years have a short typed entry and no image"
+effect = "breaks"
+scope = "births after 1922 and marriages after 1937, as noted in 2022"
+detail = "The cut-off has been moving forward by about a year each year."
+instead = "Ask the British Library, or look for the FamilySearch film."
+basis = "quoted"
+url = "https://wiki.fibis.org/w/Findmypast"
+quote = "a limited transcription only is available with no digital images for births after 1922"
+checked = 2026-12-26

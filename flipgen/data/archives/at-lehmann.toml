@@ -1,0 +1,49 @@
+id = "at-lehmann"
+name = "Lehmann, Vienna address directories"
+url = "https://www.digital.wienbibliothek.at/nav/classification/2609"
+publisher = "Wienbibliothek im Rathaus (Vienna City Library)"
+countries = ["AT"]
+places = ["Vienna", "Wien"]
+records = ["directory"]
+years = [1859, 1942]
+languages = ["de"]
+access = "free"
+automation = "browser"
+automation_note = "The library site showed our client a check that needs JavaScript and cookies."
+summary = "Yearly address books of Vienna. In the time of the empire they list heads of household only, about one person in six."
+coverage = "Almost every year from 1859 to 1942, with lists by name, street, trade and office."
+locator = "Lehmann, year, volume, part (names or streets), page, entry."
+search = "Find the name, then look up the address in the street list to see who else lived in the building."
+control = "Look up a known shopkeeper or official of the same year. Then check that the page before and after your name are both there."
+see_also = ["at-anno", "at-genteam"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Editions run from 1859 to 1942, without 1862, 1863, 1866 and 1869."
+basis = "quoted"
+url = "https://familia-austria.at/images/inhalte/aktuell/Lehmann_Wolf_Ofner_2024-07-10.pdf"
+quote = "1859 – 1942 (excl. 1862, 1863, 1866, 1869)"
+checked = 2026-12-26
+
+[[issue]]
+id = "most-people-not-listed"
+title = "A person who certainly lived in Vienna is not in the directory"
+effect = "hides"
+scope = "before about 1926"
+detail = "Wives, children, day labourers and servants were left out. From 1926 many more addresses were added."
+instead = "Search for the head of the household. For servants, workers and lodgers use other records."
+basis = "quoted"
+url = "https://wien.orf.at/stories/3002378/"
+quote = "Nur 13 bis 20 Prozent der gesamten Bevölkerung wurden deshalb in der Monarchie im „Lehmann“ erfasst"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-years"
+title = "There is no volume for some years"
+effect = "hides"
+scope = "1862, 1863, 1866, 1869"
+instead = "Use the editions on each side, and do not read a gap there as a move."
+basis = "quoted"
+url = "https://familia-austria.at/images/inhalte/aktuell/Lehmann_Wolf_Ofner_2024-07-10.pdf"
+quote = "1859 – 1942 (excl. 1862, 1863, 1866, 1869)"
+checked = 2026-12-26

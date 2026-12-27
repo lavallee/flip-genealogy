@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Census of Ireland 1901 and 1911 · archive guide · flip-genealogy</title>
+<meta name="description" content="The two full Irish censuses open to everyone, with every household form as an image, for all 32 counties. Whole areas are missing from the search, above all for 1901.">
+<meta property="og:title" content="Census of Ireland 1901 and 1911 · archive guide · flip-genealogy">
+<meta property="og:description" content="The two full Irish censuses open to everyone, with every household form as an image, for all 32 counties. Whole areas are missing from the search, above all for 1901.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guide.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="../"><span class="mark">flip-genealogy</span><span class="mark-sub">archive guide</span></a>
+    <nav aria-label="Sections">
+      <a href="./">all sources</a>
+      <a href="traps.html">how searches go wrong</a>
+      <a href="archives.json">data</a>
+      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero slim"><div class="wrap">
+<p class="eyebrow"><a href="./">Archive guide</a></p>
+<h1>Census of Ireland 1901 and 1911</h1>
+<p class="lede">The two full Irish censuses open to everyone, with every household form as an image, for all 32 counties. Whole areas are missing from the search, above all for 1901.</p>
+<p class="hero-actions"><a class="btn-primary" href="https://nationalarchives.ie/collections/search-the-census/" rel="noopener">Open the source ↗</a></p>
+</div></section>
+<section class="section"><div class="wrap source">
+<div>
+<h2>What it covers</h2>
+<p>Both years, all 32 counties, about 8.8 million people. At least 16 complete or part district electoral divisions (DEDs) of 1901 are absent from the database. A published list for 1911 shows areas filmed but not online, and returns never filmed. The older address census.nationalarchives.ie did not answer on 2026-12-26. <a href="https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/" rel="noopener">Coverage as published</a></p>
+<h2>How to search</h2><p>Start with the surname and county. Counties use the names of the time: King&#x27;s Co., Queen&#x27;s Co., Londonderry. Search the townland alone and read all the houses. People in asylums, workhouses and police barracks may be given by initials only.</p>
+<h2>Before you write “not found”</h2>
+<p>Search the townland or DED for that year with no name. It should list the whole place. If it lists nobody in 1901 but does in 1911, the 1901 returns are missing and the person cannot be called absent.</p>
+<h2>How it goes wrong</h2><article class="trap hides" id="missing-divisions-1901"><p class="tag">Hides records</p><h3>Sixteen whole or part divisions are missing from the 1901 search</h3><p class="scope">Applies to: 1901; parts of Dublin, Kildare, Kilkenny, Roscommon and elsewhere</p><p>John Grenham compared the official printed totals with the database. We checked one, Carnalway in Kildare: nobody for 1901, 934 people for 1911.</p><p class="instead"><strong>Instead:</strong> Check the list of missing townlands on the linked page. Use 1911 for the same place, and other records for 1901.</p><blockquote>16 complete or part DEDs are missing from NAI’s database, covering 201 townlands</blockquote><p class="src"><a href="https://www.johngrenham.com/blog/2026/07/17/ghosts-of-1901/" rel="noopener">johngrenham.com/blog/2026/07/17/ghosts-of-1901</a>, read 26 December 2026</p></article><article class="trap hides" id="microfilm-gaps"><p class="tag">Hides records</p><h3>Gaps in the old microfilm became gaps in the online census</h3><p class="instead"><strong>Instead:</strong> Look at the published list of missing 1911 areas at johngrenham.com/browse/missing_1911.php, and at the Archives&#x27; list of corrections.</p><blockquote>gaps in the microfilms resulted in missing townlands and district electoral divisions</blockquote><p class="src"><a href="https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/" rel="noopener">nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data</a>, read 26 December 2026</p></article><article class="trap hides" id="irish-language-returns"><p class="tag">Hides records</p><h3>Forms filled in Irish were only partly transcribed</h3><p class="scope">Applies to: mostly 1911</p><p class="instead"><strong>Instead:</strong> Search the Irish form of the name, for example Ó Briain as well as O&#x27;Brien. Then browse the townland.</p><blockquote>Many Irish language returns were only partially transcribed, particularly in the 1911 census</blockquote><p class="src"><a href="https://nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data/" rel="noopener">nationalarchives.ie/collections/search-the-census/corrections-to-the-census-data</a>, read 26 December 2026</p></article><article class="trap hides" id="prefix-with-a-space"><p class="tag">Hides records</p><h3>O&#x27;Brien, O Brien and Brien are three separate exact searches</h3><p class="instead"><strong>Instead:</strong> Search the root without its prefix using a contains search (Brien, Carthy). The site&#x27;s guide also allows a star, as in Mich*.</p><p class="src">Seen 26 December 2026. Compared counts from the JSON service for both years together. surname=O&#x27;Brien gave 38,174; &#x27;O Brien&#x27; gave 9,267; &#x27;Brien&#x27; gave 14,686. surname__icontains=Brien gave 63,739.</p></article><article class="trap misleads" id="api-ignores-unknown-fields"><p class="tag">Misleads</p><h3>A misspelt field in the JSON service is ignored and returns everyone</h3><p class="instead"><strong>Instead:</strong> For scripts: check that the count changes when you add a field. Use census_year, not year; surname__icontains, not a star; and read at most 1,000 rows a page.</p><p class="src">Seen 26 December 2026. year=1901 gave the same 112,684 Murphys as no year at all, while census_year=1901 gave 56,720. An invented field returned all 8,830,105 people. surname=Murph* gave 0. limit=5000 returned 1,000 rows.</p></article>
+<h2>How to cite it</h2>
+<p>Year, county, DED, townland or street, house number, form (A is the household; B1, B2 and N are the enumerator&#x27;s), and the image identifier such as nai001656608. Links to person numbers may change, so give the place as well.</p>
+<h2>What this page rests on</h2>
+<div class="claim"><p>These are the only full censuses open besides 1926.</p><blockquote>The 1901 and 1911 censuses are the only surviving full censuses of Ireland open to the public</blockquote><p class="src"><a href="https://nationalarchives.ie/collections/search-the-census/about-the-census-collections/" rel="noopener">nationalarchives.ie/collections/search-the-census/about-the-census-collections</a>, read 26 December 2026</p></div><div class="claim"><p>The service held 4,434,939 people for 1901 and 4,395,137 for 1911.</p><p class="src">Seen 26 December 2026. Asked https://api-census.nationalarchives.ie/census/query for census_year=1901 and 1911 with no name and read the counts returned.</p></div>
+</div>
+<aside><dl class="facts"><dt>Where</dt><dd>Ireland, Northern Ireland</dd><dt>Records</dt><dd>census</dd><dt>Years</dt><dd>1901–1911</dd><dt>Access</dt><dd>Free, no account</dd><dt>Automated use</dt><dd>Documented api or bulk download. The site&#x27;s own pages call a public JSON service at api-census.nationalarchives.ie. We found no documentation for it. Its robots.txt allows everything except /admin and asks for one second between requests.</dd><dt>Published by</dt><dd>National Archives of Ireland</dd></dl>
+<p class="src">Checked 26 December 2026. In a terminal: <code>flipgen archive show ie-census-1901-1911</code></p>
+<h2>Nearby</h2><ul class="near"><li><a href="ie-census-1926.html">Census of Ireland 1926 (Irish Free State)</a></li><li><a href="ie-census-1821-1851.html">Irish census fragments 1821 to 1851 and census search forms</a></li><li><a href="uk-findmypast.html">Findmypast</a></li><li><a href="ie-rootsireland.html">RootsIreland</a></li><li><a href="ie-virtual-record-treasury.html">Virtual Record Treasury of Ireland</a></li><li><a href="uk-british-newspaper-archive.html">British Newspaper Archive</a></li><li><a href="ie-nli-catholic-registers.html">Catholic Parish Registers at the National Library of Ireland</a></li><li><a href="gb-nir-groni.html">GRONI online (General Register Office for Northern Ireland)</a></li><li><a href="ie-griffiths-valuation.html">Griffith&#x27;s Valuation (Primary Valuation of Ireland)</a></li><li><a href="ie-irishgenealogy-church.html">IrishGenealogy.ie church records</a></li></ul></aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../">flip-genealogy</a> · <a href="https://github.com/lavallee/flip-genealogy/tree/main/flipgen/data/archives">edit the records</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/issues/new">report a mistake</a> · <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a></p>
+    <p class="tiny">Archives change. Each page says when it was last checked.</p>
+  </div>
+</footer>
+</body>
+</html>

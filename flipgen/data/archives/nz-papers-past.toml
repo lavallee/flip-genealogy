@@ -1,0 +1,63 @@
+id = "nz-papers-past"
+name = "Papers Past"
+url = "https://paperspast.natlib.govt.nz/"
+publisher = "National Library of New Zealand"
+countries = ["NZ"]
+places = ["Samoa"]
+records = ["newspaper", "book", "manuscript"]
+years = [1839, 1995]
+languages = ["en", "mi"]
+access = "free"
+automation = "browser"
+automation_note = "The site refused our script. DigitalNZ is the library's API service, but it also answered 403."
+summary = "Free New Zealand newspapers with searchable text. Many papers are not in it, so check the title list before reading anything into a miss."
+coverage = "Newspapers from 1839, most to about 1950 and a few much later, with magazines, letters and parliamentary papers. Libraries give different end years. Look at the title's own page."
+locator = "Newspaper, volume, issue, date and page, with the Papers Past address."
+search = "Use words the notice itself would have used."
+control = "Open the same paper in the same week, choose a name printed in a notice, and search for it."
+checked = 2026-12-26
+see_also = ["au-trove", "nz-bdm-historical"]
+
+[[evidence]]
+says = "The site holds more than seven million pages."
+basis = "quoted"
+url = "https://content.slq.qld.gov.au/sites/default/files/State%20Library%20of%20Queensland%20research%20guide%20-%20Newspapers%20and%20family%20history%20-%202026%2006.pdf"
+quote = "contains more than seven million pages of digitised New Zealand newspapers and periodicals"
+checked = 2026-12-26
+
+[[evidence]]
+says = "A person can browse by date, region or title as well as search."
+basis = "quoted"
+url = "https://my.christchurchcitylibraries.com/family-history/newspapers/"
+quote = "Browsing lets you look at all the newspapers, starting with a year, a region, or a newspaper title"
+checked = 2026-12-26
+
+[[issue]]
+id = "small-share-of-all-papers"
+title = "The local paper was never put online"
+effect = "hides"
+detail = "The site says its newspapers are only a small proportion of all New Zealand newspapers. We saw this in a search extract because the site refused our script."
+instead = "Check the list of titles for the district and years. If the paper is absent, ask for it on film."
+basis = "reported"
+url = "https://paperspast.natlib.govt.nz/about/about-papers-past"
+checked = 2026-12-26
+
+[[issue]]
+id = "fuzzy-search-needed"
+title = "A name misread by the scanner is not found"
+effect = "hides"
+detail = "Described in a search extract of the site's help page."
+instead = "Add ~ after the word for a fuzzy search, or use ? and * for unsure letters."
+basis = "reported"
+url = "https://paperspast.natlib.govt.nz/help/searching-papers-past"
+checked = 2026-12-26
+
+[[issue]]
+id = "script-refused"
+title = "A script gets 'Request unsuccessful' with a success code"
+effect = "breaks"
+instead = "Test the text of the answer, not only the code. Have a person search."
+basis = "observed"
+url = "https://paperspast.natlib.govt.nz/help"
+how = "Asked for /help and /about with an honest client. The answers had status 200 and 82 bytes: 'Request unsuccessful. Incapsula incident ID'. DigitalNZ's API host answered 403."
+checked = 2026-12-26

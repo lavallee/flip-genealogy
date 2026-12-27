@@ -1,0 +1,48 @@
+id = "digital-panopticon"
+name = "The Digital Panopticon"
+url = "https://www.digitalpanopticon.org/"
+publisher = "Universities of Liverpool, Oxford, Sheffield, Sussex and Tasmania"
+countries = ["GB-ENG", "AU"]
+places = ["London", "Tasmania", "New South Wales"]
+records = ["court", "institution", "immigration", "census", "death"]
+years = [1780, 1925]
+languages = ["en"]
+access = "free"
+access_note = "Some linked records open only on subscription sites."
+automation = "open"
+automation_note = "Its pages answered an honest script. We did not test the search or look for terms on bulk use."
+summary = "Joins records of people tried in London with what became of them in prison or in Australia. The links are made by a program and some are wrong."
+coverage = "People sentenced in London from 1780 to 1925. Convicts tried elsewhere are outside its main scope."
+coverage_url = "https://www.digitalpanopticon.org/Ethics_and_Digital_History"
+locator = "Life archive identifier, then the underlying dataset, reference and date."
+search = "Search by name with the year of trial. Open each linked record."
+control = "Search a person from the Old Bailey with a known trial date and see that the trial is returned."
+checked = 2026-12-26
+see_also = ["au-nsw-convict-indexes", "au-tas-names-index", "uk-old-bailey"]
+
+[[evidence]]
+says = "Life archives are built by a program that matches names."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/Ethics_and_Digital_History"
+quote = "record linkage has been primarily an automated process, with an associated risk of error"
+checked = 2026-12-26
+
+[[issue]]
+id = "false-links"
+title = "One 'life archive' can hold two people of the same name"
+effect = "misleads"
+instead = "Check age, trial date, ship and sentence in each record before you accept the chain."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/Ethics_and_Digital_History"
+quote = "some life archives contain links which are false"
+checked = 2026-12-26
+
+[[issue]]
+id = "missed-links"
+title = "A later record exists here but is not in the person's life archive"
+effect = "hides"
+instead = "Search the separate datasets as well as the life archives."
+basis = "quoted"
+url = "https://www.digitalpanopticon.org/Ethics_and_Digital_History"
+quote = "Some records pertaining to the same individual which should have been linked have not been"
+checked = 2026-12-26

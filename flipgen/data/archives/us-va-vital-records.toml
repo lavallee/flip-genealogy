@@ -1,0 +1,67 @@
+id = "us-va-vital-records"
+name = "Virginia birth, marriage and death records (Library of Virginia)"
+url = "https://lva-virginia.libguides.com/bmd/home"
+publisher = "Library of Virginia"
+countries = ["US"]
+places = ["Virginia", "Richmond", "Norfolk", "West Virginia"]
+records = ["birth", "marriage", "death", "slavery"]
+years = [1853, 1954]
+languages = ["en"]
+access = "mixed"
+access_note = "Films can be borrowed by other libraries. Images are on Ancestry, free to Virginia residents, and partly on FamilySearch."
+automation = "open"
+automation_note = "The guides answered a plain script. The images are on FamilySearch and Ancestry, for a person's browser."
+summary = "Virginia registered births and deaths from 1853, stopped in 1896, and began again in 1912. Know this gap before you search."
+coverage = "Births and deaths 1853 to 1896, marriages 1853 to 1935, death certificates 1912 to 1939 and a death index 1912 to 1954. Births stay closed for 100 years, and other records for 25. Events in what is now West Virginia are in that state's archives."
+locator = "County or city, type of register, year, page and line. From 1912: certificate number and year."
+control = "Find any entry for the same county and year."
+checked = 2026-12-26
+see_also = ["us-wv-vital-records", "us-state-vital-records"]
+
+[[evidence]]
+says = "Birth registers run from 1853 to 1896."
+basis = "quoted"
+url = "https://lva-virginia.libguides.com/bmd/birth"
+quote = "The Library has birth registers from 1853 to 1896 on microfilm"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Registration was not required again until June 1912."
+basis = "quoted"
+url = "https://www.vdh.virginia.gov/vital-records/genealogy/"
+quote = "there was no law for the registration of births and deaths between 1896 and June 14, 1912"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-registration-1897-to-1911"
+title = "For fifteen years most of Virginia recorded no births or deaths"
+effect = "hides"
+scope = "1897 to 1911"
+instead = "Do not search for a certificate. Look for a delayed birth certificate, and for city records in Norfolk, Portsmouth, Richmond and a few other places."
+basis = "quoted"
+url = "https://lva-virginia.libguides.com/bmd/birth"
+quote = "The majority of counties and cities did not record births and deaths between 1897 and 1911"
+checked = 2026-12-26
+
+[[issue]]
+id = "babies-and-enslaved-unnamed"
+title = "Many entries have no name, or only a first name"
+effect = "hides"
+scope = "1853 to 1896"
+detail = "A baby not yet named is entered under the surname only. The index of enslaved births for 1853 to 1865 is arranged by enslaver, overseer, employer or informant."
+instead = "Read the county's page for the whole year. Search enslaved births in the separate index, by the name of the enslaver."
+basis = "quoted"
+url = "https://lva-virginia.libguides.com/bmd/birth"
+quote = "in most cases, only a given name is recorded for enslaved people"
+checked = 2026-12-26
+
+[[issue]]
+id = "cities-filed-under-counties"
+title = "City deaths are filed under the surrounding county until 1932"
+effect = "hides"
+scope = "1912 to 1931"
+instead = "On the film of death certificates before 1932, look for a city under its county. Look also at the delayed filings at the end of the year."
+basis = "quoted"
+url = "https://lva-virginia.libguides.com/bmd/death"
+quote = "Prior to 1932, cities were filed with the counties in which they are located"
+checked = 2026-12-26

@@ -1,0 +1,58 @@
+id = "ph-civil-registration"
+name = "Philippine civil registration and parish registers"
+url = "https://familysearch.org/search/collection/1410394"
+publisher = "Philippine Statistics Authority and Local Civil Registrars; images at FamilySearch"
+countries = ["PH"]
+places = ["Philippines", "Manila"]
+records = ["birth", "marriage", "death", "baptism", "church"]
+years = [1888, 1986]
+languages = ["en", "es", "tl"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center. The Philippine Statistics Authority's site answered a script with a browser check (403)."
+summary = "The town kept the record and a copy went to the national office. The national copies for 1932 to early 1945 were destroyed, so always ask the town as well."
+coverage = "FamilySearch has separate collections for local, archive and national copies, with different years. Parish registers fill in earlier times. We could not reach the National Archives of the Philippines' own guidance."
+coverage_url = "https://cms-z-assets.familysearch.org/d2/bd/f25915764f2a96e231c3a5862b6a/syllabus-filipino-genealogy-101.pdf"
+locator = "Province, city or municipality, kind of record, year, registry number, and image number. Say if it is the local or the national copy."
+search = "After American rule began, the mother's surname became the middle name. Use it to tell two people apart."
+control = "Search the same town and year for a common surname in both the local and the national collection."
+checked = 2026-12-26
+see_also = []
+
+[[evidence]]
+says = "Local registrars keep a record and send a copy to the national office."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/d2/bd/f25915764f2a96e231c3a5862b6a/syllabus-filipino-genealogy-101.pdf"
+quote = "are required to send a copy to the Philippines Statistics Authority"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Registration began in earnest in 1922, after several stops and starts."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/d2/bd/f25915764f2a96e231c3a5862b6a/syllabus-filipino-genealogy-101.pdf"
+quote = "Multiple starts and stops in the late 1800s, began in earnest in 1922"
+checked = 2026-12-26
+
+[[issue]]
+id = "national-copies-1932-1945-destroyed"
+title = "The national office has no copy for January 1932 to February 1945"
+effect = "hides"
+scope = "1932 to 1945"
+detail = "They were destroyed in the war. A negative reply from the Philippine Statistics Authority for those years does not mean the birth was not registered."
+instead = "Ask the Local Civil Registrar of the town where it happened. Then ask the parish."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/d2/bd/f25915764f2a96e231c3a5862b6a/syllabus-filipino-genealogy-101.pdf"
+quote = "National copies from Jan 1932–Feb 1945 destroyed due to WWII"
+checked = 2026-12-26
+
+[[issue]]
+id = "surnames-changed-1849"
+title = "A family's surname may begin in 1849"
+effect = "misleads"
+scope = "before 1850"
+detail = "A decree of 21 November 1849 told families to take fixed surnames, many from a printed list. Some towns had to choose names with one letter. So parents and children may differ before it, and a shared surname is weak proof of kinship."
+instead = "For earlier generations match first names, godparents, village and spouse. Do not follow the surname back past 1849."
+basis = "quoted"
+url = "https://cms-z-assets.familysearch.org/d2/bd/f25915764f2a96e231c3a5862b6a/syllabus-filipino-genealogy-101.pdf"
+quote = "Before the decree, some surnames existed, but were not passed down in families"
+checked = 2026-12-26

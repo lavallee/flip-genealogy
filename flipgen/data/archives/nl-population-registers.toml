@@ -1,0 +1,71 @@
+id = "nl-population-registers"
+name = "Dutch population registers (bevolkingsregisters)"
+url = "https://www.openarchieven.nl/?lang=en"
+publisher = "Municipal and regional archives"
+countries = ["NL"]
+records = ["population-register"]
+years = [1850, 1940]
+languages = ["nl"]
+access = "mixed"
+automation = "api"
+automation_note = "Many indexes can be searched through the Open Archives API. The scans are on each archive's own site, with its own rules."
+summary = "A running record of who lived in each house or family, with moves in and out. It links people between towns better than any census."
+coverage = "Required everywhere from 1850, and earlier in some towns. Bound books gave way to family cards, and from about 1938 to cards for each person. A person's card is closed while they live. After death a copy can be ordered from the CBG. Survival and indexing differ by town."
+locator = "Archive, municipality, register years, volume or inventory number, page or card, address or head of family."
+search = "Find the family once, read where they came from and went to, and follow them to the next town."
+control = "In the same register, look for a neighbour or relative who is known from a birth act at that address. Some indexes list only heads of household."
+see_also = ["openarch", "nl-wiewaswie"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "The registers became official in 1850."
+basis = "quoted"
+url = "https://archief.schiedam.nl/sites/default/files/inline-files/infoblad_BevReg_2020.04.pdf"
+quote = "In 1850 werden de registers officieel"
+checked = 2026-12-26
+
+[[issue]]
+id = "crossed-out-is-not-wrong"
+title = "A person's line is crossed out"
+effect = "misleads"
+detail = "Do not discard the information as an error."
+instead = "Read the crossed-out line and the dates beside it. It usually means a death or a move."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/crossed-out-does-not-mean-incorrect/"
+quote = "In population registers, a line was struck through if the person died or moved away"
+checked = 2026-12-26
+
+[[issue]]
+id = "servants-in-other-books"
+title = "A servant or a person in an institution is not with a household"
+effect = "hides"
+scope = "seen for Schiedam"
+detail = "Schiedam kept such books from 1850 to 1918. Other towns may have done so too, so check the local guide."
+instead = "Ask for the separate registers of servants, workers and institutions."
+basis = "quoted"
+url = "https://archief.schiedam.nl/sites/default/files/inline-files/infoblad_BevReg_2020.04.pdf"
+quote = "Van de inwoners van gestichten, en van dienstboden en werklieden"
+checked = 2026-12-26
+
+[[issue]]
+id = "copied-dates-can-be-wrong"
+title = "A birth date in the register disagrees with the birth act"
+effect = "misleads"
+detail = "The archive itself advises checking the details against the civil registers."
+instead = "Follow the birth act."
+basis = "quoted"
+url = "https://archief.schiedam.nl/sites/default/files/inline-files/infoblad_BevReg_2020.04.pdf"
+quote = "Het is raadzaam om de juistheid van gegevens te controleren via de registers van de burgerlijke stand"
+checked = 2026-12-26
+
+[[issue]]
+id = "family-cards-taken-offline"
+title = "Family cards of 1921 to 1940 that were once online are gone"
+effect = "hides"
+scope = "1921 to 1940"
+detail = "This was advice to towns before May 2018, so practice differs by place."
+instead = "Ask the archive. It may show a card if you can prove that the people have died."
+basis = "quoted"
+url = "https://www.dutchgenealogy.nl/advice-association-of-municipalities-take-family-cards-offline/"
+quote = "to take the family cards for the period 1921-1940 offline"
+checked = 2026-12-26

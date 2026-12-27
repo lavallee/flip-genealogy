@@ -1,0 +1,60 @@
+id = "es-catastro-ensenada"
+name = "Catastro de Ensenada (Spanish property survey of about 1750)"
+url = "https://pares.mcu.es/Catastro/"
+publisher = "Archivo General de Simancas, provincial and municipal archives"
+countries = ["ES"]
+places = ["Castile"]
+records = ["tax", "land", "census"]
+years = [1749, 1756]
+languages = ["es"]
+access = "free"
+access_note = "General answers from Simancas are published in PARES. The household books are mostly at provincial archives, and FamilySearch lists a collection."
+automation = "browser"
+automation_note = "PARES refused our script with 403 on 2026-12-26."
+summary = "A survey of nearly every town in Castile. In the household books each head of family lists the people and goods in the house, a century before a full census."
+coverage = "The Crown of Castile, without the Canaries, Navarra and the Basque provinces. The PARES address was seen in search extracts and was not tested."
+locator = "Archive, Catastro de Ensenada, province, town, type of book (general, particular, heads of house), book number and folio."
+search = "Search by town. A town may have changed province since 1750."
+control = "Open the general answers for the town first, to be sure that it was surveyed. Then ask whether its household book survives."
+checked = 2026-12-26
+see_also = ["es-pares", "es-parish-registers"]
+
+[[evidence]]
+says = "Navarra, the Basque provinces and the Canaries were left out."
+basis = "quoted"
+url = "https://es.wikipedia.org/wiki/Catastro_de_Ensenada"
+quote = "salvo Canarias , Navarra y las tres provincias vascas porque tenían su propia fiscalidad"
+checked = 2026-12-26
+
+[[issue]]
+id = "general-answers-do-not-list-families"
+title = "The answers online for a town do not name your family"
+effect = "misleads"
+detail = "The forty general answers describe the town. The lists of households and goods are the particular answers (respuestas particulares), a separate and much larger set."
+instead = "Look for the particular answers and the books of heads of house in the provincial archive (Archivo Histórico Provincial)."
+basis = "quoted"
+url = "https://es.wikipedia.org/wiki/Catastro_de_Ensenada"
+quote = "Las respuestas particulares, mucho más detalladas y extensas, fueron depositadas en las Contadurías"
+checked = 2026-12-26
+
+[[issue]]
+id = "household-books-survive-unevenly"
+title = "The household books for a town are missing"
+effect = "hides"
+detail = "They are complete in some provinces and lost in others. A copy was also sent to each town."
+instead = "Ask the municipal archive as well as the provincial one."
+basis = "quoted"
+url = "https://es.wikipedia.org/wiki/Catastro_de_Ensenada"
+quote = "El destino de estos documentos ha sido muy variable"
+checked = 2026-12-26
+
+[[issue]]
+id = "aragon-not-covered"
+title = "A family from Aragón, Catalonia or Valencia is not in it"
+effect = "hides"
+detail = "The questions went to the towns of the Crown of Castile."
+instead = "Look for that region's own tax lists at its archives."
+basis = "quoted"
+url = "https://es.wikipedia.org/wiki/Catastro_de_Ensenada"
+quote = "se envió a cada una de las poblaciones de la Corona de Castilla"
+checked = 2026-12-26

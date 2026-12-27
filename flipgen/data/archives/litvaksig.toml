@@ -1,0 +1,58 @@
+id = "litvaksig"
+name = "LitvakSIG and the All Lithuania Database"
+url = "https://www.litvaksig.org/all-lithuania-database/"
+publisher = "LitvakSIG"
+countries = ["LT", "BY", "PL"]
+places = ["Vilnius", "Vilna", "Kaunas", "Kovno", "Suwałki", "Lida", "Oshmiany"]
+records = ["birth", "marriage", "death", "census", "tax", "population-register"]
+languages = ["en"]
+access = "free"
+access_note = "New lists may go to paying district groups first. An outside article gave the delay as 18 months in 2017."
+automation = "browser"
+automation_note = "robots.txt asks for 10 seconds between requests. Search by hand."
+summary = "Translated indexes of Jewish records from the Lithuanian lands, above all the household lists called revision lists."
+coverage = "Revision lists, vital records, tax and voter lists, by town and district. Many records were destroyed, so whole towns have gaps."
+coverage_url = "https://www.litvaksig.org/information-and-tools/about-our-records"
+locator = "LVIA or Kaunas archive, fonds, inventory, file, page, from the entry."
+search = "Search the surname as it sounds. Use the present Lithuanian name of the town, such as Kaunas."
+control = "Search the town and record type without a surname."
+checked = 2026-12-26
+see_also = ["jewishgen", "lt-epaveldas-eais", "by-niab"]
+
+[[evidence]]
+says = "Vital records begin in the Russian Empire in 1835."
+basis = "quoted"
+url = "https://www.litvaksig.org/information-and-tools/about-our-records"
+quote = "Metrical books (vital records) were introduced in the Russian Empire in 1835"
+checked = 2026-12-26
+
+[[issue]]
+id = "modern-town-names"
+title = "The town box expects the present Lithuanian name"
+effect = "hides"
+instead = "Type Kaunas, not Kovno or Kovne."
+basis = "quoted"
+url = "https://www.litvaksig.org/all-lithuania-database/"
+quote = "this means the current Lithuanian spelling of the place, e.g. Kaunas, not Kovne, Kovno, Kovna"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-surnames-in-early-lists"
+title = "The lists of 1765 and 1784 have no surnames"
+effect = "hides"
+scope = "before 1816"
+instead = "Match first names, fathers’ names and ages against the list of 1816, where surnames begin."
+basis = "quoted"
+url = "https://www.litvaksig.org/information-and-tools/about-our-records"
+quote = "the majority of Jews in Lithuania did not have a surname"
+checked = 2026-12-26
+
+[[issue]]
+id = "locked-images-on-familysearch"
+title = "A link to an image that is locked does not mean the entry is wrong"
+effect = "breaks"
+instead = "Keep the film number and try at a FamilySearch centre."
+basis = "quoted"
+url = "https://www.litvaksig.org/all-lithuania-database/"
+quote = "are currently displaying as locked or unavailable on the FamilySearch website"
+checked = 2026-12-26

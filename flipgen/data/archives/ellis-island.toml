@@ -1,0 +1,94 @@
+id = "ellis-island"
+name = "Ellis Island arrival records (Statue of Liberty-Ellis Island Foundation)"
+url = "https://heritage.statueofliberty.org/"
+publisher = "The Statue of Liberty-Ellis Island Foundation, with records hosted by FamilySearch"
+countries = ["US"]
+records = ["immigration"]
+years = [1790, 1974]
+languages = ["en"]
+access = "free"
+access_note = "Searching is free. The site asks for an account to save records. Copies are sold."
+automation = "browser"
+automation_note = "robots.txt leaves the search open, but the results load only in a browser and no public API was found."
+summary = "Arrival records for New York and, since 2026, other United States ports. It was rebuilt in 2026, so old links, old passenger numbers and old advice about it may be wrong."
+coverage = "The Foundation reported more than 100 million records in 2026 and planned to pass 150 million, from the 1790s to the 1970s. The form offers arrivals from 1790 to 1974. Files are missing for some months of the 1940s and 1950s. We could not find a list of ports and years that are finished."
+coverage_url = "https://www.ellisisland.org/?p=88913"
+locator = "Port, ship, date of arrival, National Archives film publication and roll, page or list number, line. Do not cite the Passenger ID alone."
+search = "Use the name from the old country, and also a wife's maiden name. Fill in few boxes, then widen the years by three to five each way. Look at every page of the manifest, as some lists run over two pages."
+control = "Search for a passenger you can already see on a manifest from the same port and year. If that person is not returned, the port or year may not be loaded."
+checked = 2026-12-26
+see_also = ["castle-garden", "us-passenger-lists", "steve-morse-one-step", "familysearch"]
+
+[[evidence]]
+says = "The collection grew beyond New York in 2026."
+basis = "quoted"
+url = "https://www.ellisisland.org/?p=88913"
+quote = "more than 100 million historical records from ports of entry including New York, Texas, Florida, and Hawaii"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch supplies the records."
+basis = "quoted"
+url = "https://www.ellisisland.org/?p=88913"
+quote = "FamilySearch now hosts the records, which are retrieved by our new, simpler search experience"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-passenger-ids-dead"
+title = "Passenger IDs saved before April 2026 no longer work"
+effect = "breaks"
+scope = "citations made before 1 April 2026"
+detail = "A family file that cites only the old number now leads nowhere."
+instead = "Search again by name and ship. Cite port, ship, date and line."
+basis = "quoted"
+url = "https://heritage.statueofliberty.org/"
+quote = "Passenger IDs saved prior to April 1, 2026 are no longer valid"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-months"
+title = "Some months of arrivals are missing"
+effect = "hides"
+scope = "New York: January to 20 May 1944 for US citizens; January to 17 September 1949; December 1954"
+detail = "The Foundation's own handout from 2025 lists these gaps. We do not know if the 2026 rebuild filled them."
+instead = "For these dates write \"file missing\" and not \"did not arrive\". Ask the National Archives."
+basis = "quoted"
+url = "https://www.newyorkfamilyhistory.org/sites/default/files/2025-06/PreservingYourNewYorkStory_EllisIsland_Handout.pdf"
+quote = "Passenger arrivals: January 1-September 17 1949"
+checked = 2026-12-26
+
+[[issue]]
+id = "first-class-may-be-absent"
+title = "First and second class passengers before about 1903 may not be listed"
+effect = "hides"
+scope = "New York, about 1892 to 1903"
+detail = "Stephen Morse explains that they left the ship at the dock, and the list sent to the island might leave them out."
+instead = "Try the departure lists of the port they left from."
+basis = "quoted"
+url = "https://jewishgen.org/databases/EIDB/faqg.htm"
+quote = "The ship's manifest that it submitted to the officials on the Island might or might not include the first and second class passengers"
+checked = 2026-12-26
+
+[[issue]]
+id = "ship-name-misspelled-in-index"
+title = "A search by ship can fail because the index spells the ship wrongly"
+effect = "hides"
+scope = "ship name field, older database"
+detail = "One ship could be stored under several spellings. This was written about the database before 2026, and we have not tested the new one."
+instead = "Search by name and date without the ship. If you need the ship, type only part of its name."
+basis = "quoted"
+url = "https://jewishgen.org/databases/EIDB/faqg.htm"
+quote = "you must misspell the ship name exactly as it was misspelled when the search key for it was created"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-not-changed-at-the-island"
+title = "The list shows the name used at departure, not a name given at Ellis Island"
+effect = "context"
+scope = "all"
+detail = "Lists were written abroad. USCIS explains that inspectors worked from them and were not to change names."
+instead = "Search the original name. Look for the change later, in naturalization or court papers."
+basis = "quoted"
+url = "https://www.uscis.gov/records/genealogy/genealogy-notebook/immigrant-name-changes"
+quote = "passenger lists were not created at Ellis Island"
+checked = 2026-12-26

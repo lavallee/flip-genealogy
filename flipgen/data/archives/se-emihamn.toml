@@ -1,0 +1,35 @@
+id = "se-emihamn"
+name = "Emihamn (Swedish port emigrant lists)"
+url = "https://search.ancestry.com/search/db.aspx?dbid=1189"
+publisher = "Swedish emigrant research bodies; hosted by Ancestry"
+countries = ["SE"]
+records = ["emigration"]
+years = [1869, 1951]
+languages = ["sv", "en"]
+access = "subscription"
+automation = "unknown"
+automation_note = "The host's terms were not checked for this entry."
+summary = "An index of police lists of people leaving Swedish ports, mainly Göteborg. It gives the last home parish, which is the key to the church books."
+coverage = "Mostly Göteborg from 1869. Coverage of Malmö, Stockholm and other ports could not be established. Sources give the end year as 1950 or 1951."
+locator = "Port, date of departure, name as written, last residence, destination, and the list reference shown."
+search = "Search by first name, age and home parish. The stated parish can be the last residence, not the birthplace."
+control = "Search a common name for the same year and port. Then look for the person's move in the parish moving-out list."
+checked = 2026-12-26
+see_also = ["se-household-rolls", "dk-copenhagen-emigration"]
+
+[[evidence]]
+says = "The database was compiled from police passenger lists."
+basis = "quoted"
+url = "https://en.wikipedia.org/wiki/Emihamn"
+quote = "database of passenger lists compiled from police records for Swedish emigrants departing from major Swedish ports"
+checked = 2026-12-26
+
+[[issue]]
+id = "left-from-another-port"
+title = "A Swede who left through Norway, Denmark or Germany is not in the Swedish port lists"
+effect = "hides"
+detail = "The lists were made by police at the port. Ancestry describes its copy as covering Göteborg 1869 to 1951 and Hamburg 1850 to 1891. We saw that in a search-result extract. Routes through Copenhagen or Norwegian ports need their own lists."
+instead = "Read the moving-out list of the home parish first. Then try the Copenhagen police lists, the Norwegian lists and Hamburg."
+basis = "reported"
+url = "https://search.ancestry.com.au/search/db.aspx?dbid=1189"
+checked = 2026-12-26

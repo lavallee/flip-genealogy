@@ -1,0 +1,66 @@
+id = "us-ny-vital-records"
+name = "New York State vital records and index"
+url = "https://www.health.ny.gov/vital_records/genealogy.htm"
+publisher = "New York State Department of Health"
+countries = ["US"]
+places = ["New York State", "Albany", "Buffalo", "Yonkers"]
+records = ["birth", "marriage", "death"]
+years = [1880, 2017]
+languages = ["en"]
+access = "mixed"
+access_note = "Indexes are free. A genealogy copy costs 22 dollars with a three-year search, and can take eight months or longer."
+automation = "browser"
+automation_note = "The Health Department's main address answered 403 to a script on 2026-12-26. A second address for the same page answered."
+summary = "Certificates for New York State outside New York City, from about 1880. Three other cities are also missing for the first thirty years."
+coverage = "Copies are given for births after 75 years and for deaths and marriages after 50 years, sooner for direct descendants with proof. The birth copy also needs proof that the person has died. A guide by the New York Genealogical and Biographical Society gives the microfiche index as births to 1936, and marriages and deaths to 1961. Reclaim The Records has put a death index for 1880 to 2017 online."
+locator = "Type, place, date, state file number, with the index year. Say whether you saw the index or the certificate."
+search = "If you know the town, ask its registrar or clerk. The Department itself says this can be much faster."
+control = "Check first that the place is not one of the four excluded cities. Then find any entry for the same town and year."
+checked = 2026-12-26
+see_also = ["us-nyc-vital-records", "us-reclaim-the-records", "us-state-censuses", "us-nys-historic-newspapers"]
+
+[[evidence]]
+says = "State registration began in 1881, outside New York City."
+basis = "quoted"
+url = "https://healthweb-back.health.ny.gov/vital_records/genealogy.htm"
+quote = "Vital records registration started in New York State outside of New York City in 1881"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The index can be searched on microfiche at the State Archives and other libraries."
+basis = "reported"
+url = "https://www.newyorkfamilyhistory.org/knowledgebase/guide-finding-birth-marriage-and-death-records-new-york"
+quote = "is available on microfiche at the following ten repositories in New York"
+checked = 2026-12-26
+
+[[issue]]
+id = "new-york-city-not-included"
+title = "New York City is not in the state records"
+effect = "hides"
+instead = "For the five boroughs, search the city's own records. One exception: the state does have births for Queens and Richmond (Staten Island) from 1881 to 1897."
+basis = "quoted"
+url = "https://healthweb-back.health.ny.gov/vital_records/genealogy.htm"
+quote = "does not file records of births and deaths that occurred in New York City and marriage licenses that were obtained in New York City"
+checked = 2026-12-26
+
+[[issue]]
+id = "albany-buffalo-yonkers-before-1914"
+title = "Albany, Buffalo and Yonkers are missing before 1914"
+effect = "hides"
+scope = "1881 to 1913"
+instead = "Ask that city's registrar for births and deaths, and its city clerk for marriages."
+basis = "quoted"
+url = "https://healthweb-back.health.ny.gov/vital_records/genealogy.htm"
+quote = "does not file records of birth, death and marriage from the Cities of Albany, Buffalo and Yonkers prior to January 1, 1914"
+checked = 2026-12-26
+
+[[issue]]
+id = "before-1881-mostly-unrecorded"
+title = "Before 1880 most events were never written down by any office"
+effect = "hides"
+scope = "before 1881"
+instead = "Use church registers, cemeteries, newspapers and the state censuses."
+basis = "reported"
+url = "https://www.newyorkfamilyhistory.org/knowledgebase/guide-finding-birth-marriage-and-death-records-new-york"
+quote = "did not require local governments to report births, marriages, and deaths until 1880 legislation"
+checked = 2026-12-26

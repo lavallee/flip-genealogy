@@ -4,16 +4,16 @@
   {
    "lane": "genealogy-weak-link",
    "notebook": "fixture-notebook",
-   "id": "pierre-brissette--father",
-   "text": "Strengthen: François Brissette as father of Pierre Brissette (C7)",
-   "why": "compiled-only link, generation 4 above the proband"
+   "id": "jean-brissette--father",
+   "text": "Strengthen: Pierre Brissette as father of Jean Brissette (C5)",
+   "why": "probable link, generation 3 above the proband; 2 ancestors rest on it; rests on identity jean-1880-is-1905-groom; would close with: the 1905 banns or civil copy giving the groom's age"
   },
   {
    "lane": "genealogy-weak-link",
    "notebook": "fixture-notebook",
-   "id": "jean-brissette--father",
-   "text": "Strengthen: Pierre Brissette as father of Jean Brissette (C5)",
-   "why": "probable link, generation 3 above the proband; rests on identity jean-1880-is-1905-groom; would close with: the 1905 banns or civil copy giving the groom's age"
+   "id": "pierre-brissette--father",
+   "text": "Strengthen: François Brissette as father of Pierre Brissette (C7)",
+   "why": "compiled-only link, generation 4 above the proband"
   },
   {
    "lane": "genealogy-identity",

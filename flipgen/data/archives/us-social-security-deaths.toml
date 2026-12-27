@@ -1,0 +1,68 @@
+id = "us-social-security-deaths"
+name = "Social Security Death Index and NUMIDENT files"
+url = "https://aad.archives.gov/aad/"
+publisher = "Social Security Administration; NUMIDENT copy at the National Archives (NARA)"
+countries = ["US"]
+records = ["death", "birth"]
+years = [1936, 2007]
+languages = ["en"]
+access = "free"
+access_note = "NUMIDENT is free at the National Archives site AAD and is also indexed on FamilySearch. The Social Security Death Index (SSDI) is on Ancestry and other sites."
+automation = "browser"
+automation_note = "AAD answered a script with 403 on 2026-12-26. Search by hand."
+summary = "Two related sets. The SSDI lists deaths reported to Social Security. NUMIDENT adds details from applications, often with both parents' names. Neither is a full list of deaths."
+coverage = "NUMIDENT at NARA covers 1936 to 2007, for people with a proven death or who would have been 110 by the end of 2007. SSDI entries mostly start in 1962 and are held back for three years after death. The NUMIDENT death files leave out deaths reported by states."
+coverage_url = "https://theancestorhunt.com/blog/online-social-security-applications-claims-and-death-records"
+locator = "File name (NUMIDENT death, application or claim file), Record Group 47, name, birth and death dates as given. Leave the Social Security number out of anything you publish."
+search = "Search all three NUMIDENT files. In AAD they are split by the first letter of the surname, so choose the right part each time. Try a married name and each earlier surname. To see the form itself, ask Social Security for a copy of the SS-5 application."
+control = "Search the same file for a common surname with a death in the same year. If nothing comes back, check that you chose the part for that letter."
+checked = 2026-12-26
+see_also = ["nara", "familysearch"]
+
+[[evidence]]
+says = "SSDI records mostly start in 1962."
+basis = "quoted"
+url = "https://search.ancestry.com/search/rectype/vital/ssdi/article.aspx"
+quote = "The SSDI includes records starting in 1962, with a few records of people who died between 1937 and 1961"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Limits of the NUMIDENT files, copied from the National Archives FAQ by The Ancestor Hunt."
+basis = "reported"
+url = "https://theancestorhunt.com/blog/online-social-security-applications-claims-and-death-records"
+checked = 2026-12-26
+
+[[issue]]
+id = "half-of-older-deaths-missing"
+title = "For older deaths, about half are not in the file"
+effect = "hides"
+scope = "deaths before about 1975"
+detail = "A 1997 study described by the US occupational health institute (NIOSH) compared the file with national death counts. Coverage was much better after 1975 (89 to 95 percent)."
+instead = "Never write \"still alive\" or \"died elsewhere\" from an empty search. Look for a state death certificate."
+basis = "quoted"
+url = "https://stacks.cdc.gov/view/cdc/189364"
+quote = "only 53% of reported U.S. deaths and 75% of known deaths in our seven cohorts were included in the SSA Death Master File"
+checked = 2026-12-26
+
+[[issue]]
+id = "state-reported-deaths-left-out"
+title = "NUMIDENT death files leave out deaths reported by states"
+effect = "hides"
+scope = "NUMIDENT death files"
+detail = "The National Archives FAQ, as copied by a genealogy site, puts state reports at 10 to 30 percent of the deaths reported to Social Security. We could not open the FAQ itself."
+instead = "Search the application and claim files, the SSDI, and state indexes too."
+basis = "reported"
+url = "https://theancestorhunt.com/blog/online-social-security-applications-claims-and-death-records"
+checked = 2026-12-26
+
+[[issue]]
+id = "last-residence-is-not-death-place"
+title = "The place shown is a last residence, not the place of death"
+effect = "misleads"
+scope = "SSDI"
+detail = "Someone who died in hospital or with a child in another state is shown under the old address."
+instead = "Order the death certificate from the state where the person died, which may be another state."
+basis = "quoted"
+url = "https://search.ancestry.com/search/rectype/vital/ssdi/article.aspx"
+quote = "Residence at time of death (not necessarily the place of death)"
+checked = 2026-12-26

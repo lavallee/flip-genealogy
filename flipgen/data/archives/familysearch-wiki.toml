@@ -1,0 +1,43 @@
+id = "familysearch-wiki"
+name = "FamilySearch Research Wiki"
+url = "https://www.familysearch.org/en/wiki/Main_Page"
+publisher = "FamilySearch and volunteer contributors"
+countries = ["*"]
+records = ["catalog"]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt closes record pages and collection results to crawlers, and the wiki answered our script with 403. See the FamilySearch record."
+summary = "Free guides to records for almost every country and county. Read the page for the place before you search anything."
+coverage = "Over 100,000 articles by FamilySearch's count, of uneven depth and age. We could not read the wiki itself, so this rests on help pages and search extracts."
+locator = "Article title and the date read. Cite the record you find, not the wiki."
+search = "Search the county or parish with the record type, such as 'Example County probate'."
+control = "Open the page for the country. If the town has no page, use the page for the district above it."
+checked = 2026-12-26
+see_also = ["familysearch", "familysearch-catalog"]
+
+[[evidence]]
+says = "It is a guide written by contributors, not a set of records."
+basis = "reported"
+url = "https://www.familysearch.org/help/helpcenter/article/how-do-i-edit-articles-in-the-research-wiki"
+checked = 2026-12-26
+
+[[issue]]
+id = "links-and-dates-go-stale"
+title = "A page says a record set covers certain years, or gives a dead link"
+effect = "misleads"
+detail = "FamilySearch has a help page for reporting broken links and wrong information in the wiki."
+instead = "Check the years on the collection's own page before you rely on them."
+basis = "reported"
+url = "https://www.familysearch.org/en/help/helpcenter/article/how-to-report-an-error-in-the-research-wiki"
+checked = 2026-12-26
+
+[[issue]]
+id = "script-refused"
+title = "A script cannot read the wiki"
+effect = "breaks"
+instead = "Read it in a browser, or use what a search engine shows and say so."
+basis = "observed"
+url = "https://www.familysearch.org/en/wiki/Main_Page"
+how = "Asked for the main page with an honest client and got 403 and an Incapsula incident number."
+checked = 2026-12-26

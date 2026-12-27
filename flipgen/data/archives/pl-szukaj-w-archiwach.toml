@@ -1,0 +1,64 @@
+id = "pl-szukaj-w-archiwach"
+name = "Szukaj w Archiwach (Search the Archives), with PRADZIAD"
+url = "https://www.szukajwarchiwach.gov.pl/en/strona_glowna"
+publisher = "Narodowe Archiwum Cyfrowe (National Digital Archives) for the Polish State Archives"
+countries = ["PL"]
+records = ["catalog", "birth", "marriage", "death", "church", "population-register", "land", "court", "notarial"]
+languages = ["pl", "en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt allows everything, but the site answered our script with an access block (Incapsula) instead of the page on 2026-12-26. Use a browser."
+summary = "The catalogue and scan viewer of the Polish state archives. It finds registers, not people: there is no index of names."
+coverage = "Descriptions of fonds and units from the state archives, with scans of part of them. It includes PRADZIAD, the list of which parish and civil registers survive and where. Births under 100 years old, and marriages and deaths under 80, are not opened. We could not read the present coverage pages."
+locator = "Archive, fonds number and name (zespół), series, unit reference (sygnatura), scan number. The reference looks like 58/123/0/1/45."
+search = "Search for the seat of the parish or registry office, not the village. Add the words \"akta stanu cywilnego\" (civil registers). Try the German or Russian name of the place too."
+control = "Search for the parish seat with no year and no scan filter. If the parish itself does not appear, the place name is wrong, not the record missing."
+checked = 2026-12-26
+see_also = ["pl-geneteka", "pl-metryki", "pl-agad", "jri-poland"]
+
+[[evidence]]
+says = "The service holds more than 55 million scans and takes in the PRADZIAD data."
+basis = "quoted"
+url = "https://www.nac.gov.pl/en/digital-archive/szukajwarchiwach-pl-search-the-archives/"
+quote = "Currently more than 55 million scans of archive materials are available in the service"
+checked = 2026-12-26
+
+[[evidence]]
+says = "PRADZIAD lists the genealogical holdings of the state archives."
+basis = "quoted"
+url = "https://www.nac.gov.pl/en/digital-archive/szukajwarchiwach-pl-search-the-archives/"
+quote = "which collects information on genealogical materials kept in the state archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-name-index"
+title = "A surname search here does not search the registers"
+effect = "hides"
+detail = "The search reads the titles of files. The quotation is from the 2014 guide of a group that indexes these registers."
+instead = "Find the act in a name index such as Geneteka, BaSIA or JRI-Poland, then come here for the image. With no index, browse the year."
+basis = "reported"
+url = "https://www.jri-poland.org/wp-content/uploads/2023/06/Guide_to_Images_Linked_by_JRI-1.pdf"
+quote = "the Polish Archives do not have any name index information"
+checked = 2026-12-26
+
+[[issue]]
+id = "parish-seat-not-village"
+title = "A village name usually finds nothing, because registers are filed under the parish or office"
+effect = "hides"
+detail = "The site’s own genealogy help says the database most often contains the places where parishes or registry offices sat. We saw this in a search extract, because the page refused our script."
+instead = "Find the parish and the registry office in a gazetteer first, then search for that name."
+basis = "reported"
+url = "https://www.szukajwarchiwach.gov.pl/en/instrukcje-wyszukiwania/-/asset_publisher/oPM0snJUCQaU/content/wyszukiwanie-genealogiczne"
+checked = 2026-12-26
+
+[[issue]]
+id = "files-without-parish-names"
+title = "Some files of register copies are listed without saying which parishes are inside"
+effect = "hides"
+scope = "Greek Catholic copies, late 18th and 19th century"
+detail = "The state archives’ own guide regrets that the online inventory does not name the parishes the documents come from."
+instead = "For Greek Catholic parishes of the Przemyśl diocese, open fonds 142 of the State Archive in Przemyśl and look inside the files, or ask the archive."
+basis = "quoted"
+url = "https://agad.gov.pl/wp-content/uploads/2023/09/poradnik-genealoga_2023.pdf"
+quote = "w inwentarzu publikowanym na stronie www.szukajwarchiwach.gov.pl nie ma"
+checked = 2026-12-26

@@ -1,0 +1,84 @@
+id = "lac-census"
+name = "Library and Archives Canada, Census Search"
+url = "https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Index"
+publisher = "Library and Archives Canada"
+countries = ["CA"]
+records = ["census"]
+years = [1825, 1931]
+languages = ["en", "fr"]
+access = "free"
+automation = "browser"
+automation_note = "The search answered a script with a security check (403). Its robots.txt also names several AI crawlers and shuts them out. canada.ca dropped our connections."
+summary = "Free name search and images for Canadian censuses from 1825 to 1931. Check that the returns for the place survive before you trust an empty search."
+coverage = "Seventeen censuses. Those before 1867 cover only some provinces and many returns are lost. The older separate databases, one per census, are being closed and moved here, so old links may stop working."
+coverage_url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/censuses.html"
+locator = "Census year, province, district name and number, sub-district name and number, page, line, then the item number shown on the record. Example: 1901, Quebec, district 200, sub-district B-2, page 7, line 14."
+search = "The wildcards * and ? work. Use few boxes at first. Then find the same neighbours in the next census."
+control = "Search the same sub-district and year for a very common surname. If nothing comes back, the returns are lost or filed under another district."
+checked = 2026-12-26
+see_also = ["lac-immigration", "canadiana-heritage"]
+
+[[evidence]]
+says = "One search covers 17 censuses and about 44 million names."
+basis = "quoted"
+url = "https://thediscoverblog.com/2023/06/15/creation-of-census-search/"
+quote = "17 Canadian censuses comprising almost 44 million names"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Census Search covers returns from 1825 to 1931."
+basis = "reported"
+url = "https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Index"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search does not open to scripts."
+basis = "observed"
+url = "https://recherche-collection-search.bac-lac.gc.ca/eng/Census/Index"
+how = "Asked for the Census Search page once with an honest script. It answered 403 with a 'Security Check' page."
+checked = 2026-12-26
+
+[[issue]]
+id = "1851-districts-lost"
+title = "A whole township can be missing from the 1851 census"
+effect = "hides"
+scope = "1851 and other censuses before 1867"
+detail = "Returns for many places have not survived. Library and Archives Canada marks them 'Missing' in its district lists for Canada West, Canada East and New Brunswick. The search does not say so. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Look up the place in the 1851 list of districts and sub-districts before searching a name. If it is marked missing, record that and go to church, land and tax records."
+basis = "reported"
+url = "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/censuses/pre-confederation/1851.html"
+checked = 2026-12-26
+
+[[issue]]
+id = "french-names-translated"
+title = "French first names were sometimes written in English"
+effect = "hides"
+detail = "An enumerator might turn Jean-Baptiste into John Baptist, or write the sound of a French surname."
+instead = "Search the English form of the first name, or leave the surname out and use first name, age and place."
+basis = "quoted"
+url = "https://thediscoverblog.com/2012/04/05/census-search-tips-and-tricks/"
+quote = "French-Canadian names like Jean-Baptiste or Marie-Anne might be translated as John Baptist or Mary Ann"
+checked = 2026-12-26
+
+[[issue]]
+id = "1931-index-read-by-computer"
+title = "The 1931 name index was first made by a computer reading handwriting"
+effect = "hides"
+scope = "1931"
+detail = "Clear hands were read well and poor ones badly. Later corrections were promised. We could not establish how much was corrected."
+instead = "If a name fails, find the street or township and read the pages. Search on a neighbour or a child with a simpler name."
+basis = "quoted"
+url = "https://familytreeknots.blogspot.com/2023/06/1931-census-of-canada-initial-searchable-index.html"
+quote = "This index was effectively created by computer algorithms"
+checked = 2026-12-26
+
+[[issue]]
+id = "districts-follow-elections"
+title = "Census districts follow voting districts, not counties"
+effect = "misleads"
+detail = "A village can fall in a district named after somewhere else, and the borders changed between censuses."
+instead = "Find the district from the election map for that census before filtering by district."
+basis = "quoted"
+url = "https://thediscoverblog.com/2023/07/27/why-are-the-1931-census-returns-organized-geographically/"
+quote = "we often use federal electoral district maps as working stand-ins for census district maps"
+checked = 2026-12-26

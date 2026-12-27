@@ -1,0 +1,68 @@
+id = "jm-civil-registration"
+name = "Jamaica civil registration and parish register transcripts"
+url = "https://familysearch.org/search/collection/1538386"
+publisher = "Registrar General's Department of Jamaica; images at FamilySearch"
+countries = ["JM"]
+places = ["Jamaica", "Kingston"]
+records = ["birth", "marriage", "death", "baptism", "burial", "church"]
+years = [1664, 1990]
+languages = ["en"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center."
+summary = "Civil records from 1878 and copies of Church of England registers from 1664. Coverage differs from parish to parish, so check the parish before you trust an empty search."
+coverage = "Civil births, marriages and deaths by parish. The guide says there is no regular census to fall back on. Later births and marriages come from the Registrar General."
+coverage_url = "https://www.whodoyouthinkyouaremagazine.com/tutorials/overseas/how-to-find-key-jamaican-family-history-records"
+locator = "Parish, district, kind of book, entry number, date, and image number. For church copies: parish, volume, page."
+search = "The versions on Ancestry and Findmypast are copies of parts of this. The guide says FamilySearch is the most up to date."
+control = "Browse the images for the parish and year. Then search any name you see there."
+checked = 2026-12-26
+see_also = ["slave-registers-1813-1834"]
+
+[[evidence]]
+says = "Births online run from 1878 to 1930, deaths to 1990 and marriages from 1880 to 1950."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/tutorials/overseas/how-to-find-key-jamaican-family-history-records"
+quote = "births for 1878-1930, deaths for 1878–1990, and marriages for 1880–1950"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Church of England registers from 1664 to 1880 are indexed on FamilySearch."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/tutorials/overseas/how-to-find-key-jamaican-family-history-records"
+quote = "Jamaica, Church of England Parish Register Transcripts 1664–1880"
+checked = 2026-12-26
+
+[[issue]]
+id = "start-later-than-1878"
+title = "Some parishes began registering up to four years late"
+effect = "hides"
+scope = "1878 to 1884"
+detail = "The law dates from 1878, but the books do not all start then."
+instead = "Look at the first entry in the parish's own books before you call a birth of 1878 to 1882 missing."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/tutorials/overseas/how-to-find-key-jamaican-family-history-records"
+quote = "actually started as much as four years later in some parishes"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-years"
+title = "Some years are missing in some parishes"
+effect = "hides"
+detail = "The guide does not list them."
+instead = "Browse the parish's images by year. Try the next parish, and church baptisms."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/tutorials/overseas/how-to-find-key-jamaican-family-history-records"
+quote = "Some years are missing in some parishes"
+checked = 2026-12-26
+
+[[issue]]
+id = "anglican-copies-are-not-everyone"
+title = "The parish transcripts leave out Baptists, Methodists and others"
+effect = "hides"
+scope = "before 1878"
+detail = "They are copies of Church of England registers. Dissenters kept their own. An index of dissenters' births covers only 1844 to 1854."
+instead = "Look for the family's own church. The Caribbean GenWeb index is a start."
+basis = "reported"
+url = "https://www.caribbeangenweb.org/?p=78"
+checked = 2026-12-26

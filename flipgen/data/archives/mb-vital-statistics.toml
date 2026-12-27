@@ -1,0 +1,45 @@
+id = "mb-vital-statistics"
+name = "Manitoba Vital Statistics, genealogy searches"
+url = "https://vitalstats.gov.mb.ca/Query.php"
+publisher = "Manitoba Vital Statistics Branch"
+countries = ["CA"]
+places = ["Manitoba", "Winnipeg", "St. Boniface"]
+records = ["birth", "marriage", "death"]
+years = [1882, 1956]
+languages = ["en", "fr"]
+access = "mixed"
+access_note = "The index is free. A copy of a registration cost 12 dollars in December 2026."
+automation = "browser"
+automation_note = "We found no robots.txt on this address. The province's main site shuts out several AI crawlers."
+summary = "A free index to Manitoba's older registrations. It leaves things out, so an empty result needs a second check."
+coverage = "Open records only, moving forward one year each January by our reading of the rule. There are no images. Before 1882, use church registers."
+locator = "Event, name, date, place and registration number, Manitoba Vital Statistics Branch."
+search = "Set the name to 'Sounds Like' or 'Match Any'."
+control = "Search the same place and year for a common surname, with the name match set to 'Match Any'."
+checked = 2026-12-26
+see_also = ["ca-metis-scrip"]
+
+[[evidence]]
+says = "Births over 100 years ago, marriages over 80 and deaths over 70 can be searched free."
+basis = "quoted"
+url = "https://vitalstats.gov.mb.ca/Query.php"
+quote = "Births more than 100 years ago Marriages more than 80 years ago Deaths more than 70 years ago"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Records go back to 1882."
+basis = "quoted"
+url = "https://vitalstats.gov.mb.ca/Query.php"
+quote = "Vital Statistics maintains records that date back to 1882"
+checked = 2026-12-26
+
+[[issue]]
+id = "index-has-gaps"
+title = "The free index can lack a record that the office still has"
+effect = "hides"
+detail = "The publisher says entries were lost or garbled when the paper was turned into data."
+instead = "Ask the office to search. It charges for this and sends a receipt when nothing is found. Look in church registers as well."
+basis = "quoted"
+url = "https://vitalstats.gov.mb.ca/Query.php"
+quote = "It may also contain incomplete, missing, or incorrect information due to historical data conversion"
+checked = 2026-12-26

@@ -1,0 +1,54 @@
+id = "hathitrust"
+name = "HathiTrust Digital Library"
+url = "https://www.hathitrust.org/"
+publisher = "HathiTrust, a group of research libraries"
+countries = ["*"]
+records = ["book", "directory", "occupation"]
+access = "free"
+access_note = "Anyone can read full-view books and download single pages. Whole-book downloads mostly need a member library."
+automation = "browser"
+automation_note = "Both the main site and the reader showed a bot check to our script on 2026-12-26. We did not get to its data services."
+summary = "Millions of library books with one text search across all of them. It can find a name in a book you cannot read online and give you the page."
+coverage = "American books before 1931 are mostly open in full, as are US government books. Outside the United States fewer may be open. The machine text varies with language, date and software."
+locator = "Author, title, year, volume, printed page, and the volume's permanent address. Name the library whose copy was scanned."
+search = "Use full-text search with quotation marks. Try the surname with a town. The catalogue search reads only titles and subjects."
+control = "Search inside the volume for a name you can read on one of its pages."
+checked = 2026-12-26
+see_also = ["internetarchive", "google-books", "city-directories"]
+
+[[evidence]]
+says = "The collection has about 17.5 million volumes."
+basis = "reported"
+url = "https://help.hathitrust.universityofcalifornia.edu/support/solutions/articles/9000223665-full-text-full-view-better-searching-in-hathitrust"
+quote = "The HathiTrust corpus consists of 17.5 million volumes comprising 6.2 billion pages"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Books that cannot be read online can still be searched."
+basis = "reported"
+url = "https://cdlib.org/services/consortial-partnerships/hathitrust/services-features-tools/"
+quote = "Limited view volumes are available for full-text search but not for reading access"
+checked = 2026-12-26
+
+[[issue]]
+id = "default-shows-readable-books-only"
+title = "A search first shows only books you can read in full"
+effect = "hides"
+detail = "The answer also depends on the country you are in, so two people can see different results."
+instead = "Switch from 'Full View' to 'All Items'. For a book you cannot read, it still tells you the page numbers, and a library can then help."
+basis = "reported"
+url = "https://help.hathitrust.universityofcalifornia.edu/support/solutions/articles/9000223665-full-text-full-view-better-searching-in-hathitrust"
+quote = "The default search will only display results for volumes that are “Full View” as determined by the user's location"
+checked = 2026-12-26
+
+[[issue]]
+id = "folded-pages-not-opened"
+title = "Folded maps, charts and pedigrees may not have been opened for the scan"
+effect = "hides"
+scope = "volumes scanned by Google"
+detail = "Family charts in genealogies are often on folded sheets. Libraries have replaced some of these scans."
+instead = "Look for a picture of a folded sheet. Look for another copy, and report the page to HathiTrust."
+basis = "reported"
+url = "https://blogs.library.columbia.edu/longview/2017/04/is-your-google-book-incomplete-we-may-be-able-to-help/"
+quote = "Google didn’t open out folded pages when the books were digitized"
+checked = 2026-12-26

@@ -1,0 +1,68 @@
+id = "au-tas-names-index"
+name = "Tasmanian Names Index"
+url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+publisher = "Libraries Tasmania, State Library and Archives of Tasmania"
+countries = ["AU"]
+places = ["Tasmania", "Van Diemen's Land", "Hobart", "Launceston"]
+records = ["birth", "baptism", "marriage", "divorce", "death", "burial", "probate", "census", "immigration", "court", "land", "institution"]
+years = [1803, 1975]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "We found no API in the pages we read. The search was not tested by script."
+summary = "A free index to Tasmanian archives by name, often with images of the register. After 1899 its births and deaths are mostly church returns."
+coverage = "Births 1803 to 1933, marriages 1804 to 1899, deaths 1803 to 1939, inquests 1828 to 1975, divorces 1861 to 1950, arrivals, convicts, wills and others. The page lists each set and its years."
+coverage_url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+locator = "Tasmanian Archives series and item, such as RGD33/1/1, with the entry number and the record address."
+search = "Search the name alone, then narrow with the record type."
+control = "Search a common surname and filter to the same record type and decade."
+checked = 2026-12-26
+see_also = ["digital-panopticon", "au-trove"]
+
+[[evidence]]
+says = "One search covers births, deaths, wills, arrivals, convicts and more."
+basis = "quoted"
+url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+quote = "People born in Tasmania including some baptisms collected by the Registrar General (1900-1933 baptisms only)"
+checked = 2026-12-26
+
+[[evidence]]
+says = "About 76,000 convicts were sent to Tasmania."
+basis = "quoted"
+url = "https://libraries.tas.gov.au/family-history/convict-records/"
+quote = "The British Government transported about 76,000 convicts to Tasmania between 1804 and 1853"
+checked = 2026-12-26
+
+[[issue]]
+id = "births-after-1899-are-baptisms"
+title = "'Births 1803-1933' has only baptisms after 1899"
+effect = "hides"
+scope = "1900-1933"
+detail = "An unbaptised child, or one baptised in a church that sent no return, will not appear."
+instead = "For 1900 to 1933 a missing birth proves nothing. Look for the civil registration through the state registry or a library index."
+basis = "quoted"
+url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+quote = "1900-1933 baptisms only"
+checked = 2026-12-26
+
+[[issue]]
+id = "deaths-after-1899-are-burials"
+title = "'Deaths 1803-1939' has mostly burial returns after 1899"
+effect = "hides"
+scope = "after 1899"
+instead = "Check cemetery records, wills and newspapers as well."
+basis = "quoted"
+url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+quote = "1900-1933 burials only"
+checked = 2026-12-26
+
+[[issue]]
+id = "census-partial"
+title = "The census here is of some householders only"
+effect = "hides"
+scope = "1837-1857"
+instead = "Do not take a missing name as proof of absence. Check which districts survive."
+basis = "quoted"
+url = "https://libraries.tas.gov.au/slat/records-included-in-the-names-index/"
+quote = "Householders in the 1840s and 1850s, not complete for all districts"
+checked = 2026-12-26

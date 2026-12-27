@@ -1,0 +1,66 @@
+id = "no-digitalarkivet"
+name = "Digitalarkivet (Digital Archives of Norway)"
+url = "https://www.digitalarkivet.no/en/"
+publisher = "Arkivverket, the National Archives of Norway"
+countries = ["NO"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "emigration", "probate", "military", "land", "court"]
+languages = ["no", "en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt shuts out a long list of AI agents by name, including Claude-User. It does not close the pages to other clients. No public API documentation was found."
+summary = "Norway's free national site. It holds scans of nearly all older church books and typed, searchable copies of only some of them."
+coverage = "Scanned church books by parish, censuses, emigrant lists, probate and more. Which books are typed varies by parish and year. The pages were not read by us because robots.txt refuses our agent. Facts here come from search extracts and are marked reported."
+coverage_url = "https://www.digitalarkivet.no/en/content/church-books"
+locator = "Archive, parish, book type and number, years, page, and the permanent image link from the viewer."
+search = "Search by first name, father's first name and birth year. The last name may be a farm that changes when the family moves. Then browse the scans."
+control = "In the source finder, check that the parish and years appear as searchable. Then search for a very common first name in that one source."
+checked = 2026-12-26
+see_also = ["no-bygdeboker"]
+
+[[evidence]]
+says = "Only a fraction of the church books can be searched by name, although most are scanned. Seen in a search-result extract of the archive's page."
+basis = "reported"
+url = "https://www.digitalarkivet.no/en/content/church-books"
+checked = 2026-12-26
+
+[[issue]]
+id = "most-church-books-not-searchable"
+title = "A person search misses a baptism that is in the scanned book"
+effect = "hides"
+detail = "The person search reads typed copies only. The archive says that most church books are scanned but only a fraction are searchable. We saw this in a search-result extract."
+instead = "Open the scanned church books, choose the parish and the years, and read the list."
+basis = "reported"
+url = "https://www.digitalarkivet.no/en/content/church-books"
+checked = 2026-12-26
+
+[[issue]]
+id = "baptisms-closed-from-1930"
+title = "Baptisms from 1930 are not shown for 100 years"
+effect = "hides"
+scope = "1930 on"
+detail = "The archive's rule, seen in a search-result extract: baptisms up to 1929 are open and those from 1930 are blocked for 100 years. Marriages from 1950, confirmations and still-births have other limits."
+instead = "Read the archive's page on restricted church books. Ask the archive for a closed entry. Pages open at the new year."
+basis = "reported"
+url = "https://www.digitalarkivet.no/en/content/restricted-kb"
+checked = 2026-12-26
+
+[[issue]]
+id = "variants-with-wildcards-lose-hits"
+title = "Using name variants together with a wildcard can return fewer people"
+effect = "hides"
+detail = "The site warns of this itself. We saw the warning in a search-result extract."
+instead = "Use one or the other. Try the exact name with variants on, then a wildcard with variants off."
+basis = "reported"
+url = "https://digitalarkivet.no/en/content/367/major-changes-to-search-functionality"
+checked = 2026-12-26
+
+[[issue]]
+id = "oslo-emigrants-1904"
+title = "Emigrants from Oslo in 1904 are nearly all missing from one of two databases"
+effect = "hides"
+scope = "Oslo (Kristiania), 1904"
+detail = "A researcher's guide says that the same protocols were typed twice, as 1867 to 1930 and 1871 to 1930, and that the second lacks almost all of 1904. Seen in a search-result extract."
+instead = "Search both databases, then read the scanned protocol."
+basis = "reported"
+url = "https://freepages.rootsweb.com/~stromgen/genealogy/digitalarkivet/osloemigrants.htm"
+checked = 2026-12-26

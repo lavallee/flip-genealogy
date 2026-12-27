@@ -1,0 +1,68 @@
+id = "us-pa-vital-records"
+name = "Pennsylvania vital records (Pennsylvania State Archives)"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records"
+publisher = "Pennsylvania State Archives"
+countries = ["US"]
+places = ["Pennsylvania", "Philadelphia", "Pittsburgh"]
+records = ["birth", "marriage", "death"]
+years = [1852, 1975]
+languages = ["en"]
+access = "mixed"
+access_note = "Year-by-year index files are free on the Archives' pages. Images are on Ancestry, which has a Pennsylvania entry page."
+automation = "open"
+automation_note = "The pages and index lists answered a plain script. Images on Ancestry are for a person's browser."
+summary = "State birth and death certificates start in 1906. Before that look to the county or city, and for marriages always look to the county."
+coverage = "Births become public after 105 years and deaths after 50. On the date checked the Archives held births for 1906 to 1920 and deaths for 1906 to 1975. Ancestry was behind: births to 1917 and deaths to 1972. Counties kept some births and deaths from 1893 to 1905, and some cities began earlier."
+locator = "Pennsylvania, death or birth, year, certificate number, and the county. For marriages: county, licence docket, volume, number."
+search = "Find the certificate number in the Archives' index for the year, then order it or open it on Ancestry. For some birth years the Archives also needs the county."
+control = "If Ancestry finds nothing for the newest years, open the Archives' own index for that year. The images there may simply not have been added yet."
+checked = 2026-12-26
+see_also = ["us-state-vital-records"]
+
+[[evidence]]
+says = "State birth certificates begin in 1906."
+basis = "quoted"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records/birth-records"
+quote = "The Commonwealth began to issue birth certificates in 1906"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The certificates for 1906 to 1920 can be ordered from the State Archives, and part of them are on Ancestry."
+basis = "quoted"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records/birth-records"
+quote = "Original birth certificates for 1906–1920 are available at the State Archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriages-are-in-the-county"
+title = "There is no state marriage certificate to find"
+effect = "hides"
+scope = "from 1885"
+instead = "Go to the Clerk of the Orphans' Court in the county that gave the licence. If the county is unknown, try the counties around the bride's home."
+basis = "quoted"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records/marriage-records"
+quote = "marriage licenses have been issued by the Clerk of Orphans Court at each county courthouse"
+checked = 2026-12-26
+
+[[issue]]
+id = "some-indexes-are-by-sound"
+title = "Some death indexes are in sound-code order and not by the alphabet"
+effect = "hides"
+scope = "deaths 1920 to 1924 and 1930 to 1939"
+detail = "The page says this for deaths 1920 to 1924 and 1930 to 1939, and for births in 1920."
+instead = "Work out the Russell Soundex code for the surname first. Inside each code, names run by first name."
+basis = "quoted"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records/death-records"
+quote = "indices use the Russell Soundex method of indexing"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-returns-miss-counties"
+title = "The 1852 to 1854 returns leave out 15 counties"
+effect = "hides"
+scope = "1852 to 1854"
+instead = "Check that your county made a return before you record a search of these years."
+basis = "quoted"
+url = "https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-records/death-records"
+quote = "Includes returns from 49 of 64 counties that existed at the time"
+checked = 2026-12-26

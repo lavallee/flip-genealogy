@@ -1,0 +1,66 @@
+id = "us-mo-vital-records"
+name = "Missouri death certificates and early birth and death records (Missouri Digital Heritage)"
+url = "https://s1.sos.mo.gov/records/archives/archivesmvc/deathcertificates"
+publisher = "Missouri State Archives"
+countries = ["US"]
+places = ["Missouri", "St. Louis", "Kansas City"]
+records = ["birth", "death"]
+years = [1883, 1975]
+languages = ["en"]
+access = "free"
+automation = "open"
+automation_note = "The database host's robots.txt allows all pages. No API is described. On the main site robots.txt closes /archives/resources/deathcertificates/."
+summary = "Free images of every open Missouri death certificate from 1910. Few states give this much away."
+coverage = "Deaths 1910 to 1975, with a year added as each turns 50. A second database covers births and deaths before 1909, mostly from 1883 to 1893, for some counties only. Births from 1910 are with the Bureau of Vital Records."
+coverage_url = "https://s1.sos.mo.gov/Records/Archives/ArchivesMvc/BirthDeath"
+locator = "Missouri death certificate, year, file number, county, name."
+search = "Start with surname and county, or surname and year. The Archives itself advises broad searches."
+control = "Leave the name out or use a common surname with the same county and year. For the older database, choose the county and leave the name blank to see whether it has any records at all."
+checked = 2026-12-26
+see_also = ["us-state-vital-records", "us-reclaim-the-records"]
+
+[[evidence]]
+says = "Statewide death certificates begin in 1910 and open after 50 years, with images."
+basis = "quoted"
+url = "https://s1.sos.mo.gov/records/archives/archivesmvc/deathcertificates"
+quote = "Death certificates began being recorded statewide in 1910 and are closed for 50 years"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The older database covers 87 counties."
+basis = "quoted"
+url = "https://s1.sos.mo.gov/Records/Archives/ArchivesMvc/BirthDeath"
+quote = "The database currently contains over 185,000 records from 87 counties"
+checked = 2026-12-26
+
+[[issue]]
+id = "parents-only-searchable-from-1953"
+title = "A search by parent or spouse skips every death before 1953"
+effect = "hides"
+scope = "1910 to 1952"
+instead = "For earlier deaths, search by surname and county and open each image to read the parents."
+basis = "quoted"
+url = "https://s1.sos.mo.gov/records/archives/archivesmvc/deathcertificates"
+quote = "Spouse, Father and Mother name search is only available for 1953-1975"
+checked = 2026-12-26
+
+[[issue]]
+id = "some-certificates-have-no-image"
+title = "A few certificates have no picture attached"
+effect = "breaks"
+instead = "Write to the State Archives with the name and date. The certificate exists even when the link does not."
+basis = "quoted"
+url = "https://www.sos.mo.gov/archives/resources/birthdeath/deathFAQ"
+quote = "There are a small number of records within the range of scanned certificates in which no image is currently available"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-search-is-by-keyword"
+title = "In the older database a first name also finds surnames and parents"
+effect = "misleads"
+scope = "before 1910"
+instead = "Enter only the surname, then read which person on the record it belongs to: child, mother, father or maiden name."
+basis = "quoted"
+url = "https://s1.sos.mo.gov/Records/Archives/ArchivesMvc/BirthDeath"
+quote = "will find records containing the first or last name of"
+checked = 2026-12-26

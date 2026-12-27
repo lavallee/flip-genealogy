@@ -1,0 +1,50 @@
+id = "au-vic-bdm"
+name = "Births, Deaths and Marriages Victoria, historical indexes"
+url = "https://www.bdm.vic.gov.au/research-and-family-history/search-your-family-history"
+publisher = "Registry of Births, Deaths and Marriages Victoria"
+countries = ["AU"]
+places = ["Victoria", "Melbourne"]
+records = ["birth", "baptism", "marriage", "death", "burial"]
+years = [1836, 1996]
+languages = ["en"]
+access = "mixed"
+access_note = "Searching is free. Images are paid and can be downloaded at once."
+automation = "browser"
+automation_note = "We found no API or bulk file for the public."
+summary = "The official index for Victoria. Voyages have an index of their own, and records open by the day they were registered."
+coverage = "Civil registration from 1853, and church baptisms, marriages and burials from 1836 to 1853. Births are closed for 100 years and deaths for 30. Earlier events in this area may be under New South Wales."
+coverage_url = "https://www.bdm.vic.gov.au/research-and-family-history/search-your-family-history"
+locator = "Victoria BDM, event, registration number and year."
+search = "Search both indexes. Start with few details and add more only when there are too many results."
+control = "Search the same year and event for a common surname, then for a person whose certificate you already hold."
+checked = 2026-12-26
+see_also = ["au-nsw-bdm", "au-census"]
+
+[[evidence]]
+says = "The index covers events registered in Victoria and events at sea on ships bound there."
+basis = "quoted"
+url = "https://www.bdm.vic.gov.au/research-and-family-history/search-your-family-history"
+quote = "Births, deaths and marriages on ships bound for port in Victoria, between 1853 and 1920"
+checked = 2026-12-26
+
+[[issue]]
+id = "restriction-runs-from-registration"
+title = "An event old enough to be open is still not shown"
+effect = "hides"
+detail = "A birth registered late becomes visible late. Records open day by day, not once a year."
+instead = "Count the closed period from the registration, and try again some weeks or months later."
+basis = "quoted"
+url = "https://www.bdm.vic.gov.au/research-and-family-history/search-your-family-history"
+quote = "The restriction is from the date the event was registered"
+checked = 2026-12-26
+
+[[issue]]
+id = "sea-events-separate-index"
+title = "A birth or death on the voyage is not in the main search"
+effect = "hides"
+scope = "1853-1920"
+instead = "Choose 'Events at sea' and search again."
+basis = "quoted"
+url = "https://www.bdm.vic.gov.au/research-and-family-history/search-your-family-history"
+quote = "Choose the index you want to search by selecting 'Historical' or 'Events at sea'"
+checked = 2026-12-26

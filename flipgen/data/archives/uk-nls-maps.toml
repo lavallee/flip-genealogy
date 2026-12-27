@@ -1,0 +1,56 @@
+id = "uk-nls-maps"
+name = "National Library of Scotland map images"
+url = "https://maps.nls.uk/"
+publisher = "National Library of Scotland"
+countries = ["GB"]
+records = ["map", "gazetteer"]
+years = [1560, 1973]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "The site answered an honest script with 405 on 2026-12-26, robots.txt included. The library also runs a separate map service for developers, with free and paid layers, described on the OpenStreetMap wiki."
+summary = "Free, zoomable old maps of Scotland, England and Wales. Best for finding the farm, court or street named in a census or certificate."
+coverage = "Ordnance Survey maps of England, Scotland and Wales at several scales, and older maps mainly of Scotland. For many places the first detailed map is from the 1860s to 1880s, so it cannot show the parish of 1800. We could not read the site's own coverage page. The years are from a search-result extract."
+locator = "Map series and scale, sheet number, date of survey or revision, and date of publication."
+search = "Find the place on a modern map and fade the old map over it. If the name is not in the place search, use the parish and read the sheet."
+control = "Look up a church or railway station that you know, on the same sheet."
+checked = 2026-12-26
+see_also = ["uk-tithe-survey"]
+
+[[evidence]]
+says = "The best free set."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/ordnance-survey/"
+quote = "currently the most comprehensive source of publicly available free digitised maps and index maps"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It covers England and Wales too."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/ordnance-survey/"
+quote = "these also cover England and Wales"
+checked = 2026-12-26
+
+[[evidence]]
+says = "When detailed maps begin."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/ordnance-survey/"
+quote = "For many places, the oldest large-scale Ordnance Survey map dates from the 1860s, 1870s or 1880s"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Developer service."
+basis = "quoted"
+url = "https://wiki.openstreetmap.org/wiki/National_Library_of_Scotland"
+quote = "NLS provides a free and subscription map API"
+checked = 2026-12-26
+
+[[issue]]
+id = "published-date-is-not-survey-date"
+title = "A map can show the ground as it was many years before the printed date"
+effect = "misleads"
+detail = "Seen in a search-result extract. One London sheet is given as revised 1913 to 1914 and published 1936."
+instead = "Read the survey and revision dates given for the sheet, and quote those."
+basis = "reported"
+url = "https://maps.nls.uk/view/240436131"
+checked = 2026-12-26

@@ -1,0 +1,59 @@
+id = "nz-archives"
+name = "Archives New Zealand, Collections search and probates"
+url = "https://collections.archives.govt.nz/"
+publisher = "Archives New Zealand Te Rua Mahara o te Kāwanatanga"
+countries = ["NZ"]
+records = ["probate", "immigration", "military", "land", "court", "school", "catalog"]
+years = [1855, 2003]
+languages = ["en", "mi"]
+access = "free"
+access_note = "Some files are closed for a set time."
+automation = "unknown"
+automation_note = "Its pages came back empty to a plain client, so they need a browser. We found no terms for scripts."
+summary = "The national archives' catalogue. Probates are kept by court, and many images are on FamilySearch."
+coverage = "Government, court and passenger records held in Wellington, Auckland, Christchurch and Dunedin. We could read only one regional guide, from May 2020. How much of the holdings is listed online could not be established."
+coverage_url = "https://archives.govt.nz/files/etfoy87fj9he/74UdVw0fsl6pm7i6C28iA4/174c1a831c153b2a8a1189fe3d936003/Family_History_-_Christchurch__May_2020_.pdf"
+locator = "Archives New Zealand item ID (R number), agency, series, box and record number."
+search = "Search the name with the word probate and the court town."
+control = "Find a probate from the same court and decade by its number, then search the name in it."
+checked = 2026-12-26
+see_also = ["nz-bdm-historical", "nz-census"]
+
+[[evidence]]
+says = "The archive holds probates by court office."
+basis = "quoted"
+url = "https://archives.govt.nz/files/etfoy87fj9he/74UdVw0fsl6pm7i6C28iA4/174c1a831c153b2a8a1189fe3d936003/Family_History_-_Christchurch__May_2020_.pdf"
+quote = "Christchurch probates from 1855-2003, Timaru probates 1871-2000"
+checked = 2026-12-26
+
+[[issue]]
+id = "will-without-probate-file"
+title = "A person made a will but no probate file is found"
+effect = "hides"
+instead = "Look for the land transfer, the Public Trust and the newspaper notice of the estate."
+basis = "quoted"
+url = "https://archives.govt.nz/files/etfoy87fj9he/74UdVw0fsl6pm7i6C28iA4/174c1a831c153b2a8a1189fe3d936003/Family_History_-_Christchurch__May_2020_.pdf"
+quote = "not everyone who made a will has a probate file"
+checked = 2026-12-26
+
+[[issue]]
+id = "public-trust-filed-in-wellington"
+title = "An estate handled by the Public Trust is missing from the local court"
+effect = "hides"
+scope = "before about 1950"
+instead = "Search Wellington as well as the court nearest the home."
+basis = "quoted"
+url = "https://archives.govt.nz/files/etfoy87fj9he/74UdVw0fsl6pm7i6C28iA4/174c1a831c153b2a8a1189fe3d936003/Family_History_-_Christchurch__May_2020_.pdf"
+quote = "until c.1950 these were filed in the Wellington"
+checked = 2026-12-26
+
+[[issue]]
+id = "images-of-last-fifty-years"
+title = "The index lists a probate but its image does not open"
+effect = "breaks"
+scope = "past 50 years"
+detail = "A search extract of the FamilySearch catalogue says images of probates from the past 50 years are not shown. It also says files are often out of order at the start of a folder."
+instead = "Order the file from Archives New Zealand."
+basis = "reported"
+url = "https://www.familysearch.org/search/catalog/1865481"
+checked = 2026-12-26

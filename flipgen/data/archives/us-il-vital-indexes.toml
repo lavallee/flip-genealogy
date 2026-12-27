@@ -1,0 +1,55 @@
+id = "us-il-vital-indexes"
+name = "Illinois statewide marriage and death indexes (Illinois State Archives)"
+url = "https://www.ilsos.gov/departments/archives/databases.html"
+publisher = "Illinois State Archives, with the Illinois State Genealogical Society"
+countries = ["US"]
+places = ["Illinois", "Chicago", "Cook County"]
+records = ["marriage", "death"]
+years = [1763, 1950]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "The site gave no answer to our script on 2026-12-26, not even for robots.txt."
+summary = "Three separate free indexes: marriages 1763 to 1900, deaths before 1916, and deaths 1916 to 1950. They are finished to very different degrees."
+coverage = "All are indexes. The certificates are with the county clerk or the state health department. We could not open the Archives' own pages, so how it treats Chicago and which counties are finished is not established here."
+locator = "Index name, person, date, county, and the volume and page or certificate or licence number it gives. Then cite the county record itself."
+search = "Choose the index by year. State death certificates start in 1916."
+control = "Search for a very common surname in the same county and decade. No results means the county is not in that index yet."
+checked = 2026-12-26
+see_also = ["us-state-vital-records", "us-state-censuses"]
+
+[[evidence]]
+says = "The marriage index was built from county books and from printed work by societies."
+basis = "reported"
+url = "https://www.slcl.org/resources/illinois-state-archives-marriage-index"
+quote = "The sources for this index include original county clerks' marriage records"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The death index covers certificates filed from 1916 to 1950."
+basis = "reported"
+url = "https://www.slcl.org/resources/illinois-state-archives-death-index"
+quote = "listings of death certificates filed with the Illinois Department of Public Health between 1916 and 1950"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriage-date-may-be-the-licence"
+title = "The marriage date may be the day of the licence"
+effect = "misleads"
+scope = "1763 to 1900"
+instead = "Record it as 'marriage or licence' until you have seen the county's record."
+basis = "reported"
+url = "https://www.slcl.org/resources/illinois-state-archives-marriage-index"
+quote = "the date of the marriage or issuance of the license"
+checked = 2026-12-26
+
+[[issue]]
+id = "pre-1916-deaths-few-counties"
+title = "The index of deaths before 1916 is finished for few counties"
+effect = "hides"
+scope = "before 1916"
+detail = "A search-result extract of this WeRelate page quoted the Archives' notice: entry to December 1915 was done for 14 of 102 counties. The page refused our script and the figure is old. We could not reach the Archives' present count."
+instead = "Read the list of counties and years on the Archives' page. Where yours is not listed, ask the county clerk."
+basis = "reported"
+url = "https://www.werelate.org/wiki/Source:Illinois%2C_United_States._Statewide_Death_Index%2C_Pre-1916"
+checked = 2026-12-26

@@ -1,0 +1,48 @@
+id = "is-islendingabok"
+name = "Íslendingabók (Book of Icelanders)"
+url = "https://www.islendingabok.is/"
+publisher = "deCODE genetics and Friðrik Skúlason"
+countries = ["IS"]
+records = ["tree"]
+languages = ["is"]
+access = "free-account"
+access_note = "Only for people with an Icelandic identity number (kennitala)."
+automation = "browser"
+automation_note = "robots.txt closes the login, the search and the person pages."
+summary = "A single family tree of nearly all Icelanders. It is compiled from many sources, so use it as a guide and check the church book or census."
+coverage = "Over a million people from the settlement to today, and best from 1703. Earlier people are there if a source names them."
+locator = "Name, birth year and the site, with the date you looked. Then cite the church book or census that proves it."
+search = "Guidance is in Icelandic only. Most Icelanders have a patronymic, so use first name and birth year."
+control = "Look up a person you have already proven in a census."
+checked = 2026-12-26
+see_also = ["is-censuses"]
+
+[[evidence]]
+says = "The site says that about 95 per cent of all Icelanders since the 1703 census are included."
+basis = "quoted"
+url = "https://www.islendingabok.is/about"
+quote = "Um 95% allra Íslendinga sem uppi hafa verið frá því að Manntalið 1703 var skráð"
+checked = 2026-12-26
+
+[[issue]]
+id = "closed-without-kennitala"
+title = "A descendant abroad cannot log in"
+effect = "breaks"
+detail = "Access needs an Icelandic identity number."
+instead = "Use the censuses and church books, or ask a relative in Iceland to look."
+basis = "quoted"
+url = "https://www.islendingabok.is/english"
+quote = "currently limited to Icelandic citizens and legal residents of Iceland who have been issued an Icelandic ID number"
+checked = 2026-12-26
+
+[[issue]]
+id = "missing-parent-is-missing-data"
+title = "A person is shown with only one parent"
+effect = "misleads"
+scope = "living people"
+detail = "Links between living people come mostly from the residence register. If the parents did not live together, only one may be linked."
+instead = "Do not read it as father unknown. Check the baptism."
+basis = "quoted"
+url = "https://www.islendingabok.is/faq"
+quote = "Séu foreldrar barna ekki giftir eða í skráðri sambúð eru börn eingöngu tengd í þjóðskrá við það foreldri sem þau búa hjá"
+checked = 2026-12-26

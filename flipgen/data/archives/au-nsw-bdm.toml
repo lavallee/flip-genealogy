@@ -1,0 +1,89 @@
+id = "au-nsw-bdm"
+name = "NSW Registry of Births, Deaths and Marriages, Family History Search"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search"
+publisher = "New South Wales Government"
+countries = ["AU"]
+places = ["New South Wales", "Sydney", "Australian Capital Territory"]
+records = ["birth", "baptism", "marriage", "death", "burial"]
+years = [1787, 1996]
+languages = ["en"]
+access = "mixed"
+access_note = "The index is free. Certificates are paid."
+automation = "browser"
+automation_note = "We found no API. The index was closed for the holidays when we looked, so the search itself was not tried."
+summary = "The free official index for New South Wales, with church entries before 1856. One search covers at most 21 years."
+coverage = "Civil registration from March 1856 and some church registers from 1787. Births are closed for 100 years. Events in what became Queensland or Victoria may be under New South Wales before those colonies began. The index closes at times: it was unavailable until 4 January 2027 when we looked."
+coverage_url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/frequently-asked-questions"
+locator = "NSW Registry, event, registration number and year. Example: death registration 1234/1890. Before 1856 add the volume, such as V1832 1234 16."
+search = "Enter a surname, one given name and up to 21 years. Leave out the place, because the district may not be the place you know. For marriages one surname is enough."
+control = "Search the same 21-year span for a common surname in the same event type. Then search for a sibling or neighbour you know was registered."
+checked = 2026-12-26
+see_also = ["au-trove", "au-ryerson-index", "au-vic-bdm"]
+
+[[evidence]]
+says = "The index is free and goes back to 1787."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search"
+quote = "free Registry index search of NSW births, deaths, and marriages records dating back to 1787"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Entries before 1856 come from church registers."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/search-guide"
+quote = "Records before 1856 are church records and are different to later Registry records"
+checked = 2026-12-26
+
+[[issue]]
+id = "twenty-one-year-window"
+title = "A search over a long span of years does not cover the whole span"
+effect = "hides"
+detail = "A wildcard also needs at least two characters besides the asterisk. Older guides that describe wider searches, or say wildcards do not work, are out of date."
+instead = "Split the years into spans of 21 or fewer and record each span you searched."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/search-guide"
+quote = "search date range has been limited to 21 years"
+checked = 2026-12-26
+
+[[issue]]
+id = "parents-in-church-deaths"
+title = "An early burial is not found when a parent's name is typed in"
+effect = "hides"
+scope = "before 1856"
+instead = "Leave the parents' boxes empty for burials before 1856."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/search-guide"
+quote = "Do not add the father or mother’s names as they are not on the index, even if the record has their names"
+checked = 2026-12-26
+
+[[issue]]
+id = "registration-year-not-event"
+title = "The year in the reference is taken as the year of the event"
+effect = "misleads"
+detail = "For the church records before 1856 the year may be that of the birth or of the baptism."
+instead = "Quote the number as the reference only. Take the date of the event from the certificate."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/search-guide"
+quote = "the year is from the date of registration, not the date of the event"
+checked = 2026-12-26
+
+[[issue]]
+id = "church-registers-not-all-supplied"
+title = "A baptism before 1856 is missing from the index though the church register survives"
+effect = "hides"
+scope = "before 1856"
+instead = "Look for the church's own register or a film of it."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/frequently-asked-questions"
+quote = "early church records may not have been provided to the Registry"
+checked = 2026-12-26
+
+[[issue]]
+id = "apostrophes-split-names"
+title = "A name such as O'Example is indexed in two forms"
+effect = "hides"
+instead = "Search with a wildcard in place of the apostrophe. Two entries with one number are one event."
+basis = "quoted"
+url = "https://www.nsw.gov.au/family-and-relationships/family-history-search/search-guide"
+quote = "When searching for names with apostrophes, try using the wildcard symbol"
+checked = 2026-12-26

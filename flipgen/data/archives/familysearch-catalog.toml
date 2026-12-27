@@ -1,0 +1,58 @@
+id = "familysearch-catalog"
+name = "FamilySearch catalog, films and Images"
+url = "https://www.familysearch.org/search/catalog"
+publisher = "FamilySearch International"
+countries = ["*"]
+records = ["catalog", "church", "census", "land", "probate", "court", "notarial", "military", "manuscript"]
+languages = ["en"]
+access = "free-account"
+access_note = "Many images are open. Some need a FamilySearch center or affiliate library, and some cannot be shown at all."
+automation = "browser"
+automation_note = "robots.txt closes record pages (/ark:/61903/1:), collection results and catalog results to every crawler. The terms page and the blog answered a script with 403 on 2026-12-26."
+summary = "The list of what FamilySearch filmed, place by place. Use it to learn whether a parish or county record exists at all, and to browse films that no search covers."
+coverage = "Films and digital images by place and title, with the film number and a note of the contents. FamilySearch says it has digitized all the microfilm in its vault. That does not mean every film can be opened. New images may appear in Images before the catalog describes them well."
+locator = "Catalog title, film number or image group number (DGS), item number on the film, image number, then the page and entry on the original."
+search = "Search by place, and try the parish, the town, the county and the older jurisdiction. If the catalog shows a camera and then an error, copy the image group number and paste it into Images under the Search menu."
+control = "Look up the place and find a record you can open. Go to its first and last images and write down the dates you actually see. That is the coverage, whatever the title says."
+checked = 2026-12-26
+see_also = ["familysearch", "familysearch-full-text"]
+
+[[evidence]]
+says = "The vault films have been digitized."
+basis = "quoted"
+url = "https://www.familysearch.org/en/help/helpcenter/article/why-are-some-catalog-films-unindexed"
+quote = "FamilySearch has digitized all microfilms stored in the Granite Mountain Records Vault"
+checked = 2026-12-26
+
+[[issue]]
+id = "split-films-look-closed"
+title = "A film that looks closed from the catalog can be partly open in Images"
+effect = "hides"
+scope = "films with restricted years"
+detail = "The catalog link can lead to an error although only some items on the film are restricted. Films not yet divided are closed as a whole."
+instead = "Copy the DGS number from the catalog and open it in Search, Images."
+basis = "reported"
+url = "https://community.familysearch.org/en/discussion/comment/613933"
+checked = 2026-12-26
+
+[[issue]]
+id = "image-number-differs-from-frame"
+title = "The FamilySearch image number may not be the frame number at the owning archive"
+effect = "misleads"
+scope = "films held in two places"
+detail = "The numbers can differ by one or more."
+instead = "Give both numbers with the name of the site, and check the images on each side."
+basis = "observed"
+how = "Seen in our own research on Irish parish films, comparing FamilySearch with the owning library. The day was not written down. Not repeated on the date given."
+checked = 2026-12-26
+
+[[issue]]
+id = "an-address-is-not-access"
+title = "FamilySearch lists an address for images that do not open"
+effect = "misleads"
+scope = "restricted films"
+detail = "A list of image addresses shows that images exist. It does not show that you may see them."
+instead = "Open the image before you promise it to anyone or cite it as seen."
+basis = "observed"
+how = "On 2026-12-25 a restricted film listed an address for each image, and the images did not open."
+checked = 2026-12-25

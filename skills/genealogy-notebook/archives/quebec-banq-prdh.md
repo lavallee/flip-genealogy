@@ -1,5 +1,7 @@
 # Québec & French-Canadian Playbook (BAnQ, PRDH, Drouin)
 
+Coverage and known traps: `flipgen archive find --place Québec`, `flipgen archive show banq`.
+
 - **BAnQ (Bibliothèque et Archives nationales du Québec):**
   - Notarial greffes carry cotes like `CN401,S72` (district + notary number).
     Filenames like `06M_CN601S2P_20826.jpg` are auto-parsed by
@@ -13,7 +15,7 @@
     until verified against the register leaf). They are extraordinary finding
     aids, but GPS `documented` with QUAY 3 requires reading the original
     parish register scan.
-  - Watch for **dit names** (e.g., *Lavallée dit Petit-Jean*, *Hus dit Paul*):
+  - Watch for **dit names** (e.g., *Roy dit Desjardins*, *Hudon dit Beaulieu*):
     always record them with `--dit` on `flipgen person add`, never overwrite
     the canonical surname. A groom may appear under his dit name in one act
     and his primary surname in the next.

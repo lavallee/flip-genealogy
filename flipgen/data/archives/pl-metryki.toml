@@ -1,0 +1,45 @@
+id = "pl-metryki"
+name = "Metryki and Skanoteka"
+url = "https://metryki.genealodzy.pl/"
+publisher = "Polskie Towarzystwo Genealogiczne (Polish Genealogical Society)"
+countries = ["PL", "UA", "BY", "LT"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["pl", "en", "la", "ru", "de"]
+access = "free"
+automation = "browser"
+automation_note = "A volunteer site of 14 million images with no documented API. We did not find written terms. Browse by hand."
+summary = "Free scans of Polish parish and civil registers, arranged by province, parish and year. You browse them page by page, because there is no name search."
+coverage = "The site counted 14,483,997 photographs on 2026-12-26. The number of parishes differs widely by province, from 1,091 in mazowieckie to 3 in lubuskie."
+locator = "Holding archive, parish, register and year, act number, and the file number of the scan. Give the act number as well as the file number, because they differ."
+search = "Look for the parish, open the year, then look for the clerk’s alphabetical list (skorowidz), often at the end of the year or of the event."
+control = "Open a neighbouring year of the same parish. If it opens and has acts, the site works and your year is a real gap in the scans."
+checked = 2026-12-26
+see_also = ["pl-geneteka", "pl-szukaj-w-archiwach"]
+
+[[evidence]]
+says = "The scans are counted by province on the home page."
+basis = "observed"
+how = "Opened the home page. It said \"Ilość zdjęć w serwisie: 14,483,997\" and listed the number of places for each province."
+checked = 2026-12-26
+
+[[issue]]
+id = "scans-not-in-geneteka"
+title = "A parish missing from Geneteka may still have scans here"
+effect = "hides"
+instead = "Look up the parish on both sites before you write that nothing is online."
+basis = "reported"
+url = "https://gfo.org/file_download/inline/b3a6a743-a2e1-435a-b82a-13983ea6f365"
+quote = "they may have un-indexed scans available on their Metryki.genealodzy.pl webpage"
+checked = 2026-12-26
+
+[[issue]]
+id = "two-dates-in-one-act"
+title = "Acts from the Russian part of Poland often give two dates, 12 days apart in the 1800s"
+effect = "misleads"
+scope = "Russian partition and Russian Empire, before 1918"
+detail = "The gap is about 11 days in the 1700s, 12 in the 1800s and 13 in the 1900s. An index may give either date, so the same birth can seem to be two births."
+instead = "Copy both dates. The first is the Julian date, the second the Gregorian one. If there is only one, say which calendar you think it is."
+basis = "reported"
+url = "https://script.byu.edu/russian-handwriting/tools/calendars"
+quote = "the first date provided was according to the Julian calendar and the second according to the Gregorian calendar"
+checked = 2026-12-26

@@ -1,0 +1,58 @@
+id = "de-meyers-gazetteer"
+name = "Meyers Gazetteer (Meyers Orts- und Verkehrs-Lexikon)"
+url = "https://www.meyersgaz.org/"
+publisher = "Meyersgaz.org"
+countries = ["DE", "PL", "FR", "RU", "LT", "DK", "BE", "CZ"]
+places = ["German Empire", "Prussia", "Alsace-Lorraine", "Silesia", "Posen", "Pomerania"]
+records = ["gazetteer", "map"]
+languages = ["de", "en"]
+access = "free"
+automation = "unknown"
+automation_note = "robots.txt answered HTTP 403, so its rules could not be read. The home and help pages opened."
+summary = "Names the registry office, district and courts for places in the German Empire. Use it to turn a village name into the office that kept its records."
+coverage = "The printed gazetteer of 1912, with maps. Placing on the map, parish links and the printed supplement are not complete."
+coverage_url = "https://www.meyersgaz.org/help/help.html"
+locator = "Meyers Orts- und Verkehrs-Lexikon, 5th edition, 1912, volume and page from the PDF of the entry, place and district."
+search = "* stands for any letters. The start of a name is enough. Filter by region when many places share the name."
+control = "Search a nearby town that you know. Then try the 'sounds like' results before writing that a place is not listed."
+see_also = ["gov-gazetteer", "de-civil-registration"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "It aims to list every place in the German Empire of 1871 to 1918."
+basis = "quoted"
+url = "https://www.meyersgaz.org/help/help.html"
+quote = "to list every place name in the German Empire (1871-1918)"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-parish-for-villages"
+title = "The entry does not say where a village without a church belonged"
+effect = "hides"
+detail = "No parish in the entry does not mean that the people had none."
+instead = "Use the map's parish pins, the GOV gazetteer or a church directory. Write down that the entry was silent."
+basis = "quoted"
+url = "https://www.meyersgaz.org/help/help.html"
+quote = "if a town did not have a parish, it does not tell where the parish was"
+checked = 2026-12-26
+
+[[issue]]
+id = "typing-ue-for-umlaut"
+title = "A place name typed with ue, ae or oe gives no hits"
+effect = "hides"
+detail = "Older letters and passenger lists often have the ue form."
+instead = "Leave out the dots: type Munchen, not Muenchen."
+basis = "quoted"
+url = "https://www.meyersgaz.org/help/help.html"
+quote = "you should not expand umlauts, e.g. ‘ü’ as ‘ue’, as that will return no hits"
+checked = 2026-12-26
+
+[[issue]]
+id = "red-circle-is-a-guess"
+title = "The map shows a red circle instead of a pin"
+effect = "misleads"
+instead = "Read it as an area. Find the exact spot on the old map."
+basis = "quoted"
+url = "https://www.meyersgaz.org/help/help.html"
+quote = "the place has not been geocoded yet and a specific place on the map has not been identified"
+checked = 2026-12-26

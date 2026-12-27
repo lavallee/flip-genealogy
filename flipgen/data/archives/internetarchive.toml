@@ -1,0 +1,72 @@
+id = "internetarchive"
+name = "Internet Archive"
+url = "https://archive.org/details/texts"
+publisher = "Internet Archive"
+countries = ["*"]
+records = ["book", "directory", "census", "newspaper", "manuscript", "map"]
+access = "free"
+access_note = "Books in copyright may be only for loan with a free account."
+automation = "api"
+automation_note = "Documented search, metadata and download services. robots.txt closes only /control/ and /report/."
+summary = "Free books, city directories, county histories and microfilm. A search from the front page reads the titles and not the pages, so switch to text search."
+coverage = "Whatever libraries and members have uploaded. The same book may be there several times with better or worse scans. Descriptions and dates are typed by the uploader."
+locator = "Author, title, edition, year, printed page number, then the item's identifier and the image number. The image number and the printed page are usually different."
+search = "Find the book by title, place and year first. Then search its text for a surname, and read the index at the back."
+control = "Read a surname on one page of the same item and search for it. If it is not found, the text search for that item is not working."
+checked = 2026-12-26
+see_also = ["hathitrust", "google-books", "city-directories", "us-reclaim-the-records"]
+
+[[evidence]]
+says = "One kind of search reads catalogue details and another reads the text of books."
+basis = "quoted"
+url = "https://help.archive.org/help/search-a-basic-guide/"
+quote = "select Search text contents in the drop-down that appears when you type a query"
+checked = 2026-12-26
+
+[[evidence]]
+says = "There is a public API."
+basis = "quoted"
+url = "https://archive.org/developers/index.html"
+quote = "information to help you access data from, integrate with, or contribute to the Internet Archive"
+checked = 2026-12-26
+
+[[issue]]
+id = "default-search-ignores-the-text"
+title = "The ordinary search does not look inside the books"
+effect = "hides"
+detail = "A tool that calls advancedsearch.php also sees only catalogue details. On 2026-12-26 the common phrase \"widow of the late\" gave 76 texts there."
+instead = "Choose 'Search text contents'. For one book, open it and use 'Search inside'."
+basis = "quoted"
+url = "https://help.archive.org/help/search-a-basic-guide/"
+quote = "The search engine does not have the text of books, individual file metadata, or embedded metadata"
+checked = 2026-12-26
+
+[[issue]]
+id = "and-or-not-fail-in-text-search"
+title = "AND, OR and NOT do not work when you search the text"
+effect = "hides"
+instead = "Use plain words or a phrase in quotation marks in the text search. Keep AND and OR for catalogue details."
+basis = "quoted"
+url = "https://help.archive.org/help/search-building-powerful-complex-queries/"
+quote = "They are useful on archive.org for metadata search (but currently not for text search)"
+checked = 2026-12-26
+
+[[issue]]
+id = "search-inside-can-return-nothing"
+title = "'Search inside' can say there are no matches when the words are there"
+effect = "hides"
+detail = "Not every server did this, so a retry may also work."
+instead = "Download the item's full text, the file ending in _djvu.txt, and search that. Then check the page image."
+basis = "observed"
+how = "Called inside.php for books whose _djvu.txt file contained the words. On hosts ia802802, ia803202 and ia800100 it gave an empty list of matches after a server error."
+checked = 2026-12-21
+
+[[issue]]
+id = "item-names-can-mislead"
+title = "The name or number of an item may point to another state or roll"
+effect = "misleads"
+scope = "microfilm sets such as the 1880 Soundex"
+instead = "Open the first frames and read the title there. Cite what the film says."
+basis = "observed"
+how = "Looked for the 1880 New York Soundex. Rolls 1 to 60 were under names starting soundex1880mo, which look like Missouri. A search on 2026-12-26 showed the same prefix on Nebraska, New Hampshire and New York rolls."
+checked = 2026-12-26

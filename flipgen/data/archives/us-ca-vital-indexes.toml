@@ -1,0 +1,57 @@
+id = "us-ca-vital-indexes"
+name = "California birth and death indexes"
+url = "https://www.familysearch.org/search/collection/2001879"
+publisher = "State of California, published by FamilySearch and Ancestry"
+countries = ["US"]
+places = ["California", "Los Angeles", "San Francisco"]
+records = ["birth", "death"]
+years = [1905, 1997]
+languages = ["en"]
+access = "mixed"
+access_note = "FamilySearch is free with an account. Ancestry has the death index for 1905 to 1939 as well."
+automation = "browser"
+automation_note = "Both hosts want an account or an ordinary browser for searching."
+summary = "Statewide indexes from July 1905. The mother's maiden name in them is often the most useful part, but long names may be cut short."
+coverage = "Births 1905 to 1995, and deaths in two separate indexes: 1905 to 1939 and 1940 to 1997. These are indexes, not certificates. We found no official list of gaps."
+locator = "California Birth Index or Death Index, name, date, county, and the database used. The certificate itself comes from the county recorder or the state."
+search = "Choose the right one of the two death indexes. In the birth index, search the mother's maiden name with the county and leave out the child's first name."
+control = "Take a person known to be born in the same county and decade with a name over eight letters. See how the index prints it."
+checked = 2026-12-26
+see_also = ["us-state-vital-records", "us-cdnc"]
+
+[[evidence]]
+says = "The birth index has over 24.5 million births from 1905 to 1995."
+basis = "quoted"
+url = "https://search.ancestry.com/search/db.aspx?dbid=5247"
+quote = "This database is an index to over 24.5 million births occurring in California between 1905 and 1995"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The death index for 1940 to 1997 can give birth place, mother's maiden name and father's last name."
+basis = "quoted"
+url = "https://search.ancestry.com/search/db.aspx?dbid=5180"
+quote = "This database is an index to the death records in California from 1940 through 1997"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-cut-at-eight-letters"
+title = "Names in the birth index can be cut off after eight letters"
+effect = "hides"
+scope = "births 1905 to 1995"
+instead = "If the surname, first name or mother's maiden name is longer than eight letters, search again with only the first eight, or put a wildcard after them."
+basis = "quoted"
+url = "https://search.ancestry.com/search/db.aspx?dbid=5247"
+quote = "names may be truncated at 8 letters"
+checked = 2026-12-26
+
+[[issue]]
+id = "before-july-1905-thin"
+title = "County births before July 1905 were often not recorded"
+effect = "hides"
+scope = "before July 1905"
+detail = "Marriages seem to have been recorded more regularly."
+instead = "Do not count an absent county entry as proof. Use church, school, census and delayed birth records."
+basis = "quoted"
+url = "https://search.ancestry.com/search/db.aspx?dbid=5247"
+quote = "Pre-1905 records in the counties may be quite slim"
+checked = 2026-12-26

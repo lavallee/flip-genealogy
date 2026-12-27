@@ -1,0 +1,57 @@
+id = "slavevoyages"
+name = "SlaveVoyages"
+url = "https://www.slavevoyages.org/"
+publisher = "SlaveVoyages project"
+countries = ["*"]
+places = ["Atlantic world"]
+records = ["slavery"]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "The project offers its databases as CSV and SPSS downloads. The main site needs JavaScript. The older copy at legacy.slavevoyages.org can be read as plain pages."
+summary = "Records of slave ship voyages, with ship, captain, route and numbers. It rarely helps to name an ancestor. Use it to understand which ships reached a port, and when."
+coverage = "About 36,000 transatlantic voyages, a second set for voyages within the Americas, and a separate set of African names. Voyages without surviving papers are not in it."
+coverage_url = "https://legacy.slavevoyages.org/blog/variable-list"
+locator = "Voyage ID, ship, year, and the sources listed for that voyage. State the database version or date."
+search = "Filter by place and years of landing. Use the African names set for people. Open a voyage to see its sources."
+control = "Look up a voyage you already have from a book, by ship and year. Then remove filters one by one to see which one empties the list."
+checked = 2026-12-26
+see_also = ["enslaved"]
+
+[[evidence]]
+says = "Number of voyages with an ID in the transatlantic set."
+basis = "quoted"
+url = "https://legacy.slavevoyages.org/blog/variable-list"
+quote = "Voyage identification number voyageid 36,002"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Downloads are offered."
+basis = "quoted"
+url = "https://legacy.slavevoyages.org/blog/faqs"
+quote = "A csv equivalent of the current versions (Trans-Atlantic, Intra-American, and African Names) is also made available"
+checked = 2026-12-26
+
+[[issue]]
+id = "imp-values-are-inferred"
+title = "Values marked IMP are worked out by historians, not found in a document"
+effect = "misleads"
+scope = "fields ending in IMP"
+detail = "They include the likely number of people on board and the likely flag."
+instead = "Quote them as estimates. Look for the plain field beside them."
+basis = "quoted"
+url = "https://legacy.slavevoyages.org/blog/faqs"
+quote = "The value, however, is inferred by historians from data variables"
+checked = 2026-12-26
+
+[[issue]]
+id = "estimates-exceed-voyages"
+title = "The Estimates page and the voyage list give different totals"
+effect = "misleads"
+scope = "Estimates section"
+detail = "Estimates add voyages for which no papers have been found."
+instead = "Say which of the two you used. Do not look for a named voyage behind an estimate."
+basis = "quoted"
+url = "https://legacy.slavevoyages.org/blog/faqs"
+quote = "Evidence of other voyages remains to be discovered"
+checked = 2026-12-26

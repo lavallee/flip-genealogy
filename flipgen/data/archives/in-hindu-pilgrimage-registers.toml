@@ -1,0 +1,65 @@
+id = "in-hindu-pilgrimage-registers"
+name = "Hindu pilgrimage registers (bahi) at Haridwar and other towns"
+url = "https://familysearch.org/search/collection/1867930"
+publisher = "Hereditary priests (pandas); filmed by FamilySearch"
+countries = ["IN"]
+places = ["Haridwar", "Kurukshetra", "Pehowa", "Allahabad", "Deoghar"]
+records = ["tree", "death", "marriage", "birth"]
+years = [1770, 2015]
+languages = ["hi"]
+access = "mixed"
+access_note = "Film is free with an account, some of it only at FamilySearch centres. Priests expect a gift."
+automation = "browser"
+automation_note = "robots.txt closes record pages and collection results to crawlers, and it answered our script with 403. See the FamilySearch record."
+summary = "Family registers kept by priests at Hindu places of pilgrimage. You reach them by village and caste, not by name search."
+coverage = "Families that made the pilgrimage and used that priest. The film does not cover every priest, and the share was not established."
+coverage_url = "https://en.wikipedia.org/wiki/Hindu_genealogy_registers_at_Haridwar"
+locator = "Town, priest's name, volume, page, and the date of the visit that made the entry."
+search = "Learn the ancestral village, old district, caste and clan (gotra) first."
+control = "Find other families of the same village in the volume before you decide that yours is absent."
+checked = 2026-12-26
+see_also = ["familysearch", "uk-fibis"]
+
+[[evidence]]
+says = "Families are arranged by caste and native place, not by surname."
+basis = "quoted"
+url = "https://en.wikipedia.org/wiki/Hindu_genealogy_registers_at_Haridwar"
+quote = "families are arranged by caste and native place of habitation"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch has film of registers from several pilgrim towns."
+basis = "reported"
+url = "https://familysearch.org/search/collection/1867930"
+checked = 2026-12-26
+
+[[issue]]
+id = "claimed-age-too-old"
+title = "The collection title promises records from 1194"
+effect = "misleads"
+detail = "The encyclopedia reports a scholar who examined the film. He also found records before 1800 very rare."
+instead = "Expect the 1800s. Treat earlier generations as copied or remembered unless the page shows its own date."
+basis = "quoted"
+url = "https://en.wikipedia.org/wiki/Hindu_genealogy_registers_at_Haridwar"
+quote = "could not find a record dated older than the 1770s"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-under-the-priest"
+title = "A search by family name finds nothing"
+effect = "hides"
+detail = "The collection page, seen in a search extract, says it is ordered by the priest's place, then his name, then the volume or years."
+instead = "Find which priest (panda) serves the ancestral village and caste. Then browse that priest's volumes."
+basis = "reported"
+url = "https://familysearch.org/search/collection/1867930"
+checked = 2026-12-26
+
+[[issue]]
+id = "other-pilgrim-towns"
+title = "The family is not at Haridwar"
+effect = "hides"
+detail = "FamilySearch catalogue titles, seen in search results, name registers from each of these towns."
+instead = "Try the other places the family went, such as Kurukshetra, Pehowa, Allahabad or Deoghar."
+basis = "reported"
+url = "https://www.familysearch.org/search/catalog/2696283"
+checked = 2026-12-26

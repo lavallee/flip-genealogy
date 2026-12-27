@@ -1,0 +1,44 @@
+id = "it-military-lists"
+name = "Liste di leva and ruoli matricolari (Italian conscription lists and service rolls)"
+url = "https://archivi.cultura.gov.it/archivi-di-stato"
+publisher = "The State Archives of each province"
+countries = ["IT"]
+records = ["military"]
+languages = ["it"]
+access = "mixed"
+access_note = "Some are on Antenati or an archive's own site. Others need a request."
+automation = "unknown"
+automation_note = "The State Archives' sites did not answer our script on 2026-12-26."
+summary = "Lists of every young man in a town by birth year, with parents and birth date. They are a second route to a man's birth when the civil register is missing."
+coverage = "Differs by province. No national list of what survives was found. All facts here are from search extracts."
+locator = "State Archive, district or leva office, class (birth year), comune, list or roll number."
+search = "Search by birth year (classe), not by the year of service."
+control = "Find another man of the same class and town whose birth you know."
+checked = 2026-12-26
+see_also = ["antenati"]
+
+[[evidence]]
+says = "For Palermo the conscription lists 1841 to 1905 have gaps in 1841 to 1890. Seen in a search-result extract of the archive's page."
+basis = "reported"
+url = "https://saassipa.cultura.gov.it/servizi-al-pubblico/ricerche/ricerche-su-documentazione-anagrafica-e-militare/register-office-and-military-records-research/"
+checked = 2026-12-26
+
+[[issue]]
+id = "listed-does-not-mean-served"
+title = "A man on the conscription list did not always serve"
+effect = "misleads"
+detail = "The list (lista di leva) names all males of the birth year in the town. The service sheet (foglio or ruolo matricolare) was made only when a man was called up. Seen in search-result extracts."
+instead = "Read the outcome column. Men who had left for abroad are often marked. Then look for the service roll."
+basis = "reported"
+url = "https://archiviodistatomilano.cultura.gov.it/fileadmin/risorse/Guida_alle_ricerche/Fonti_dei_distretti_militari/Introduzione_Leva_militare_e_Distretti_militari.pdf"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-by-district-not-town"
+title = "The province's archive does not hold the service roll"
+effect = "hides"
+detail = "Service rolls follow the military district, which can cover parts of more than one province. The years kept differ by archive: Milan has conscription classes 1874 to 1940, with gaps to 1882. The Milan years are from a search-result extract."
+instead = "Find which military district covered the town, then ask that district's State Archive."
+basis = "reported"
+url = "https://archiviodistatomilano.cultura.gov.it/fileadmin/risorse/Guida_alle_ricerche/Fonti_dei_distretti_militari/PROSPETTO_FONTI_DISTRETTO-2014.pdf"
+checked = 2026-12-26

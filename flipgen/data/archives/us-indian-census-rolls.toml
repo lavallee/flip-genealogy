@@ -1,0 +1,63 @@
+id = "us-indian-census-rolls"
+name = "Indian Census Rolls, 1885 to 1940"
+url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+publisher = "National Archives and Records Administration (NARA); made by the Bureau of Indian Affairs"
+countries = ["US"]
+records = ["indigenous", "census"]
+years = [1885, 1940]
+languages = ["en"]
+access = "mixed"
+access_note = "Indexed on Ancestry and Fold3. See the National Archives Catalog entry, NAID 595276."
+automation = "browser"
+automation_note = "The indexed copies are on Ancestry and Fold3."
+summary = "Lists of families made almost every year by the government agent on each reservation. They help follow a family between federal censuses, for people tied to an agency."
+coverage = "692 rolls of film (M595). Not every reservation has a list for every year. Most of the 1940 lists stayed with the Bureau of Indian Affairs. People not tied to a tribe under federal supervision are not listed."
+coverage_url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+locator = "Agency, reservation or tribe, year, roll number of the person, page, film M595 and roll."
+search = "Find the agency for the tribe first. Search English and Native names. Follow the family from year to year by the number of the last list."
+control = "Open the film for the agency and check which years are there. Then find a neighbour in the year you need."
+checked = 2026-12-26
+see_also = ["us-dawes-rolls", "us-census", "nara"]
+
+[[evidence]]
+says = "Who is listed."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+quote = "Only persons who maintained a formal affiliation with a tribe under federal supervision are listed on these census rolls"
+checked = 2026-12-26
+
+[[issue]]
+id = "some-years-list-changes-only"
+title = "In some years only changes were listed"
+effect = "hides"
+scope = "1935, 1936, 1938 and 1939"
+detail = "A person missing from those lists may simply not have changed."
+instead = "Use the last full list before that year."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+quote = "only supplemental rolls of additions and deletions were compiled"
+checked = 2026-12-26
+
+[[issue]]
+id = "gaps-by-agency"
+title = "Not every agency has a list for every year"
+effect = "hides"
+scope = "all years"
+detail = "A missing year is common and does not show that a family left."
+instead = "List the years that exist for the agency before you search."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+quote = "There is not a census for every reservation or group of American Indians for every year"
+checked = 2026-12-26
+
+[[issue]]
+id = "native-names-fade"
+title = "Native names mostly stop after about 1904"
+effect = "hides"
+scope = "after about 1904"
+detail = "The same person can be under a Native name in one list and an English name in the next."
+instead = "Match people by age, family and number from one year to the next."
+basis = "quoted"
+url = "https://www.archives.gov/research/census/native-americans/1885-1940.html"
+quote = "Indian names were falling out of usage and were seldom included after about 1904"
+checked = 2026-12-26

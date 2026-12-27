@@ -1,0 +1,64 @@
+id = "gov-gazetteer"
+name = "GOV, the Historic Geo Information System (Geschichtliches Orts-Verzeichnis)"
+url = "https://gov.genealogy.net/"
+publisher = "Verein für Computergenealogie (CompGen)"
+countries = ["*", "DE", "AT", "PL", "CZ", "CH", "LU"]
+records = ["gazetteer", "map"]
+languages = ["de", "en"]
+access = "free"
+automation = "api"
+automation_note = "Open web service, no key needed for reading. Data under CC BY-SA 4.0. robots.txt shuts out some named crawlers and a few pages."
+summary = "Tells you which parish, court and state a place belonged to, under its old and new names. Best for Germany and its neighbours."
+coverage = "About 1.3 million entries in November 2024, mostly Europe, North America and Australia, and strongest for the former German Empire. It is built by volunteers, so an empty field means nobody has entered it."
+coverage_url = "https://gov.genealogy.net/?lang=en"
+locator = "GOV number of the place (for example SCHERGJO54EJ), the place name, and the date read."
+search = "Search the name in both its German and present form, then use the extended search to narrow by region. The service can also name the district for a chosen date."
+control = "Look up the nearest town that you know, and see whether its villages are listed below it."
+checked = 2026-12-26
+see_also = ["world-historical-gazetteer", "de-meyers-gazetteer", "de-ortsfamilienbuecher"]
+
+[[evidence]]
+says = "It holds about 1.3 million places, mostly in Europe."
+basis = "quoted"
+url = "https://gov.genealogy.net/?lang=en"
+quote = "The GOV contains around 1.3 million entries (residential areas, administrative units, churches, etc.) mostly in Europe, North America and Australia"
+checked = 2026-12-26
+
+[[evidence]]
+says = "It gives old and foreign names and what each place belonged to."
+basis = "quoted"
+url = "https://gov.genealogy.net/?lang=en"
+quote = "Foreign or historic names Historical affiliation (administrative, ecclesiastical, etc.)"
+checked = 2026-12-26
+
+[[issue]]
+id = "place-church-and-parish-are-separate"
+title = "The entry found is the church or the district, not the village"
+effect = "misleads"
+detail = "One name can have several entries, each with its own identifier."
+instead = "Read the type of the entry, then follow its links up and down."
+basis = "quoted"
+url = "https://gov.genealogy.net/?lang=en"
+quote = "Churches, church districts, towns, counties, regions, etc. can be found in the GOV"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-places-one-name"
+title = "The first result for a place name is the wrong place"
+effect = "misleads"
+instead = "Add a district or state to the search and note the GOV number of the place you chose."
+basis = "observed"
+how = "Searched 'Neustadt'. The site reported 496 entries."
+url = "https://gov.genealogy.net/search/name?name=Neustadt"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-place-many-parents"
+title = "A place appears to have two or three different parishes"
+effect = "context"
+detail = "Civil and church areas are separate, and each can change over time."
+instead = "Follow the link for the family's confession and for the year you need."
+basis = "quoted"
+url = "https://docs.genealogy.net/gov/tutorials/einen-ort-finden/"
+quote = "Ein Ort gehört gleichzeitig zu mehreren übergeordneten Objekten"
+checked = 2026-12-26

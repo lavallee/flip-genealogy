@@ -1,0 +1,54 @@
+id = "us-cdnc"
+name = "California Digital Newspaper Collection (CDNC)"
+url = "https://cdnc.ucr.edu/"
+publisher = "University of California, Riverside"
+countries = ["US"]
+places = ["California", "San Francisco", "Los Angeles"]
+records = ["newspaper"]
+years = [1846, 2026]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the site to all general robots, and the home page answered 403 to our script."
+summary = "Free California newspapers from 1846 on. It also has the California pages made for Chronicling America, but its future funding has been uncertain."
+coverage = "Chosen titles from across the state. We could not open its title list or help pages. In January 2026 it was said to be finishing old projects and taking no new ones."
+locator = "Newspaper title, place, volume and number, date, page, and the CDNC address."
+control = "Open the title and date you need and confirm that the issue is there. Then search for a word you can read on it."
+checked = 2026-12-26
+see_also = ["chroniclingamerica", "us-ca-vital-indexes"]
+
+[[evidence]]
+says = "It is a free collection of California newspapers with millions of pages."
+basis = "quoted"
+url = "https://cbsr.ucr.edu/CDNC"
+quote = "The CDNC is a freely-accessible online repository of digitized California newspapers"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The research centre that built it closed in June 2025."
+basis = "quoted"
+url = "https://cbsr.ucr.edu/CDNC"
+quote = "It was founded in 1989 and closed in June 2025"
+checked = 2026-12-26
+
+[[issue]]
+id = "many-pages-held-not-searchable"
+title = "More than half of the pages it holds may not be searchable"
+effect = "hides"
+detail = "Wikipedia, citing a newspaper report of January 2026, says over 50 million pages are held and some 20 million can be searched."
+instead = "Do not take a failed search as covering all the papers in the collection. Look for the title and date by hand, and ask if it is not listed."
+basis = "reported"
+url = "https://en.wikipedia.org/wiki/California_Digital_Newspaper_Collection"
+quote = "with 20-plus million pages that are currently searchable"
+checked = 2026-12-26
+
+[[issue]]
+id = "site-was-offline-in-2025"
+title = "The site has gone offline before"
+effect = "breaks"
+scope = "September 2025"
+instead = "Save the page image and the full citation when you find something. For older titles, try the same paper in Chronicling America."
+basis = "reported"
+url = "https://en.wikipedia.org/wiki/California_Digital_Newspaper_Collection"
+quote = "Due to funding issues, the website went offline in September 2025"
+checked = 2026-12-26

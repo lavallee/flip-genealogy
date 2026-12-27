@@ -1,0 +1,65 @@
+id = "de-archion"
+name = "Archion"
+url = "https://www.archion.de/en/"
+publisher = "Kirchenbuchportal GmbH"
+countries = ["DE", "PL"]
+places = ["former German eastern territories"]
+records = ["baptism", "marriage", "burial", "church"]
+languages = ["de", "en", "la"]
+access = "subscription"
+automation = "browser"
+automation_note = "robots.txt closes the browse pages and the book viewer to every client."
+summary = "Paid images of German church books, mostly Protestant. There is no name index for the whole site, so you need the parish."
+coverage = "Books from most Protestant regional churches, some state archives, and the Catholic dioceses of Speyer, Trier and Hildesheim. What each has supplied differs. The claim that there is no name index is from guides, since we did not sign in."
+coverage_url = "https://www.archion.de/de/alle-archive"
+locator = "Archive, church district, parish, book title and years, page and entry number, image number, and the Archion permalink."
+control = "Open the book's description and compare its years with those of the images. Then find a known entry in the same book."
+see_also = ["matricula", "de-meyers-gazetteer", "de-baden-wuerttemberg-registers"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Over 200,000 church books from more than 25 archives."
+basis = "quoted"
+url = "https://www.archion.de/de/alle-archive"
+quote = "Mit Zugang zu über 200.000 Kirchenbüchern aus mehr als 25 verschiedenen Archiven"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Since August 2025 baptisms are shown to 1915 at the latest and marriages to 1945."
+basis = "quoted"
+url = "https://www.archion.de/de/archion-entdecken/alle-news/hinweis-zur-zugaenglichkeit-unserer-digitalisate"
+quote = "Taufen: höchstens bis 1915"
+checked = 2026-12-26
+
+[[issue]]
+id = "images-removed-in-2025"
+title = "Pages that were online before August 2025 are gone"
+effect = "hides"
+scope = "baptisms after 1915, marriages after 1945"
+detail = "The archives had set the earlier limits. The portal now applies stricter ones of its own."
+instead = "Read the book's description for a note on what was cut. Then ask the church archive, where its own rules apply."
+basis = "quoted"
+url = "https://www.archion.de/de/archion-entdecken/alle-news/hinweis-zur-zugaenglichkeit-unserer-digitalisate"
+quote = "Daher werden wir vorsorglich sämtliche Bilder entfernen, die nicht diesem Mindeststandard entsprechen"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-yearly-release"
+title = "A year that is now old enough is still missing"
+effect = "hides"
+detail = "Whole books are released only once their latest entry is out of the protected period."
+instead = "Do not wait for it to appear. Ask the archive that holds the book."
+basis = "quoted"
+url = "https://www.archion.de/de/archion-entdecken/alle-news/hinweis-zur-zugaenglichkeit-unserer-digitalisate"
+quote = "Regelmäßige Teilfreigaben einzelner Jahrgänge innerhalb eines Kirchenbuchs sind nicht vorgesehen"
+checked = 2026-12-26
+
+[[issue]]
+id = "catalogued-but-no-image"
+title = "A book is listed but marked 'Kein Digitalisat verfügbar'"
+effect = "hides"
+instead = "Record that the book exists and is not online. It is not a gap in the parish's records."
+basis = "quoted"
+url = "https://www.archion.de/de/archion-entdecken/alle-news/hinweis-zur-zugaenglichkeit-unserer-digitalisate"
+quote = "mit dem Hinweis „Kein Digitalisat verfügbar“ gekennzeichnet"
+checked = 2026-12-26

@@ -3,7 +3,8 @@
 Three lanes, each item with a reason:
 
 * ``genealogy-weak-link``   parent links on the proband's ancestry below documented,
-                            weakest first, then nearest generation first
+                            those with most ancestors standing behind them first, then
+                            nearest generation, then weakest
 * ``genealogy-identity``    open identity records (probable/candidate), with what would close them
 * ``genealogy-missing-parent`` ancestors at the edge of the line with no father or mother
                             link, unless their parents are declared out of this notebook's scope
@@ -13,6 +14,33 @@ from __future__ import annotations
 
 from . import gps
 from .model import Notebook
+
+
+def behind(nb: Notebook, start: str | None = None) -> dict[str, int]:
+    """For each parent link on the ancestry, how many ancestors hang on it.
+
+    These are the people who drop out of the line if the link is wrong. Someone
+    who is also reached another way is not counted, so a link beside a second
+    path to the same family carries only what is its own."""
+    first = start or nb.proband()
+    if not first:
+        return {}
+    up: dict[str, list[tuple[str, str]]] = {}
+    for rid, rel in nb.relationships.items():
+        up.setdefault(rel.get("child"), []).append((rid, rel.get("parent")))
+
+    def reach(without: str | None) -> int:
+        seen, todo = {first}, [first]
+        while todo:
+            for rid, parent in up.get(todo.pop(), ()):
+                if rid != without and parent not in seen:
+                    seen.add(parent)
+                    todo.append(parent)
+        return len(seen)
+
+    everyone = nb.ancestors(start)
+    total = reach(None)
+    return {rid: total - reach(rid) for rid, rel in nb.relationships.items() if rel.get("child") in everyone}
 
 
 def items(nb: Notebook, start: str | None = None) -> list[dict]:
@@ -25,6 +53,7 @@ def items(nb: Notebook, start: str | None = None) -> list[dict]:
     on_line = set(ancestry)
 
     weak = []
+    carried = behind(nb, start)
     for rid, rel in nb.relationships.items():
         if rel.get("child") not in on_line:
             continue
@@ -32,11 +61,13 @@ def items(nb: Notebook, start: str | None = None) -> list[dict]:
         if grade == "documented" or grade not in gps.STRENGTH:
             continue
         gen = ancestry.get(rel.get("parent"), 99)
-        weak.append((gps.STRENGTH[grade], gen, rid, rel))
-    for strength, gen, rid, rel in sorted(weak):
+        weak.append((-carried.get(rid, 0), gen, gps.STRENGTH[grade], rid, rel))
+    for carries, gen, _, rid, rel in sorted(weak, key=lambda w: w[:4]):
         idents = [nb.identities[i] for i in rel.get("identity") or [] if i in nb.identities]
         closes = [c for i in idents for c in i.get("would_close") or []]
         why = f"{rel.get('grade')} link, generation {gen} above {of}"
+        if carries < -1:
+            why += f"; {-carries} ancestors rest on it"
         if idents:
             why += "; rests on identity " + ", ".join(i["id"] for i in idents)
         if rel.get("conflicts") == "unresolved":

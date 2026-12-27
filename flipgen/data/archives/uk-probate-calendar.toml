@@ -1,0 +1,74 @@
+id = "uk-probate-calendar"
+name = "Find a Will and the National Probate Calendar (England and Wales, from 1858)"
+url = "https://probatesearch.service.gov.uk/"
+publisher = "HM Courts and Tribunals Service"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["probate", "death"]
+years = [1858, 2026]
+languages = ["en"]
+access = "mixed"
+access_note = "Searching is free. A copy of a will or grant costs £16. The calendar to 1966 is also on Ancestry, for subscribers."
+automation = "browser"
+automation_note = "The page needs JavaScript and shows a script nothing. There is no robots.txt (404 on 2026-12-26)."
+summary = "The yearly list of wills proved and estates settled in England and Wales since 12 January 1858. A calendar entry often gives the address, the exact date of death and the names of the executors."
+coverage = "Every grant of probate or administration in England and Wales from 1858, in one national system. There is an entry only where someone applied for a grant. Scotland, Northern Ireland and Ireland are separate. Before 1858 wills were proved in church courts."
+coverage_url = "https://www.gov.uk/search-will-probate"
+locator = "National Probate Calendar, year of the grant, surname and forenames, page, registry and date of grant."
+search = "Enter the surname and the year. Try the year of death and each of the following years. If a known name fails, put * after its first letters. For a death in the early 1990s, also search the records from 1996."
+control = "Search for the surname of a person you know is in the printed calendar for that year. If that also fails, read the calendar page itself."
+checked = 2026-12-26
+see_also = ["uk-pcc-wills", "uk-scotlandspeople", "ancestry"]
+
+[[evidence]]
+says = "Not every record has a will."
+basis = "quoted"
+url = "https://www.gov.uk/search-will-probate"
+quote = "Not all probate records contain a will"
+checked = 2026-12-26
+
+[[evidence]]
+says = "What a calendar entry may give."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-or-administrations-after-1858/"
+quote = "full names of executors, administrators and relationships to the deceased"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The year the system began."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/wills-or-administrations-after-1858/"
+quote = "The Principal Probate Registry was established on 12 January 1858"
+checked = 2026-12-26
+
+[[issue]]
+id = "filed-by-year-of-grant"
+title = "A will is listed under the year of the grant, not the year of death"
+effect = "hides"
+detail = "The date on the entry can therefore be taken for the death when it is the grant."
+instead = "Search several years after the death."
+basis = "quoted"
+url = "https://www.gov.uk/search-will-probate"
+quote = "These records are stored under the year the grant was issued, rather than the year of death"
+checked = 2026-12-26
+
+[[issue]]
+id = "known-names-not-found"
+title = "A plain search has failed for names that are in the calendar"
+effect = "hides"
+scope = "reported when the site was rebuilt; not retested by us"
+detail = "The magazine compared the site with the printed calendar and found whole runs of names that did not come up."
+instead = "Search again with a wildcard, such as Glad* for Gladstone. Check the calendar on Ancestry."
+basis = "quoted"
+url = "https://www.whodoyouthinkyouaremagazine.com/news/users-criticise-new-version-of-find-a-will"
+quote = "the issue is with the search engine not picking up names"
+checked = 2026-12-26
+
+[[issue]]
+id = "administration-has-no-will"
+title = "An \"administration\" entry means there is no will to order"
+effect = "misleads"
+instead = "Order only entries marked probate, or administration with will."
+basis = "quoted"
+url = "https://www.gov.uk/search-will-probate"
+quote = "‘Administration (Admon) or Grant’ does not contain a will"
+checked = 2026-12-26

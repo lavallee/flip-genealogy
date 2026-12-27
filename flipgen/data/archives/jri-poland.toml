@@ -1,0 +1,67 @@
+id = "jri-poland"
+name = "JRI-Poland (Jewish Records Indexing - Poland)"
+url = "https://legacy.jri-poland.org/jriplweb-legacy.htm"
+publisher = "Jewish Records Indexing - Poland"
+countries = ["PL", "UA", "BY", "LT"]
+places = ["Galicia", "Warsaw", "Łódź", "Lublin", "Kielce", "Białystok"]
+records = ["birth", "marriage", "death", "burial", "census", "population-register"]
+languages = ["en", "pl"]
+access = "free-account"
+access_note = "The site asks for a free account to go on with a search."
+automation = "browser"
+automation_note = "The terms allow personal, non-commercial use. We found no API or permission for scripts."
+summary = "The main index to Jewish records of historic Poland. Many entries link to a scan at the Polish archives."
+coverage = "Records of towns in the Poland of before 1939, including eastern Galicia. Each town has its own page with the years indexed. Some towns have no surviving registers at all."
+locator = "Polish archive, fonds, unit, year, act number, scan. The index gives most of these."
+search = "Use the Legacy search. The newer one was marked as a limited set for testing on 2026-12-26. Search by surname and town, then by both parents’ surnames."
+control = "Open the page for the town and read the years indexed. Then search a common surname in that town."
+checked = 2026-12-26
+see_also = ["pl-szukaj-w-archiwach", "pl-agad", "gesher-galicia", "jewishgen"]
+
+[[evidence]]
+says = "The full search is the Legacy one."
+basis = "observed"
+how = "Read the search menu on the home page. It called NextGen a \"limited data set for testing only\" and Legacy \"our fully functional search\"."
+checked = 2026-12-26
+
+[[issue]]
+id = "town-only-search-misses-the-town"
+title = "A search by town alone does not show that town’s own registers"
+effect = "hides"
+detail = "You get only people from that town who appear in the records of other towns."
+instead = "Always add a surname. To see what exists for a town, open the page for the town."
+basis = "quoted"
+url = "https://legacy.jri-poland.org/how-to-search.htm"
+quote = "If you search for a town as the only search parameter, you will only receive search results that list the name of that town in another town"
+checked = 2026-12-26
+
+[[issue]]
+id = "region-filter-drops-records"
+title = "Choosing a region or a distance leaves out some collections"
+effect = "hides"
+instead = "Search all of Poland first, then narrow."
+basis = "quoted"
+url = "https://legacy.jri-poland.org/how-to-search.htm"
+quote = "Do not narrow the search by geographic region or coordinates"
+checked = 2026-12-26
+
+[[issue]]
+id = "use-polish-names-for-ukraine"
+title = "Towns now in Ukraine are under their old Polish names"
+effect = "hides"
+instead = "Type Lwów, Tarnopol or Stanisławów, not the Ukrainian name."
+basis = "quoted"
+url = "https://legacy.jri-poland.org/how-to-search.htm"
+quote = "For towns now in the Ukraine but formerly in Austrian Galicia, use the former Polish spelling"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-couple-two-surnames"
+title = "Children of one couple can have different surnames"
+effect = "hides"
+scope = "Galicia"
+instead = "Search by the first names of both parents and the town. Then put the children together."
+basis = "reported"
+url = "https://www.jgssn.org/uploads/4/8/9/3/48938071/handout_galician_vital_records_jgssn_20230716_rev1.pdf"
+quote = "children born to a couple could be known by the mother’s or the father’s surname"
+checked = 2026-12-26

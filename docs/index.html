@@ -24,12 +24,13 @@
   <div class="wrap bar">
     <a class="logo" href="./">
       <span class="mark">flip-genealogy</span>
-      <span class="mark-sub">v0.5.0 · lyra/genealogy</span>
+      <span class="mark-sub">v0.6.0 · lyra/genealogy</span>
     </a>
     <nav aria-label="Sections">
       <a href="#demo">live tree demo</a>
+      <a href="archives/">archive guide</a>
       <a href="#gps">GPS grading</a>
-      <a href="#tools">v0.5.0 toolkit</a>
+      <a href="#tools">v0.6.0 toolkit</a>
       <a href="#compare">compare</a>
       <a href="#quickstart">quickstart</a>
       <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
@@ -56,6 +57,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="demo-tree.html" target="_blank" rel="noopener">Open full-screen interactive tree ↗</a>
+            <a class="btn-secondary" href="archives/">Archive guide</a>
             <a class="btn-secondary" href="#quickstart">60-second quickstart</a>
             <a class="btn-secondary" href="https://github.com/lavallee/flip-genealogy" rel="noopener">View source</a>
           </div>
@@ -143,7 +145,7 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
 
   <section id="tools" class="section">
     <div class="wrap">
-      <h2>The v0.5.0 research toolkit</h2>
+      <h2>The v0.6.0 research toolkit</h2>
       <p class="section-lede">
         Everything runs locally over plain-text TOML and Markdown inside a <code>flip</code>
         notebook, keeping canonical SHA-256 receipts for every scan and citation.
@@ -180,8 +182,8 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
           </tr>
           <tr>
             <th scope="row">Paleography &amp; film tools</th>
-            <td><code>flipgen img split|crop|lines|compare|tables|heads</code></td>
-            <td>Pure-Pillow image utilities for double-page registers and microfilms, with normalized <code>[x0, y0, x1, y1]</code> entry-box provenance.</td>
+            <td><code>flipgen img split|crop|lines|compare|tables|heads|blind</code></td>
+            <td>Unlabelled copies for a blind second reading, and pure-Pillow image utilities for double-page registers and microfilms, with normalized <code>[x0, y0, x1, y1]</code> entry-box provenance.</td>
           </tr>
           <tr>
             <th scope="row">Document Reviewer</th>
@@ -189,9 +191,14 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
             <td>Localhost browser viewer with dark-mode LUT image enhancement (levels, gamma, channels, invert) and live agent↔human SSE highlights.</td>
           </tr>
           <tr>
-            <th scope="row">Polite archive expediters</th>
-            <td><code>flipgen archive sites|parse|iiif|search</code></td>
-            <td>17 archive locators &amp; playbooks, IIIF 2.x/3.0 downloader with automatic <code>SHA256SUMS</code> custody, Chronicling America, Open Archives, and Internet Archive.</td>
+            <th scope="row"><a href="archives/">Archive guide</a></th>
+            <td><code>flipgen archive find|show</code></td>
+            <td>265 sources of family records in 79 countries and nations: what each holds and lacks, how to prove a search works, and how it is known to hide records.</td>
+          </tr>
+          <tr>
+            <th scope="row">Archive tools</th>
+            <td><code>flipgen archive parse|iiif|search</code></td>
+            <td>IIIF 2.x/3.0 downloader with automatic <code>SHA256SUMS</code> custody, Chronicling America, Open Archives, and Internet Archive.</td>
           </tr>
           <tr>
             <th scope="row">Coverage &amp; reader eval</th>

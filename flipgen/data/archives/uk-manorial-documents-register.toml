@@ -1,0 +1,62 @@
+id = "uk-manorial-documents-register"
+name = "Manorial Documents Register"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manorial-documents-lordships-how-to-use-manorial-document-register/"
+publisher = "The National Archives, Kew"
+countries = ["GB-ENG", "GB-WLS"]
+records = ["land", "court", "catalog"]
+years = [1200, 1954]
+languages = ["en", "la"]
+access = "free"
+automation = "unknown"
+automation_note = "The register is part of the Discovery catalogue. See that record for its API and limits."
+summary = "Tells you where the court rolls and surveys of each manor are kept. Court rolls record land passing from one tenant to the next, some from before parish registers begin."
+coverage = "Every county of England and Wales. It lists records, not names of tenants. Title deeds are outside its scope. Some areas never had manors."
+coverage_url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manorial-documents-lordships-how-to-use-manorial-document-register/"
+locator = "Archive, its reference, manor and county, type of record, and date of the court."
+search = "Search by parish first to learn the names of its manors. Then open each manor. Check the archive before you travel, because not every item can be seen."
+control = "Search for a neighbouring manor in the same county."
+checked = 2026-12-26
+see_also = ["uk-tna-discovery", "uk-tithe-survey"]
+
+[[evidence]]
+says = "It covers all counties."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manorial-documents-lordships-how-to-use-manorial-document-register/"
+quote = "You can search the MDR online for all the counties in England and Wales"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Language of the rolls."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manors/"
+quote = "Until 1733, manorial records are likely to be in Latin"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Some areas have none."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manors/"
+quote = "The manorial system never covered the whole country and so there are no manorial records for some areas"
+checked = 2026-12-26
+
+[[issue]]
+id = "manor-is-not-the-parish"
+title = "A manor often has a different name from the parish, and a parish can have several"
+effect = "hides"
+instead = "Use the parish search, and open every manor it returns."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manorial-documents-lordships-how-to-use-manorial-document-register/"
+quote = "identifies the names of manors associated with parishes, as the two are not always identical"
+checked = 2026-12-26
+
+[[issue]]
+id = "register-reference-cannot-be-ordered"
+title = "The register's own reference will not order the document"
+effect = "breaks"
+scope = "records held at Kew"
+detail = "The National Archives says there is no formula for turning one into the other."
+instead = "Find the reference used by the archive that holds it."
+basis = "quoted"
+url = "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/manors/"
+quote = "Only the former is orderable (that is, can be used to order the document itself)"
+checked = 2026-12-26

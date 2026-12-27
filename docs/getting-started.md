@@ -159,8 +159,9 @@ flipgen export gedcom --gedcom-version 5.5.1 -o export-551.ged
 
 ## 7. Inspect hard handwriting & download open archives
 
-- **Polite archive expediters:** `flipgen archive sites` lists all 17 supported
-  archives. Pull open IIIF 2.x/3.0 manifests with automatic `SHA256SUMS` custody
+- **Archive guide:** `flipgen archive find --place Canada --record notarial` lists sources, and
+  `flipgen archive show banq` says what one holds, what it lacks and how its search fails.
+- **Open images:** Pull open IIIF 2.x/3.0 manifests with automatic `SHA256SUMS` custody
   via `flipgen archive iiif <manifest-url>`.
 - **Paleography tools (`[images]` extra):** Split double-page scans, crop entries,
   slice lines, or build side-by-side letter comparisons with

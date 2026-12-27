@@ -1,0 +1,74 @@
+id = "us-chinese-exclusion-files"
+name = "Chinese Exclusion Act case files"
+url = "https://www.archives.gov/research/chinese-americans/guide"
+publisher = "U.S. National Archives and Records Administration"
+countries = ["US", "CN"]
+places = ["San Francisco", "Seattle", "New York", "Honolulu", "Guangdong"]
+records = ["immigration", "photograph", "court"]
+years = [1882, 1943]
+languages = ["en", "zh"]
+access = "mixed"
+access_note = "Files are free to read at each branch. Some are scanned in the National Archives Catalog."
+automation = "browser"
+automation_note = "The guide pages are open. For scanned files see the National Archives Catalog's own rules."
+summary = "Interviews, photographs and village maps for Chinese travellers to the United States. The family they describe may be a false one."
+coverage = "Files of people of Chinese descent who entered or left between 1882 and 1943, held at the branch for each port. Files less than 75 years old may be closed. Only part is scanned, and the share differs by branch."
+coverage_url = "https://prologue.blogs.archives.gov/2017/05/24/chinese-exclusion-act-case-files-and-the-uscis-master-index/"
+locator = "National Archives branch, Record Group 85, series, case file number and name."
+search = "Search every spelling and name order, and the married name and the business name as well."
+control = "In the branch index, search a common name for the same port and years to see that those years are included."
+checked = 2026-12-26
+see_also = ["cn-familysearch-jiapu", "uscis-genealogy", "nara", "us-passenger-lists"]
+
+[[evidence]]
+says = "Files are scattered and no public index covers them all."
+basis = "quoted"
+url = "https://prologue.blogs.archives.gov/2017/05/24/chinese-exclusion-act-case-files-and-the-uscis-master-index/"
+quote = "the files are scattered in several locations, and no unified, comprehensive, publicly available index exists for them"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Later files take in the earlier ones."
+basis = "quoted"
+url = "https://www.archives.gov/seattle/finding-aids/chinese-exclusion-act"
+quote = "a new case file number was assigned and earlier files were included with the later file"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The government's guide dates from 1996."
+basis = "quoted"
+url = "https://www.archives.gov/research/chinese-americans/guide"
+quote = "that has not been updated since its initial release"
+checked = 2026-12-26
+
+[[issue]]
+id = "paper-family"
+title = "Parents, name and village in the file belong to a bought identity"
+effect = "misleads"
+detail = "Applicants learned the details of the claimed family by heart from coaching books, so a full and consistent interview is no proof."
+instead = "Keep the 'paper' family and the blood family apart. Test the file against a clan book, a gravestone in Chinese, letters or DNA."
+basis = "quoted"
+url = "https://www.archives.gov/publications/prologue/2008/spring/coaching-book"
+quote = "one whose relationship to a U.S. resident existed only on paper"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-single-index"
+title = "A search in one region's index finds nothing"
+effect = "hides"
+instead = "Search each port and place of residence. Then ask for the USCIS index search, which covers nearly all the files."
+basis = "quoted"
+url = "https://prologue.blogs.archives.gov/2017/05/24/chinese-exclusion-act-case-files-and-the-uscis-master-index/"
+quote = "there is still no unified index at the National Archives"
+checked = 2026-12-26
+
+[[issue]]
+id = "older-number-is-empty"
+title = "The file for an early trip cannot be found under its number"
+effect = "hides"
+detail = "The Seattle branch describes this practice."
+instead = "Look under the number of the last trip."
+basis = "quoted"
+url = "https://www.archives.gov/seattle/finding-aids/chinese-exclusion-act"
+quote = "earlier files were included with the later file"
+checked = 2026-12-26

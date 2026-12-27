@@ -1,0 +1,54 @@
+id = "fo-history-fo"
+name = "History.fo (Faroese National Archives online)"
+url = "https://www.history.fo/"
+publisher = "Tjóðskjalasavnið (National Archives of the Faroe Islands)"
+countries = ["FO"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "census", "probate", "land", "court"]
+languages = ["fo", "da"]
+access = "free"
+automation = "open"
+automation_note = "Plain web pages, and robots.txt does not stop an honest client."
+summary = "Free scans of Faroese church books, censuses, probate and land books. Look here before the Danish site."
+coverage = "Church books by clerical district (prestagjald), and censuses copied from Danish film. There is no name search that we could see."
+locator = "District (prestagjald), book type, years, page."
+search = "Find which of the seven clerical districts holds the village. Men and women are listed apart in the later death lists."
+control = "Open the district's list and check that a book covers the year."
+checked = 2026-12-26
+see_also = ["dk-arkivalieronline"]
+
+[[evidence]]
+says = "All the main church books handed to the archive are scanned here."
+basis = "quoted"
+url = "https://www.history.fo/kirkjuboekur-1"
+quote = "eru skannaðar og tøkar á hesari heimasíðuni"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Censuses for the Faroes are kept in Denmark from 1801 to 1977."
+basis = "quoted"
+url = "https://www.history.fo/folkateljingar"
+quote = "hevur fólkateljingar fyri Føroyar frá 1801 og fram til 1977"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-census-1930-1940-1945"
+title = "There is no Faroe census for 1930, 1940 or 1945"
+effect = "context"
+scope = "1930, 1940, 1945"
+detail = "Denmark had a census in those years but the Faroes are not in it."
+instead = "Use the church books and the nearest other census."
+basis = "quoted"
+url = "https://www.history.fo/folkateljingar"
+quote = "Tað eru ongar fólkateljingar fyri Føroyar í árunum 1930, 1940 og 1945"
+checked = 2026-12-26
+
+[[issue]]
+id = "later-books-still-in-church"
+title = "A church book is not online because the church still has it"
+effect = "hides"
+detail = "The site has only what was handed over."
+instead = "Write to the Faroese church (Fólkakirkjan) for later books."
+basis = "quoted"
+url = "https://www.history.fo/kirkjuboekur-1"
+quote = "er neyðugt at venda sær til Fólkakirkjuna"
+checked = 2026-12-26

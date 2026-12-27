@@ -1,0 +1,80 @@
+id = "nara"
+name = "National Archives Catalog (United States)"
+url = "https://catalog.archives.gov/"
+publisher = "National Archives and Records Administration (NARA)"
+countries = ["US"]
+records = ["catalog", "military", "census", "immigration", "naturalization", "land", "court", "indigenous", "slavery", "map", "photograph"]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "The Catalog API needs a free key and allows 10,000 requests a month. The whole Catalog can be downloaded from the AWS Registry of Open Data, and NARA asks you to use that for bulk work. robots.txt closes the website itself to crawlers."
+summary = "Describes the federal government's records and shows some of them. Most descriptions do not name the people inside. Search for the series, office or event, not only for the person."
+coverage = "Descriptions of federal records, hundreds of millions of images, machine-read text and names typed by volunteers. The images are a small part of the holdings. State, county and town records are not here, and so ordinary birth, marriage, death and probate records are not here."
+coverage_url = "https://www.archives.gov/research/catalog/help/using"
+locator = "National Archives Identifier (NAID), record group, series title, file unit, item and image. For film, the publication number and roll (for example M123, roll 5)."
+search = "Search the surname alone, then the full name in quotation marks both ways round. Then find the series and use \"Search within this Series\". Put an asterisk at the end of a word for other endings."
+control = "Search for NAID 595276, the Indian Census Rolls, or another identifier taken from a NARA page. Then open one digitized file in your series and search for a name you can read on it."
+checked = 2026-12-26
+see_also = ["us-census", "us-dawes-rolls", "us-military-personnel-files"]
+
+[[evidence]]
+says = "Bulk download is offered, and scraping by API is not allowed."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/api"
+quote = "Users will not scrape data or attempt to download all data from the Catalog via the API"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Only a small part of the holdings is online."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/using"
+quote = "it’s still just a small percentage of our holdings"
+checked = 2026-12-26
+
+[[issue]]
+id = "names-not-in-descriptions"
+title = "Most descriptions do not name the people in the records"
+effect = "hides"
+scope = "all series"
+detail = "A file about your person may be described only by its office and dates."
+instead = "Identify the series that should hold the person. Look inside it or ask the reference staff."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/using"
+quote = "most descriptions in the National Archives Catalog do not include the names of individuals in that record"
+checked = 2026-12-26
+
+[[issue]]
+id = "ww1-and-later-military-absent"
+title = "Personnel files from the First World War onward are not shown in the Catalog"
+effect = "hides"
+scope = "military records from about 1912"
+detail = "NARA leaves them out for privacy and sends people to a separate request service."
+instead = "Ask for the file from St. Louis. An empty Catalog search says nothing about service."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/using"
+quote = "military records from World War I to the present are not available in the Catalog"
+checked = 2026-12-26
+
+[[issue]]
+id = "naturalizations-mostly-absent"
+title = "Most naturalization papers are not in the Catalog"
+effect = "hides"
+scope = "naturalization"
+detail = "They are at the regional archive for the state where the federal court sat, and earlier ones are often with the state or county."
+instead = "Find the court first, then the regional archive."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/using"
+quote = "Most naturalization records are not available in the Catalog"
+checked = 2026-12-26
+
+[[issue]]
+id = "help-pages-disagree-on-two-words"
+title = "NARA's help pages disagree on whether two words mean both or either"
+effect = "misleads"
+scope = "keyword search"
+detail = "The search tips say words are joined by AND. The user guide says that too, and then says a two-word name is searched as either word."
+instead = "Use quotation marks for a name, or type AND yourself."
+basis = "quoted"
+url = "https://www.archives.gov/research/catalog/help/using"
+quote = "A search for Abraham Lincoln would search for Abraham OR Lincoln"
+checked = 2026-12-26

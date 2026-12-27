@@ -1,0 +1,56 @@
+id = "us-newberry-county-boundaries"
+name = "Atlas of Historical County Boundaries"
+url = "https://publications.newberry.org/ahcb/"
+publisher = "The Newberry Library"
+countries = ["US"]
+records = ["map", "gazetteer"]
+years = [1629, 2000]
+languages = ["en"]
+access = "free"
+automation = "api"
+automation_note = "Shapefiles and KMZ files can be downloaded for any lawful purpose. Older licence notes inside the files can be ignored, the library says."
+summary = "Shows which American county a place was in on any day from 1629 to 2000, and so which courthouse to ask."
+coverage = "Every county of the fifty states and the District of Columbia. Townships and towns are not covered."
+coverage_url = "https://publications.newberry.org/ahcb/project.html"
+locator = "State, county, version dates, and the law cited."
+search = "Open the state, set the date before the event, and hover on the place."
+control = "Check a county whose creation date you know."
+checked = 2026-12-26
+see_also = ["us-glo-land-patents", "us-sanborn-maps"]
+
+[[evidence]]
+says = "County changes are dated to the day from session laws."
+basis = "quoted"
+url = "https://publications.newberry.org/ahcb/project.html"
+quote = "complete data about the creation and all subsequent changes (dated to the day) in the size, shape, and location of every county"
+checked = 2026-12-26
+
+[[issue]]
+id = "counties-that-never-worked"
+title = "A county on the map never kept any records"
+effect = "misleads"
+instead = "Read the note for the county. It may have been authorised and not set up, or run from a neighbour. Look for records in the parent county."
+basis = "quoted"
+url = "https://publications.newberry.org/ahcb/project.html"
+quote = "It also includes non-county areas, unsuccessful authorizations for new counties"
+checked = 2026-12-26
+
+[[issue]]
+id = "pick-the-date-before"
+title = "The exact date of the event is not in the list"
+effect = "context"
+instead = "Choose the closest date before the event."
+basis = "quoted"
+url = "https://publications.newberry.org/ahcb/usingatlas.html"
+quote = "choose the closest date before your event"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-longer-updated"
+title = "A known error is still there"
+effect = "context"
+instead = "Check the law itself when a boundary decides your case."
+basis = "quoted"
+url = "https://publications.newberry.org/ahcb/usingatlas.html"
+quote = "there are no plans to revive the research project or create new map files"
+checked = 2026-12-26

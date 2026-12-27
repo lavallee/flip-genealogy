@@ -22,7 +22,7 @@ from pathlib import Path
 
 from . import __version__
 
-USER_AGENT = f"flipgen/{__version__} (+https://github.com/lavallee/flip-genealogy)"
+USER_AGENT = f"flipgen/{__version__} (family history research tool)"
 COOLDOWN_SECONDS = 30 * 60
 _BOT_MARKERS = (
     "captcha", "cf-turnstile", "verify you are human", "challenge-platform",
@@ -150,10 +150,16 @@ def fetch_json(site: str, url: str, *, delay: float = 1.0, timeout: float = 20.0
     return json.loads(data.decode("utf-8"))
 
 
-def download_file(site: str, url: str, dest: Path, *, delay: float = 1.5, timeout: float = 30.0) -> dict:
-    """Atomically download `url` to `dest`, returning custody metadata (sha256, url, bytes)."""
+def download_file(site: str, url: str, dest: Path, *, delay: float = 1.5, timeout: float = 30.0,
+                  image: bool = False) -> dict:
+    """Atomically download `url` to `dest`, returning custody metadata (sha256, url, bytes).
+
+    With ``image``, refuses anything that is not a picture: some archives answer
+    an expired link with a page of text and a success code."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     data, ctype = fetch_bytes(site, url, delay=delay, timeout=timeout)
+    if image and not data.startswith((b"\xff\xd8", b"\x89PNG", b"II*\0", b"MM\0*", b"GIF8", b"\0\0\0\x0cjP  ", b"RIFF")):
+        raise RuntimeError(f"{site}: {url} sent {ctype or 'something'} that is not an image; nothing was saved")
     part = dest.with_suffix(dest.suffix + ".part")
     part.write_bytes(data)
     part.replace(dest)

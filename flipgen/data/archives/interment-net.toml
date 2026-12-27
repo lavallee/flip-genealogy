@@ -1,0 +1,51 @@
+id = "interment-net"
+name = "Interment.net"
+url = "https://www.interment.net/"
+publisher = "Clear Digital Media"
+countries = ["*"]
+records = ["cemetery", "burial"]
+languages = ["en"]
+access = "free"
+automation = "browser"
+automation_note = "robots.txt lets general robots read most pages but shuts out several AI robots by name. No API is described."
+summary = "Typed cemetery lists, each kept as its maker wrote it. Some come from the cemetery office and so include graves with no stone."
+coverage = "Thousands of cemeteries, many of them in the United States. A list shows the cemetery on the day it was made, so later burials are not in it."
+locator = "Title of the transcription, cemetery and place, name of the transcriber, date compiled, and the address."
+search = "Go down by country, state and county to the cemetery. Then search inside the page."
+control = "Check on the list itself that it claims to be complete, and that it covers the years you need."
+checked = 2026-12-26
+see_also = ["findagrave", "billiongraves"]
+
+[[evidence]]
+says = "Each transcription comes from one source and is kept whole."
+basis = "quoted"
+url = "https://interment.net/about.htm"
+quote = "Any transcription you contribute to Interment.net can only be edited by you"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The site says it has published over 25 million records."
+basis = "quoted"
+url = "https://interment.net/publish.htm"
+quote = "Interment.net has published over 25 million cemetery records"
+checked = 2026-12-26
+
+[[issue]]
+id = "lists-can-be-partial"
+title = "Some cemetery lists are partial"
+effect = "hides"
+instead = "Read the notes at the head of the list: who made it, when, and whether it covers the whole cemetery."
+basis = "quoted"
+url = "https://interment.net/publish.htm"
+quote = "or if it contains a partial list of burials"
+checked = 2026-12-26
+
+[[issue]]
+id = "one-cemetery-many-lists"
+title = "One cemetery can have several lists that disagree"
+effect = "context"
+instead = "Compare them and cite each by its maker and date. An older list may give words that have since worn away."
+basis = "quoted"
+url = "https://www.interment.net/about.php"
+quote = "This allows multiple transcribers to publish their own works of the same cemetery"
+checked = 2026-12-26

@@ -1,0 +1,60 @@
+id = "es-parish-registers"
+name = "Libros sacramentales (Spanish parish registers in parish and diocesan archives)"
+url = "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/archivos/nhn/destacados/jovenes-genealogistas.html"
+publisher = "Catholic dioceses and parishes of Spain"
+countries = ["ES"]
+records = ["baptism", "marriage", "burial", "church"]
+years = [1500, 2026]
+languages = ["es", "la", "ca", "gl"]
+access = "mixed"
+access_note = "Each diocese has its own rules. Some publish images or indexes."
+automation = "unknown"
+automation_note = "There is no single site."
+summary = "The main source for Spain before 1871. The first question is whether the books of that parish survived, and the second is which archive holds them."
+coverage = "Required everywhere after the Council of Trent (1545 to 1563), and some are older. Losses are heavy where churches were attacked in 1936. No national list of lost books was found."
+locator = "Diocesan archive, parish, book type and number, years, folio, and name."
+search = "Find the parish's diocese at that date, then the diocesan archive's list of books and dates."
+control = "Check that the book covers the year. Then find another baptism in the same month to see that the book is complete."
+checked = 2026-12-26
+see_also = ["es-dokuklik", "es-registro-civil"]
+
+[[evidence]]
+says = "Books over a century old are kept in diocesan archives and newer ones in the parish, as a rule."
+basis = "quoted"
+url = "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/archivos/nhn/destacados/jovenes-genealogistas.html"
+quote = "guardan los libros inferiores a cien años, mientras que los volúmenes centenarios se custodian en los archivos diocesanos"
+checked = 2026-12-26
+
+[[issue]]
+id = "destroyed-in-the-1930s"
+title = "The parish books before the civil war no longer exist"
+effect = "hides"
+scope = "worst in Valencia and parts of Andalusia"
+detail = "In the diocese of Valencia a survey of 338 parish archives found that most had burned or were pulped. Losses differ greatly by region. The list for Osma-Soria, for example, shows many long series that survive."
+instead = "Look for a published survey for the diocese. Then use notaries, military lists, town registers and marriage files kept at the diocese."
+basis = "quoted"
+url = "https://www.eldebate.com/espana/20260626/archidiocesis-inventario-archivo-archivo-destruccion-registros-parroquiales-agujero-ley-nietos-no-puede-verifica_432784.html"
+quote = "La inmensa mayoría se quemó o terminó en las fábricas de papel"
+checked = 2026-12-26
+
+[[issue]]
+id = "church-burned-but-books-saved"
+title = "A burned church does not prove that its books are gone"
+effect = "misleads"
+detail = "Some were hidden by neighbours or kept in a court or town hall."
+instead = "Ask the diocesan archive for the list of surviving books."
+basis = "quoted"
+url = "https://www.eldebate.com/espana/20260626/archidiocesis-inventario-archivo-archivo-destruccion-registros-parroquiales-agujero-ley-nietos-no-puede-verifica_432784.html"
+quote = "Que un templo ardiera no significaba que su archivo se perdiese siempre"
+checked = 2026-12-26
+
+[[issue]]
+id = "gap-inside-a-series"
+title = "A range of dates hides a gap of decades"
+effect = "hides"
+detail = "A list may say 1534 to 1903 and still lack sixty years in the middle. Good lists say so."
+instead = "Read the note on missing years (faltan) for that parish and that kind of book."
+basis = "quoted"
+url = "https://www.osma-soria.org/wp-content/uploads/2026/07/FECHAS-LIBROS-SACRAMENTALES-AHDOS-1.pdf"
+quote = "Desde 1534 hasta 1903 (Faltan 1692-1757)"
+checked = 2026-12-26

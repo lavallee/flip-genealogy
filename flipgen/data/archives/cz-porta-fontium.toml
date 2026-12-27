@@ -1,0 +1,55 @@
+id = "cz-porta-fontium"
+name = "Porta fontium"
+url = "https://www.portafontium.eu/"
+publisher = "Státní oblastní archiv v Plzni (State Regional Archive in Pilsen), with Bavarian archives"
+countries = ["CZ", "DE"]
+places = ["Pilsen", "Plzeň", "Karlovy Vary", "Karlsbad", "West Bohemia", "Sudetenland", "Egerland"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "photograph", "manuscript"]
+languages = ["cs", "de"]
+access = "free"
+automation = "browser"
+automation_note = "The site did not accept a connection from our script on 2026-12-26, so we could not read robots.txt or the terms. Use a browser."
+summary = "Scanned registers of western Bohemia, once on Acta Publica. Choose the parish and read the book."
+coverage = "The Pilsen archive says all of its 11,500 register volumes were digitised by 2013. New volumes arrive each year as births pass 100 years, and marriages and deaths 75. We could not check the present state on the site."
+locator = "State Regional Archive in Pilsen, parish and book number, image number, and the page number written in the book."
+search = "The site is in Czech and German. Registers are under Matriky or Matriken. Search for the German name of the place too."
+control = "Open the parish and check that a book covers your year, then turn to a year near it."
+checked = 2026-12-26
+see_also = ["cz-acta-publica", "cz-regional-register-portals"]
+
+[[evidence]]
+says = "All volumes were digitised, and since 2013 they have been on this site."
+basis = "quoted"
+url = "https://www.inforum.cz/pdf/2014/novotna-ludmila.pdf"
+quote = "digitalizováno všech 11 500 svazků matričních knih"
+checked = 2026-12-26
+
+[[issue]]
+id = "skipped-pages"
+title = "Some pages were not photographed the first time"
+effect = "hides"
+instead = "Follow the page numbers in the book. If one is missing, tell the archive and look again later."
+basis = "reported"
+url = "https://bukovinasociety.org/bsa-file_genealogy_research_pilsen-archive-e/"
+quote = "Some pages at this website were inadvertently not copied during the original photography session"
+checked = 2026-12-26
+
+[[issue]]
+id = "image-numbers-move"
+title = "The image number on the screen can change when pages are added"
+effect = "misleads"
+instead = "Cite the page number written in the book beside the image number."
+basis = "reported"
+url = "https://bukovinasociety.org/bsa-file_genealogy_research_pilsen-archive-e/"
+quote = "This page may or may not reflect the actual page of the church records"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-acta-publica-links"
+title = "Links and guides that send you to Acta Publica for western Bohemia are out of date"
+effect = "breaks"
+instead = "Open the parish here again and correct the citation."
+basis = "reported"
+url = "https://www.wwjohnston.net/famhist/czech-research.htm"
+quote = "no longer has the archive for Western Bohemia nor the archive for Central Bohemia"
+checked = 2026-12-26

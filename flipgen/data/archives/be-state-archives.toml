@@ -1,0 +1,79 @@
+id = "be-state-archives"
+name = "State Archives of Belgium, AGATHA"
+url = "https://agatha.arch.be/en/"
+publisher = "State Archives of Belgium"
+countries = ["BE"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church", "notarial", "population-register", "immigration", "court"]
+languages = ["nl", "fr", "de", "en", "la"]
+access = "free-account"
+access_note = "Name search is open. The page images need a free account."
+automation = "open"
+automation_note = "robots.txt leaves the search pages open. Images need a sign-in, so open them by hand."
+summary = "Scans of Belgian parish and civil registers, with a separate name search made by volunteers. The name search covers only part of the scans."
+coverage = "Parish registers up to 1796 and civil registers from 1796, for the whole country. Civil records are closed for 50, 75 or 100 years. Population registers open only after 120 years. The help page says volunteers' entries should be checked against the record."
+coverage_url = "https://agatha.arch.be/en/help/beginning/"
+locator = "State Archives, municipality or parish, type of register, years, register number, act number, image."
+search = "Use 'Analyses of records' for names, with * and ?. Then open the register for the municipality and read the ten-year table. Try the Dutch, French and German names of the place."
+control = "Choose an act that the ten-year table lists for the same municipality and open it. For the name search, check that it returns anything at all for that municipality and period."
+see_also = ["openarch", "lu-national-archives", "fr-geneanet"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Records become open after 50, 75 and 100 years."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "50 years for death certificates, 75 years for marriage certificates and 100 years for birth certificates"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Civil registers begin in 1796 to 1797."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "The civil status registers begin in the years 1796-1797"
+checked = 2026-12-26
+
+[[issue]]
+id = "tables-not-in-strict-order"
+title = "A name is not where it should be in a ten-year table"
+effect = "hides"
+instead = "Read every entry under the first letter of the surname."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "sometimes not strictly in alphabetical order, as the names are sorted based only upon the first letter of the last name"
+checked = 2026-12-26
+
+[[issue]]
+id = "french-period-gaps"
+title = "An act from the first years of civil registration is missing"
+effect = "hides"
+scope = "about 1796 to the early 1800s"
+detail = "Clergy and people resisted the new registers. Some first acts were written in the old church books."
+instead = "Look in the church registers that priests went on keeping without legal force (Beloken Tijd), the census of year IV and militia lists."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "Many registers are damaged or contain gaps"
+checked = 2026-12-26
+
+[[issue]]
+id = "old-index-covers-other-parishes"
+title = "A 19th-century index to church books covers a different set of parishes"
+effect = "hides"
+scope = "church registers before 1796"
+detail = "The old parish and the later municipality often had different borders."
+instead = "List which parishes the index covers before relying on it."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "the indices are often based on the municipalities as they existed in the 19th century"
+checked = 2026-12-26
+
+[[issue]]
+id = "marriage-papers-not-online"
+title = "The papers handed in for a marriage are not on the site"
+effect = "hides"
+scope = "civil marriages"
+detail = "They often include birth and death extracts from other towns."
+instead = "Write to the State Archives branch that holds them."
+basis = "quoted"
+url = "https://agatha.arch.be/en/help/beginning/"
+quote = "Due to their volume, these marriage documents are not digitised"
+checked = 2026-12-26

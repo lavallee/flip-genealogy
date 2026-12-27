@@ -1,0 +1,94 @@
+id = "ie-civil-registration"
+name = "IrishGenealogy.ie civil records (births, marriages and deaths)"
+url = "https://www.irishgenealogy.ie/"
+publisher = "Irish government, with the General Register Office (GRO)"
+countries = ["IE", "GB-NIR"]
+records = ["birth", "marriage", "death"]
+years = [1845, 1975]
+languages = ["en", "ga"]
+access = "free"
+access_note = "No account. The search form asks for a name or initials as a declaration under the Civil Registration Act."
+automation = "refused"
+automation_note = "On 2026-12-26 every page tried, robots.txt included, answered 403 with a 'Just a moment' bot check. Search by hand in a browser."
+summary = "Free index and register images for Irish civil registration. It covers all 32 counties only to the end of 1921; from 1922 the six northern counties are at GRONI."
+coverage = "Non-Catholic marriages from 1845; births, deaths and all marriages from 1864. It opens births after 100 years, marriages after 75 and deaths after 50, with one more year added each year. The February 2026 update was reported to reach births of 1925, marriages of 1950 and deaths of 1975. We could not open the site's own help pages with a script, so its present list of missing images is not confirmed here."
+locator = "Event, name, year and quarter, registration district, volume and page from the index, plus the Group Registration ID shown with the record. Say whether you read the index or the register image. Example: Birth, 1884, Loughrea district, volume 4, page 412 (invented)."
+search = "Give the surname, a span of years and the registration district, not the parish or townland. Leave the first name blank and read the list. For births from 1900 the two parents' surnames can be typed together."
+control = "Search the same district and years for a common local surname and open one register image. Then search your surname with no first name. Only then record 'not found', with the district, years and spellings tried."
+checked = 2026-12-26
+see_also = ["gb-nir-groni", "ie-irishgenealogy-church", "ie-rootsireland"]
+
+[[evidence]]
+says = "The northern counties stop at the end of 1921."
+basis = "quoted"
+url = "https://irishheritagenews.ie/irish-civil-records-whats-online-and-whats-not/"
+quote = "Bear in mind that the records do not pertain to the six counties of Northern Ireland from 1 January 1922"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Marriages before 1864 are non-Catholic only."
+basis = "quoted"
+url = "https://irishheritagenews.ie/irish-civil-records-whats-online-and-whats-not/"
+quote = "marriage records from 1845 to 1863 concern non-Catholics only"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The 2026 update reached births of 1925, marriages of 1950 and deaths of 1975."
+basis = "reported"
+url = "https://dublinpeople.com/news/dublin/articles/2026/02/10/irish-birth-marriage-and-death-records-released-online/"
+checked = 2026-12-26
+
+[[issue]]
+id = "compound-first-names-give-nothing"
+title = "A two-part first name such as Mary Ann can return no results"
+effect = "hides"
+detail = "An Irish genealogist who writes a guide to the site found that adding a second given name gives a nil return."
+instead = "Search with one part of the name, then with the first name left blank."
+basis = "quoted"
+url = "https://www.irish-genealogy-toolkit.com/tips-for-searching-irishgenealogy.html"
+quote = "same is true even for traditional two-part names such as Mary Ann"
+checked = 2026-12-26
+
+[[issue]]
+id = "babies-indexed-as-unknown"
+title = "A baby may be indexed as 'Unknown' and the surname"
+effect = "hides"
+detail = "Hospital officials often registered a birth the day after, before the parents had named the child."
+instead = "Search the surname with the first name 'Unknown', or with the first name blank, for the district and year."
+basis = "quoted"
+url = "https://www.irish-genealogy-toolkit.com/tips-for-searching-irishgenealogy.html"
+quote = "These cases appear in the Birth Index as 'Unknown' + surname"
+checked = 2026-12-26
+
+[[issue]]
+id = "variant-spellings-partly-matched"
+title = "The search matches some spellings of Mc and O names and silently misses others"
+effect = "hides"
+detail = "A search for McDonagh found several variants, which makes it look complete. It is not."
+instead = "Run each form as its own search: with and without O or Mc, with a space, and with M'. Try the FamilySearch index, then come back for the image."
+basis = "quoted"
+url = "https://www.irish-genealogy-toolkit.com/tips-for-searching-irishgenealogy.html"
+quote = "But not M'Donagh. Similar problems arise with the O prefix"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-registration-incomplete"
+title = "A birth before about 1880 may never have been registered"
+effect = "hides"
+scope = "1864 to about 1880"
+instead = "Look for the baptism in the church registers before deciding on a birth year or place."
+basis = "quoted"
+url = "https://irishheritagenews.ie/irish-civil-records-whats-online-and-whats-not/"
+quote = "the early years saw many omissions, especially in remote areas before 1880"
+checked = 2026-12-26
+
+[[issue]]
+id = "death-images-1864-1870"
+title = "Older guides say death images for 1864 to 1870 are missing; the site now says they are published"
+effect = "context"
+scope = "deaths, 1864 to 1870"
+detail = "Seen in a search-result extract of the home page on 2026-12-26: images of death records dating from 1864 to 1870 'have now been published'. The FAQ page, in the same results, still said they were not available."
+instead = "Try the image first. If the index entry has none, order a copy from the GRO."
+basis = "reported"
+url = "https://www.irishgenealogy.ie/"
+checked = 2026-12-26

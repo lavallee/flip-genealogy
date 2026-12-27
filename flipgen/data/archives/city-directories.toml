@@ -1,0 +1,76 @@
+id = "city-directories"
+name = "City directories"
+url = "https://archive.org/search?query=%22city+directory%22&and[]=mediatype%3A%22texts%22"
+publisher = "Many private publishers; scans by libraries"
+countries = ["US", "CA"]
+records = ["directory", "occupation"]
+languages = ["en"]
+access = "mixed"
+access_note = "Many are free at libraries, the Internet Archive and HathiTrust. Ancestry also has many."
+automation = "unknown"
+automation_note = "Follow the rules of the site that holds the scan. The Internet Archive has an API."
+summary = "Yearly lists of residents that follow a family between censuses. Each volume describes the time before its cover date and leaves many people out."
+coverage = "There is no complete list online. The Boston Public Library's guide links to free sets for Boston, New York, Philadelphia, Baltimore and Washington. We did not test those sets."
+coverage_url = "https://guides.bpl.org/genrecords/directories"
+locator = "Title, publisher, year on the title page, printed page number, and the site with the image. Copy the entry with its abbreviations."
+search = "Take each year in turn. Use the key to abbreviations: h is usually house, and b is boards. Browse by the alphabet, because machine search of small print is poor."
+control = "Find a shop or a neighbour you know was there that year in the same volume."
+checked = 2026-12-26
+see_also = ["internetarchive", "hathitrust", "google-books", "us-state-censuses"]
+
+[[evidence]]
+says = "Directories were sold by private firms and give names, addresses and work."
+basis = "reported"
+url = "https://guides.bpl.org/genrecords/directories"
+quote = "City directories are commercially published listings of the residents and businesses of a particular city/town"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The first in the United States were printed for Philadelphia in 1785."
+basis = "reported"
+url = "https://acpl.libnet.info/frontend-images/pdfs/acpl/Genealogy/City_Directories_handout_2022.pdf"
+quote = "The first city directory in the United States was published in 1785 for Philadelphia"
+checked = 2026-12-26
+
+[[issue]]
+id = "cover-year-is-not-the-address-year"
+title = "The year on the cover is not the year the address was true"
+effect = "misleads"
+detail = "For Halifax, the Nova Scotia Archives believes that facts in the 1885/86 volume were gathered in the middle of 1884."
+instead = "Read the preface for the dates of the canvass. Date the address as 'when compiled', and compare the volumes before and after. A person listed may already have died or moved."
+basis = "reported"
+url = "https://acpl.libnet.info/frontend-images/pdfs/acpl/Genealogy/City_Directories_handout_2022.pdf"
+quote = "the year of the directory is not when the information was compiled but rather the publication date"
+checked = 2026-12-26
+
+[[issue]]
+id = "wives-and-working-women-left-out"
+title = "Most women are left out unless widowed or heading a home"
+effect = "hides"
+scope = "mostly before the 1930s"
+detail = "In Boston wives appear from the 1930s and all adult women from about the 1950s. Other cities differ."
+instead = "Look for the husband, father or employer. A first entry as 'widow' helps to date the husband's death."
+basis = "reported"
+url = "https://guides.bpl.org/genrecords/directories"
+quote = "women would be included only if they were considered the head of their household"
+checked = 2026-12-26
+
+[[issue]]
+id = "late-replies-in-the-additions"
+title = "People who answered late are on a separate page"
+effect = "hides"
+instead = "Look for an 'Additions' section in the volume."
+basis = "reported"
+url = "https://acpl.libnet.info/frontend-images/pdfs/acpl/Genealogy/City_Directories_handout_2022.pdf"
+quote = "may be listed in the “Additions” section of a directory, or excluded entirely"
+checked = 2026-12-26
+
+[[issue]]
+id = "suburbs-come-and-go"
+title = "A suburb can be in one year's book and not in the next"
+effect = "hides"
+instead = "Read the title page of each year for the places covered. A family that vanishes may not have moved."
+basis = "reported"
+url = "https://acpl.libnet.info/frontend-images/pdfs/acpl/Genealogy/City_Directories_handout_2022.pdf"
+quote = "the area could change each year"
+checked = 2026-12-26

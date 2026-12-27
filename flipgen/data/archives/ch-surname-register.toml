@@ -1,0 +1,67 @@
+id = "ch-surname-register"
+name = "Register of Swiss Surnames (Familiennamenbuch der Schweiz)"
+url = "https://familiennamenbuch.ch/?lg=e"
+publisher = "Historical Dictionary of Switzerland (HLS)"
+countries = ["CH"]
+records = ["naturalization", "gazetteer"]
+languages = ["en", "de", "fr", "it", "rm"]
+access = "free"
+automation = "open"
+automation_note = "No robots.txt file (404). The search is a plain web form that answered a slow script."
+summary = "Turns a Swiss surname into a list of communes where the family held citizenship. That commune is the key to Swiss records."
+coverage = "About 48,500 entries, from the printed edition of 1989, showing the position in 1962. It lists families, not persons."
+coverage_url = "https://familiennamenbuch.ch/?pagename=famn2&lg=e"
+locator = "Register of Swiss Surnames, surname, canton, commune, period of citizenship (a, b, c or a year), and the date you searched."
+search = "Tick all three periods. 'Before 1800' marks the old local families. The place names follow the 1980 list of communes."
+control = "Search Meier. It should give over 900 rows. Then search the name."
+see_also = ["ch-civil-and-church-registers"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "It lists families who held citizenship in a Swiss commune in 1962."
+basis = "quoted"
+url = "https://familiennamenbuch.ch/?lg=e"
+quote = "all the families holding citizenship in a Swiss community"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-asterisk-wildcard"
+title = "A search with an asterisk finds nothing"
+effect = "hides"
+instead = "Type part of the name without a wildcard. The normal search already finds names that contain it."
+basis = "observed"
+how = "Searched 'Meier' and got 919 rows for that name. Searched 'M*ier' and got none. The search form was tested by script."
+url = "https://familiennamenbuch.ch/?lg=e"
+checked = 2026-12-26
+
+[[issue]]
+id = "ue-is-not-u-umlaut"
+title = "Mueller and Müller give different answers"
+effect = "hides"
+instead = "Search Muller or Müller, and then Mueller separately. Emigrant spellings with ue, oe and ae need changing."
+basis = "observed"
+how = "'Müller' and 'Muller' each gave the same 1,321 rows for Müller and 33 for Muller. 'Mueller' gave a single row."
+url = "https://familiennamenbuch.ch/?lg=e"
+checked = 2026-12-26
+
+[[issue]]
+id = "families-gone-by-1962"
+title = "A Swiss surname is not listed at all"
+effect = "hides"
+scope = "families gone by 1962"
+detail = "Our reading: a family that died out, or whose last members left and lost citizenship, before 1962 would not be there."
+instead = "Do not conclude that the name is not Swiss. Look in the older records of the likely canton."
+basis = "quoted"
+url = "https://familiennamenbuch.ch/?lg=e"
+quote = "Representing the status quo of the year 1962"
+checked = 2026-12-26
+
+[[issue]]
+id = "citizenship-place-not-birthplace"
+title = "The commune listed is taken as a birthplace"
+effect = "misleads"
+instead = "Use it as the place whose registers to search, not as proof of where anyone was born or lived."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "It is therefore not the same as place of birth or place of residence"
+checked = 2026-12-26

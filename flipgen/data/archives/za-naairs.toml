@@ -1,0 +1,66 @@
+id = "za-naairs"
+name = "NAAIRS, National Automated Archival Information Retrieval System"
+url = "http://www.national.archives.gov.za/naairs.htm"
+publisher = "National Archives and Records Service of South Africa"
+countries = ["ZA"]
+places = ["Cape", "Transvaal", "Natal", "Orange Free State"]
+records = ["probate", "divorce", "land", "court", "immigration", "catalog"]
+years = [1651, 2011]
+languages = ["en", "af", "nl"]
+access = "free"
+automation = "unknown"
+automation_note = "No robots.txt was found. The help dates from the browsers of about 1999 and warns against the Back button. We did not script the search."
+summary = "The catalogue of South African archives and the usual way to find an estate file, which names spouse and children. It gives a reference, not the document."
+coverage = "National and provincial archives, and registers of private papers. Estate files are the main use for families. It is not complete."
+coverage_url = "http://www.national.archives.gov.za/naairs_help.htm"
+locator = "Repository, source code, volume and reference. Example: KAB, MOOC, volume 6/9/100, reference 1234."
+search = "Choose the RSA database and use one surname. Add a first name with AND only when there are too many results."
+control = "Search a common surname with the same source code and year. Then find a known estate from that series."
+checked = 2026-12-26
+see_also = ["za-eggsa", "za-dutch-reformed"]
+
+[[evidence]]
+says = "The system is a catalogue and does not show the documents."
+basis = "quoted"
+url = "http://www.national.archives.gov.za/naairs_help.htm"
+quote = "The database records do not reflect the actual contents of the archival material"
+checked = 2026-12-26
+
+[[evidence]]
+says = "RSA searches every repository at once."
+basis = "quoted"
+url = "http://www.national.archives.gov.za/naairs_help.htm"
+quote = "The most frequently consulted database is the RSA database, as it is inclusive of all the repositories in South Africa"
+checked = 2026-12-26
+
+[[issue]]
+id = "not-all-records-listed"
+title = "A file exists in the repository but is not in NAAIRS"
+effect = "hides"
+instead = "Ask the repository to check its own lists before you write that no file exists."
+basis = "quoted"
+url = "http://www.national.archives.gov.za/naairs_help.htm"
+quote = "does not reflect information on ALL archival records"
+checked = 2026-12-26
+
+[[issue]]
+id = "later-estates-not-indexed"
+title = "A Cape death from 1974 on shows no estate file"
+effect = "hides"
+scope = "Cape, from 1974"
+detail = "The society's page lists the same kind of gap for other provinces."
+instead = "Browse the estate films on FamilySearch, which have indexes of their own."
+basis = "quoted"
+url = "https://www.eggsa.org/en/contents/links-to-useful-websites/south-african-estate-and-other-files-available-on-familysearch"
+quote = "Cape Estate files (1974 onwards) (NOT indexed on NAAIRS"
+checked = 2026-12-26
+
+[[issue]]
+id = "search-both-languages"
+title = "An English search word misses files described in Afrikaans"
+effect = "hides"
+instead = "Repeat subject words in English, Afrikaans and, for early Cape files, Dutch. A surname alone avoids this."
+basis = "quoted"
+url = "http://www.national.archives.gov.za/naairs_help.htm"
+quote = "In most cases it is preferable to conduct your search in both English or Afrikaans to obtain the most references"
+checked = 2026-12-26

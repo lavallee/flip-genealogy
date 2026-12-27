@@ -4,6 +4,46 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
+### Added
+- **The archive guide.** 265 sources of family records in 79 countries and nations, each with what it
+  holds, what it lacks, how to show that a search works, how to cite it, and the ways it is known to go
+  wrong. A claim is quoted from the source, seen by us on a date, or marked as someone else's report.
+  `flipgen archive find --place --record --year` and `flipgen archive show ID` read it; the same records
+  are on the web at <https://lavallee.github.io/flip-genealogy/archives/> and in `archives.json`.
+  `scripts/check_archives.py` holds the records to their rules and `scripts/check_archive_quotes.py`
+  confirms that each quotation is still on its page.
+- **`flipgen img blind`:** copies of page images with random names in a random order, stored captions and
+  dates taken out, and the key kept elsewhere, for a second reader who must not know what to expect.
+- **`source-unread` warning:** how many sources cited for parent links have no recorded reading. Saving
+  a page is not reading it.
+- **`ancestor-loop` error:** parent links that make a person their own ancestor.
+- **`kind` on a parent link:** birth, adoptive, foster or step, when a record says (`flipgen rel add --kind`).
+
+### Changed
+- `flipgen frontier` puts first the weak link with the most ancestors behind it, and says how many.
+  `flipgen status` names the link that carries most. The order had been weakest grade, then nearest; in
+  one tree the link that 417 of 460 ancestors rest on was listed ninth.
+- `flipgen archive sites` lists the whole guide. Its JSON keeps the same fields and adds `url`; `tier`
+  now holds the guide's access words.
+- Requests to archives name the tool and version only.
+
+### Fixed
+- **GEDCOM import marked people as not living when the file gave no dates.** They are now marked living
+  and private unless the file shows a death, or dates that put the birth a century back. If you
+  imported a file with an earlier version, check its undated people before sharing an export.
+- GEDCOM import dropped dates written with full month names or double years ("11 Feb 1731/32"),
+  register quarters, ranges, marriages, notes and adoptions without saying so. It reads them now, keeps
+  a date it cannot read as written, and says how many source citations it left behind.
+- GEDCOM export called every parent link a birth. It says so only when a record does.
+- `flipgen archive search chroniclingamerica` failed: the Library of Congress retired the old search. It
+  now uses loc.gov. A plain search worked against the live site. The state and year filters are tested only
+  against a saved reply, because the Library was answering 503 when we tried them.
+- `flipgen names search` ignored letters outside the Latin alphabet, so a search for a Cyrillic name matched
+  every row.
+- `flipgen archive iiif --fetch` refuses a page of text sent in place of an image.
+
 ## [0.5.0] - 2026-12-24
 
 ### Added

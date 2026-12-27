@@ -1,0 +1,60 @@
+id = "pl-poznan-project"
+name = "Poznan Project"
+url = "https://poznan-project.psnc.pl/"
+publisher = "Łukasz Bielecki and volunteers, hosted by the Poznań Supercomputing and Networking Center"
+countries = ["PL"]
+places = ["Poznań", "Greater Poland", "Posen", "Wielkopolska"]
+records = ["marriage"]
+years = [1800, 1899]
+languages = ["en", "pl", "de", "fr"]
+access = "free"
+automation = "refused"
+automation_note = "Every page says: \"Automated data scraping/extraction, redistribution of exports, and any commercial use of the index are prohibited\"."
+summary = "An index of 19th century marriages in the former Prussian province of Posen and its neighbours. It is the best way to turn \"born in Posen\" into a real parish."
+coverage = "Catholic, Lutheran and civil marriages from 1800 to 1899. The English page counts 2,031,987 marriages. Marriages only: no births or deaths. Coverage is listed parish by parish under the districts of 1890."
+coverage_url = "https://poznan-project.psnc.pl/page.php?lang=en&page=content"
+locator = "Parish or registry office, confession, year, entry number, and the archive named in the \"Original record\" note."
+search = "Put in one surname and tick the box that includes the mothers. If you get hundreds of results, add a first name or a district."
+control = "Look up the parish in the contents page and confirm the year is listed. Then search a common surname in that district."
+checked = 2026-12-26
+see_also = ["pl-geneteka"]
+
+[[evidence]]
+says = "The index covers more than two million marriages."
+basis = "reported"
+url = "https://poznan-project.psnc.pl/page.php?lang=en&page=about"
+quote = "Our database presently contains 2 031 987 marriages to search!"
+checked = 2026-12-26
+
+[[issue]]
+id = "posen-means-the-province"
+title = "\"Posen\" on an emigrant’s paper usually means the province, not the city"
+effect = "misleads"
+detail = "Both the city and the province had the same name. We read this on the project’s own page."
+instead = "Search the whole region here before you order any city register."
+basis = "reported"
+url = "https://poznan-project.psnc.pl/page.php?lang=en&page=about"
+quote = "Instead, the short label \"Posen\" is usually all that is provided."
+checked = 2026-12-26
+
+[[issue]]
+id = "no-wildcards-and-300-cap"
+title = "Wildcards do not work, and the simple search stops at 300 results"
+effect = "hides"
+detail = "The help page says to use the advanced search when there would be more than 250 exact matches."
+instead = "Type the whole name. When results reach the limit, use the advanced search with a first name, a district or a span of years."
+basis = "reported"
+url = "https://poznan-project.psnc.pl/page.php?lang=en&page=help_search"
+quote = "until 300 records in total are reached"
+checked = 2026-12-26
+
+[[issue]]
+id = "couples-without-surnames"
+title = "Couples married before about 1820 may have no surname in the record"
+effect = "hides"
+scope = "before about 1820"
+instead = "Tick the option that finds people with no recorded surname."
+basis = "reported"
+url = "https://poznan-project.psnc.pl/page.php?lang=en&page=help_search"
+quote = "until ca. 1820 many families still did not have fixed surnames over here"
+checked = 2026-12-26

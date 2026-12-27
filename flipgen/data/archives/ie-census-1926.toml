@@ -1,0 +1,85 @@
+id = "ie-census-1926"
+name = "Census of Ireland 1926 (Irish Free State)"
+url = "https://nationalarchives.ie/collections/search-the-1926-census/"
+publisher = "National Archives of Ireland"
+countries = ["IE"]
+records = ["census"]
+years = [1926, 1926]
+languages = ["en", "ga"]
+access = "free"
+automation = "api"
+automation_note = "The site's own pages call a public JSON service at c26-api.nationalarchives.ie. We found no documentation. Its robots.txt allows /api, closes /api/admin and asks for six seconds between requests."
+summary = "The first census of the Irish Free State, taken on 18 April 1926 and opened on 18 April 2026. It covers 26 counties, and the index is still being corrected."
+coverage = "26 counties, almost three million people. Northern Ireland is not in it. About 1,500 people in one part of Dublin are lost, about 3,000 more were missed in transcription at the release, and Donegal has known problems. Occupation and employer were not searchable as free text at the release. Detailed birthplaces were not released, only county or country."
+coverage_url = "https://nationalarchives.ie/search-the-1926-census-2/phased-release-of-census-1926-information/"
+locator = "National Archives of Ireland, 1926 Census, archival reference (STAT/1/10/48 in the Archives' example), townland or street, Residents of a House form. The reference is in the PDF's metadata, not on the household form itself."
+search = "Counties use the new names here: Offaly and Laois, not King's Co. and Queen's Co. Start with a surname and county, then filter by townland. Search Irish and English forms of the name."
+control = "Search the townland or street with no name and count the households. If neighbours are there and your household is not, open the forms on each side before recording 'not found'."
+checked = 2026-12-26
+see_also = ["ie-census-1901-1911"]
+
+[[evidence]]
+says = "The map and census cover 26 counties."
+basis = "quoted"
+url = "https://nationalarchives.ie/collections/search-the-1926-census/"
+quote = "The map covers the 26 counties included in the census"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The service held 2,970,188 people, and none under Antrim."
+basis = "observed"
+how = "Queried c26-api.nationalarchives.ie/api/census/query_c26a: a request that filtered nothing returned a count of 2,970,188; surname=Murphy with county=Antrim returned 0."
+checked = 2026-12-26
+
+[[issue]]
+id = "dublin-streets-lost"
+title = "Streets between the Tenters and Dufferin Avenue in Dublin have no returns"
+effect = "hides"
+scope = "Merchant's Quay, Dublin"
+detail = "The Archives searched and thinks the returns do not survive."
+instead = "Do not record anyone from these streets as absent. Use directories, electoral lists or church records instead."
+basis = "quoted"
+url = "https://nationalarchives.ie/search-the-1926-census-2/frequently-asked-questions/"
+quote = "Approximately 1,500 individuals are missing from the District Electoral Division of Merchant’s Quay"
+checked = 2026-12-26
+
+[[issue]]
+id = "people-missed-in-transcription"
+title = "About 3,000 people are on the forms but were not in the search at release"
+effect = "hides"
+detail = "Mainly in Dublin, Limerick, Wexford and Kilkenny. Whole townlands can be affected."
+instead = "Browse the townland. The Archives says that in most of these cases it can send the form as a PDF."
+basis = "quoted"
+url = "https://nationalarchives.ie/search-the-1926-census-2/phased-release-of-census-1926-information/"
+quote = "errors in transcription output have been identified including approximately 3,000 missing individuals"
+checked = 2026-12-26
+
+[[issue]]
+id = "wrong-townland"
+title = "Some households are linked to the wrong townland"
+effect = "misleads"
+instead = "Read the place on the form itself. If a family is missing from its townland, search the county by name."
+basis = "quoted"
+url = "https://nationalarchives.ie/search-the-1926-census-2/phased-release-of-census-1926-information/"
+quote = "individual households have been incorrectly linked to the wrong townland"
+checked = 2026-12-26
+
+[[issue]]
+id = "donegal-under-check"
+title = "The Donegal data has known faults"
+effect = "hides"
+scope = "County Donegal"
+instead = "For Donegal, search by place as well as by name, and search again after later updates."
+basis = "quoted"
+url = "https://nationalarchives.ie/search-the-1926-census-2/phased-release-of-census-1926-information/"
+quote = "Data issues are particularly apparent in Donegal"
+checked = 2026-12-26
+
+[[issue]]
+id = "api-first-name-field"
+title = "The first-name field has a different name from the 1911 service, and the wrong one is ignored"
+effect = "misleads"
+instead = "For scripts: use first_name here and firstname for 1901 and 1911. Check that the count drops."
+basis = "observed"
+how = "surname=Murphy with firstname=Mary returned all 49,290 Murphys. With first_name=Mary it returned 3,972."
+checked = 2026-12-26

@@ -1,0 +1,52 @@
+id = "gb-nir-proni-valuation-revision"
+name = "PRONI Valuation Revision Books (VAL/12/B)"
+url = "https://www.proni.gov.uk/valuation-revision-books"
+publisher = "Public Record Office of Northern Ireland (PRONI)"
+countries = ["GB-NIR"]
+records = ["land", "tax"]
+years = [1864, 1933]
+languages = ["en"]
+access = "free"
+automation = "unknown"
+automation_note = "The guide pages may be read by general clients. We did not test the application itself, and found no robots.txt for apps.proni.gov.uk (404)."
+summary = "Free images of the yearly property lists for Northern Ireland, 1864 to 1933. Search by place, not by person, and follow one plot through the books."
+coverage = "The six counties. Each book covers about ten years. The index is of place names; occupiers are not indexed."
+locator = "PRONI reference in full, for example VAL/12/B/10/15D (invented), the townland, page or image number, lot number, and the year of the change."
+search = "Search the townland or street. Try 'Street' and 'St.', with and without an apostrophe, and a star for doubtful spellings (Tand*). If nothing comes, search by county and parish with no place name."
+control = "Search by parish alone and check that your townland is in one of the volumes returned. Then find the Griffith's Valuation occupier in the earliest book."
+checked = 2026-12-26
+see_also = ["ie-griffiths-valuation", "ie-valuation-revision-books"]
+
+[[evidence]]
+says = "The books cover 1864 to 1933."
+basis = "quoted"
+url = "https://www.proni.gov.uk/valuation-revision-books"
+quote = "Explore digitised volumes of annual property valuations from 1864 to 1933"
+checked = 2026-12-26
+
+[[evidence]]
+says = "The search is by place name."
+basis = "quoted"
+url = "https://www.proni.gov.uk/valuation-revision-books"
+quote = "The application is searchable by place name (city, town, street or Irish townland)"
+checked = 2026-12-26
+
+[[issue]]
+id = "place-names-vary-by-volume"
+title = "The same place is spelled differently from book to book, so one search misses volumes"
+effect = "hides"
+instead = "Repeat the search with each spelling and with a star. Make a list of the volumes by year and look for holes in it."
+basis = "quoted"
+url = "https://www.proni.gov.uk/valuation-revision-books"
+quote = "There may be some differences throughout the volumes in how certain place names have been recorded"
+checked = 2026-12-26
+
+[[issue]]
+id = "colour-is-the-date"
+title = "The colour of the ink tells you the year of a change"
+effect = "context"
+instead = "Match the colour of a new name to the dated note in the same colour. A black and white copy loses this."
+basis = "quoted"
+url = "https://www.proni.gov.uk/files/proni/2025-12/Your%20Family%20Tree%204%20-%20Valuation%20Records.pdf"
+quote = "The changes were recorded in different colours of ink, one colour for each year"
+checked = 2026-12-26

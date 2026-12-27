@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Міжархівний пошуковий портал (Inter-archive Search Portal) · archive guide · flip-genealogy</title>
+<meta name="description" content="One search over the finding aids of several Ukrainian archives, with millions of scans. It searches the titles of files, not the names in them.">
+<meta property="og:title" content="Міжархівний пошуковий портал (Inter-archive Search Portal) · archive guide · flip-genealogy">
+<meta property="og:description" content="One search over the finding aids of several Ukrainian archives, with millions of scans. It searches the titles of files, not the names in them.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guide.css">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="../"><span class="mark">flip-genealogy</span><span class="mark-sub">archive guide</span></a>
+    <nav aria-label="Sections">
+      <a href="./">all sources</a>
+      <a href="traps.html">how searches go wrong</a>
+      <a href="archives.json">data</a>
+      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero slim"><div class="wrap">
+<p class="eyebrow"><a href="./">Archive guide</a></p>
+<h1>Міжархівний пошуковий портал (Inter-archive Search Portal)</h1>
+<p class="lede">One search over the finding aids of several Ukrainian archives, with millions of scans. It searches the titles of files, not the names in them.</p>
+<p class="hero-actions"><a class="btn-primary" href="https://searcharchives.net.ua/" rel="noopener">Open the source ↗</a></p>
+</div></section>
+<section class="section"><div class="wrap source">
+<div>
+<h2>What it covers</h2>
+<p>On 2026-12-26 it counted 65,406 fonds, 1,285,992 files and 25,442,223 images. Only some archives take part, among them the central historical archives in Kyiv and Lviv and the state archives of Lviv, Poltava, Kirovohrad, Kyiv and Khmelnytskyi regions. We could not establish what the war has destroyed or closed.</p>
+<h2>How to search</h2><p>Search in Ukrainian for the village and &quot;метрична книга&quot;. Try the Russian form too, because many old titles are in Russian.</p>
+<h2>Before you write “not found”</h2>
+<p>Check that the archive is on the list of those taking part. Then search for the name of the district.</p>
+<h2>How it goes wrong</h2><article class="trap hides" id="titles-not-names"><p class="tag">Hides records</p><h3>The search reads finding aids, so an ancestor’s name will rarely be found</h3><p class="instead"><strong>Instead:</strong> Search for the parish and year, then read the book.</p><blockquote>здійснюється за повними текстами довідкового апарату</blockquote><p class="src"><a href="https://searcharchives.net.ua/" rel="noopener">searcharchives.net.ua</a>, read 26 December 2026</p></article><article class="trap hides" id="many-archives-missing"><p class="tag">Hides records</p><h3>Most regional archives are not in this portal</h3><p class="instead"><strong>Instead:</strong> Go to the site of the regional archive, FamilySearch and the volunteer lists on Ukrainian Wikisource.</p><p class="src">Seen 26 December 2026. Read the list of archives taking part. It named two central historical archives and a few regions, not all of them.</p></article><article class="trap hides" id="scans-elsewhere-on-familysearch"><p class="tag">Hides records</p><h3>New scans of registers may appear on FamilySearch and not here</h3><p>The government reported in 2023 that 20 state archives had agreements to scan genealogical records. Check who published each set.</p><p class="instead"><strong>Instead:</strong> Search the FamilySearch catalogue for the archive and fonds number as well.</p><blockquote>підписано вже 20 договорів з державними архівами України</blockquote><p class="src"><a href="https://www.kmu.gov.ua/news/dvadtsiat-derzhavnykh-arkhiviv-pidpysaly-uhody-pro-masovane-otsyfruvannia" rel="noopener">kmu.gov.ua/news/dvadtsiat-derzhavnykh-arkhiviv-pidpysaly-uhody-pro-masovane-otsyfruvannia</a>, read 26 December 2026</p></article>
+<h2>How to cite it</h2>
+<p>Archive, fonds (фонд), inventory (опис), file (справа), leaf (аркуш). An invented example: ф. 100, оп. 1, спр. 25, арк. 5.</p>
+<h2>What this page rests on</h2>
+<div class="claim"><p>The portal counts its holdings and lists the archives that take part.</p><p class="src">Seen 26 December 2026. Opened the home page. It showed 65,406 fonds, 81,138 inventories, 1,285,992 files and 25,442,223 images.</p></div><div class="claim"><p>By the end of 2025 about 4 per cent of the national archives was digitised.</p><p class="src">Reported by <a href="https://interfax.com.ua/news/general/1135667.html" rel="noopener">interfax.com.ua/news/general/1135667.html</a>, read 26 December 2026. We have not checked it ourselves.</p></div>
+</div>
+<aside><dl class="facts"><dt>Where</dt><dd>Ukraine<br><span class="muted">Lviv, Kyiv, Poltava, Khmelnytskyi, Galicia, Volhynia, Podolia</span></dd><dt>Records</dt><dd>catalog, birth, marriage, death, church, census, court, land</dd><dt>Access</dt><dd>Free, no account</dd><dt>Automated use</dt><dd>Plain web pages that answer an honest client. robots.txt closes nothing and the page opened for our script. No API was found. The archives’ own sites (TsDIAK and TsDIAL) refused our script.</dd><dt>Published by</dt><dd>State Archival Service of Ukraine and Archium</dd></dl>
+<p class="src">Checked 26 December 2026. In a terminal: <code>flipgen archive show ua-interarchive-portal</code></p>
+<h2>Nearby</h2><ul class="near"><li><a href="rtr-foundation.html">Routes to Roots Foundation archive inventories</a></li><li><a href="pl-agad.html">AGAD: registers of the former eastern borderlands</a></li><li><a href="gesher-galicia.html">Gesher Galicia and the All Galicia Database</a></li><li><a href="jri-poland.html">JRI-Poland (Jewish Records Indexing - Poland)</a></li><li><a href="pl-geneteka.html">Geneteka</a></li><li><a href="hu-macse.html">MACSE register databases</a></li><li><a href="pl-metryki.html">Metryki and Skanoteka</a></li><li><a href="hu-census-1828.html">Hungarian property tax census of 1828 (Jewish extracts)</a></li><li><a href="ru-obd-memorial.html">ОБД Мемориал (OBD Memorial)</a></li></ul></aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="../">flip-genealogy</a> · <a href="https://github.com/lavallee/flip-genealogy/tree/main/flipgen/data/archives">edit the records</a> ·
+      <a href="https://github.com/lavallee/flip-genealogy/issues/new">report a mistake</a> · <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a></p>
+    <p class="tiny">Archives change. Each page says when it was last checked.</p>
+  </div>
+</footer>
+</body>
+</html>

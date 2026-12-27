@@ -1,0 +1,63 @@
+id = "ch-civil-and-church-registers"
+name = "Swiss civil and church registers (cantonal archives)"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+publisher = "Cantonal archives, communes and parishes. This guide page is by the Swiss Federal Department of Foreign Affairs"
+countries = ["CH"]
+records = ["birth", "baptism", "marriage", "death", "burial", "church"]
+languages = ["de", "fr", "it", "rm", "la"]
+access = "mixed"
+automation = "unknown"
+automation_note = "Each canton has its own site. The St. Gallen reading room answered HTTP 403 to our client and Bern's did not answer on 26 December 2026."
+summary = "Switzerland has no national register site. Work out the commune of citizenship and the religion, then go to that canton's archive."
+coverage = "Civil registers for the whole country from 1876. Reformed church books often begin in the 16th century and Catholic ones about 50 years later. What is online differs by canton, and we could not confirm it canton by canton."
+locator = "Archive, commune or parish, confession, type of register, volume reference, page or folio, entry."
+control = "Find an entry for another family of the same commune and years in the same volume. Confirm that the volume covers that confession."
+see_also = ["ch-surname-register"]
+checked = 2026-12-26
+
+[[evidence]]
+says = "Before 1876 religious communities kept the registers."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "Prior to 1876, religious communities were responsible for recording civil status events in their registers"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Entries were also made at the place of citizenship, generally after 1800."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "This was generally done after 1800 and it became mandatory in 1876"
+checked = 2026-12-26
+
+[[issue]]
+id = "event-only-where-it-was-reported"
+title = "An event far from home is missing at the place of citizenship"
+effect = "hides"
+detail = "The register at the place of citizenship depended on a report being sent."
+instead = "Search where the family lived as well as the place of citizenship."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "only events that were also reported at the place of origin were registered there"
+checked = 2026-12-26
+
+[[issue]]
+id = "born-in-means-citizen-of"
+title = "A foreign record gives a 'birthplace' that is really the place of citizenship"
+effect = "misleads"
+detail = "Swiss papers name the place of citizenship where other countries name the birthplace, so it could be copied as one. That last step is our inference."
+instead = "Treat the place as a lead. Look for the birth both there and where the parents lived."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "It is mentioned on all civil register documents issued to Swiss citizens"
+checked = 2026-12-26
+
+[[issue]]
+id = "no-emigrant-register-before-1900"
+title = "No national list of emigrants exists to search"
+effect = "context"
+scope = "before 1900"
+instead = "Find the commune first from family papers, foreign church records or the surname register."
+basis = "quoted"
+url = "https://www.eda.admin.ch/countries/japan/en/home/services/genealogy/research-switzerland.html"
+quote = "Cantonal and national registers of emigrants did not exist prior to 1900"
+checked = 2026-12-26

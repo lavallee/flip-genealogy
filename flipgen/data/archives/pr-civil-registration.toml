@@ -1,0 +1,56 @@
+id = "pr-civil-registration"
+name = "Puerto Rico civil registration (Registro Civil)"
+url = "https://www.familysearch.org/en/search/collection/1682798"
+publisher = "Registro Demográfico de Puerto Rico; images at FamilySearch and Ancestry"
+countries = ["PR"]
+places = ["Puerto Rico"]
+records = ["birth", "marriage", "death"]
+years = [1885, 2002]
+languages = ["es"]
+access = "free-account"
+automation = "browser"
+automation_note = "FamilySearch needs a free account. We did not test its search. Images of some films open only at a FamilySearch center."
+summary = "Birth, marriage and death entries for every town from 1885, free as images. A town's first book may not have been filmed."
+coverage = "FamilySearch titles its set 1805 to 2002, but civil registration as such does not precede 1885. Copies were gathered in San Juan. We did not find a list of missing books."
+coverage_url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/PuertoRico.pdf"
+locator = "Town, kind of book, volume, folio, entry number and date, then image number."
+search = "People use two surnames. Try each alone, and the mother's surname for children registered by her."
+control = "Browse the town's images for the year. Then search a common surname in that town."
+checked = 2026-12-26
+see_also = ["cu-registers"]
+
+[[evidence]]
+says = "Registration began in 1885."
+basis = "quoted"
+url = "https://www.ancestrycdn.com/support/us/2016/11/puertorico.pdf"
+quote = "Civil registration of births, marriages, and deaths began in Puerto Rico in 1885"
+checked = 2026-12-26
+
+[[evidence]]
+says = "FamilySearch has civil records from the island's 78 municipalities."
+basis = "reported"
+url = "https://www.familysearch.org/en/search/collection/1682798"
+checked = 2026-12-26
+
+[[issue]]
+id = "early-books-not-filmed"
+title = "A town's first book can be missing from the films"
+effect = "hides"
+scope = "1885"
+detail = "For Cabo Rojo the book for January to August 1885 was not filmed, by FamilySearch's catalogue. Other towns may have the same gap. We read this in a search-result extract. The page itself did not open to our script."
+instead = "Open the town's first film and see what date and book number it starts with. Search church baptisms for 1885."
+basis = "reported"
+url = "https://www.familysearch.org/en/search/catalog/666754"
+checked = 2026-12-26
+
+[[issue]]
+id = "church-books-lost"
+title = "Many early parish registers no longer exist"
+effect = "hides"
+scope = "before 1885"
+detail = "Damp, storms, war and insects destroyed them."
+instead = "Check which books survive for the parish. Look at notaries, censuses and military papers."
+basis = "quoted"
+url = "https://files.lib.byu.edu/family-history-library/research-outlines/LatinAmerica/PuertoRico.pdf"
+quote = "Many of the early parish registers of Puerto Rico have been lost to time through humidity, hurricanes, wars, and insects"
+checked = 2026-12-26

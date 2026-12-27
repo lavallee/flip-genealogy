@@ -1,0 +1,64 @@
+id = "us-fulton-history"
+name = "Old Fulton New York Post Cards (Fulton History)"
+url = "https://fultonhistory.com/"
+publisher = "Tom Tryniski"
+countries = ["US", "CA"]
+places = ["New York State", "New York"]
+records = ["newspaper"]
+languages = ["en"]
+access = "free"
+automation = "refused"
+automation_note = "robots.txt closes the whole site to every robot except Google's."
+summary = "One man's huge free collection of newspapers, strongest for New York State. It has small-town papers that nobody else has put online, behind a difficult search."
+coverage = "Mostly New York State, with papers from other states and Canada. There is no reliable public account of missing issues. The search shows at most 5,000 hits, by one user's account of 2020."
+locator = "Newspaper title, place, date and page as printed on the page itself. Add the file name. The file name alone is not a citation."
+search = "Choose boolean search and limit by file name. Example from the guide: Jones AND married AND (Filename contains (Albany NY)) AND (Filename contains (1927~~1950))."
+control = "Pick a page of the same paper and year, read a surname on it, and search for that surname with the same limits."
+checked = 2026-12-26
+see_also = ["us-nys-historic-newspapers", "chroniclingamerica", "newspapers"]
+
+[[evidence]]
+says = "It had over 48 million pages by June 2020."
+basis = "reported"
+url = "https://www.clifflamere.com/Newspapers/SearchingFultonHistorySite.htm"
+quote = "he had 48,156,000 newspaper pages online"
+checked = 2026-12-26
+
+[[evidence]]
+says = "Pages were read from used library film, so the text has many errors."
+basis = "reported"
+url = "https://www.clifflamere.com/Newspapers/SearchingFultonHistorySite.htm"
+quote = "microfilms which have been previously used and therefore can have scratches"
+checked = 2026-12-26
+
+[[issue]]
+id = "star-wildcard-misses-most"
+title = "The * wildcard can miss up to three quarters of the matches"
+effect = "hides"
+detail = "This is one careful user's test, reported to the owner. We could not repeat it because the site is closed to scripts."
+instead = "Use ? for a single letter, or search each spelling by itself."
+basis = "reported"
+url = "https://www.clifflamere.com/Newspapers/BooleanSearchesOnFultonHistorySite.htm"
+quote = "It misses up to 75% of what it should find"
+checked = 2026-12-26
+
+[[issue]]
+id = "near-search-can-return-zero"
+title = "The same search can give no hits now and some hits later"
+effect = "hides"
+detail = "Said of the search for two words near each other, such as Brady w/9 died."
+instead = "If zero looks wrong, wait and run it again before you record it."
+basis = "reported"
+url = "https://www.clifflamere.com/Newspapers/BooleanSearchesOnFultonHistorySite.htm"
+quote = "Trying the same search multiple times may result in some hits"
+checked = 2026-12-26
+
+[[issue]]
+id = "i-and-l-are-confused"
+title = "The letters i and l are often swapped in the text"
+effect = "hides"
+instead = "Search again with each i changed to l, or with ? in its place. Try a hyphen inside long names, where a line broke."
+basis = "reported"
+url = "https://www.clifflamere.com/Newspapers/SearchingFultonHistorySite.htm"
+quote = "are often difficult for an OCR program to tell apart"
+checked = 2026-12-26
