@@ -78,7 +78,7 @@ See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough 
 
 ---
 
-## What's Inside (v0.6.0)
+## What's Inside (v0.7.0)
 
 | Capability | Commands | What it gives you |
 | --- | --- | --- |

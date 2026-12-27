@@ -2,7 +2,7 @@
 
 All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
-## [Unreleased]
+## [0.7.0] - 2026-12-26
 
 ### Added
 - **What the evidence lacks.** "Rests on an index" can hide five different things: the original was read and
