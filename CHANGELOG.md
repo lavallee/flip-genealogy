@@ -4,6 +4,14 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **What the evidence lacks.** "Rests on an index" can hide five different things: the original was read and
+  not saved, never seen, not located, out of reach, or cited with nothing to find it by. `flipgen rel lack` records which,
+  with what to get and where. `flipgen evidence [PERSON]` lists them, starting with the links most ancestors
+  rest on. See `docs/evidence.md`.
+- **`evidence-unexplained` warning:** documented links that rest only on copies and do not say why.
+- `flipgen rel cite --drop SOURCE` takes away a citation that does not support the link.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import (
-    __version__, archives, batch, blind, book, checks, edtf, exports, frontier, gedcom_io, gps, guide,
+    __version__, archives, batch, blind, book, checks, edtf, evidence, exports, frontier, gedcom_io, gps, guide,
     images, importer, kinship, leads, model, notes, readertest, research, review, server, site, viewer,
 )
 
@@ -223,15 +223,19 @@ def cmd_rel_cite(a, root: Path) -> None:
     rel = nb.relationships.get(a.id)
     if rel is None:
         raise SystemExit(f"no relationship {a.id!r}")
-    new = [c for c in map(_parse_cite, a.cite or []) if c not in (rel.get("citation") or [])]
+    dropped = set(a.drop or [])
+    kept = [c for c in rel.get("citation") or [] if not dropped & {c.get("source"), c.get("passage")}]
+    new = [c for c in map(_parse_cite, a.cite or []) if c not in kept]
     for c in new:
         if c["source"] not in nb.sources():
             raise SystemExit(f"source {c['source']} is not in the notebook")
     for iid in a.identity or []:
         if iid not in nb.identities:
             raise SystemExit(f"identity {iid} has no record; add it with `flipgen identity add` first")
-    if not (new or a.identity or a.conflicts or a.rival):
-        raise SystemExit("nothing to change: pass --cite, --identity, --conflicts or --rival")
+    for sid in dropped - {k for c in rel.get("citation") or [] for k in (c.get("source"), c.get("passage"))}:
+        raise SystemExit(f"{a.id} does not cite {sid}")
+    if not (new or dropped or a.identity or a.conflicts or a.rival):
+        raise SystemExit("nothing to change: pass --cite, --drop, --identity, --conflicts or --rival")
     data = {k: v for k, v in rel.items() if k != "citation"}
     if a.identity:
         data["identity"] = list(dict.fromkeys([*(rel.get("identity") or []), *a.identity]))
@@ -241,7 +245,7 @@ def cmd_rel_cite(a, root: Path) -> None:
         data["conflicts"] = a.conflicts
     if a.conflict_note:
         data["conflict_note"] = a.conflict_note
-    data["citation"] = [*(rel.get("citation") or []), *new]
+    data["citation"] = [*kept, *new]
     grade, reasons = batch.derive(nb, data)
     if grade is None:
         raise SystemExit("the GPS rule derives no grade: " + "; ".join(reasons))
@@ -252,6 +256,57 @@ def cmd_rel_cite(a, root: Path) -> None:
         run_flip(root, "claim", "source", "add", str(rel.get("claim")), *link)
     model.write_toml(model.record_path(root, "relationships", a.id), data)
     print(f"{a.id}: {rel.get('grade')} -> {grade} ({'; '.join(reasons)})")
+
+
+def cmd_rel_lack(a, root: Path) -> None:
+    """Say what one citation of a link still lacks, or that it lacks nothing now."""
+    nb = model.load(root)
+    rel = nb.relationships.get(a.id)
+    if rel is None:
+        raise SystemExit(f"no relationship {a.id!r}")
+    cits = [dict(c) for c in rel.get("citation") or []]
+    mine = [c for c in cits if a.source in (c.get("source"), c.get("passage"))]
+    if not mine:
+        raise SystemExit(f"{a.id} does not cite {a.source}")
+    if bool(a.lacks) == a.nothing:
+        raise SystemExit("say what is lacking with --lacks, or --nothing when it has been obtained")
+    if a.nothing and (a.note or a.needs):
+        raise SystemExit("--note and --needs go with --lacks")
+    if a.lacks and not a.note:
+        raise SystemExit("add --note: what to get and where, or why it cannot be had")
+    for c in mine:
+        for key in ("lacks", "lacks_note", "needs"):
+            c.pop(key, None)
+        if a.lacks:
+            c.update(lacks=list(dict.fromkeys(a.lacks)), lacks_note=a.note)
+            if a.needs:
+                c["needs"] = a.needs
+    model.write_toml(model.record_path(root, "relationships", a.id), {**rel, "citation": cits})
+    print(f"{a.id}: {a.source} lacks {', '.join(a.lacks) if a.lacks else 'nothing'}")
+
+
+def cmd_evidence(a, root: Path) -> None:
+    nb = model.load(root)
+    if a.id and a.id not in nb.people:
+        raise SystemExit(f"no person {a.id!r}")
+    rows, bare = evidence.rows(nb, a.id), evidence.unexplained(nb)
+    if a.json:
+        emit({"evidence": rows, "unexplained": bare}, True)
+        return
+    listed = [r for r in rows if r["status"] == "open" or a.all]
+    for r in listed if a.all else listed[:GAPS_SHOWN]:
+        rest = f"; {r['ancestors']} ancestors rest on it" if r["ancestors"] > 1 else ""
+        print(f"{r['link']}\t{', '.join(r['lacks'])}\t{r['source']}" + (f"\t[{r['status']}]" if a.all else "")
+              + f"\n    {r['parent']} as {r['role']} of {r['child']} ({r['grade']}{rest})"
+              + (f"\n    {r['note']}" if r["note"] else "") + (f" (needs: {r['needs']})" if r["needs"] else ""))
+    if not a.all and len(listed) > GAPS_SHOWN:
+        print(f"… and {len(listed) - GAPS_SHOWN} more")
+    n = {s: sum(r["status"] == s for r in rows) for s in ("open", "backed", "closed")}
+    print(f"{n['open']} open, {n['backed']} on links that another original already carries, {n['closed']} not to be had"
+          + ("" if a.all else " (--all lists every one)"))
+    if bare:
+        print(f"{len(bare)} documented links in the notebook rest only on copies and do not say why: "
+              + ", ".join(bare[:6]) + (", …" if len(bare) > 6 else ""))
 
 
 def cmd_apply(a, root: Path) -> None:
@@ -1168,11 +1223,22 @@ def build_parser() -> argparse.ArgumentParser:
     s = rel.add_parser("cite", help="add evidence to a recorded link and derive its grade again")
     s.add_argument("id")
     s.add_argument("--cite", action="append", help="SOURCE[§label]:direct|indirect|negative[:primary|secondary|undetermined]")
+    s.add_argument("--drop", action="append", metavar="SOURCE",
+                   help="take away a citation that does not support the link; the claim keeps its own source list")
     s.add_argument("--identity", action="append")
     s.add_argument("--conflicts", choices=gps.CONFLICTS)
     s.add_argument("--conflict-note")
     s.add_argument("--rival", action="append")
     s.set_defaults(fn=cmd_rel_cite)
+
+    s = rel.add_parser("lack", help="say what a citation still lacks, so it can be obtained")
+    s.add_argument("id")
+    s.add_argument("source", help="the cited source, or its passage")
+    s.add_argument("--lacks", action="append", choices=list(gps.LACKS))
+    s.add_argument("--note", help="what to get and where, or why it cannot be had")
+    s.add_argument("--needs", choices=gps.NEEDS)
+    s.add_argument("--nothing", action="store_true", help="it has been obtained")
+    s.set_defaults(fn=cmd_rel_lack)
 
     ident = sub.add_parser("identity", help="identity claims").add_subparsers(dest="sub", required=True)
     s = ident.add_parser("add")
@@ -1247,6 +1313,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--all", action="store_true", help=f"list every item, not the first {FRONTIER_SHOWN}")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_frontier)
+
+    s = sub.add_parser("evidence", help="what the evidence for parent links still lacks, and where to get it")
+    s.add_argument("id", nargs="?", help="only this person's ancestors (default: the proband's)")
+    s.add_argument("--all", action="store_true", help="also links another original carries, and originals not to be had")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_evidence)
 
     s = sub.add_parser("gaps", help="records a person's dates say should exist and the notebook does not hold")
     s.add_argument("id", nargs="?", help="one person; default is the proband's ancestors")

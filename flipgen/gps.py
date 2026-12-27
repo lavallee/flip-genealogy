@@ -16,6 +16,16 @@ IDENTITY_CONCLUSIONS = ("resolved", "probable", "candidate", "rejected")
 GRADES = ("documented", "probable", "inferred", "compiled-only", "candidate")
 # Strength order used to compare a stated grade with the derived one.
 STRENGTH = {"documented": 5, "probable": 4, "inferred": 3, "compiled-only": 2, "candidate": 1}
+# What a citation still lacks. A mistake (a wrong label, a wrong citation, direct
+# evidence that is really indirect) is corrected, not listed here.
+LACKS = {
+    "image-not-saved": "the original was read, and no copy is held",
+    "original-not-seen": "only an index, transcript or abstract was read; the original is known to exist",
+    "original-not-located": "only a copy was read, and where the original is has not been worked out",
+    "original-out-of-reach": "the original is lost, closed or not to be had",
+    "no-coordinate": "nothing says where in the source to look: no address, page, film or number",
+}
+NEEDS = ("nothing", "open-web", "sign-in", "purchase", "letter", "visit")
 RECORD_CLASSES = ("original", "derivative")
 _IDENTITY_ORDER = {"rejected": 0, "candidate": 1, "probable": 2, "resolved": 3}
 

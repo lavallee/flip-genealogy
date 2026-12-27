@@ -44,6 +44,9 @@ Start a session on an existing notebook with `flipgen status` and
 in use. To strengthen one line, run `flipgen status <person-id>` (how many
 ancestors are known in each generation, and how many have every link back to
 that person documented), then `flipgen frontier <person-id>` for what to work on.
+Cite the record itself, not a summary of several. When only a copy was read, say what is
+lacking with `flipgen rel lack` and list it with `flipgen evidence` (docs/evidence.md). Search the
+archive you already have before calling a link index-only.
 Weak links come in order of how many ancestors stand behind them. Do the first
 one first: if it is wrong, everyone behind it belongs to another family, however
 well their own links are proved.

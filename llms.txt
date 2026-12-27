@@ -55,6 +55,7 @@ flipgen coverage|register-map|names|readertest
 - `docs/book.md`: making a book, and the chapter plan format.
 - `examples/batch/brissette-family.toml`: the `flipgen apply` file format.
 - `docs/data-model.md`: TOML/Markdown record schemas.
+- `docs/evidence.md`: what a citation still lacks (`flipgen rel lack`, `flipgen evidence`), and which faults to correct instead.
 - `docs/gaps.md`: expected records, recurring witnesses, and who may be living.
 - `docs/gps-grading.md`: 6-rule GPS grading specification and QUAY mapping.
 - `examples/fixture-notebook/`: Fictional, public-clean Brissette family-line notebook for offline testing.

@@ -1,5 +1,8 @@
 # Records that should exist
 
+This page is about records that are missing. For links that have a record but not
+the best one, see [evidence.md](evidence.md).
+
 `flipgen frontier` lists the weak links and missing parents in a line. Two more
 commands read the same notebook for places to look.
 

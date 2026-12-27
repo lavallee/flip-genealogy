@@ -91,6 +91,9 @@ source = "F47"
 passage = "F47§rows"                # optional pinned passage
 evidence = "direct"                 # direct | indirect | negative
 information = "undetermined"        # optional; defaults to the source sidecar
+lacks = ["original-not-seen"]       # optional: what this citation still lacks; see evidence.md
+lacks_note = "Sorel register, 1674, folio 12: at BAnQ"  # what to get and where, or why it cannot be had
+needs = "sign-in"                   # optional: nothing | open-web | sign-in | purchase | letter | visit
 ```
 
 ## genealogy/identities/<id>.toml
