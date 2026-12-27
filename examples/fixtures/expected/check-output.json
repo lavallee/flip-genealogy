@@ -12,6 +12,12 @@
    "code": "identity-unrecorded",
    "message": "2 people are a child in one source and a parent in another with no identity record saying why they are the same person (joseph-brissette, pierre-brissette). Same-name errors hide here; use `flipgen identity add`",
    "path": "genealogy/identities"
+  },
+  {
+   "level": "WARN",
+   "code": "evidence-unexplained",
+   "message": "3 documented links rest only on copies and do not say what is lacking (jean-brissette--mother, joseph-brissette--father, joseph-brissette--mother). The original may be held and mislabelled, held and not cited, read and not saved, or never seen. Correct the first two; record the others with `flipgen rel lack`",
+   "path": "genealogy/relationships"
   }
  ],
  "summary": {
@@ -20,7 +26,7 @@
   "identities": 1,
   "classified_sources": 5,
   "errors": 0,
-  "warnings": 2,
+  "warnings": 3,
   "acknowledged": 0,
   "people_with_dated_events": 3,
   "links_age_tested": 2,

@@ -11,7 +11,7 @@ import datetime as dt
 import re
 import unicodedata
 
-from . import edtf, gps
+from . import edtf, evidence, gps
 from .model import EVENT_TYPES, KINDS, ROLES, SEXES, Notebook, valid_box
 
 CODES = {
@@ -50,6 +50,7 @@ CODES = {
     "identity-unrecorded": "a person is joined across different sources as child and as parent with no identity record",
     "living-unstated": "a person recorded as not living has no death record and may be alive",
     "source-unread": "a source cited for a parent link has no recorded reading (`flip source read`)",
+    "evidence-unexplained": "documented links rest only on copies and no citation says what is lacking",
     "unverified-image-reading": "an original image reading has verbatim text without a second_reader or skeptic_note",
 }
 ERROR_CODES = {
@@ -254,6 +255,15 @@ def run(nb: Notebook) -> tuple[list[dict], dict]:
             f"{len(reach['unread'])} of {reach['cited']} sources cited for parent links have no recorded reading "
             f"({shown}{', …' if len(reach['unread']) > 5 else ''}). Saving a page is not reading it. Open each one, "
             "then run `flip source read ID --note \"what was read\"`", "references"))
+
+    bare = evidence.unexplained(nb)
+    if bare:
+        findings.append(_finding(
+            "evidence-unexplained",
+            f"{len(bare)} documented links rest only on copies and do not say what is lacking "
+            f"({', '.join(bare[:4])}{', …' if len(bare) > 4 else ''}). The original may be held and mislabelled, held and "
+            "not cited, read and not saved, or never seen. Correct the first two; record the others with "
+            "`flipgen rel lack`", "genealogy/relationships"))
 
     kept, suppressed = [], 0
     for f in findings:
@@ -486,6 +496,11 @@ def _check_relationship(nb: Notebook, rid: str, rel: dict, path: str, claims: di
         info = c.get("information")
         if info is not None and info not in gps.INFORMATION:
             out.append(_finding("bad-enum", f"{rid}: citation {sid} information {info!r}", path))
+        lacks = c.get("lacks")
+        if lacks is not None and (not isinstance(lacks, list) or not lacks or set(map(str, lacks)) - set(gps.LACKS)):
+            out.append(_finding("bad-enum", f"{rid}: citation {sid} lacks {lacks!r}; use a list from {', '.join(gps.LACKS)}", path))
+        if c.get("needs") is not None and c["needs"] not in gps.NEEDS:
+            out.append(_finding("bad-enum", f"{rid}: citation {sid} needs {c['needs']!r} not in {', '.join(gps.NEEDS)}", path))
         if sid not in sources:
             out.append(_finding("unknown-source", f"{rid}: cites {sid}, not held", path))
             continue
