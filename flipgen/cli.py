@@ -490,7 +490,7 @@ def cmd_import(a, root: Path) -> None:
         rec = model.read_toml(side)
         ap = (rec.get("origin") or {}).get("archive_path")
         if ap:
-            existing[ap] = rec.get("source")
+            existing.setdefault(ap, []).append((rec.get("source"), rec["origin"]))
     overrides = {"url": a.url, "dgs": a.dgs, "film": a.film, "ark": a.ark, "cote": a.cote,
                  "reference": a.reference}
     if a.image is not None:
@@ -500,13 +500,26 @@ def cmd_import(a, root: Path) -> None:
         path = Path(raw).expanduser().resolve()
         if not path.is_file():
             raise SystemExit(f"{raw}: not a file")
-        origin = importer.detect(path, overrides)
-        if origin.get("archive_path") in existing:
-            results.append({"file": raw, "source": existing[origin["archive_path"]], "status": "already-imported"})
-            continue
+        try:
+            origin = importer.detect(path, overrides)
+        except ValueError as exc:
+            raise SystemExit(f"{raw}: {exc}") from None
         if origin.get("archive_sha256_match") is False and not a.allow_hash_mismatch:
             raise SystemExit(f"{raw}: file sha256 {origin['file_sha256'][:12]}… differs from SHA256SUMS "
                              f"{origin['archive_sha256'][:12]}…; investigate, or pass --allow-hash-mismatch")
+        ap = origin.get("archive_path")
+        if ap and ap in existing:
+            if len(existing[ap]) != 1:
+                raise SystemExit(f"{raw}: multiple saved versions at this path. Review them before importing.")
+            sid, saved = existing[ap][0]
+            if not saved.get("file_sha256"):
+                raise SystemExit(f"{raw}: {sid} has no saved file digest. Review the prior source.")
+            if saved["file_sha256"] != origin["file_sha256"]:
+                raise SystemExit(f"{raw}: changed since {sid}. Keep the prior version and review the new file.")
+            if saved.get("custody_sha256") and saved["custody_sha256"] != origin["file_sha256"]:
+                raise SystemExit(f"{raw}: {sid} has a different custody digest. Review the saved copy.")
+            results.append({"file": raw, "source": sid, "status": "already-imported"})
+            continue
         note = importer.origin_summary(origin) + (f". {a.note}" if a.note else "")
         out = run_flip(root, "add-source", str(path), "--kind", "file", "--note", note)
         m = re.match(r"^([A-Z]+\d+)\b", out.strip())
@@ -528,7 +541,8 @@ def cmd_import(a, root: Path) -> None:
                 data[key] = value
         data["origin"] = {k: v for k, v in origin.items() if v is not None}
         model.write_toml(model.record_path(root, "sources", sid), data)
-        existing[origin.get("archive_path")] = sid
+        if ap:
+            existing[ap] = [(sid, origin)]
         results.append({"file": raw, "source": sid, "status": "imported", "origin": origin.get("kind"),
                         "custody_matches_file": origin["custody_matches_file"],
                         "archive_sha256_match": origin.get("archive_sha256_match")})

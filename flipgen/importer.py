@@ -38,21 +38,37 @@ def archive_root(path: Path) -> Path | None:
 
 
 def sums_line(path: Path, root: Path | None) -> str | None:
-    """The recorded hash for path from SHA256SUMS in its folder or the
-    packet above it (entries may be bare names or repo-relative paths)."""
-    rel = path.relative_to(root).as_posix() if root else path.name
-    for folder in (path.parent, path.parent.parent):
+    """Use an exact path from the list's directory or the archive root.
+
+    A bare name in a parent list describes the parent directory's own file.
+    Looking at both lists avoids silently choosing between conflicting versions.
+    """
+    target = path.resolve()
+    archive = root.resolve() if root else None
+    recorded = set()
+    for folder in (target.parent, target.parent.parent):
+        if archive and not folder.is_relative_to(archive):
+            continue
         sums = folder / "SHA256SUMS"
         if not sums.is_file():
             continue
+        names = {target.relative_to(folder).as_posix(), target.as_posix()}
+        if archive:
+            names.add(target.relative_to(archive).as_posix())
         for line in sums.read_text(encoding="utf-8", errors="replace").splitlines():
-            parts = line.strip().split(None, 1)
-            if len(parts) != 2:
+            if not line.endswith(target.name) or line.startswith("#"):
                 continue
-            name = parts[1].lstrip("*").strip()
-            if name in (path.name, rel) or rel.endswith("/" + name) or (folder / name).resolve() == path.resolve():
-                return parts[0].lower()
-    return None
+            # GNU text/binary markers are separate from the filename itself.
+            parts = re.fullmatch(r"(\S+)(?: [ *]|\s+)(.+)", line)
+            if not parts or parts[2].removeprefix("./") not in names:
+                continue
+            digest = parts[1].lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError(f"invalid SHA-256 for {path.name} in {sums}")
+            recorded.add(digest)
+    if len(recorded) > 1:
+        raise ValueError(f"conflicting SHA256SUMS entries for {path}")
+    return next(iter(recorded), None)
 
 
 def receipt(path: Path) -> dict | None:

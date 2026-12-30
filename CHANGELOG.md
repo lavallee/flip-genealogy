@@ -2,6 +2,16 @@
 
 All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
+## Unreleased
+
+### Fixed
+- `import-files` checks the path a checksum actually names. A parent directory’s
+  file of the same name no longer supplies a child file’s checksum. Conflicting
+  entries for the same file stop the import.
+- Repeated archive paths require matching saved bytes. A changed or unverified
+  edition needs review. Unrelated files outside a repository can be imported
+  in one invocation.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

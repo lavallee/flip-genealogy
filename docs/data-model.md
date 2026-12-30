@@ -143,9 +143,18 @@ custody_sha256 = "…"                # what flip recorded in sources/_provenanc
 custody_matches_file = true
 ```
 
-`import-files` refuses a file whose hash differs from its SHA256SUMS line
-unless `--allow-hash-mismatch`, and skips a file already imported (same
-archive path).
+When importing, a filename in a checksum list is relative to that list’s
+directory. An exact archive-relative or absolute path also works. A file
+called `README.md` in a parent list refers to the parent’s own copy.
+Invalid or conflicting checksums for the selected file stop the import.
+
+`import-files` refuses a file whose hash differs from its recorded checksum
+unless `--allow-hash-mismatch` is set. That switch applies only to the list.
+A repeat at the same archive path needs one saved source, a matching file
+digest and consistent custody digest if recorded. A changed file or
+unverifiable previous version needs review. Preserve the earlier record and
+use a distinct path to import a new edition. Files outside an identified
+archive have no archive path and are handled individually.
 
 Why a sidecar and not the source page: flip round-trips unknown frontmatter
 keys (verified on 0.27: a `gps:` block survived `flip grade`, `source read`,
