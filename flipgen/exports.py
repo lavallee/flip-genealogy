@@ -218,6 +218,10 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
         for ev in person.get("event") or []:
             if ev.get("type") in FAMILY_EVENTS and ev.get("spouse"):
                 sp = ev["spouse"]
+                # A visible child can keep the single-parent family in the file.
+                # Never attach a different, omitted couple's event to that family.
+                if sp not in xref:
+                    continue
                 husb, wife = (pid, sp) if person.get("sex") == "M" else (sp, pid)
                 f = fam(husb, wife)
                 sig = (ev.get("type"), ev.get("date"))

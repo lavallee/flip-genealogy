@@ -4,7 +4,15 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
+### Added
+- `export gedcom --check-parents` lists the visible parent roles and types
+  that the reader cannot recover from the file. `--require-parents` can
+  stop a write before it touches an output file.
+
 ### Fixed
+- A child could keep a single-parent family in the export along with
+  marriage details about an omitted spouse. Marriage and contract events
+  now require both spouses in the export.
 - `rel cite` could turn a cautious grade into a stronger one just by
   recording a rival claim. It preserves a pre-existing, lower grade when
   both the old and new calculations would raise it. Preview the edit with

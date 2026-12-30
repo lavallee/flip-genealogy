@@ -692,6 +692,10 @@ def _write(text: str, out: str | None) -> None:
 
 
 def cmd_export(a, root: Path | None) -> None:
+    if (a.check_parents or a.require_parents) and a.format != "gedcom":
+        raise SystemExit("parent checks apply to `export gedcom`")
+    if a.check_parents and a.output:
+        raise SystemExit("--check-parents writes a report to stdout only. Omit --output.")
     if a.gedcom_version != "7.0" and a.format != "gedcom":
         raise SystemExit("--gedcom-version applies to `export gedcom`")
     if a.format == "place-mentions":
@@ -732,8 +736,25 @@ def cmd_export(a, root: Path | None) -> None:
     nb = model.load(root)
     _note_unstated(nb, a.include_living)
     if a.format == "gedcom":
+        from .gedcom_review import parent_report
         text = exports.gedcom(nb, a.include_living)
-        _write(gedcom_io.to_551(text) if a.gedcom_version == "5.5.1" else text, a.output)
+        if a.gedcom_version == "5.5.1":
+            text = gedcom_io.to_551(text)
+        report = parent_report(nb, text, include_living=a.include_living)
+        if a.check_parents:
+            emit({"version": a.gedcom_version, **report}, True)
+            if not report["complete"]:
+                raise SystemExit(1)
+            return
+        if not report["complete"]:
+            warning = (f"Parent check: {report['matched']}/{report['checked']} visible links returned with "
+                       f"the same role and kind, {report['unexpected']} extra, {report['unresolved']} "
+                       f"unresolved, {report['unreadable']} record errors. Keep the original notebook. "
+                       "Use --check-parents with the same options and no output path for details.")
+            if a.require_parents:
+                raise SystemExit(warning)
+            print(warning, file=sys.stderr)
+        _write(text, a.output)
         reach = checks.coverage_of(nb)
         if reach["note_only"]:
             print(f"note: {len(reach['note_only'])} people have dates only in their note, which this file cannot "
@@ -1385,6 +1406,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-snapshot", action="store_true", help="skip `flip snapshot` when exporting a site")
     s.add_argument("--gedcom-version", choices=["7.0", "5.5.1"], default="7.0",
                    help="5.5.1 for services that do not read GEDCOM 7")
+    parents = s.add_mutually_exclusive_group()
+    parents.add_argument("--check-parents", action="store_true",
+                         help="report visible parent link losses on first parse as JSON instead of exporting")
+    parents.add_argument("--require-parents", action="store_true",
+                         help="stop before writing GEDCOM if a parent role or kind cannot be checked or recovered")
     living = s.add_mutually_exclusive_group()
     living.add_argument("--include-living", action="store_true")
     living.add_argument("--exclude-living", "--public", action="store_true", help="the default, stated outright")

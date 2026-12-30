@@ -224,6 +224,16 @@ A third, `living-unstated`, is about privacy: see [gaps.md](gaps.md#who-may-be-l
   exported; the command says how many.
   `--gedcom-version 5.5.1` writes the older format: EDTF qualifications and
   phrases become NOTEs, and long values are split with `CONC`.
+  Marriage events require both people in the selected set. A child may
+  still appear with just one visible parent.
+  `--check-parents` reads the selected rendering before writing. Its JSON
+  counts exact matches of child, parent, role and kind by notebook ID. A
+  loss has reason `kind` for a changed type, `role` for a missing link
+  outside the father and mother slots or `edge` for a missing slotted
+  link. Extra edges, absent endpoints and record errors have separate
+  counts. Omitted people are outside the comparison. This checks the first
+  parse by this version. Later ID matching, proof and notes are separate.
+  Use `--require-parents` for a guarded export with the same check.
 * `flipgen export canvas-slots` — entries in the shape of
   `sources/canvas-layout/slots.json` (`name`, `side`, `path`, `link`, `card`,
   `evidence`, `refs`), keyed by `canvas_key` or `flipgen:<id>`. A fragment to

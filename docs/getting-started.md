@@ -174,6 +174,29 @@ flipgen validate-gedcom export.ged
 flipgen export gedcom --gedcom-version 5.5.1 -o export-551.ged
 ```
 
+### Will a family link survive?
+
+For a first check, try both versions with the same visibility setting. These
+commands return a private JSON report to standard output. They write no tree.
+
+```bash
+flipgen export gedcom --check-parents
+flipgen export gedcom --check-parents --gedcom-version 5.5.1
+```
+
+A successful check means this reader recovered the visible parent links
+with the same roles and kinds. A report with differences returns status 1.
+A family can have one birth parent and one adoptive parent. The export can
+explain that in a note while the reader sees only an unspecified kind for
+both. A parent without a father or mother role can lose the entire link.
+
+`flipgen export gedcom --require-parents -o checked.ged` stops before writing
+if the check fails. Without these flags the command warns about differences
+and still exports. Keep the original notebook, evidence and input files.
+The check leaves dates, notes, privacy, citations and third-party readers
+ungraded. Read the actual file before sharing it. For example, mentioning a
+living person in another person's notes can still disclose a name.
+
 ## 7. Inspect hard handwriting & download open archives
 
 - **Archive guide:** `flipgen archive find --place Canada --record notarial` lists sources, and
