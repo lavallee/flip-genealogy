@@ -11,6 +11,11 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 - Repeated archive paths require matching saved bytes. A changed or unverified
   edition needs review. Unrelated files outside a repository can be imported
   in one invocation.
+- GEDCOM preview and import use a single plan for person IDs and parent links.
+  Inspect similar spellings, reused references and skipped links separately.
+  Earlier previews could report a name match where import added a person,
+  or offer a second link that the importer would skip. Existing notebooks
+  are unchanged. The import still treats links as compiled leads.
 
 ## [0.7.0] - 2026-12-26
 

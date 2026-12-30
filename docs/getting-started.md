@@ -140,7 +140,21 @@ how much of it the checks could test.
 ## 6. Import an existing GEDCOM tree safely
 
 Already have a `.ged` or `.zip` export from Ancestry, FamilySearch, or Gramps?
-Import it as **`compiled-only` leads** — never silently promoted to proven facts:
+Start with a copy of your notebook. Use `--diff --json` to see every proposed
+person and link. `--dry-run` builds the same plan. Check these details before import.
+
+* A person is reused when the parsed `REFN` matches an existing notebook ID.
+  A reference from a different system may use the same string for another
+  person. Inspect both names and the source. Stop on any doubtful reuse.
+* The same name can generate a **new** person, even on a repeat import.
+  `name_candidates` lists similar spellings among existing records. It can miss
+  matches, especially in other writing systems.
+* `skipped_links` includes missing endpoints, previously occupied child and
+  role IDs and additional links competing for a role in this import. The first
+  available one is kept. Review the rest in the original source.
+* An import adds compiled leads. It does not resolve identity, restore every
+  field or make a verified tree. The plan describes the current notebook.
+  Recheck if either input changes. Inspect any partial write before retrying.
 
 ```bash
 # Preview differences against your notebook first

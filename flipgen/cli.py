@@ -812,13 +812,31 @@ def cmd_names(a, root: Path) -> None:
             print(f"{len(hits)} match(es)")
 
 
+def _report_import_choices(plan: dict) -> None:
+    if plan["matched_people"]:
+        print(f'{len(plan["matched_people"])} existing IDs reused by REFN. Check identity separately.')
+        for row in plan["matched_people"][:20]:
+            print(f'  = {row["xref"]} {row["name"]} -> {row["pid"]} ({row["existing_name"]})')
+    if plan["name_candidates"]:
+        print(f'{len(plan["name_candidates"])} new records have similar names in the notebook.')
+        for row in plan["name_candidates"][:20]:
+            print(f'  ? {row["pid"]} resembles {", ".join(row["existing"][:20])}')
+    if plan["skipped_links"]:
+        print(f'{len(plan["skipped_links"])} links skipped. See --json for all details.')
+        for row in plan["skipped_links"][:20]:
+            child = row.get("child") or row.get("child_xref")
+            parent = row.get("parent") or row.get("parent_xref")
+            print(f'  - {row["family"]} {child} --{row["role"]}--> {parent} ({row["reason"]})')
+
+
 def cmd_import_gedcom(a, root: Path) -> None:
     path = Path(a.file).expanduser().resolve()
     if not path.is_file():
         raise SystemExit(f"{a.file}: not a file")
     text = gedcom_io.read_gedcom_text(path)
     nb = model.load(root)
-    diff = gedcom_io.diff_gedcom(nb, text)
+    parsed = gedcom_io.parse_gedcom(text)
+    diff = gedcom_io.plan_import(nb, parsed)
     if a.diff or a.dry_run:
         if a.json:
             emit(diff, True)
@@ -829,6 +847,7 @@ def cmd_import_gedcom(a, root: Path) -> None:
                 print(f"  + person {p['pid']} ({p['name']})")
             for l in diff["new_links"][:20]:
                 print(f"  + link {l['child']} --{l['role']}--> {l['parent']}")
+            _report_import_choices(diff)
         return
 
     sid = a.source
@@ -847,17 +866,11 @@ def cmd_import_gedcom(a, root: Path) -> None:
             "record_type": "compiled GEDCOM",
         })
 
-    parsed = gedcom_io.parse_gedcom(text)
-    used = set(nb.people)
-    xref_to_pid: dict[str, str] = {}
+    new = {p["xref"]: p["pid"] for p in diff["new_people"]}
+    xref_to_pid = {p["xref"]: p["pid"] for p in diff["matched_people"]}
+    xref_to_pid.update(new)
     added_people = maybe_living = 0
     born = gedcom_io.born_by(parsed)
-    new = {}
-    for xref, ind in parsed["individuals"].items():
-        if ind.get("refn") and ind["refn"] in nb.people:
-            xref_to_pid[xref] = ind["refn"]
-        else:
-            xref_to_pid[xref] = new[xref] = gedcom_io._slug_for_indi(ind, used)
     unread = 0
     for xref, pid in new.items():
         ind = parsed["individuals"][xref]
@@ -890,34 +903,26 @@ def cmd_import_gedcom(a, root: Path) -> None:
 
     nb = model.load(root)
     added_links = 0
-    for fam in parsed["families"].values():
-        for ch in fam["children"]:
-            cid = xref_to_pid.get(ch)
-            if not cid or cid not in nb.people:
-                continue
-            for role, px in (("father", fam.get("husb")), ("mother", fam.get("wife"))):
-                if not px or px not in xref_to_pid:
-                    continue
-                pid = xref_to_pid[px]
-                rid = f"{cid}--{role}"
-                if model.record_path(root, "relationships", rid).exists():
-                    continue
-                claim_text = f"{nb.display_name(pid)} is the {role} of {nb.display_name(cid)} (GEDCOM lead)"
-                claim_id = new_claim(root, claim_text, [sid])
-                kind = parsed["individuals"][ch]["kinds"].get(fam["xref"])
-                model.write_toml(model.record_path(root, "relationships", rid), {
-                    "id": rid, "type": "parent", "child": cid, "parent": pid, "role": role,
-                    **({"kind": kind} if kind else {}),
-                    "claim": claim_id, "grade": "compiled-only", "conflicts": "none",
-                    "citation": [{"source": sid, "evidence": "direct", "information": "secondary"}],
-                })
-                added_links += 1
+    for row in diff["new_links"]:
+        cid, pid, role = row["child"], row["parent"], row["role"]
+        rid = f"{cid}--{role}"
+        if model.record_path(root, "relationships", rid).exists():
+            raise SystemExit(f"{rid} appeared during import. Check partial results before trying again.")
+        claim_text = f"{nb.display_name(pid)} is the {role} of {nb.display_name(cid)} (GEDCOM lead)"
+        claim_id = new_claim(root, claim_text, [sid])
+        model.write_toml(model.record_path(root, "relationships", rid), {
+            "id": rid, "type": "parent", **row,
+            "claim": claim_id, "grade": "compiled-only", "conflicts": "none",
+            "citation": [{"source": sid, "evidence": "direct", "information": "secondary"}],
+        })
+        added_links += 1
 
     res = {"source": sid, "added_people": added_people, "added_links": added_links,
            "marked_living": maybe_living, "dates_kept_as_notes": unread, "citations_not_imported": parsed["citations"]}
     if a.json:
-        emit(res, True)
+        emit({**res, **{k: diff[k] for k in ("matched_people", "name_candidates", "skipped_links")}}, True)
     else:
+        _report_import_choices(diff)
         print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")
         if maybe_living:
             print(f"{maybe_living} are marked living and private: nothing in the file shows a death, or a birth over a "

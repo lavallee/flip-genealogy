@@ -313,55 +313,70 @@ def looks_living(ind: dict, latest_birth: int | None, today: dt.date | None = No
     return latest_birth is None or (today or dt.date.today()).year - latest_birth < 100
 
 
-def diff_gedcom(nb: model.Notebook, text: str) -> dict:
-    """Compare a GEDCOM file against an existing notebook without writing anything."""
-    parsed = parse_gedcom(text)
+def plan_import(nb: model.Notebook, parsed: dict) -> dict:
+    """Describe the writes from this snapshot. A name is a prompt to look, never a match."""
+    def name_key(name):
+        return model.slugify(name.get("given", "")), model.slugify(name.get("surname", ""))
+
     used = set(nb.people)
-    existing_by_key: dict[tuple[str, str], str] = {}
-    for pid, p in nb.people.items():
-        nm = p.get("name") or {}
-        key = (model.slugify(nm.get("given", "")), model.slugify(nm.get("surname", "")))
+    existing = {}
+    for pid, person in nb.people.items():
+        key = name_key(person.get("name") or {})
         if key[0]:
-            existing_by_key[key] = pid
+            existing.setdefault(key, []).append(pid)
 
-    new_people, matched_people = [], []
-    xref_to_pid: dict[str, str] = {}
+    new_people, matched_people, candidates = [], [], []
+    people = {}
     for xref, ind in parsed["individuals"].items():
-        if ind.get("refn") and ind["refn"] in nb.people:
-            pid = ind["refn"]
-            xref_to_pid[xref] = pid
-            matched_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
+        name = f"{ind['given']} {ind['surname']}".strip()
+        ref = ind.get("refn")
+        if ref and ref in nb.people:
+            people[xref] = ref
+            matched_people.append({"xref": xref, "pid": ref, "name": name,
+                                   "existing_name": nb.display_name(ref), "by": "REFN"})
             continue
-        key = (model.slugify(ind.get("given", "")), model.slugify(ind.get("surname", "")))
-        if key in existing_by_key:
-            pid = existing_by_key[key]
-            xref_to_pid[xref] = pid
-            matched_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
-        else:
-            pid = _slug_for_indi(ind, used)
-            xref_to_pid[xref] = pid
-            new_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
+        people[xref] = pid = _slug_for_indi(ind, used)
+        new_people.append({"xref": xref, "pid": pid, "name": name})
+        hits = existing.get(name_key(ind))
+        if hits:
+            candidates.append({"xref": xref, "pid": pid, "existing": sorted(hits)})
 
-    existing_links = {(r.get("child"), r.get("parent"), r.get("role")) for r in nb.relationships.values()}
-    new_links = []
-    for fam in parsed["families"].values():
+    new_links, skipped = [], []
+    reserved = set()
+    for family, fam in parsed["families"].items():
         for ch in fam["children"]:
-            cid = xref_to_pid.get(ch)
-            if not cid:
-                continue
+            cid = people.get(ch)
             for role, px in (("father", fam.get("husb")), ("mother", fam.get("wife"))):
-                if px and px in xref_to_pid:
-                    pid = xref_to_pid[px]
-                    if (cid, pid, role) not in existing_links:
-                        new_links.append({"child": cid, "parent": pid, "role": role})
-
+                if not px:
+                    continue
+                pid = people.get(px)
+                if not cid or not pid:
+                    skipped.append({"family": family, "role": role, "child_xref": ch,
+                                    "parent_xref": px, "reason": "missing-person"})
+                    continue
+                rid = f"{cid}--{role}"
+                row = {"child": cid, "parent": pid, "role": role}
+                if rid in reserved or rid in nb.relationships or model.record_path(nb.root, "relationships", rid).exists():
+                    reason = "already-planned" if rid in reserved else "occupied"
+                    skipped.append({**row, "family": family, "reason": reason})
+                    continue
+                reserved.add(rid)
+                kind = parsed["individuals"][ch]["kinds"].get(family)
+                new_links.append({**row, **({"kind": kind} if kind else {})})
     return {
         "gedcom_people": len(parsed["individuals"]),
         "gedcom_families": len(parsed["families"]),
         "matched_people": matched_people,
+        "name_candidates": candidates,
         "new_people": new_people,
         "new_links": new_links,
+        "skipped_links": skipped,
     }
+
+
+def diff_gedcom(nb: model.Notebook, text: str) -> dict:
+    """Preview an import without writing to the notebook."""
+    return plan_import(nb, parse_gedcom(text))
 
 
 def to_551(text: str) -> str:
