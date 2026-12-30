@@ -24,7 +24,8 @@ EFFECT = {"hides": "Hides records", "misleads": "Misleads", "breaks": "Breaks", 
 
 
 def link(url: str, words: str | None = None) -> str:
-    return f'<a href="{e(url)}" rel="noopener">{e(words or re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))}</a>'
+    label = words or re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    return f'<a href="{e(url)}" rel="noopener">{e(label)}</a>'
 
 
 def shell(title: str, description: str, body: str, script: str = "") -> str:

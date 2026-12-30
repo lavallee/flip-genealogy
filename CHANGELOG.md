@@ -16,6 +16,7 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
   Earlier previews could report a name match where import added a person,
   or offer a second link that the importer would skip. Existing notebooks
   are unchanged. The import still treats links as compiled leads.
+- The archive guide builder now works on Python 3.11 as well as newer versions.
 
 ## [0.7.0] - 2026-12-26
 
