@@ -107,6 +107,15 @@ def _recorded(nb: Notebook, person: dict, types: tuple[str, ...]) -> tuple[bool,
     return bool(events), any(nb.source_class(r) in gps.RECORD_CLASSES for r in refs)
 
 
+def unlinked_marriages(person: dict, notebook: Notebook) -> list[int]:
+    """One-based positions in this exact record. Never infer a partner from a child or a date."""
+    return [
+        n for n, event in enumerate(person.get("event") or [], 1)
+        if event.get("type") in ("marriage", "marriage-contract")
+        and (not event.get("spouse") or event["spouse"] not in notebook.people)
+    ]
+
+
 def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[list[dict], dict]:
     """Expected records the notebook does not hold, and what could not be tested.
 
@@ -156,8 +165,26 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
             couple = frozenset((who, spouse))
             if not pair and couple not in couples:  # one row per couple
                 couples.add(couple)
-                add(who, "marriage", "date unknown", f"shares a child with {nb.display_name(spouse)}, "
-                    "and neither has a marriage event", ("marriage",))
+                reason = (f"listed as a parent alongside {nb.display_name(spouse)}. "
+                          "No marriage or contract entry links these two people.")
+                # Keep each statement on the person where it was recorded. Other
+                # partners, matching dates and repeated entries prove no link.
+                review = []
+                hints = []
+                for key, label in ((who, "this person"), (spouse, "the other parent")):
+                    entry = nb.people.get(key)
+                    if not entry or entry.get("living") or key in maybe:
+                        continue
+                    positions = unlinked_marriages(entry, nb)
+                    if positions:
+                        review.append({"person": key, "events": positions})
+                        what = "event" if len(positions) == 1 else "events"
+                        hints.append(f"{what} {', '.join(map(str, positions))} on {label}")
+                if review:
+                    reason += " Check " + " and ".join(hints) + " for a missing spouse link before searching."
+                add(who, "marriage", "date unknown", reason, ("marriage",))
+                if review:
+                    out[-1]["review_marriages"] = review
         if not _recorded(nb, person, ("death", "burial"))[0]:
             last = f"after {seen[-1][0]}" if seen else "date unknown"
             add(who, "death or burial", last, "no death or burial event", ("death", "burial"))

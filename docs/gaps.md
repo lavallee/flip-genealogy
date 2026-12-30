@@ -14,13 +14,13 @@ flipgen gaps jean-brissette      # one person
 flipgen gaps --everyone --all --json
 ```
 
-For each person it lists the records their own dates say should exist and the
-notebook does not hold:
+It suggests records to look for using the person's dates and the links in
+the notebook.
 
 | Record | Listed when |
 | --- | --- |
 | birth or baptism | there is no such event, or it cites no original or derivative record |
-| marriage | two people share a child and neither has a marriage event |
+| marriage | two people appear as parents of one child and no marriage or contract entry explicitly links them |
 | death or burial | there is no such event |
 | census | an open census fell between two dated traces of the person, and the nearest placed trace on each side is in that country |
 
@@ -42,6 +42,36 @@ between traces. The last line says how many were left out for each reason.
 
 A gap is a place to look. Registers burn, clerks miss households, and people move
 twice in ten years: never cite a gap as evidence that a record exists.
+
+### When only one name is known
+
+A register might say that Fern married in 1847. Another entry says Pine
+married that year. Even if both are listed as parents of a child, the
+marriages could be to different people. Read the entries before looking
+for a new record. A shared child alone cannot establish a wedding.
+
+When a marriage or contract has no spouse field or the identifier cannot
+be found, the suggestion points to those entries. In JSON,
+`review_marriages` lists each person and the one-based positions in their
+current event list. Recheck after edits. There are no links inferred
+from dates, witnesses or names. The suggestion keeps its search status.
+A later explicit link on either side resolves the suggestion for that
+pair. It leaves any earlier, unlinked entry untouched.
+
+Both GEDCOM exports omit entries without a resolved partner. The command
+warns with the number of affected entries on people in scope. Use the
+following command to stop before writing if any are found.
+
+```bash
+flipgen export gedcom --require-marriage-links -o family.ged
+```
+
+The same option works with `--gedcom-version 5.5.1` and can be combined
+with `--require-parents`. It does not test whether a wedding happened,
+whether two events describe one ceremony, whether every detail survives,
+or whether a known spouse was omitted deliberately by the sharing settings.
+The separate `--check-parents` report tests only parent links. Keep the
+original notebook. Do not fill in a spouse to make a file export.
 
 ## `flipgen associates`
 

@@ -692,6 +692,8 @@ def _write(text: str, out: str | None) -> None:
 
 
 def cmd_export(a, root: Path | None) -> None:
+    if a.require_marriage_links and (a.format != "gedcom" or a.check_parents):
+        raise SystemExit("--require-marriage-links applies only when writing GEDCOM")
     if (a.check_parents or a.require_parents) and a.format != "gedcom":
         raise SystemExit("parent checks apply to `export gedcom`")
     if a.check_parents and a.output:
@@ -737,6 +739,18 @@ def cmd_export(a, root: Path | None) -> None:
     _note_unstated(nb, a.include_living)
     if a.format == "gedcom":
         from .gedcom_review import parent_report
+        # Never export an unpaired marriage as an assertion about a co-parent.
+        # Count entries on visible people only. A deliberately excluded spouse
+        # with a resolved link is outside this check.
+        missing = sum(len(leads.unlinked_marriages(p, nb)) for p in nb.people.values()
+                      if a.include_living or not p.get("living"))
+        if missing and not a.check_parents:
+            warning = (f"Marriage or contract entries without a resolved spouse link: {missing}. "
+                       "GEDCOM omits them. Keep the original notebook and review the entries. "
+                       "Use --require-marriage-links to stop before writing.")
+            if a.require_marriage_links:
+                raise SystemExit(warning)
+            print(warning, file=sys.stderr)
         text = exports.gedcom(nb, a.include_living)
         if a.gedcom_version == "5.5.1":
             text = gedcom_io.to_551(text)
@@ -1454,6 +1468,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-snapshot", action="store_true", help="skip `flip snapshot` when exporting a site")
     s.add_argument("--gedcom-version", choices=["7.0", "5.5.1"], default="7.0",
                    help="5.5.1 for services that do not read GEDCOM 7")
+    s.add_argument("--require-marriage-links", action="store_true",
+                   help="stop before writing GEDCOM if a visible marriage or contract has no resolved spouse")
     parents = s.add_mutually_exclusive_group()
     parents.add_argument("--check-parents", action="store_true",
                          help="report visible parent link losses on first parse as JSON instead of exporting")

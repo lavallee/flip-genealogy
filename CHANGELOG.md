@@ -4,6 +4,18 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
+### Marriages with no linked partner
+
+- `gaps` distinguishes a missing link between two people from a lack of
+  marriage entries. It points to entries worth reading before another search.
+- `export gedcom` warns when it would omit a marriage or contract because
+  the spouse field is empty or names a missing person. Use
+  `--require-marriage-links` to stop before writing either version.
+
+The [worked case](docs/gaps.md#when-only-one-name-is-known) was prompted by
+[a fixture in mgcrea/mcp-genealogy](https://github.com/mgcrea/mcp-genealogy/blob/421aa012f4bda4806396bbaec498c40216730103/test/gedcom.test.ts#L431-L445)
+(MIT). This implementation and its examples are original.
+
 ### Review citations before import
 
 - `import-gedcom --diff` now shows citations left in the file, with
