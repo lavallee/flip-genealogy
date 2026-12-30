@@ -1,5 +1,6 @@
 """What a GEDCOM import keeps, and what a name search matches."""
 import datetime as dt
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -93,7 +94,13 @@ class ImportTests(Copy):
         with tempfile.TemporaryDirectory() as d:
             ged = Path(d) / "in.ged"
             ged.write_text(FILE)
-            code, out, err = self.fg("import-gedcom", str(ged))
+            args = ("import-gedcom", str(ged))
+            code, preview, err = self.fg(*args, "--diff", "--json")
+            self.assertEqual(code, 0, err)
+            plan = json.loads(preview)
+            self.assertEqual(plan["citations_not_imported"], 1)
+            self.assertIn("citation-loss", plan["needs_review"])
+            code, out, err = self.fg(*args, "--reviewed", plan["plan_sha256"])
         self.assertEqual(code, 0, err)
         self.assertIn("1 source citation(s) in the file were not imported", out)
         self.assertIn("1 date(s) could not be read", out)

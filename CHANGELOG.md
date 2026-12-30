@@ -4,6 +4,24 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
+### Review citations before import
+
+- `import-gedcom --diff` now shows citations left in the file, with
+  separate entries for repeated events and pages. Ordinary writes of
+  trees containing individual or family citations require the matching
+  `--reviewed` plan. Generate a fresh preview after upgrading.
+- The count, field locations and quality labels are visible before and
+  after a write. No automatic transfer or quality conversion.
+
+The [citation preview](docs/getting-started.md#citations-left-in-the-original)
+uses two independent counterexamples. Comparing the duplicate key in
+[brianjbeach/gedcom-mcp-server](https://github.com/brianjbeach/gedcom-mcp-server/blob/4bc5c85b2f76d38fd0ee3035eb2e2fd4a36d1e76/src/gedcom_mcp/model.py#L277-L307)
+(MIT) suggested testing two pages from one book. A separate scale in
+[htayj/gramps-effect-mcp](https://github.com/htayj/gramps-effect-mcp/blob/2ecbbceac29a3c1c578d02c58536616242f81067/test/event-place-citation-source.test.ts#L136-L180)
+(license unconfirmed) prompted the foreign-code test. The recognized strings
+follow [GEDCOM 7 QUAY](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-QUAY).
+The implementation and examples here are original.
+
 ### Receiving a tree
 
 - Stop before decoding a tree with an unsupported encoding. Keep Julian

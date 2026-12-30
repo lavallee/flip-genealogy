@@ -127,7 +127,9 @@ def plan(nb, path: Path, source, title):
     if diff["skipped_links"]:
         review.append("skipped-link")
     fields = parsed["input_fields"]
-    if any(row["reason"] != "source-or-media" for row in fields):
+    if diff["citations_not_imported"]:
+        review.append("citation-loss")
+    if any(row["reason"] not in ("source-or-media", "citation-detail") for row in fields):
         review.append("check-input-fields")
     # A source can be in Flip's file register even after a power loss before
     # the genealogical description is written. Match receipt and bytes separately.
@@ -152,7 +154,7 @@ def plan(nb, path: Path, source, title):
     diff.update(input_sha256=digest, blockers=blockers, needs_review=review,
                 input_fields=fields, matching_copies=copies, add_description=description)
     state = {
-        "version": 2,
+        "version": 3,
         "root": str(nb.root.resolve()),
         "uid": nb.snap["notebook"]["uid"],
         "year": dt.date.today().year,
@@ -177,7 +179,9 @@ def check(diff, reviewed):
     if reviewed is not None and reviewed != diff["plan_sha256"]:
         raise SystemExit("The plan changed. Inspect --diff --json before retrying.")
     if reviewed is None and diff["needs_review"]:
+        count = diff["citations_not_imported"]
+        caution = f"{count} source citation(s) would remain only in the original file. " if count else ""
         raise SystemExit(
-            "Check input fields, previous copies, reused references and skipped links in --diff --json. "
+            caution + "Check input fields, previous copies, reused references and skipped links in --diff --json. "
             "Only if intended, repeat with --reviewed PLAN_SHA256."
         )

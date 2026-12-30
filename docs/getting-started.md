@@ -157,6 +157,9 @@ person and link. `--dry-run` builds the same plan. Check these details before im
   choice. A match by ID can still be wrong. A skipped alternative stays in
   the original file. Even in a reviewed import, at most one available link
   per child and role will be filed.
+* Check [citations left in the original](#citations-left-in-the-original).
+  Even a tree with a single source pointer under an individual or family
+  now requires review before import. Keep the original with the plan.
 * If `blockers` is nonempty, stop and resolve the problem in a separate copy.
   For example, two different individuals may have the same reference,
   two different kinds can be attached to the same family or a proposed
@@ -175,7 +178,7 @@ flipgen import-gedcom existing-tree.ged --diff
 # Read the full plan. The text view shows only the first choices.
 flipgen import-gedcom existing-tree.ged --diff --json
 
-# A straightforward import creates compiled-only leads
+# When there are no blockers or review items, import compiled-only leads
 flipgen import-gedcom existing-tree.ged
 
 # Export a validated GEDCOM 7.0 file (living people excluded by default)
@@ -199,6 +202,36 @@ or other partial results. Stop and inspect them before retrying. If a crash
 left `.gedcom-importing` in the notebook, remove that empty directory only
 after confirming that the writer is gone and reconciling its changes. New
 records need a filesystem supporting hard links in the same directory.
+
+### Citations left in the original
+
+A file might cite a book twice for a birth, on two different pages.
+The new event points to the tree as a whole. An export of the new
+leads cannot tell you which pages supported the birth.
+
+Check `citations_not_imported` and `citation_details` in `--diff --json`.
+Each occurrence of `SOUR` below `INDI` or `FAM` gets its own row, including
+inline descriptions, unresolved references and citations in a nested
+field. A definition at level zero and a program in the header do not
+count. Read the row against the original input identified by `input_sha256`.
+Inside a ZIP, line numbers refer to the single tree. They start at one.
+
+* `line` locates the citation. `path` names the fields. `parent_lines`
+  identifies the containing record and the route to this occurrence.
+  Two events can have the same path. Keep the line numbers.
+* `pages`, `text_lines` and `quality_lines` locate the starts of direct
+  page and quality fields and direct or data text. Read any continuation
+  in the original. No provider number establishes identity.
+* `quality` names a literal code from 0 through 3, or describes what
+  needs checking. For example, `missing`, `blank`, `multiple`, `qualified`,
+  `check-spelling` and `unmapped` are distinct. Read the code in the
+  originating format. It never sets a local grade.
+
+With `citation-loss` in `needs_review`, decide whether compiled leads alone
+are useful. Preserve individual passages and assess each claim separately.
+A reviewed write still leaves all those citations in the original. The
+count covers parsed occurrences and can be incomplete on a blocked input.
+The preview can name people. Keep it private.
 
 ### An interrupted import
 

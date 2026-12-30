@@ -854,6 +854,13 @@ def cmd_names(a, root: Path) -> None:
 
 
 def _report_import_choices(plan: dict) -> None:
+    if plan["citations_not_imported"]:
+        print(f'{plan["citations_not_imported"]} source citation(s) stay only in the original file. '
+              'Check citation_details in --diff --json before relying on an event.')
+        for row in plan["citation_details"][:20]:
+            print(f'  line {row["line"]} {row["path"]} under line {row["parent_lines"][-1]}, '
+                  f'{len(row["pages"])} page field(s), {len(row["text_lines"])} text field(s), '
+                  f'QUAY {row["quality"]}')
     for row in plan["matching_copies"]:
         state = "verified" if row["verified"] else "file missing or changed"
         suffix = "described" if row["described"] else "no genealogy description"
@@ -1001,7 +1008,8 @@ def _import_gedcom(a, root: Path) -> None:
     if a.json:
         emit({**res, **{k: diff[k] for k in ("matched_people", "name_candidates", "skipped_links",
                                                     "input_sha256", "plan_sha256", "needs_review",
-                                                    "matching_copies", "input_fields", "add_description", "family_status")}}, True)
+                                                    "matching_copies", "input_fields", "add_description", "family_status",
+                                                    "citation_details")}}, True)
     else:
         _report_import_choices(diff)
         print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")

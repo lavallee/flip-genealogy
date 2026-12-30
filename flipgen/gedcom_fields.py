@@ -26,9 +26,58 @@ _LINKS = {
 _PARENTS = {"FREL", "MREL", "_FREL", "_MREL"}
 
 
+def _quality(fields):
+    """Describe a literal code. Never map it to a local grade or guess a missing value.
+
+    Invented checks suggested by htayj/gramps-effect-mcp 2ecbbceac29a
+    (terms unverified). The labels here follow GEDCOM 7 enumset-QUAY.
+    """
+    if not fields:
+        return "missing"
+    if len(fields) > 1:
+        return "multiple"
+    first = fields[0]
+    if first["children"] or first.get("continued"):
+        return "qualified"
+    if first.get("normalized"):
+        return "check-spelling"
+    code = first["value"]
+    if not code:
+        return "blank"
+    return code if code in ("0", "1", "2", "3") else "unmapped"
+
+
+def _citation(node, path, lineage):
+    """Keep equal-looking references separate even on two events of the same kind.
+
+    Counterexample from brianjbeach/gedcom-mcp-server 4bc5c85b2f76
+    (MIT). A book and provider alone cannot distinguish two pages.
+    """
+    fields = node["children"]
+    quality = [f for f in fields if f["tag"] == "QUAY"]
+    text = [f["line"] for f in fields if f["tag"] == "TEXT"]
+    text.extend(
+        child["line"]
+        for f in fields
+        if f["tag"] == "DATA"
+        for child in f["children"]
+        if child["tag"] == "TEXT"
+    )
+    return {
+        "line": node["line"],
+        "path": ".".join(path),
+        "parent_lines": list(lineage),
+        "pages": [f["line"] for f in fields if f["tag"] == "PAGE"],
+        "text_lines": sorted(text),
+        "quality_lines": [f["line"] for f in quality],
+        "quality": _quality(quality),
+    }
+
+
 def inspect_fields(records, problems, events):
     """Return notices and blockers for the actual lead importer, not a general validator."""
     noted = []
+    citations = []
     blockers = list(problems)
     # Idea, not code. David Straub's python-gedcom7 eb78d3c1428e (MIT)
     # retains missing pointers for inspection after all records are read.
@@ -58,7 +107,7 @@ def inspect_fields(records, problems, events):
     }
     by_line = {k["line"]: r["xref"] for r in records if r["tag"] == "INDI" for k in r["children"]}
 
-    def visit(node, ancestors=()):
+    def visit(node, ancestors=(), lineage=()):
         tag = node["tag"]
         path = ancestors + (tag,)
         value = node["value"]
@@ -70,6 +119,13 @@ def inspect_fields(records, problems, events):
         def stop(reason):
             blockers.append({"reason": reason, **location})
 
+        if tag == "SOUR" and path[0] in ("INDI", "FAM"):
+            citations.append(_citation(node, path, lineage))
+        if path[0] in ("INDI", "FAM") and (
+            path[-2:] in (("SOUR", "PAGE"), ("SOUR", "QUAY"), ("SOUR", "TEXT"))
+            or path[-3:] == ("SOUR", "DATA", "TEXT")
+        ):
+            notice("citation-detail")
         if not ancestors and tag in ("INDI", "FAM") and not node["xref"]:
             stop("missing-record-key")
         if path == ("HEAD", "SCHMA", "TAG"):
@@ -113,14 +169,16 @@ def inspect_fields(records, problems, events):
             notice("coordinate")
         elif tag == "NOTE" and path[0] in ("INDI", "FAM") and path != ("INDI", "NOTE"):
             notice("nested-note")
-        if (ancestors == ("INDI",) and tag in events) or (ancestors == ("FAM",) and tag in ("MARR", "MARC")):
+        if (ancestors == ("INDI",) and tag in events) or (
+            ancestors == ("FAM",) and tag in ("MARR", "MARC")
+        ):
             counts = Counter(c["tag"] for c in node["children"])
             for singleton in ("DATE", "PLAC", "AGE"):
                 if counts[singleton] > 1:
                     stop("repeated-" + singleton.lower())
         for sub in node["children"]:
-            visit(sub, path)
+            visit(sub, path, lineage + (node["line"],))
 
     for root in records:
         visit(root)
-    return noted, blockers
+    return noted, blockers, citations

@@ -167,11 +167,15 @@ def parse_gedcom(text: str) -> dict:
         tag = m.group(3).upper()
         val = (m.group(4) or "").strip()
         node = {"level": level, "xref": xref, "tag": tag, "value": val, "children": [], "line": lineno}
+        if tag == "QUAY" and (raw != line or (m.group(4) or "") != val):
+            node["normalized"] = True
         if level and xref:
             problems.append({"reason": "nested-xref", "line": lineno})
         if tag in ("CONT", "CONC") and (not stack or level != len(stack)):
             problems.append({"reason": "orphan-continuation", "line": lineno})
             continue
+        if tag in ("CONT", "CONC"):
+            stack[-1][1]["continued"] = True
         if tag == "CONT" and stack:
             stack[-1][1]["value"] = (stack[-1][1]["value"] + "\n" + val).strip("\n")
             continue
@@ -192,7 +196,7 @@ def parse_gedcom(text: str) -> dict:
 
     # Record ambiguous input before building any dictionary that might hide it.
     from .gedcom_fields import inspect_fields
-    fields, blockers = inspect_fields(records, problems, _TAG_TO_EVENT)
+    fields, blockers, citations = inspect_fields(records, problems, _TAG_TO_EVENT)
     seen, refs = {}, {}
     for rec in records:
         tag = rec["tag"]
@@ -337,11 +341,8 @@ def parse_gedcom(text: str) -> dict:
         ind["notes"] = [shared.get(n, "") if _PTR_RE.match(n) else n for n in ind["notes"]]
         ind["notes"] = [n for n in ind["notes"] if n]
 
-    def cited(node: dict) -> int:
-        return (node["level"] > 0 and node["tag"] == "SOUR") + sum(map(cited, node["children"]))
     return {"individuals": individuals, "families": families, "sources": sources, "blockers": blockers,
-            "input_fields": fields,
-            "citations": sum(cited(r) for r in records if r["tag"] in ("INDI", "FAM"))}
+            "input_fields": fields, "citations": len(citations), "citation_details": citations}
 
 
 def _slug_for_indi(ind: dict, used: set[str]) -> str:
@@ -485,6 +486,8 @@ def plan_import(nb: model.Notebook, parsed: dict) -> dict:
     return {
         "family_status": [r for i in parsed["individuals"].values()
                           for statuses in i.get("status", {}).values() for r in statuses],
+        "citations_not_imported": parsed["citations"],
+        "citation_details": parsed["citation_details"],
         "gedcom_people": len(parsed["individuals"]),
         "gedcom_families": len(parsed["families"]),
         "matched_people": matched_people,
