@@ -5,6 +5,10 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 ## Unreleased
 
 ### Fixed
+- `rel cite` could turn a cautious grade into a stronger one just by
+  recording a rival claim. It preserves a pre-existing, lower grade when
+  both the old and new calculations would raise it. Preview the edit with
+  `--dry-run` and review a proposed promotion with `--accept-grade`.
 - `import-files` checks the path a checksum actually names. A parent directory’s
   file of the same name no longer supplies a child file’s checksum. Conflicting
   entries for the same file stop the import.

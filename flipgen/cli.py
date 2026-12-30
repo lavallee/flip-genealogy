@@ -218,7 +218,7 @@ def cmd_rel_add(a, root: Path) -> None:
 
 def cmd_rel_cite(a, root: Path) -> None:
     """Add evidence to a recorded link, or change its identity/conflict fields,
-    and let the rule set the grade again."""
+    and check for a difference between the stated and derived grades."""
     nb = model.load(root)
     rel = nb.relationships.get(a.id)
     if rel is None:
@@ -234,8 +234,11 @@ def cmd_rel_cite(a, root: Path) -> None:
             raise SystemExit(f"identity {iid} has no record; add it with `flipgen identity add` first")
     for sid in dropped - {k for c in rel.get("citation") or [] for k in (c.get("source"), c.get("passage"))}:
         raise SystemExit(f"{a.id} does not cite {sid}")
-    if not (new or dropped or a.identity or a.conflicts or a.rival):
+    editing = bool(new or dropped or a.identity or a.conflicts or a.rival)
+    if not (editing or a.accept_grade):
         raise SystemExit("nothing to change: pass --cite, --drop, --identity, --conflicts or --rival")
+    if a.conflict_note and not editing:
+        raise SystemExit("pass --conflicts with a conflict note")
     data = {k: v for k, v in rel.items() if k != "citation"}
     if a.identity:
         data["identity"] = list(dict.fromkeys([*(rel.get("identity") or []), *a.identity]))
@@ -249,13 +252,30 @@ def cmd_rel_cite(a, root: Path) -> None:
     grade, reasons = batch.derive(nb, data)
     if grade is None:
         raise SystemExit("the GPS rule derives no grade: " + "; ".join(reasons))
-    data["grade"] = grade
+    previous, _ = batch.derive(nb, rel)
+    stated = rel.get("grade")
+    if a.accept_grade and a.accept_grade != grade:
+        raise SystemExit(f"review the edit again: expected {a.accept_grade}, rule now gives {grade}")
+    chosen = gps.after_edit(stated, previous, grade)
+    if any(i not in nb.identities for i in data.get("identity") or []):
+        raise SystemExit("a cited identity is missing. Check the link before editing its grade.")
+    if a.accept_grade:
+        if chosen == grade and not editing:
+            raise SystemExit("no held grade to accept")
+        chosen = grade
+    data["grade"] = chosen
+    summary = f"{a.id}: {stated} -> {chosen} (rule before {previous}, after {grade}: {', '.join(reasons)})"
+    if grade != chosen:
+        summary += f"\nKept the earlier, weaker grade. Review the evidence and classification before --accept-grade {grade}."
+    if a.dry_run:
+        print("Preview only. " + summary)
+        return
     held = {str(s).split("§", 1)[0] for s in (nb.claims().get(str(rel.get("claim"))) or {}).get("sources", [])}
     link = list(dict.fromkeys(c["source"] for c in new if c["evidence"] != "negative" and c["source"] not in held))
     if link:
         run_flip(root, "claim", "source", "add", str(rel.get("claim")), *link)
     model.write_toml(model.record_path(root, "relationships", a.id), data)
-    print(f"{a.id}: {rel.get('grade')} -> {grade} ({'; '.join(reasons)})")
+    print(summary)
 
 
 def cmd_rel_lack(a, root: Path) -> None:
@@ -1248,6 +1268,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--conflicts", choices=gps.CONFLICTS)
     s.add_argument("--conflict-note")
     s.add_argument("--rival", action="append")
+    s.add_argument("--dry-run", action="store_true", help="show stated and derived grades without writing")
+    s.add_argument("--accept-grade", choices=gps.GRADES,
+                   help="after review, accept this exact derived grade even where the prior grade was weaker")
     s.set_defaults(fn=cmd_rel_cite)
 
     s = rel.add_parser("lack", help="say what a citation still lacks, so it can be obtained")

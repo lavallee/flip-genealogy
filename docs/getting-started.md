@@ -96,8 +96,11 @@ flip source passage pin F1 --label parents --quote "daughter of John Doe"
 flipgen rel cite jane-doe--father --cite "F1§parents:direct:primary"
 ```
 
-`rel cite` is also how you add evidence to a link later. The grade is worked out
-again each time; do not edit it by hand.
+Use `rel cite` again when you have more evidence. Add `--dry-run` to see
+the effect first. The command keeps an existing, more cautious grade
+when the rule already differed before the edit and still suggests an
+upgrade. [Review the discrepancy](gps-grading.md#editing-an-existing-link)
+before accepting a stronger conclusion.
 
 ### Record what you did not find
 

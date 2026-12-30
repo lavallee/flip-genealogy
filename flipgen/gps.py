@@ -96,6 +96,19 @@ def derive(citations: list[dict], source_class: dict[str, str | None],
     return grade, reasons
 
 
+def after_edit(stated: str | None, previous: str | None, derived: str) -> str:
+    """Keep a pre-existing conservative judgment when editing an existing link.
+
+    A new rival or a note can leave the evidence exactly as it was. A
+    difference that predates the edit merits a separate look. An edit that
+    weakens the support still takes effect, as do changes from an agreed grade.
+    """
+    if (stated in STRENGTH and previous in STRENGTH
+            and STRENGTH[stated] < min(STRENGTH[previous], STRENGTH[derived])):
+        return stated
+    return derived
+
+
 def _ids(cits: list[dict]) -> str:
     return ", ".join(sorted({str(c.get("source")) for c in cits}))
 
