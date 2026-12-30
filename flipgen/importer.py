@@ -37,35 +37,44 @@ def archive_root(path: Path) -> Path | None:
     return Path(out.stdout.strip()) if out.returncode == 0 and out.stdout.strip() else None
 
 
-def sums_line(path: Path, root: Path | None) -> str | None:
+def sums_line(path: Path, root: Path | None, *, cache=None) -> str | None:
     """Use an exact path from the list's directory or the archive root.
 
     A bare name in a parent list describes the parent directory's own file.
-    Looking at both lists avoids silently choosing between conflicting versions.
+    Read each list up to the Git root. Outside an archive check just two
+    levels. A caller may share a cache across one sweep, never across edits.
     """
     target = path.resolve()
     archive = root.resolve() if root else None
     recorded = set()
-    for folder in (target.parent, target.parent.parent):
+    for folder in (target.parents if archive else (target.parent, target.parent.parent)):
         if archive and not folder.is_relative_to(archive):
-            continue
+            break
         sums = folder / "SHA256SUMS"
-        if not sums.is_file():
+        if sums.is_symlink() or (sums.exists() and not sums.is_file()):
+            raise ValueError(f"expected a regular manifest at {sums}")
+        if not sums.exists():
             continue
         names = {target.relative_to(folder).as_posix(), target.as_posix()}
         if archive:
             names.add(target.relative_to(archive).as_posix())
-        for line in sums.read_text(encoding="utf-8", errors="replace").splitlines():
-            if not line.endswith(target.name) or line.startswith("#"):
-                continue
-            # GNU text/binary markers are separate from the filename itself.
-            parts = re.fullmatch(r"(\S+)(?: [ *]|\s+)(.+)", line)
-            if not parts or parts[2].removeprefix("./") not in names:
-                continue
-            digest = parts[1].lower()
-            if not re.fullmatch(r"[0-9a-f]{64}", digest):
-                raise ValueError(f"invalid SHA-256 for {path.name} in {sums}")
-            recorded.add(digest)
+        entries = cache.get(sums) if cache is not None else None
+        if entries is None:
+            entries = {}
+            for line in sums.read_text(encoding="utf-8", errors="strict").splitlines():
+                if line.startswith("#"):
+                    continue
+                # GNU text/binary markers are separate from the filename itself.
+                parts = re.fullmatch(r"(\S+)(?: [ *]|\s+)(.+)", line)
+                if parts:
+                    entries.setdefault(parts[2].removeprefix("./"), set()).add(parts[1].lower())
+            if cache is not None:
+                cache[sums] = entries
+        for name in names:
+            for digest in entries.get(name, ()):
+                if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                    raise ValueError(f"invalid SHA-256 for {path.name} in {sums}")
+                recorded.add(digest)
     if len(recorded) > 1:
         raise ValueError(f"conflicting SHA256SUMS entries for {path}")
     return next(iter(recorded), None)

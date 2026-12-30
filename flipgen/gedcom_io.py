@@ -195,7 +195,7 @@ def parse_gedcom(text: str) -> dict:
     sources: dict[str, dict] = {}
 
     # Record ambiguous input before building any dictionary that might hide it.
-    from .gedcom_fields import inspect_fields
+    from .gedcom_fields import inspect_fields, mention
     fields, blockers, citations = inspect_fields(records, problems, _TAG_TO_EVENT)
     seen, refs = {}, {}
     for rec in records:
@@ -278,8 +278,9 @@ def parse_gedcom(text: str) -> dict:
                     notes.append(ch["value"])
                 elif t == "FAMS" and ch["value"]:
                     fams.append(ch["value"])
-                elif t in _TAG_TO_EVENT:
-                    ev = {"type": _TAG_TO_EVENT[t]}
+                elif t in _TAG_TO_EVENT or mention(ch):
+                    unpaired = mention(ch)
+                    ev = {"type": unpaired or _TAG_TO_EVENT[t]}
                     for sub in ch["children"]:
                         if sub["tag"] == "DATE" and sub["value"]:
                             _set_date(ev, sub["value"])
@@ -289,6 +290,13 @@ def parse_gedcom(text: str) -> dict:
                             m_age = re.search(r"\d+", sub["value"])
                             if m_age:
                                 ev["age"] = int(m_age.group(0))
+                    if unpaired:
+                        # Keep reported words as notes from the incoming tree.
+                        # An attachment alone cannot authenticate a transcription.
+                        remarks = [field["value"] for field in ch["children"]
+                                   if field["tag"] == "NOTE" and field["value"]]
+                        ev["note"] = "\n".join(filter(None, ["Mention in an imported tree. No partner linked.",
+                                                            ev.get("note"), *remarks]))
                     events.append(ev)
             individuals[xref] = {
                 "xref": xref,
@@ -395,7 +403,8 @@ def born_by(parsed: dict) -> dict[str, int]:
     born at least twelve years before a child."""
     out: dict[str, int] = {}
     for xref, ind in parsed["individuals"].items():
-        years = list(bound(ind.get("events")))
+        # A marriage mentioned without a partner cannot clear a privacy flag.
+        years = list(bound(ev for ev in ind.get("events", ()) if ev.get("type") not in ("marriage", "marriage-contract")))
         for key in ind.get("fams") or []:
             fam = parsed["families"].get(key) or {}
             if xref in (fam.get("husb"), fam.get("wife")):

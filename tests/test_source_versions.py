@@ -27,6 +27,24 @@ class SourceVersions(unittest.TestCase):
         self.local = self.packet / "SHA256SUMS"
         self.book = self.root / "notebook"
 
+    def stored(self, original, sid):
+        path = self.book / "sources/raw" / (sid + original.suffix)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            path.write_bytes(original.read_bytes())
+        return {"id": sid, "local": str(path.relative_to(self.book)),
+                "custody": {"sha256": importer.sha256(original)}}
+
+    def test_manifest_higher_up_and_new_sweep(self):
+        deep = self.packet / "reels/one/note.txt"
+        deep.parent.mkdir(parents=True)
+        deep.write_text("text")
+        self.sums.write_text(f"{self.other}  packet one/reels/one/note.txt\n")
+        self.assertEqual(importer.sums_line(deep, self.root, cache={}), self.other)
+        (self.root / "SHA256SUMS").write_text(f"{self.actual}  sources/packet one/reels/one/note.txt\n")
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            importer.sums_line(deep, self.root, cache={})
+
     def test_parent_list_has_its_own_readme(self):
         self.sums.write_text(f"{self.other}  README.md\n")
         self.assertIsNone(importer.sums_line(self.source, self.root))
@@ -72,8 +90,10 @@ class SourceVersions(unittest.TestCase):
         model.write_toml(side, {"source": "F1", "origin": {
             "archive_path": "sources/packet one/README.md", **origin}})
         previous = side.read_bytes()
+        snap = {"sources": [self.stored(self.source, "F1")]}
         args = cli.build_parser().parse_args(["import-files", "--json", str(self.source), *flags])
         with patch.object(importer, "archive_root", return_value=self.root), \
+                patch.object(model, "snapshot", return_value=snap), \
                 patch.object(cli, "run_flip", side_effect=AssertionError("unexpected write")), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             try:
@@ -88,7 +108,8 @@ class SourceVersions(unittest.TestCase):
         args = cli.build_parser().parse_args(["import-files", "--json", str(self.source), str(other)])
         with patch.object(importer, "archive_root", return_value=None), \
                 patch.object(cli, "run_flip", side_effect=["F1", "F2"]) as run, \
-                patch.object(model, "snapshot", return_value={"sources": []}), \
+                patch.object(model, "snapshot", return_value={"sources": [
+                    self.stored(self.source, "F1"), self.stored(other, "F2")]}), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             cli.cmd_import(args, self.book)
         self.assertEqual(run.call_count, 2)
@@ -105,6 +126,18 @@ class SourceVersions(unittest.TestCase):
     def test_same_bytes_are_idempotent(self):
         out = self.repeat({"file_sha256": self.actual})
         self.assertEqual((out["status"], out["source"]), ("already-imported", "F1"))
+
+    def test_damaged_held_copy_cannot_pass_as_already_imported(self):
+        path = self.book / self.stored(self.source, "F1")["local"]
+        path.write_text("another packet")
+        with self.assertRaisesRegex(SystemExit, "changed saved copy"):
+            self.repeat({"file_sha256": self.actual})
+        self.assertEqual(path.read_text(), "another packet")
+
+    def test_different_receipt_cannot_be_overridden_by_the_manifest_flag(self):
+        (self.packet / "held.json").write_text(json.dumps([{"file": "README.md", "content_hash": self.other}]))
+        with self.assertRaisesRegex(SystemExit, "capture receipt"):
+            self.repeat({"file_sha256": self.actual}, ["--allow-hash-mismatch"])
 
     def test_cannot_overwrite_or_mislabel_a_prior_version(self):
         for flags in ([], ["--allow-hash-mismatch"]):

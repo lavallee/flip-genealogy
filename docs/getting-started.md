@@ -233,6 +233,38 @@ A reviewed write still leaves all those citations in the original. The
 count covers parsed occurrences and can be incomplete on a blocked input.
 The preview can name people. Keep it private.
 
+### Prepare a write on a private copy
+
+On a local POSIX filesystem `--stage` works with both `import-files` and
+`import-gedcom`. Use the same input, title, notebook, source and reviewed
+plan as in the preview. An archive wrapper may set `FLIPGEN_ARCHIVE_BOOK`
+to stage writes to that exact notebook by default.
+
+```bash
+flipgen import-gedcom example.ged --diff --json
+# After comparing the original, citations and proposed changes
+flipgen import-gedcom example.ged --stage --reviewed "$plan_sha256"
+flipgen import-files --stage --information undetermined ./sources/note.txt
+```
+
+Allow space for a complete private copy beside the notebook and for the
+files that change. Use a real directory without links or nested repositories.
+Keep other writers out until it finishes. Staging checks source hashes, runs
+the same Flip commands on the copy and compares the original again before
+filing. It uses a directory lock among participating writers. Changes to
+files are applied one at a time. Concurrent readers can see an intermediate
+state. Staging cannot undo other programs' actions or guarantee recovery
+from disk failure. Back up first.
+
+A handled failure during preparation leaves the notebook files alone.
+If interrupted during filing, inspect `.<notebook>.pending-edit` beside the
+notebook. Retain both full directories, including any other edits. Inspect
+`changes.json` and `before/`. Once you know no writer is active, use
+`flipgen undo-interrupted --restore` on that notebook to return to the
+recorded earlier files. It refuses to overwrite a file that differs from
+both the old and planned versions. Keep the journal if it stops. A stale
+`.gedcom-importing` directory calls for the separate check below.
+
 ### An interrupted import
 
 A tree is a source in its own right. Check `matching_copies` for earlier
@@ -255,7 +287,7 @@ tree. Only a reviewed import can create it. Do not use this route for an
 unrelated attachment. An existing description will stay intact. When ready,
 repeat the command with the same file, source ID and title options, replacing
 `--diff` with `--reviewed PLAN_SHA256`. The command checks the bytes again.
-It does not roll back a failed write or guess which claims are safe to reuse.
+An in-place import cannot roll back partial work. Review each claim before reuse.
 Blindly applying a repeat import with missing references can duplicate people.
 
 ### Fields that need a closer look

@@ -78,13 +78,13 @@ See [docs/getting-started.md](./docs/getting-started.md) for a full walkthrough 
 
 ---
 
-## What's Inside (v0.7.0)
+## What's Inside (v0.8.0)
 
 | Capability | Commands | What it gives you |
 | --- | --- | --- |
 | **Many records at once** | `flipgen apply`, `event suggest`, `status`, `person list` | Add people, sources, events and links from one checked file: every problem reported together, nothing written until it is clean, safe to repeat. Draft events from dates left in notes. See how far the line reaches. |
 | **GPS-derived proof engine** | `flipgen check`, `grade [--rule]`, `evidence`, `frontier`, `ack` | 6 deterministic GPS grading rules, 35 check codes (`ERROR` + acknowledgeable `WARN`), explicit `identity` records, negative-search tracking, and automatic living-person privacy. |
-| **Where to look next** | `flipgen frontier [PERSON]`, `status [PERSON]`, `gaps`, `associates` | The weak links with most ancestors behind them, the missing parents, and how far back the evidence holds, for the whole tree or one person's line. Leads from a person's dates and family links (birth, marriage, death and open censuses in the US, Canada, Britain or Ireland), marked when already searched. Check existing marriage entries before a new search. Use [`--require-marriage-links`](docs/gaps.md#when-only-one-name-is-known) to stop a GEDCOM export if a marriage or contract lacks a resolved partner. Witnesses and godparents who recur across acts. See [docs/gaps.md](docs/gaps.md). |
+| **Where to look next** | `flipgen frontier [PERSON]`, `status [PERSON]`, `gaps`, `associates` | The weak links with most ancestors behind them, the missing parents, and how far back the evidence holds, for the whole tree or one person's line. Leads from a person's dates and family links (birth, marriage, death and open censuses in the US, Canada, Britain or Ireland), marked when already searched. Check existing marriage entries and [prior searches](docs/gaps.md#read-earlier-searches) before a new search. Use [`--require-marriage-links`](docs/gaps.md#when-only-one-name-is-known) to stop a GEDCOM export if a marriage or contract lacks a resolved partner. Witnesses and godparents who recur across acts. See [docs/gaps.md](docs/gaps.md). |
 | **What the evidence lacks** | `flipgen evidence [PERSON]`, `rel lack` | Which documented links rest on a copy and why: the original was read and not saved, never seen, not located, or lost. Each with what to get and where. See [docs/evidence.md](docs/evidence.md). |
 | **Interactive HTML viewer** | `flipgen export html` | Single-file, zero-dependency HTML app: pedigree tree, 240° radial fan chart (empty wedges for missing parents), "How are they related?" pathfinder, and GPS evidence & proof drawer. |
 | **Place mentions for maps** | `flipgen export place-mentions` | Every dated, placed life event as a neutral `genealogy-place-mentions/1` JSON file (places as the records name them, person's link grade attached, living excluded) for map tools such as Tycho. No geocoding, no map dependency. See [docs/place-mentions.md](docs/place-mentions.md). |
@@ -149,6 +149,16 @@ flip doctor && flip next
   `import-gedcom` are explicitly tagged `compiled-only` until backed by primary records.
 
 ---
+
+## Private imports and earlier searches
+
+Use [`--stage`](./docs/getting-started.md#prepare-a-write-on-a-private-copy)
+to prepare a file or tree import on a local POSIX copy. Review the proposed
+changes, any earlier copy, skipped links and original citations first.
+[Search history](./docs/gaps.md#read-earlier-searches) helps locate a
+previous check without closing a suggestion. For a private transfer,
+[`--marriage-mentions`](./docs/gaps.md#carry-a-mention-without-inventing-a-couple)
+can carry an unpaired statement as an individual event.
 
 ## Verify & Develop
 

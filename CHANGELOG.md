@@ -4,6 +4,24 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
+## [0.8.0] - Local integration
+
+### Search history and protected edits
+
+- `gaps --search-log FILE` points to possible prior searches. Use
+  `--with-history` to list these suggestions and `search-log` to inspect
+  exact rows. The log cannot change a suggestion's status.
+- `import-files` checks the saved bytes when repeating a path. It checks
+  applicable checksum lists back to the Git root. An explicit override
+  cannot silence conflicting lists, custody or capture receipt differences.
+- `import-gedcom --stage` and `import-files --stage` prepare a write on a
+  private POSIX copy. Review a pending journal before using
+  `undo-interrupted --restore`. Archive integrations can use the same
+  guarded edit and verify quotations against saved editions.
+- `export gedcom --marriage-mentions` can carry individual statements for
+  private review. Entries stay unpaired. The ordinary export still omits
+  them and reports how many will be lost.
+
 ### Marriages with no linked partner
 
 - `gaps` distinguishes a missing link between two people from a lack of

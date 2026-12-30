@@ -28,6 +28,23 @@ Information is **primary** for a register entry about its own event,
 **undetermined** where an index hides the informant or the page is a search
 match, **secondary** for compilations and later statements.
 
+### When text changes at the same path
+
+Use the precise path from each applicable manifest directory or the Git
+root. A bare filename in a parent directory refers only to that directory.
+Keep the first file, description and digest. Review the new text separately,
+save a distinct edition, and use its own path for any new citation.
+Never fill a missing earlier digest with a hash of today's file.
+
+Local adapters can use `flipgen.editions.events` to verify proposed register
+entries and `flipgen.staged.run` for the complete edit on POSIX. Match a
+prior entry by person, source, event type, date, note and quotation at most
+once. An unchanged citation can stay attached to its old version. A changed
+entry must pass checks against the source and saved copy. Supply the optional
+`file_sha256` on the input to require an exact reviewed edition. Automatic
+capture of an unclassified text leaves its information undetermined. Classify
+a compilation or transcription only after inspecting the original.
+
 ## Grades
 
 The archive's grades map one to one, and its tree labels map to the export:

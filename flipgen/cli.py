@@ -503,7 +503,60 @@ def cmd_source_gps(a, root: Path) -> None:
     print(f"{a.id}: {data.get('source_class', '?')} source, {data.get('information', '?')} information")
 
 
+def _stage_requested(a, root):
+    import os
+    from . import staged
+
+    book = os.environ.get("FLIPGEN_ARCHIVE_BOOK")
+    if staged.pending(root):
+        raise SystemExit("an interrupted edit needs review before import. See undo-interrupted --help")
+    return getattr(a, "stage", False) or (book and Path(book).resolve() == root.resolve())
+
+
+def _stage_import(root, files, apply):
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from . import staged
+
+    out = StringIO()
+
+    def edit(trial, _write):
+        try:
+            with redirect_stdout(out):
+                apply(trial)
+        except SystemExit as exc:
+            raise SystemExit(f"Stopped on a working copy before applying changes. Trial report: {exc}") from None
+        return lambda: None
+
+    try:
+        staged.run(root, [Path(path).expanduser().resolve() for path in files], edit, write=True)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Staged import stopped: {exc}") from None
+    print(out.getvalue(), end="")
+
+
+def cmd_undo(a, root: Path):
+    from . import staged
+
+    if not a.restore:
+        raise SystemExit("inspect the pending journal and save both copies before using --restore")
+    try:
+        staged.recover(root)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Cannot restore: {exc}") from None
+    print("Restored the files from the pending edit.")
+
+
 def cmd_import(a, root: Path) -> None:
+    if _stage_requested(a, root):
+        _stage_import(root, a.paths, lambda trial: _import_files(a, trial))
+    else:
+        _import_files(a, root)
+
+
+def _import_files(a, root: Path) -> None:
+    from .import_review import verify_source
+
     gen_sources = root / model.GEN_DIR / "sources"
     existing = {}
     for side in gen_sources.glob("*.toml") if gen_sources.is_dir() else []:
@@ -527,6 +580,8 @@ def cmd_import(a, root: Path) -> None:
         if origin.get("archive_sha256_match") is False and not a.allow_hash_mismatch:
             raise SystemExit(f"{raw}: file sha256 {origin['file_sha256'][:12]}… differs from SHA256SUMS "
                              f"{origin['archive_sha256'][:12]}…; investigate, or pass --allow-hash-mismatch")
+        if origin.get("receipt_hash_match") is False:
+            raise SystemExit(f"{raw}: capture receipt and file differ. Review the source before importing.")
         ap = origin.get("archive_path")
         if ap and ap in existing:
             if len(existing[ap]) != 1:
@@ -538,6 +593,9 @@ def cmd_import(a, root: Path) -> None:
                 raise SystemExit(f"{raw}: changed since {sid}. Keep the prior version and review the new file.")
             if saved.get("custody_sha256") and saved["custody_sha256"] != origin["file_sha256"]:
                 raise SystemExit(f"{raw}: {sid} has a different custody digest. Review the saved copy.")
+            if saved.get("custody_matches_file") is False:
+                raise SystemExit(f"{raw}: {sid} records a custody conflict. Check the saved copy.")
+            verify_source(model.Notebook(root=root, snap=model.snapshot(root)), sid, origin["file_sha256"])
             results.append({"file": raw, "source": sid, "status": "already-imported"})
             continue
         note = importer.origin_summary(origin) + (f". {a.note}" if a.note else "")
@@ -550,6 +608,7 @@ def cmd_import(a, root: Path) -> None:
             run_flip(root, "source", "retitle", sid, a.title if len(a.paths) == 1 else f"{a.title} ({path.name})")
         snap = model.snapshot(root)
         custody = next((s.get("custody") or {} for s in snap["sources"] if s["id"] == sid), {})
+        verify_source(model.Notebook(root=root, snap=snap), sid, origin["file_sha256"])
         origin["custody_sha256"] = custody.get("sha256")
         origin["custody_matches_file"] = custody.get("sha256") == origin["file_sha256"]
         data = {"source": sid}
@@ -630,23 +689,64 @@ def cmd_frontier(a, root: Path) -> None:
               "`flipgen frontier PERSON` keeps to one person's ancestors)")
 
 
+def cmd_search_log(a, root: Path) -> None:
+    from . import search_history
+    try:
+        history = search_history.selected(model.load(root, with_snapshot=False), a.search_log)
+        if not history:
+            raise ValueError("specify --search-log FILE outside a configured archive")
+        report = history.find(a.words, line=a.line, expected=a.expect)
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"cannot read search log: {error}") from None
+    if a.json:
+        emit(report, True)
+    else:
+        print(f"{len(report['matches'])} matching rows in {report['dated']} dated entries. "
+              "Words may appear in results or controls. Check the original scope.")
+        for match in report["matches"]:
+            print(f"{history.path}:{match['line']} · {match['row_sha256']}")
+            print("".join(c if c.isprintable() else " " for c in match["original"]))
+
+
 def cmd_gaps(a, root: Path) -> None:
     nb = model.load(root)
     site.use_local_places(root)
     if a.id and a.id not in nb.people:
         raise SystemExit(f"no person {a.id!r}")
-    rows, skipped = leads.gaps(nb, a.id, a.everyone)
+    from . import search_history
+    try:
+        history = search_history.selected(nb, a.search_log, a.no_search_log)
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"cannot read search log: {error}") from None
+    if a.with_history and history is None:
+        raise SystemExit("--with-history needs a local search log")
+    rows, skipped = leads.gaps(nb, a.id, a.everyone, history=history)
+    linked = [r for r in rows if r.get("review_searches")]
     if a.json:
-        emit({"gaps": rows, "not_tested": skipped}, True)
+        result = {"gaps": linked if a.with_history else rows, "not_tested": skipped}
+        if a.with_history:
+            result["filtered_out"] = len(rows) - len(linked)
+        if history:
+            result["search_log"] = history.report()
+        emit(result, True)
         return
-    listed = [r for r in rows if r["status"] == "open" or a.all]
+    if history:
+        print(f"Review {history.path} · {len(history.entries)} rows. Name matches are possible leads only. "
+              "Check the person, record and scope before searching. Status unchanged.")
+        print(f"{len(linked)} of {len(rows)} suggestions have possible earlier searches "
+              "(--with-history shows just those, any status).")
+        if history.skipped:
+            print("Review other table layouts or dates at lines " + ", ".join(map(str, history.skipped)))
+    listed = linked if a.with_history else [r for r in rows if r["status"] == "open" or a.all]
     for r in listed if a.all else listed[:GAPS_SHOWN]:
         seen = f" [{r['status']}: {r['searched_in']}]" if r["status"] != "open" else ""
         print(f"{r['person']}\t{r['record']}\t{r['when']}{seen}\n    why: {r['why']}")
+        if history:
+            history.show(r, a.all)
     if not a.all and len(listed) > GAPS_SHOWN:
         print(f"… and {len(listed) - GAPS_SHOWN} more")
     count = {s: sum(r["status"] == s for r in rows) for s in leads.STATUSES}
-    print(f"{count['open']} open, {count['searched']} already searched, {count['not-online']} not online"
+    print(("All suggestions · " if a.with_history else "") + f"{count['open']} open, {count['searched']} already searched, {count['not-online']} not online"
           + ("" if a.all or len(rows) <= min(count["open"], GAPS_SHOWN) else " (--all lists every one)"))
     if skipped["dates_only_in_notes"]:
         print(f"{skipped['dates_only_in_notes']} people have dates only in a note, which this cannot read; "
@@ -692,6 +792,8 @@ def _write(text: str, out: str | None) -> None:
 
 
 def cmd_export(a, root: Path | None) -> None:
+    if a.marriage_mentions and (a.format != "gedcom" or a.check_parents or a.require_marriage_links):
+        raise SystemExit("--marriage-mentions requires GEDCOM output without --require-marriage-links")
     if a.require_marriage_links and (a.format != "gedcom" or a.check_parents):
         raise SystemExit("--require-marriage-links applies only when writing GEDCOM")
     if (a.check_parents or a.require_parents) and a.format != "gedcom":
@@ -750,8 +852,15 @@ def cmd_export(a, root: Path | None) -> None:
                        "Use --require-marriage-links to stop before writing.")
             if a.require_marriage_links:
                 raise SystemExit(warning)
+            if a.marriage_mentions:
+                maybe = checks.living_unstated(nb)
+                visible = sum(exports.eligible_mention(pid, p, ev, maybe, a.include_living)
+                              for pid, p in nb.people.items() for ev in p.get("event") or ())
+                warning = (f"Unlinked marriage or contract entries in scope: {missing}. Individual mentions: {visible}. "
+                           f"Still omitted: {missing - visible}. Keep this copy private. Review notes, quotations and "
+                           "sources for other people's names. No partner has been supplied.")
             print(warning, file=sys.stderr)
-        text = exports.gedcom(nb, a.include_living)
+        text = exports.gedcom(nb, a.include_living, marriage_mentions=a.marriage_mentions)
         if a.gedcom_version == "5.5.1":
             text = gedcom_io.to_551(text)
         report = parent_report(nb, text, include_living=a.include_living)
@@ -907,17 +1016,21 @@ def _report_import_choices(plan: dict) -> None:
 
 def cmd_import_gedcom(a, root: Path) -> None:
     from . import import_review
-    with import_review.importing(root, a.diff or a.dry_run):
-        _import_gedcom(a, root)
+    preview = a.diff or a.dry_run
+    with import_review.importing(root, preview):
+        if _stage_requested(a, root) and not preview:
+            _stage_import(root, [a.file], lambda trial: _import_gedcom(a, trial, review_root=root))
+        else:
+            _import_gedcom(a, root)
 
 
-def _import_gedcom(a, root: Path) -> None:
+def _import_gedcom(a, root: Path, *, review_root=None) -> None:
     from . import import_review
     path = Path(a.file).expanduser().resolve()
     if not path.is_file():
         raise SystemExit(f"{a.file}: not a file")
     nb = model.load(root)
-    parsed, diff = import_review.plan(nb, path, a.source, a.title)
+    parsed, diff = import_review.plan(nb, path, a.source, a.title, review_root=review_root)
     if a.diff or a.dry_run:
         if a.json:
             emit(diff, True)
@@ -1420,7 +1533,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--note")
     s.add_argument("--allow-hash-mismatch", action="store_true")
     s.add_argument("--json", action="store_true")
+    s.add_argument("--stage", action="store_true", help="prepare on a private copy and recover interrupted edits (POSIX)")
     s.set_defaults(fn=cmd_import)
+
+    s = sub.add_parser("undo-interrupted", help="restore only a pending staged edit after inspection (POSIX)")
+    s.add_argument("--restore", action="store_true", help="restore from .<notebook>.pending-edit beside the notebook")
+    s.set_defaults(fn=cmd_undo)
 
     s = sub.add_parser("check", help="run the genealogy checks (same as the check.provide@1 handler)")
     s.add_argument("--all", action="store_true", help="print every warning instead of three per code")
@@ -1450,7 +1568,19 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--everyone", action="store_true", help="every person, not only the proband's ancestors")
     s.add_argument("--all", action="store_true", help="list every gap, and those already searched or not online")
     s.add_argument("--json", action="store_true")
+    s.add_argument("--with-history", action="store_true", help="show only gaps with possible earlier searches, any status")
+    log = s.add_mutually_exclusive_group()
+    log.add_argument("--search-log", metavar="FILE", help="link possible earlier searches from a local Markdown log")
+    log.add_argument("--no-search-log", action="store_true", help="omit the archive wrapper's search suggestions")
     s.set_defaults(fn=cmd_gaps)
+
+    s = sub.add_parser("search-log", help="find dated entries in a local Markdown search log or recheck a line")
+    s.add_argument("words", nargs="*", help="find all these words in a row, including its result and control")
+    s.add_argument("--line", type=int, help="one-based line number from gaps --json")
+    s.add_argument("--expect", metavar="SHA256", help="verify that the line has not changed")
+    s.add_argument("--search-log", metavar="FILE", help="read this local log instead of the archive default")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_search_log)
 
     s = sub.add_parser("associates", help="witnesses, godparents and informants named at more than one act")
     s.add_argument("--min", type=int, default=2, help="how many acts (default 2)")
@@ -1468,6 +1598,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-snapshot", action="store_true", help="skip `flip snapshot` when exporting a site")
     s.add_argument("--gedcom-version", choices=["7.0", "5.5.1"], default="7.0",
                    help="5.5.1 for services that do not read GEDCOM 7")
+    s.add_argument("--marriage-mentions", action="store_true",
+                   help="private GEDCOM copy with mentions on individuals who have no partner named in the entry")
     s.add_argument("--require-marriage-links", action="store_true",
                    help="stop before writing GEDCOM if a visible marriage or contract has no resolved spouse")
     parents = s.add_mutually_exclusive_group()
@@ -1563,6 +1695,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--diff", action="store_true")
     s.add_argument("--json", action="store_true")
+    s.add_argument("--stage", action="store_true", help="prepare on a private copy and recover interrupted edits (POSIX)")
     s.set_defaults(fn=cmd_import_gedcom)
 
     s = sub.add_parser("validate-gedcom", help="validate structural invariants of a GEDCOM 7.0 file")

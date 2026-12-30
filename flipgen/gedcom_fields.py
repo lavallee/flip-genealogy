@@ -25,6 +25,18 @@ _LINKS = {
 }
 _PARENTS = {"FREL", "MREL", "_FREL", "_MREL"}
 
+# An explicit opt-in projection on one individual. No FAM or other party.
+MENTION = {"marriage": "Marriage mention (no partner linked)",
+           "marriage-contract": "Marriage contract mention (no partner linked)"}
+
+
+def mention(node):
+    """Only the exact single label is recognized. Never guess from a note."""
+    if node["tag"] != "EVEN" or node["value"]:
+        return None
+    labels = [c["value"] for c in node["children"] if c["tag"] == "TYPE"]
+    return next((kind for kind, label in MENTION.items() if labels == [label]), None)
+
 
 def _quality(fields):
     """Describe a literal code. Never map it to a local grade or guess a missing value.
@@ -169,7 +181,12 @@ def inspect_fields(records, problems, events):
             notice("coordinate")
         elif tag == "NOTE" and path[0] in ("INDI", "FAM") and path != ("INDI", "NOTE"):
             notice("nested-note")
-        if (ancestors == ("INDI",) and tag in events) or (
+        unpaired = ancestors == ("INDI",) and tag == "EVEN"
+        if unpaired:
+            notice("unpaired-mention" if mention(node) else "unrepresented-individual-event")
+            if sum(c["tag"] == "TYPE" for c in node["children"]) > 1:
+                stop("repeated-type")
+        if (ancestors == ("INDI",) and (tag in events or unpaired)) or (
             ancestors == ("FAM",) and tag in ("MARR", "MARC")
         ):
             counts = Counter(c["tag"] for c in node["children"])

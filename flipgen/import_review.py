@@ -69,7 +69,7 @@ def verify_source(nb, sid: str, digest: str):
         key.is_symlink()
         or key.parent != nb.root / "sources/raw"
         or key.stem != sid
-        or not key.resolve().is_relative_to(nb.root.resolve())
+        or key.resolve() != nb.root.resolve() / "sources/raw" / key.name
         or not key.is_file()
         or importer.sha256(key) != digest
     ):
@@ -102,7 +102,7 @@ def describe(sid, title, filename, family_status):
     return record
 
 
-def plan(nb, path: Path, source, title):
+def plan(nb, path: Path, source, title, *, review_root=None):
     """Never attach an accidental choice to an earlier preview."""
     digest = importer.sha256(path)
     parsed = gedcom_io.parse_gedcom(gedcom_io.read_gedcom_text(path))
@@ -155,7 +155,7 @@ def plan(nb, path: Path, source, title):
                 input_fields=fields, matching_copies=copies, add_description=description)
     state = {
         "version": 3,
-        "root": str(nb.root.resolve()),
+        "root": str((review_root or nb.root).resolve()),
         "uid": nb.snap["notebook"]["uid"],
         "year": dt.date.today().year,
         "filename": path.name,

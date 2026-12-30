@@ -179,7 +179,42 @@ def _gname(person: dict) -> list[str]:
     return out
 
 
-def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = None) -> str:
+def eligible_mention(pid, person, ev, unstated, include_living):
+    return (ev.get("type") in FAMILY_EVENTS and not ev.get("spouse")
+            and (include_living or (person.get("living") is False and not person.get("private") and pid not in unstated)))
+
+
+def _mention(ev: dict, sref) -> list[str]:
+    from .gedcom_fields import MENTION
+    from .gedcom_io import gedcom_to_edtf
+
+    out = ["1 EVEN", "2 TYPE " + MENTION[ev["type"]]]
+    if ev.get("date"):
+        # When the projected date cannot reproduce a qualification, keep
+        # the original wording only. A date without its doubt would mislead.
+        try:
+            value, phrase = gedcom_date(ev["date"])
+        except (ValueError, IndexError):
+            value, phrase = None, None
+        if value and not phrase and gedcom_to_edtf(value) == ev["date"]:
+            out.append("2 DATE " + value)
+        else:
+            out += _text(2, "NOTE", "Date as recorded (EDTF) " + ev["date"])
+    if ev.get("place"):
+        out += _text(2, "PLAC", ev["place"])
+    for ref in ev.get("sources", ()):
+        out.append("2 SOUR " + sref(ref))
+        if "§" in ref:
+            out += _text(3, "PAGE", ref)
+    if ev.get("note"):
+        out += _text(2, "NOTE", ev["note"])
+    if ev.get("verbatim"):
+        out += _text(2, "NOTE", "Quoted words in the notebook · " + ev["verbatim"])
+    return out
+
+
+def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = None,
+           *, marriage_mentions: bool = False) -> str:
     today = today or dt.date.today()
     people = [p for p in sorted(nb.people) if not _hidden(nb, p, include_living)]
     xref = {pid: f"@I{i}@" for i, pid in enumerate(people, 1)}
@@ -244,6 +279,8 @@ def gedcom(nb: Notebook, include_living: bool = False, today: dt.date | None = N
         out.append(f"1 SEX {person.get('sex', 'U')}")
         for ev in _sorted_events(person):
             if ev.get("type") in FAMILY_EVENTS:
+                if marriage_mentions and eligible_mention(pid, person, ev, unstated, include_living):
+                    out += _mention(ev, sref)
                 continue
             out += _gevent(nb, ev, 1, sref)
         if person.get("living") is False and pid not in unstated and not any(ev.get("type") == "death" for ev in person.get("event") or []):

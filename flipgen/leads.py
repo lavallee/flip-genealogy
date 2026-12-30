@@ -116,7 +116,7 @@ def unlinked_marriages(person: dict, notebook: Notebook) -> list[int]:
     ]
 
 
-def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[list[dict], dict]:
+def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False, *, history=None) -> tuple[list[dict], dict]:
     """Expected records the notebook does not hold, and what could not be tested.
 
     Covers the proband's ancestors, or one person, or everyone. Living people, and
@@ -129,7 +129,7 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
     skipped = {"living_or_unstated": 0, "dates_only_in_notes": 0, "census_place_unknown": 0, "people_without_two_dates": 0}
 
     def add(who: str, record: str, when: str, why: str, words: tuple[str, ...], year: int | None = None,
-            place: str | None = None) -> None:
+            place: str | None = None, other: str | None = None) -> None:
         status, seen = _status(nb, who, words, year)
         row = {"person": who, "name": nb.display_name(who), "generation": line.get(who), "record": record,
                "when": when, "status": status, "why": why}
@@ -137,6 +137,8 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
             row["place"] = place
         if seen:
             row["searched_in"] = seen
+        if history is not None:
+            history.attach(row, other)
         out.append(row)
 
     for who in scope:
@@ -182,7 +184,9 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
                         hints.append(f"{what} {', '.join(map(str, positions))} on {label}")
                 if review:
                     reason += " Check " + " and ".join(hints) + " for a missing spouse link before searching."
-                add(who, "marriage", "date unknown", reason, ("marriage",))
+                eligible = spouse in nb.people and not nb.people[spouse].get("living") and spouse not in maybe
+                add(who, "marriage", "date unknown", reason, ("marriage",),
+                    other=spouse if eligible else None)
                 if review:
                     out[-1]["review_marriages"] = review
         if not _recorded(nb, person, ("death", "burial"))[0]:
