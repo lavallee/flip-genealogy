@@ -9,6 +9,13 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
   that the reader cannot recover from the file. `--require-parents` can
   stop a write before it touches an output file.
 
+### Changed
+- Check `import-gedcom --diff --json` for reused person references and
+  skipped links. Applying those choices now needs `--reviewed` with that
+  exact plan. Conflicting IDs, cyclic parent links and an unrelated
+  `--source` stop the import. A ZIP must contain only one tree. Two
+  cooperating writers cannot import together. Keep a backup as before.
+
 ### Fixed
 - A child could keep a single-parent family in the export along with
   marriage details about an omitted spouse. Marriage and contract events

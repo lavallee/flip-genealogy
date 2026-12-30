@@ -152,9 +152,18 @@ person and link. `--dry-run` builds the same plan. Check these details before im
 * The same name can generate a **new** person, even on a repeat import.
   `name_candidates` lists similar spellings among existing records. It can miss
   matches, especially in other writing systems.
-* `skipped_links` includes missing endpoints, previously occupied child and
-  role IDs and additional links competing for a role in this import. The first
-  available one is kept. Review the rest in the original source.
+* `skipped_links` includes missing endpoints, occupied roles and competing
+  claims in this import. Compare the incoming role and kind with the prior
+  choice. A match by ID can still be wrong. A skipped alternative stays in
+  the original file. Even in a reviewed import, at most one available link
+  per child and role will be filed.
+* If `blockers` is nonempty, stop and resolve the problem in a separate copy.
+  For example, two different individuals may have the same reference,
+  two different kinds can be attached to the same family or a proposed
+  link can make someone their own ancestor. Preserve the untouched original.
+  A ZIP must contain one tree. To associate an existing source, use
+  `--source F123` only if its stored file is byte-for-byte the same,
+  including the whole archive for a ZIP.
 * An import adds compiled leads. It does not resolve identity, restore every
   field or make a verified tree. The plan describes the current notebook.
   Recheck if either input changes. Inspect any partial write before retrying.
@@ -163,7 +172,10 @@ person and link. `--dry-run` builds the same plan. Check these details before im
 # Preview differences against your notebook first
 flipgen import-gedcom existing-tree.ged --diff
 
-# Import as compiled-only leads
+# Read the full plan. The text view shows only the first choices.
+flipgen import-gedcom existing-tree.ged --diff --json
+
+# A straightforward import creates compiled-only leads
 flipgen import-gedcom existing-tree.ged
 
 # Export a validated GEDCOM 7.0 file (living people excluded by default)
@@ -173,6 +185,20 @@ flipgen validate-gedcom export.ged
 # Findmypast and some other services still want the older format
 flipgen export gedcom --gedcom-version 5.5.1 -o export-551.ged
 ```
+
+If `needs_review` lists reused references or skipped links, check all the
+choices. For an acceptable plan, repeat the command without `--diff` or
+`--dry-run` and add `--reviewed PLAN_SHA256`, using the complete value of
+`plan_sha256`. This option also works on a straightforward import. A changed
+plan stops the command. A match checks the inputs. It cannot establish
+identity or prove that a person reviewed the proposal.
+
+One writer at a time can use this importer. External edits and the individual
+Flip writes are separate. An interruption can leave an attached file, a claim
+or other partial results. Stop and inspect them before retrying. If a crash
+left `.gedcom-importing` in the notebook, remove that empty directory only
+after confirming that the writer is gone and reconciling its changes. New
+records need a filesystem supporting hard links in the same directory.
 
 ### Will a family link survive?
 

@@ -871,13 +871,18 @@ def _report_import_choices(plan: dict) -> None:
 
 
 def cmd_import_gedcom(a, root: Path) -> None:
+    from . import import_review
+    with import_review.importing(root, a.diff or a.dry_run):
+        _import_gedcom(a, root)
+
+
+def _import_gedcom(a, root: Path) -> None:
+    from . import import_review
     path = Path(a.file).expanduser().resolve()
     if not path.is_file():
         raise SystemExit(f"{a.file}: not a file")
-    text = gedcom_io.read_gedcom_text(path)
     nb = model.load(root)
-    parsed = gedcom_io.parse_gedcom(text)
-    diff = gedcom_io.plan_import(nb, parsed)
+    parsed, diff = import_review.plan(nb, path, a.source, a.title)
     if a.diff or a.dry_run:
         if a.json:
             emit(diff, True)
@@ -889,8 +894,14 @@ def cmd_import_gedcom(a, root: Path) -> None:
             for l in diff["new_links"][:20]:
                 print(f"  + link {l['child']} --{l['role']}--> {l['parent']}")
             _report_import_choices(diff)
+            if diff["blockers"]:
+                print("Blocked: " + ", ".join(sorted({item["reason"] for item in diff["blockers"]})))
+            elif diff["needs_review"]:
+                print("Check all choices in --diff --json before using --reviewed with this plan.")
+            print(f'Plan: {diff["plan_sha256"]}')
         return
 
+    import_review.check(diff, a.reviewed)
     sid = a.source
     if not sid:
         out = run_flip(root, "add-source", str(path), "--kind", "file",
@@ -899,7 +910,13 @@ def cmd_import_gedcom(a, root: Path) -> None:
         if not m:
             raise SystemExit(f"could not read new source id from: {out.strip()[:200]}")
         sid = m.group(1)
-        model.write_toml(model.record_path(root, "sources", sid), {
+        if sid in nb.sources():
+            raise SystemExit(f"{sid} already existed. Check the captured file before retrying.")
+        try:
+            import_review.verify_source(model.load(root), sid, diff["input_sha256"])
+        except SystemExit as exc:
+            raise SystemExit(f"Source {sid} was added. No people or links were added. {exc}") from None
+        import_review.create(model.record_path(root, "sources", sid), {
             "source": sid,
             "title": a.title or f"Imported GEDCOM ({path.name})",
             "source_class": "authored",
@@ -939,7 +956,7 @@ def cmd_import_gedcom(a, root: Path) -> None:
             pdata["event"] = evs
         if ind.get("notes"):
             pdata["note"] = "\n\n".join(ind["notes"])
-        model.write_toml(model.record_path(root, "people", pid), pdata)
+        import_review.create(model.record_path(root, "people", pid), pdata)
         added_people += 1
 
     nb = model.load(root)
@@ -951,7 +968,7 @@ def cmd_import_gedcom(a, root: Path) -> None:
             raise SystemExit(f"{rid} appeared during import. Check partial results before trying again.")
         claim_text = f"{nb.display_name(pid)} is the {role} of {nb.display_name(cid)} (GEDCOM lead)"
         claim_id = new_claim(root, claim_text, [sid])
-        model.write_toml(model.record_path(root, "relationships", rid), {
+        import_review.create(model.record_path(root, "relationships", rid), {
             "id": rid, "type": "parent", **row,
             "claim": claim_id, "grade": "compiled-only", "conflicts": "none",
             "citation": [{"source": sid, "evidence": "direct", "information": "secondary"}],
@@ -961,7 +978,8 @@ def cmd_import_gedcom(a, root: Path) -> None:
     res = {"source": sid, "added_people": added_people, "added_links": added_links,
            "marked_living": maybe_living, "dates_kept_as_notes": unread, "citations_not_imported": parsed["citations"]}
     if a.json:
-        emit({**res, **{k: diff[k] for k in ("matched_people", "name_candidates", "skipped_links")}}, True)
+        emit({**res, **{k: diff[k] for k in ("matched_people", "name_candidates", "skipped_links",
+                                                    "input_sha256", "plan_sha256", "needs_review")}}, True)
     else:
         _report_import_choices(diff)
         print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")
@@ -1492,7 +1510,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("import-gedcom", help="import a .ged/.zip as compiled-only leads (or --diff)")
     s.add_argument("file")
-    s.add_argument("--source", help="existing flip source id to cite")
+    s.add_argument("--source", help="existing source whose verified raw file must equal this input")
+    s.add_argument("--reviewed", metavar="PLAN_SHA256",
+                   help="apply this exact reviewed plan, required for reused references or skipped links")
     s.add_argument("--title")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--diff", action="store_true")

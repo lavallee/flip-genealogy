@@ -109,12 +109,14 @@ def gedcom_to_edtf(raw: str) -> str | None:
 
 
 def read_gedcom_text(path: Path) -> str:
-    """Read a .ged file or the first .ged inside an Ancestry/family-tree .zip."""
+    """Read a .ged file or the only .ged inside a tree archive."""
     if path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as zf:
             geds = [n for n in zf.namelist() if n.lower().endswith(".ged")]
             if not geds:
                 raise SystemExit(f"{path}: zip archive contains no .ged file")
+            if len(geds) != 1:
+                raise SystemExit(f"{path}: multiple trees. Choose a single .ged to inspect and import.")
             return zf.read(geds[0]).decode("utf-8-sig", errors="replace")
     return path.read_text(encoding="utf-8-sig", errors="replace")
 
@@ -153,9 +155,39 @@ def parse_gedcom(text: str) -> dict:
     families: dict[str, dict] = {}
     sources: dict[str, dict] = {}
 
+    # Record ambiguous input before building any dictionary that might hide it.
+    blockers = []
+    seen, refs = {}, {}
     for rec in records:
         tag = rec["tag"]
         xref = rec["xref"]
+        if xref:
+            if xref in seen:
+                blockers.append({"reason": "duplicate-xref", "xref": xref, "line": rec["line"],
+                                 "prior_line": seen[xref]})
+            seen[xref] = rec["line"]
+        if tag == "INDI" and xref:
+            keys = [c["value"] for c in rec["children"] if c["tag"] == "REFN" and c["value"]]
+            if len(set(keys)) > 1:
+                blockers.append({"reason": "multiple-references", "xref": xref, "keys": keys})
+            pedigrees = {}
+            for entry in rec["children"]:
+                if entry["tag"] == "FAMC" and entry["value"]:
+                    codes = pedigrees.setdefault(entry["value"], set())
+                    codes.update(n["value"].upper() for n in entry["children"] if n["tag"] == "PEDI")
+            for fam_ref, codes in pedigrees.items():
+                if len(codes) > 1:
+                    blockers.append({"reason": "conflicting-pedigree", "xref": xref,
+                                     "family": fam_ref, "kinds": sorted(codes)})
+            for key in sorted(set(keys)):
+                if key in refs and refs[key] != xref:
+                    blockers.append({"reason": "duplicate-reference", "key": key, "xref": xref,
+                                     "other": refs[key]})
+                refs[key] = xref
+        if tag == "FAM" and xref:
+            for slot in ("HUSB", "WIFE"):
+                if sum(c["tag"] == slot for c in rec["children"]) > 1:
+                    blockers.append({"reason": "repeated-role", "family": xref, "slot": slot})
         if tag == "INDI" and xref:
             given, surname, variants = "", "", []
             sex = "U"
@@ -242,6 +274,8 @@ def parse_gedcom(text: str) -> dict:
                         elif sub["tag"] == "PLAC" and sub["value"]:
                             ev["place"] = sub["value"]
                     events.append(ev)
+            if husb and husb == wife:
+                blockers.append({"reason": "same-spouse", "family": xref, "xref": husb})
             families[xref] = {"xref": xref, "husb": husb, "wife": wife, "children": children, "events": events}
         elif tag == "SOUR" and xref:
             title = next((c["value"] for c in rec["children"] if c["tag"] == "TITL"), xref)
@@ -254,7 +288,7 @@ def parse_gedcom(text: str) -> dict:
 
     def cited(node: dict) -> int:
         return (node["level"] > 0 and node["tag"] == "SOUR") + sum(map(cited, node["children"]))
-    return {"individuals": individuals, "families": families, "sources": sources,
+    return {"individuals": individuals, "families": families, "sources": sources, "blockers": blockers,
             "citations": sum(cited(r) for r in records if r["tag"] in ("INDI", "FAM"))}
 
 
@@ -342,7 +376,8 @@ def plan_import(nb: model.Notebook, parsed: dict) -> dict:
             candidates.append({"xref": xref, "pid": pid, "existing": sorted(hits)})
 
     new_links, skipped = [], []
-    reserved = set()
+    reserved = {}
+    occupied = {(r.get("child"), r.get("role")): r for r in nb.relationships.values()}
     for family, fam in parsed["families"].items():
         for ch in fam["children"]:
             cid = people.get(ch)
@@ -355,14 +390,17 @@ def plan_import(nb: model.Notebook, parsed: dict) -> dict:
                                     "parent_xref": px, "reason": "missing-person"})
                     continue
                 rid = f"{cid}--{role}"
-                row = {"child": cid, "parent": pid, "role": role}
-                if rid in reserved or rid in nb.relationships or model.record_path(nb.root, "relationships", rid).exists():
-                    reason = "already-planned" if rid in reserved else "occupied"
-                    skipped.append({**row, "family": family, "reason": reason})
-                    continue
-                reserved.add(rid)
                 kind = parsed["individuals"][ch]["kinds"].get(family)
-                new_links.append({**row, **({"kind": kind} if kind else {})})
+                row = {"child": cid, "parent": pid, "role": role, **({"kind": kind} if kind else {})}
+                prior = reserved.get(rid) or occupied.get((cid, role))
+                path = model.record_path(nb.root, "relationships", rid)
+                if prior or rid in nb.relationships or path.exists() or path.is_symlink():
+                    reason = "already-planned" if rid in reserved else "occupied"
+                    detail = {"prior": {k: prior.get(k) for k in ("parent", "role", "kind")}} if prior else {}
+                    skipped.append({**row, "family": family, "reason": reason, **detail})
+                    continue
+                reserved[rid] = row
+                new_links.append(row)
     return {
         "gedcom_people": len(parsed["individuals"]),
         "gedcom_families": len(parsed["families"]),
