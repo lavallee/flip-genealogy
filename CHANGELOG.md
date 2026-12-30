@@ -4,6 +4,27 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
+### Receiving a tree
+
+- Stop before decoding a tree with an unsupported encoding. Keep Julian
+  dates in the original words. Show unresolved pointers and unrepresented
+  details in the import plan. Check new and existing copies before retrying
+  an interrupted attachment.
+- The source description now retains incoming child statuses when created.
+  Hold challenged, disproven or unfamiliar links for separate assessment.
+  They cannot age the parent or occupy a parent slot in this import.
+
+The [GEDCOM import checks](docs/getting-started.md#an-interrupted-import)
+use original code and invented fixtures. The indicators for broken references
+draw on [python-gedcom7](https://github.com/DavidMStraub/python-gedcom7/tree/eb78d3c1428e212223072ad49ede90cb96054df8)
+by David Straub (MIT). The distinction between a challenge and a refutation
+draws on [gedcom4j](https://github.com/frizbog/gedcom4j/tree/e0aa5da86699cdcd5bc6be995a22a07dcbe25f7f)
+by Matthew R. Harrah (MIT for gedcom4j). We also compared the treatment of
+parent fields and encodings with [Gramps](https://github.com/gramps-project/gramps/tree/b3930eae99a8048aa8060822aef8bef9a3732723)
+by the Gramps contributors (GPL-2.0) and [GEDCOM test files](https://github.com/gedcom7code/test-files/tree/4418c40978bdf9e56bbf612558548d670c590816)
+by gedcom7code (Unlicense). The [GEDCOM 7 specification](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-FAMC-STAT)
+defines the child statuses. No external data or code are included here.
+
 ### Added
 - `export gedcom --check-parents` lists the visible parent roles and types
   that the reader cannot recover from the file. `--require-parents` can

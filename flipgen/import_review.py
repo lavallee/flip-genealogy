@@ -93,6 +93,15 @@ def cycles(nb, proposed):
                 search.extend(parents.get(pid, ()))
 
 
+def describe(sid, title, filename, family_status):
+    record = {"source": sid, "title": title or f"Imported GEDCOM ({filename})",
+              "source_class": "authored", "information": "secondary",
+              "record_type": "compiled GEDCOM"}
+    if family_status:
+        record["gedcom_status"] = family_status
+    return record
+
+
 def plan(nb, path: Path, source, title):
     """Never attach an accidental choice to an earlier preview."""
     digest = importer.sha256(path)
@@ -117,9 +126,33 @@ def plan(nb, path: Path, source, title):
         review.append("reused-reference")
     if diff["skipped_links"]:
         review.append("skipped-link")
-    diff.update(input_sha256=digest, blockers=blockers, needs_review=review)
+    fields = parsed["input_fields"]
+    if any(row["reason"] != "source-or-media" for row in fields):
+        review.append("check-input-fields")
+    # A source can be in Flip's file register even after a power loss before
+    # the genealogical description is written. Match receipt and bytes separately.
+    copies = []
+    for sid, row in sorted(nb.sources().items()):
+        if (row.get("custody") or {}).get("sha256") != digest:
+            continue
+        verified = True
+        try:
+            verify_source(nb, sid, digest)
+        except SystemExit:
+            verified = False
+        copies.append({"id": sid, "verified": verified, "described": sid in nb.gps})
+    description = None
+    if source is None and any(r["verified"] and not r["described"] for r in copies):
+        blockers.append({"reason": "check-existing-source", "copies": copies})
+    elif source is not None and source not in nb.gps:
+        description = describe(source, title, path.name, diff["family_status"])
+        review.append("describe-existing-source")
+    if copies and diff["new_people"]:
+        review.append("earlier-copy")
+    diff.update(input_sha256=digest, blockers=blockers, needs_review=review,
+                input_fields=fields, matching_copies=copies, add_description=description)
     state = {
-        "version": 1,
+        "version": 2,
         "root": str(nb.root.resolve()),
         "uid": nb.snap["notebook"]["uid"],
         "year": dt.date.today().year,
@@ -129,6 +162,7 @@ def plan(nb, path: Path, source, title):
         "people": nb.people,
         "relationships": nb.relationships,
         "sources": nb.gps,
+        "source_rows": [nb.sources()[r["id"]] for r in copies],
         "changes": diff,
     }
     encoded = json.dumps(state, sort_keys=True, default=str, allow_nan=False, separators=(",", ":")).encode()
@@ -144,6 +178,6 @@ def check(diff, reviewed):
         raise SystemExit("The plan changed. Inspect --diff --json before retrying.")
     if reviewed is None and diff["needs_review"]:
         raise SystemExit(
-            "Check every reused reference and skipped link in --diff --json. "
+            "Check input fields, previous copies, reused references and skipped links in --diff --json. "
             "Only if intended, repeat with --reviewed PLAN_SHA256."
         )

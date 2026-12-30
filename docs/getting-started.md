@@ -186,8 +186,8 @@ flipgen validate-gedcom export.ged
 flipgen export gedcom --gedcom-version 5.5.1 -o export-551.ged
 ```
 
-If `needs_review` lists reused references or skipped links, check all the
-choices. For an acceptable plan, repeat the command without `--diff` or
+If `needs_review` is nonempty, check every input warning, skipped link,
+previous copy and reused reference. For an acceptable plan, repeat the command without `--diff` or
 `--dry-run` and add `--reviewed PLAN_SHA256`, using the complete value of
 `plan_sha256`. This option also works on a straightforward import. A changed
 plan stops the command. A match checks the inputs. It cannot establish
@@ -199,6 +199,63 @@ or other partial results. Stop and inspect them before retrying. If a crash
 left `.gedcom-importing` in the notebook, remove that empty directory only
 after confirming that the writer is gone and reconciling its changes. New
 records need a filesystem supporting hard links in the same directory.
+
+### An interrupted import
+
+A tree is a source in its own right. Check `matching_copies` for earlier
+receipts, whether the stored bytes still agree and whether the genealogy
+description is present. A matching file alone gives no evidence about its
+author or about the identity of any person.
+
+After an interruption, first retain a backup. Verify the exact file with
+its receipt. Inspect the notebook, including claims and links already
+written. Reconcile those independently. If the only change was adding the
+file, identify its source ID. For example, for `F123` run
+
+```bash
+flipgen import-gedcom example.ged --source F123 --diff --json
+```
+
+Check `add_description`, every proposed person and all the links. If the
+description is missing the plan will show an authored, secondary, compiled
+tree. Only a reviewed import can create it. Do not use this route for an
+unrelated attachment. An existing description will stay intact. When ready,
+repeat the command with the same file, source ID and title options, replacing
+`--diff` with `--reviewed PLAN_SHA256`. The command checks the bytes again.
+It does not roll back a failed write or guess which claims are safe to reuse.
+Blindly applying a repeat import with missing references can duplicate people.
+
+### Fields that need a closer look
+
+The reader expects UTF-8 or plain ASCII, also inside the ZIP. It rejects
+contradictory or unsupported character declarations and text with replacement
+marks. Keep the original bytes, identify the encoding and make a separate
+verified conversion if necessary. These checks cannot detect every instance
+of text previously converted with the wrong assumptions.
+
+In the preview, `input_fields` locates selected details by line and field
+path. A later definition can resolve an earlier pointer. A deliberate
+`@VOID@` in version 7, a missing pointer and a pointer to the wrong record
+kind have different consequences. Check nested notes, extensions, shared
+media, coordinates and child links. An alert about media does not mean
+the file was opened. This is a list of selected risks, not a complete
+inventory of every loss. The untouched source remains the place to read.
+
+A Julian recording stays in an event note. A dual year such as 1731/32
+keeps the original alongside the later year used for sorting. A lower
+date bound alone cannot place a birth more than a century ago.
+
+A child link with `STAT CHALLENGED`, `STAT DISPROVEN`, an unknown or repeated
+status, or a separate parent-specific kind cannot create a parent claim or
+supply a birth bound through that link. A held link remains in the file.
+New source descriptions retain `family_status` entries as `gedcom_status`
+with the two file identifiers, line and supplied status. When a description
+already exists, inspect the new plan and the original file. No one rewrites
+the earlier description. A later challenge does not resolve a prior local
+claim. Check any `prior` entry in `skipped_links` and review the earlier
+evidence. Even `STAT PROVEN` can produce only a compiled lead here.
+
+The [credits](../README.md#credits) identify the comparisons behind these tests.
 
 ### Will a family link survive?
 

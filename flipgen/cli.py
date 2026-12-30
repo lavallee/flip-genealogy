@@ -854,6 +854,20 @@ def cmd_names(a, root: Path) -> None:
 
 
 def _report_import_choices(plan: dict) -> None:
+    for row in plan["matching_copies"]:
+        state = "verified" if row["verified"] else "file missing or changed"
+        suffix = "described" if row["described"] else "no genealogy description"
+        print(f'  {row["id"]}: matching receipt, {state}, {suffix}. Check before retrying.')
+    if plan["add_description"]:
+        print(f'  Would describe {plan["add_description"]["source"]} as compiled GEDCOM.')
+    if plan["family_status"]:
+        print("The file reports these child links. These are not local grades.")
+        for row in plan["family_status"][:20]:
+            print(f'  line {row["line"]} {row["child"]} {row["family"]} {row["status"]}')
+    if plan["input_fields"]:
+        print(f'{len(plan["input_fields"])} input details to inspect. See --json for the full list.')
+        for row in plan["input_fields"][:20]:
+            print(f'  line {row["line"]} {row["path"]} ({row["reason"]})')
     if plan["matched_people"]:
         print(f'{len(plan["matched_people"])} existing IDs reused by REFN. Check identity separately.')
         for row in plan["matched_people"][:20]:
@@ -897,7 +911,7 @@ def _import_gedcom(a, root: Path) -> None:
             if diff["blockers"]:
                 print("Blocked: " + ", ".join(sorted({item["reason"] for item in diff["blockers"]})))
             elif diff["needs_review"]:
-                print("Check all choices in --diff --json before using --reviewed with this plan.")
+                print("Check all input details and choices in --diff --json before using --reviewed.")
             print(f'Plan: {diff["plan_sha256"]}')
         return
 
@@ -916,13 +930,18 @@ def _import_gedcom(a, root: Path) -> None:
             import_review.verify_source(model.load(root), sid, diff["input_sha256"])
         except SystemExit as exc:
             raise SystemExit(f"Source {sid} was added. No people or links were added. {exc}") from None
-        import_review.create(model.record_path(root, "sources", sid), {
-            "source": sid,
-            "title": a.title or f"Imported GEDCOM ({path.name})",
-            "source_class": "authored",
-            "information": "secondary",
-            "record_type": "compiled GEDCOM",
-        })
+        import_review.create(model.record_path(root, "sources", sid),
+                             import_review.describe(sid, a.title, path.name, diff["family_status"]))
+    else:
+        import_review.verify_source(model.load(root), sid, diff["input_sha256"])
+        if diff["add_description"]:
+            import_review.create(model.record_path(root, "sources", sid), diff["add_description"])
+    try:
+        import_review.verify_source(model.load(root), sid, diff["input_sha256"])
+    except SystemExit as exc:
+        raise SystemExit(f"Stop and inspect {sid}. No people or links added. {exc}") from None
+    if importer.sha256(path) != diff["input_sha256"]:
+        raise SystemExit(f"Source {sid} is saved. Input changed. Inspect it before any further writes.")
 
     new = {p["xref"]: p["pid"] for p in diff["new_people"]}
     xref_to_pid = {p["xref"]: p["pid"] for p in diff["matched_people"]}
@@ -947,6 +966,8 @@ def _import_gedcom(a, root: Path) -> None:
             evs.append(e)
         for fam in ind.get("fams") or []:
             fam = parsed["families"].get(fam) or {}
+            if xref not in (fam.get("husb"), fam.get("wife")):
+                continue
             spouse = xref_to_pid.get(fam.get("wife") if fam.get("husb") == xref else fam.get("husb"))
             if fam.get("wife") == xref and fam.get("husb") in new:
                 continue  # one record of a marriage, on the husband's page
@@ -979,7 +1000,8 @@ def _import_gedcom(a, root: Path) -> None:
            "marked_living": maybe_living, "dates_kept_as_notes": unread, "citations_not_imported": parsed["citations"]}
     if a.json:
         emit({**res, **{k: diff[k] for k in ("matched_people", "name_candidates", "skipped_links",
-                                                    "input_sha256", "plan_sha256", "needs_review")}}, True)
+                                                    "input_sha256", "plan_sha256", "needs_review",
+                                                    "matching_copies", "input_fields", "add_description", "family_status")}}, True)
     else:
         _report_import_choices(diff)
         print(f"imported {added_people} people and {added_links} compiled-only links via {sid}")

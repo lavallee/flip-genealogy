@@ -60,14 +60,14 @@ class DateTests(unittest.TestCase):
     def test_dates_programs_write(self):
         for raw, want in {
             "11 February 1731": "1731-02-11", "3 Sept 1755": "1755-09-03", "11 FEB 1731/32": "1732-02-11",
-            "FEB 1799/00": "1800-02", "@#DJULIAN@ 5 MAR 1700": "1700-03-05", "JAN-FEB-MAR 1880": "[1880-01..1880-03]",
+            "FEB 1799/00": "1800-02", "@#DGREGORIAN@ 5 MAR 1700": "1700-03-05", "JAN-FEB-MAR 1880": "[1880-01..1880-03]",
             "Q4 1880": "[1880-10..1880-12]", "FROM 1880 TO 1890": "1880/1890", "INT 1850 (about 30)": "1850~",
             "ABT 1850": "1850~", "BET 1850 AND 1852": "[1850..1852]",
         }.items():
             self.assertEqual(gedcom_io.gedcom_to_edtf(raw), want, raw)
 
     def test_dates_it_must_not_guess(self):
-        for raw in ("after the harvest", "11 FEB 1731/45", "3 MARZO 1850", "@#DHEBREW@ 1 NSN 5600", "@#DFRENCH R@ 1 VEND 4"):
+        for raw in ("JULIAN 5 MAR 1700", "@#DJULIAN@ 5 MAR 1700", "5 1700", "after the harvest", "11 FEB 1731/45", "3 MARZO 1850", "@#DHEBREW@ 1 NSN 5600", "@#DFRENCH R@ 1 VEND 4"):
             self.assertIsNone(gedcom_io.gedcom_to_edtf(raw), raw)
 
 
