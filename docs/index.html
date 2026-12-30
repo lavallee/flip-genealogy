@@ -9,7 +9,7 @@
 <meta property="og:title" content="flip-genealogy · Every link in your family tree carries its proof">
 <meta property="og:description" content="Rule-derived GPS link grades, explicit identity resolution, negative searches, and a zero-dependency interactive HTML viewer — built on flip.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="admiralty-oss.css">
 <link rel="stylesheet" href="style.css">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
 <script>
@@ -17,92 +17,77 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- lf:head -->
+<link rel="icon" type="image/svg+xml" href="lf/favicon.svg">
+<meta property="og:image" content="https://lavallee.github.io/flip-genealogy/lf/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lavallee.github.io/flip-genealogy/lf/card.png">
+<link rel="stylesheet" href="lf/lyra-shell.css">
+<script src="lf/lyra-shell.js"></script>
+<!-- /lf:head -->
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap bar">
-    <a class="logo" href="./">
-      <span class="mark">flip-genealogy</span>
-      <span class="mark-sub">v0.7.0 · lyra/genealogy</span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#demo">live tree demo</a>
-      <a href="archives/">archive guide</a>
-      <a href="#gps">GPS grading</a>
-      <a href="#tools">v0.7.0 toolkit</a>
-      <a href="#compare">compare</a>
-      <a href="#quickstart">quickstart</a>
-      <a class="gh" href="https://github.com/lavallee/flip-genealogy" rel="noopener">GitHub</a>
-    </nav>
+<!-- lf:header -->
+<header class="lf-bar">
+  <div class="lf-wrap">
+   <nav class="lf-nav" aria-label="Primary">
+    <div class="lf-id"><a class="lf-brand" href="index.html"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">flip-genealogy</span></a> <span class="lf-ver">v0.7.0</span></div>
+    <div class="lf-links">
+      <a href="index.html#quickstart">Quickstart</a>
+      <a href="index.html#demo">Demo</a>
+      <a href="archives/index.html">Guide</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="https://github.com/lavallee/flip-genealogy">GitHub</a>
+    </div>
+    <button type="button" class="lf-theme" aria-label="Switch between light and dark">Dark</button>
+   </nav>
   </div>
 </header>
+<!-- /lf:header -->
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Lyra Forge · Flip Plugin &amp; CLI</p>
-      <div class="hero-grid">
-        <div>
-          <h1>Every link in your family tree carries its proof — not just a green leaf.</h1>
-          <p class="lede">
-            Most tree tools make a parent link backed by two original parish registers look
-            identical to one copied from an unsourced online tree.
-          </p>
-          <p class="lede">
-            <strong>flip-genealogy</strong> (<code>flipgen</code>) holds a local-first family-line
-            notebook to the <strong>Genealogical Proof Standard</strong>: rule-derived link grades,
-            explicit identity records, negative-search tracking, SHA-256 archive custody, and a
-            single-file interactive HTML viewer.
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="demo-tree.html" target="_blank" rel="noopener">Open full-screen interactive tree ↗</a>
-            <a class="btn-secondary" href="archives/">Archive guide</a>
-            <a class="btn-secondary" href="#quickstart">60-second quickstart</a>
-            <a class="btn-secondary" href="https://github.com/lavallee/flip-genealogy" rel="noopener">View source</a>
-          </div>
-        </div>
-        <div class="install" aria-label="Install">
-<pre class="code"><span class="c"># Install flipgen (Python 3.11+, zero deps)</span>
-<span class="prompt">$</span> uv tool install git+https://github.com/lavallee/flip-genealogy
 
-<span class="c"># Optional: add Pillow for paleography tools</span>
-<span class="prompt">$</span> uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"
-
-<span class="c"># Export a single-file interactive tree</span>
-<span class="prompt">$</span> flipgen export html -o tree.html</pre>
-          <p class="note">Living people are excluded from all exports by default. MIT license.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="demo" class="section">
-    <div class="wrap">
-      <h2>Live interactive viewer (`flipgen export html`)</h2>
-      <p class="section-lede">
-        Generated straight from the fictional, public-clean <code>examples/fixture-notebook</code>
-        (38 KB single HTML file, zero external dependencies). Switch between the
-        <strong>Pedigree Tree</strong>, <strong>240° Radial Fan Chart</strong>, and
-        <strong>Kinship Pathfinder</strong>, and click any person or graded link to inspect the
-        GPS proof drawer.
+<div class="adm-hero-band">
+  <div class="adm-wrap">
+    <section class="adm-hero">
+      <h1>Every link in your family tree carries its proof.</h1>
+      <p class="adm-lede">
+        flip-genealogy holds a local-first family-line notebook to the Genealogical Proof Standard:
+        link grades derived by rule, explicit identity records, negative searches, and SHA-256
+        archive custody.
       </p>
 
-      <div class="demo-frame-wrap">
-        <div class="demo-frame-bar">
-          <span>examples/demo-tree.html · Brissette Line (fictional public fixture)</span>
-          <a href="demo-tree.html" target="_blank" rel="noopener">Open full screen ↗</a>
+      <div class="adm-cta-row">
+        <div class="adm-cmdbar"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>uv tool install git+https://github.com/lavallee/flip-genealogy</span></code><button type="button" class="adm-copy-btn">Copy</button></div>
+        <a class="adm-btn-primary" href="demo-tree.html" target="_blank" rel="noopener">Open the example tree</a>
+        <a class="adm-btn-ghost" href="archives/index.html">Archive guide</a>
+      </div>
+
+      <div class="adm-panel" id="demo">
+        <div class="adm-panel-bar">
+          <code>flipgen export html</code>
+          <span class="adm-panel-meta">Brissette Line, a fictional public fixture</span>
         </div>
         <iframe class="demo-iframe" src="demo-tree.html" title="Brissette Line — flip-genealogy interactive HTML viewer"></iframe>
       </div>
-    </div>
-  </section>
+      <p class="adm-panel-note">
+        Generated straight from <code>examples/fixture-notebook</code> (38 KB single HTML file, zero
+        external dependencies). Switch between the pedigree tree, 240° radial fan chart, and kinship
+        pathfinder, and click any person or graded link to inspect the GPS proof drawer.
+      </p>
+    </section>
+  </div>
+</div>
 
+<main class="adm-main">
   <section id="gps" class="section">
     <div class="wrap two-col">
       <div>
         <h2>Grades derived by rule, never guessed</h2>
         <p class="section-lede">
+          Most tree tools make a parent link backed by two original parish registers look
+          identical to one copied from an unsourced online tree.
           <code>flipgen grade --rule</code> derives every parent link’s grade from recorded source
           classifications, identity conclusions, and conflicts—and flags overstated or unsourced
           links automatically inside <code>flip doctor</code>.
@@ -150,7 +135,7 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
         Everything runs locally over plain-text TOML and Markdown inside a <code>flip</code>
         notebook, keeping canonical SHA-256 receipts for every scan and citation.
       </p>
-      <table class="ledger">
+      <div class="adm-table-wrap"><table class="ledger">
         <thead>
           <tr><th>Area</th><th>Commands</th><th>What it solves</th></tr>
         </thead>
@@ -206,14 +191,14 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
             <td>Track read / not-read / not-online registers, calibrate film images to years/folios, search a local name index, and benchmark handwriting transcription accuracy.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 
   <section id="compare" class="section">
     <div class="wrap">
       <h2>How flip-genealogy compares</h2>
-      <table class="ledger">
+      <div class="adm-table-wrap"><table class="ledger wide">
         <thead>
           <tr>
             <th>Capability</th>
@@ -260,8 +245,8 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
             <td>Yes — the reviewer ours follows</td>
           </tr>
         </tbody>
-      </table>
-      <p class="section-lede" style="margin-top:0.75rem;font-size:0.9rem;">
+      </table></div>
+      <p class="section-lede">
         Several of these tools follow <a href="https://github.com/pmaiorana/agentree">agentree</a> by Paul Maiorana. See the
         <a href="https://github.com/lavallee/flip-genealogy#credits">credits</a>.
       </p>
@@ -269,9 +254,17 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
   </section>
 
   <section id="quickstart" class="section">
+    <div class="wrap">
+      <h2>Try it in 60 seconds</h2>
+      <ol class="cmds">
+        <li><p>Install <code>flipgen</code>. It needs Python 3.11+ and has no dependencies.</p><div class="adm-cmdbar"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>uv tool install git+https://github.com/lavallee/flip-genealogy</span></code><button type="button" class="adm-copy-btn">Copy</button></div></li>
+        <li><p>Optional: add Pillow for the paleography tools.</p><div class="adm-cmdbar"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"</span></code><button type="button" class="adm-copy-btn">Copy</button></div></li>
+      </ol>
+      <p class="section-lede">Living people are excluded from all exports by default.</p>
+    </div>
     <div class="wrap two-col">
       <div>
-        <h2>Try it in 60 seconds</h2>
+        <h3>Run it on the example notebook</h3>
 <pre class="code"><span class="prompt">$</span> git clone https://github.com/lavallee/flip-genealogy
 <span class="prompt">$</span> cd flip-genealogy
 <span class="prompt">$</span> flipgen --notebook examples/fixture-notebook export tree
@@ -279,13 +272,13 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
 <span class="prompt">$</span> flipgen --notebook examples/fixture-notebook export html -o /tmp/tree.html</pre>
       </div>
       <div>
-        <h2>Enable as a <code>flip</code> plugin</h2>
+        <h3>Enable as a <code>flip</code> plugin</h3>
 <pre class="code"><span class="prompt">$</span> flip plugin doctor /path/to/flip-genealogy
 <span class="prompt">$</span> flip plugin link /path/to/flip-genealogy
 <span class="prompt">$</span> cd &lt;your-family-line-notebook&gt;
 <span class="prompt">$</span> flip plugin enable lyra/genealogy
 <span class="prompt">$</span> flip doctor &amp;&amp; flip next</pre>
-        <p class="section-lede" style="margin-top:0.75rem;font-size:0.9rem;">
+        <p class="section-lede">
           Read the full <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/getting-started.md">Getting Started guide</a>,
           <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/data-model.md">Data Model</a>,
           and <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/gps-grading.md">GPS Grading specification</a>.
@@ -295,19 +288,35 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>
-      <a href="https://lavallee.github.io/">Lyra Forge OSS</a> ·
-      <a href="https://lavallee.github.io/flip/">flip</a> ·
-      <a href="https://github.com/lavallee/flip-genealogy" rel="noopener">source</a> ·
-      <a href="demo-tree.html">live demo tree</a> ·
-      <a href="https://github.com/lavallee/flip-genealogy/blob/main/CHANGELOG.md">changelog</a> ·
-      <a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a>
-    </p>
-    <p class="tiny">Local-first genealogy held to the Genealogical Proof Standard.</p>
-  </div>
-</footer>
 
+<script>
+document.querySelectorAll('.adm-copy-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentNode.querySelector('[data-cmd]').textContent
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = 'Copied'; b.dataset.copied = 'true'
+      setTimeout(function () { b.textContent = 'Copy'; delete b.dataset.copied }, 1500)
+    })
+  })
+})
+</script>
+<!-- lf:footer -->
+<footer class="lf-foot">
+ <div class="lf-wrap">
+  <div class="lf-foot-top">
+   <a class="lf-brand lf-id" href="https://lyra-forge.com/open-source/"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">Lyra Forge open source</span></a>
+   <div class="lf-project"><a href="archives/traps.html">How searches go wrong</a><a href="https://github.com/lavallee/flip-genealogy">Source</a><a href="https://github.com/lavallee/flip-genealogy/blob/main/CHANGELOG.md">Changelog</a><a href="https://raw.githubusercontent.com/lavallee/flip-genealogy/main/llms.txt">llms.txt</a><a href="https://github.com/lavallee/flip-genealogy/blob/main/LICENSE">MIT license</a></div>
+  </div>
+  <nav class="lf-family" aria-label="Lyra Forge open-source tools">
+   <div><h2>Collaborate</h2><ul><li><a href="https://lavallee.github.io/toucan/">toucan</a></li><li><a href="https://lavallee.github.io/leyline/">leyline</a></li><li><a href="https://lavallee.github.io/artoo/">artoo</a></li><li><a href="https://lavallee.github.io/vizier/">vizier</a></li><li><a href="https://lavallee.github.io/des/">des</a></li></ul></div>
+   <div><h2>Research &amp; data</h2><ul><li><a href="https://lavallee.github.io/flip/">flip</a></li><li><a href="https://lavallee.github.io/flip-genealogy/" aria-current="page">flip-genealogy</a></li><li><a href="https://kickstand.fyi/">kickstand</a></li></ul></div>
+   <div><h2>Work &amp; knowledge</h2><ul><li><a href="https://lavallee.github.io/daymark/">daymark</a></li><li><a href="https://lavallee.github.io/eno/">eno</a></li></ul></div>
+   <div><h2>Agent skills</h2><ul><li><a href="https://lavallee.github.io/spindle/">spindle</a></li><li><a href="https://lavallee.github.io/yoinker/">yoinker</a></li></ul></div>
+   <div><h2>Infrastructure</h2><ul><li><a href="https://lavallee.github.io/somm/">somm</a></li><li><a href="https://lavallee.github.io/gipper/">gipper</a></li><li><a href="https://lavallee.github.io/milton/">milton</a></li><li><a href="https://lavallee.github.io/chip/">chip</a></li></ul></div>
+  </nav>
+  <div class="lf-foot-meta"><span>flip-genealogy is made by <a href="https://lavallee.github.io/">Marc Lavallee</a> at <a href="https://lyra-forge.com/">Lyra Forge</a>.</span><a href="https://github.com/lyra-forge/marketplace">Plugins for Claude Code and Codex</a></div>
+ </div>
+</footer>
+<!-- /lf:footer -->
 </body>
 </html>

@@ -5,12 +5,17 @@
     python3 scripts/build_guide.py --check    # fails if docs/archives/ is out of date
 
 Never edit docs/archives by hand. Stops if a record breaks the guide's rules.
+
+The Lyra Forge header, footer and head tags sit between `<!-- lf:… -->` markers and
+belong to kit's estate_sync.py. A rebuild keeps what each page already has there,
+gives a new page the same, and stamps the version from pyproject.toml.
 """
 from __future__ import annotations
 
 import json
 import re
 import sys
+import tomllib
 from html import escape as e
 from pathlib import Path
 
@@ -20,6 +25,8 @@ from flipgen import guide  # noqa: E402
 
 OUT = ROOT / "docs" / "archives"
 REPO = "https://github.com/lavallee/flip-genealogy"
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+REGION = re.compile(r"<!-- lf:(\w+) -->.*?<!-- /lf:\1 -->", re.S)
 EFFECT = {"hides": "Hides records", "misleads": "Misleads", "breaks": "Breaks", "context": "Good to know"}
 
 
@@ -28,9 +35,19 @@ def link(url: str, words: str | None = None) -> str:
     return f'<a href="{e(url)}" rel="noopener">{e(label)}</a>'
 
 
+def keep_shell(name: str, words: str) -> str:
+    """Fill the shared regions from the page on disk, or from a sibling for a new page."""
+    was = next((p for p in (OUT / name, OUT / "traps.html") if p.exists()), None)
+    if was is None:
+        return words
+    old = {m[1]: m[0] for m in REGION.finditer(was.read_text(encoding="utf-8"))}
+    words = REGION.sub(lambda m: old.get(m[1], m[0]), words)
+    return re.sub(r'(<span class="lf-ver">v)[^<]*', lambda m: m[1] + VERSION, words)
+
+
 def shell(title: str, description: str, body: str, script: str = "") -> str:
     head = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-    tag = head[head.index("<script async"):head.index("</head>")]
+    tag = head[head.index("<script async"):head.index("<!-- lf:head -->")]
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -42,33 +59,22 @@ def shell(title: str, description: str, body: str, script: str = "") -> str:
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../admiralty-oss.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../guide.css">
-{tag}</head>
+{tag}<!-- lf:head --><!-- /lf:head -->
+</head>
 <body>
-<header class="site">
-  <div class="wrap bar">
-    <a class="logo" href="../"><span class="mark">flip-genealogy</span><span class="mark-sub">archive guide</span></a>
-    <nav aria-label="Sections">
-      <a href="./">all sources</a>
-      <a href="traps.html">how searches go wrong</a>
-      <a href="archives.json">data</a>
-      <a class="gh" href="{REPO}" rel="noopener">GitHub</a>
-    </nav>
-  </div>
-</header>
-<main>
+<!-- lf:header --><!-- /lf:header -->
 {body}
+<div class="wrap"><div class="guide-end">
+<p><a href="./">All sources</a> · <a href="traps.html">How searches go wrong</a> · <a href="archives.json">Data</a> ·
+<a href="{REPO}/tree/main/flipgen/data/archives">Edit the records</a> · <a href="{REPO}/issues/new">Report a mistake</a></p>
+<p>Archives change. Each page says when it was last checked.</p>
+</div></div>
 </main>
-<footer>
-  <div class="wrap">
-    <p><a href="../">flip-genealogy</a> · <a href="{REPO}/tree/main/flipgen/data/archives">edit the records</a> ·
-      <a href="{REPO}/issues/new">report a mistake</a> · <a href="{REPO}/blob/main/LICENSE">MIT license</a></p>
-    <p class="tiny">Archives change. Each page says when it was last checked.</p>
-  </div>
-</footer>
-{script}</body>
+{script}<!-- lf:footer --><!-- /lf:footer -->
+</body>
 </html>
 """
 
@@ -107,12 +113,12 @@ def source_page(rec: dict, recs: list[dict]) -> str:
             or ("*" not in rec["countries"] and set(r["countries"]) & set(rec["countries"])))]
     near.sort(key=lambda r: (r["id"] not in (rec.get("see_also") or []), -len(set(r["records"]) & set(rec["records"])), r["name"]))
     also = "".join(f'<li><a href="{r["id"]}.html">{e(r["name"])}</a></li>' for r in near[:10])
-    body = f"""<section class="hero slim"><div class="wrap">
-<p class="eyebrow"><a href="./">Archive guide</a></p>
+    body = f"""<div class="adm-hero-band"><div class="adm-wrap"><section class="adm-hero slim">
 <h1>{e(rec["name"])}</h1>
-<p class="lede">{e(rec["summary"])}</p>
-<p class="hero-actions"><a class="btn-primary" href="{e(rec["url"])}" rel="noopener">Open the source ↗</a></p>
-</div></section>
+<p class="adm-lede">{e(rec["summary"])}</p>
+<p class="adm-cta-row"><a class="adm-btn-primary" href="{e(rec["url"])}" rel="noopener">Open the source ↗</a></p>
+</section></div></div>
+<main class="adm-main">
 <section class="section"><div class="wrap source">
 <div>
 <h2>What it covers</h2>
@@ -205,14 +211,14 @@ def index_page(recs: list[dict]) -> str:
     traps = sum(len(r.get("issue") or []) for r in recs)
     hides = sum(i["effect"] == "hides" for r in recs for i in r.get("issue") or [])
     places = len({c for r in recs for c in r["countries"] if c != "*"})
-    body = f"""<section class="hero slim"><div class="wrap">
-<p class="eyebrow">Archive guide</p>
+    body = f"""<div class="adm-hero-band"><div class="adm-wrap"><section class="adm-hero slim">
 <h1>Where the records are, and how they fool you</h1>
-<p class="lede">{len(recs)} sources of family records across {places} countries and nations. Each page says what the source holds,
+<p class="adm-lede">{len(recs)} sources of family records across {places} countries and nations. Each page says what the source holds,
 what it lacks, how to show a search works, and how to cite it. It also lists the ways the source is known to go wrong: {traps} so
 far, <a href="traps.html?effect=hides">{hides} of which can make a record look as if it does not exist</a>.</p>
-<p class="lede">A claim is either quoted from the source, seen by us, or marked as someone else’s report.</p>
-</div></section>
+<p class="adm-lede">A claim is either quoted from the source, seen by us, or marked as someone else’s report.</p>
+</section></div></div>
+<main class="adm-main">
 <section class="section"><div class="wrap">{controls(recs, "source", len(recs))}{"".join(out)}
 <h2>Use it from a terminal or an agent</h2>
 <pre class="code"><span class="prompt">$</span> flipgen archive find --place Ireland --record baptism --year 1840
@@ -231,11 +237,11 @@ def traps_page(recs: list[dict]) -> str:
         f'<li {data(r, " ".join([r["name"], guide.where(r), i["title"], i.get("detail", ""), i["instead"]]))} data-effect="{i["effect"]}">'
         f'<p class="tag {i["effect"]}">{EFFECT[i["effect"]]}</p><h3><a href="{r["id"]}.html#{i["id"]}">{e(i["title"])}</a></h3>'
         f'<p class="meta">{e(r["name"])}</p><p>{e(i["instead"])}</p></li>' for r, i in pairs)
-    body = f"""<section class="hero slim"><div class="wrap">
-<p class="eyebrow"><a href="./">Archive guide</a></p>
+    body = f"""<div class="adm-hero-band"><div class="adm-wrap"><section class="adm-hero slim">
 <h1>How searches go wrong</h1>
-<p class="lede">Every known problem in the guide, with what to do instead. Look up your source here before you write that someone is not in it.</p>
-</div></section>
+<p class="adm-lede">Every known problem in the guide, with what to do instead. Look up your source here before you write that someone is not in it.</p>
+</section></div></div>
+<main class="adm-main">
 <section class="section"><div class="wrap">{controls(recs, "problem", len(pairs), effects=True)}<ul class="sources traps">{items}</ul></div></section>"""
     return shell("How searches go wrong · archive guide · flip-genealogy", "Known ways that archives and indexes hide or misstate family records, and what to do instead.", body, FILTER)
 
@@ -248,6 +254,7 @@ def build() -> dict[str, str]:
     pages = {f'{r["id"]}.html': source_page(r, recs) for r in recs}
     pages["index.html"] = index_page(recs)
     pages["traps.html"] = traps_page(recs)
+    pages = {name: keep_shell(name, words) for name, words in pages.items()}
     pages["archives.json"] = json.dumps(
         {"schema": "flipgen-archives/1", "effects": guide.EFFECTS, "bases": guide.BASES, "sources": [guide.plain(r) for r in recs]},
         ensure_ascii=False, indent=1) + "\n"
