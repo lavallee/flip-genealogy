@@ -143,9 +143,18 @@ custody_sha256 = "…"                # what flip recorded in sources/_provenanc
 custody_matches_file = true
 ```
 
-`import-files` refuses a file whose hash differs from its SHA256SUMS line
-unless `--allow-hash-mismatch`, and skips a file already imported (same
-archive path).
+When importing, a filename in a checksum list is relative to that list’s
+directory. An exact archive-relative or absolute path also works. A file
+called `README.md` in a parent list refers to the parent’s own copy.
+Invalid or conflicting checksums for the selected file stop the import.
+
+`import-files` refuses a file whose hash differs from its recorded checksum
+unless `--allow-hash-mismatch` is set. That switch applies only to the list.
+A repeat at the same archive path needs one saved source, a matching file
+digest and consistent custody digest if recorded. A changed file or
+unverifiable previous version needs review. Preserve the earlier record and
+use a distinct path to import a new edition. Files outside an identified
+archive have no archive path and are handled individually.
 
 Why a sidecar and not the source page: flip round-trips unknown frontmatter
 keys (verified on 0.27: a `gps:` block survived `flip grade`, `source read`,
@@ -215,6 +224,16 @@ A third, `living-unstated`, is about privacy: see [gaps.md](gaps.md#who-may-be-l
   exported; the command says how many.
   `--gedcom-version 5.5.1` writes the older format: EDTF qualifications and
   phrases become NOTEs, and long values are split with `CONC`.
+  Marriage events require both people in the selected set. A child may
+  still appear with just one visible parent.
+  `--check-parents` reads the selected rendering before writing. Its JSON
+  counts exact matches of child, parent, role and kind by notebook ID. A
+  loss has reason `kind` for a changed type, `role` for a missing link
+  outside the father and mother slots or `edge` for a missing slotted
+  link. Extra edges, absent endpoints and record errors have separate
+  counts. Omitted people are outside the comparison. This checks the first
+  parse by this version. Later ID matching, proof and notes are separate.
+  Use `--require-parents` for a guarded export with the same check.
 * `flipgen export canvas-slots` — entries in the shape of
   `sources/canvas-layout/slots.json` (`name`, `side`, `path`, `link`, `card`,
   `evidence`, `refs`), keyed by `canvas_key` or `flipgen:<id>`. A fragment to

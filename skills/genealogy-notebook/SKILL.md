@@ -134,9 +134,19 @@ Before searching an archive, pick the lowest-cost path per confirmed fact:
 8. **Select & hand off.** `flip next` shows the genealogy lanes (weak links,
    open identities, missing parents). `flipgen gaps [<person-id>]` lists records
    their dates say should exist, and `flipgen associates` the witnesses and
-   godparents who recur. Turn the best into
+   godparents who recur. Where a Markdown search log exists, use
+   `gaps --search-log FILE --with-history --all`. Compare the scope and
+   controls with the originals and search the log itself for omissions.
+   Keep a refusal, partial reading or failed control open. Check existing
+   unlinked marriage entries without inferring a partner. Turn the best into
    `flip question add … --resolves-via <locator>`. End a session with a crisp
    handoff naming the commit, open review items, and the exact next record.
+
+For tree imports compare `import-gedcom FILE --diff --json` with the
+original, including skipped links and omitted citations. Use a reviewed
+plan only after checking it. Prefer `--stage` for local POSIX imports,
+including `import-files`. Preserve pending work before any recovery.
+See [getting started](../../docs/getting-started.md).
 
 ## Exports & verification
 

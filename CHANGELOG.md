@@ -2,6 +2,120 @@
 
 All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
+## Unreleased
+
+## [0.8.0] - 2026-12-31
+
+**Before upgrading**, finish or discard any pending preview and back up
+the notebook. Recreate each import plan with `--diff --json`. Omitted
+citations and other choices now require explicit review. A changed input
+or notebook can invalidate a plan. The [two-page example](examples/two-pages.ged)
+shows why one birth can have two citations left in the original file.
+
+### Search history and protected edits
+
+- `gaps --search-log FILE` points to possible prior searches. Use
+  `--with-history` to list these suggestions and `search-log` to inspect
+  exact rows. The log cannot change a suggestion's status.
+- `import-files` checks the saved bytes when repeating a path. It checks
+  applicable checksum lists back to the Git root. An explicit override
+  cannot silence conflicting lists, custody or capture receipt differences.
+- `import-gedcom --stage` and `import-files --stage` prepare a write on a
+  private POSIX copy. Review a pending journal before using
+  `undo-interrupted --restore`. Archive integrations can use the same
+  guarded edit and verify quotations against saved editions.
+- `export gedcom --marriage-mentions` can carry individual statements for
+  private review. Entries stay unpaired. The ordinary export still omits
+  them and reports how many will be lost.
+
+### Marriages with no linked partner
+
+- `gaps` distinguishes a missing link between two people from a lack of
+  marriage entries. It points to entries worth reading before another search.
+- `export gedcom` warns when it would omit a marriage or contract because
+  the spouse field is empty or names a missing person. Use
+  `--require-marriage-links` to stop before writing either version.
+
+The [worked case](docs/gaps.md#when-only-one-name-is-known) was prompted by
+[a fixture in mgcrea/mcp-genealogy](https://github.com/mgcrea/mcp-genealogy/blob/421aa012f4bda4806396bbaec498c40216730103/test/gedcom.test.ts#L431-L445)
+(MIT). This implementation and its examples are original.
+
+### Review citations before import
+
+- `import-gedcom --diff` now shows citations left in the file, with
+  separate entries for repeated events and pages. Ordinary writes of
+  trees containing individual or family citations require the matching
+  `--reviewed` plan. Generate a fresh preview after upgrading.
+- The count, field locations and quality labels are visible before and
+  after a write. No automatic transfer or quality conversion.
+
+The [citation preview](docs/getting-started.md#citations-left-in-the-original)
+uses two independent counterexamples. Comparing the duplicate key in
+[brianjbeach/gedcom-mcp-server](https://github.com/brianjbeach/gedcom-mcp-server/blob/4bc5c85b2f76d38fd0ee3035eb2e2fd4a36d1e76/src/gedcom_mcp/model.py#L277-L307)
+(MIT) suggested testing two pages from one book. A separate scale in
+[htayj/gramps-effect-mcp](https://github.com/htayj/gramps-effect-mcp/blob/2ecbbceac29a3c1c578d02c58536616242f81067/test/event-place-citation-source.test.ts#L136-L180)
+(license unconfirmed) prompted the foreign-code test. The recognized strings
+follow [GEDCOM 7 QUAY](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-QUAY).
+The implementation and examples here are original.
+
+### Receiving a tree
+
+- Stop before decoding a tree with an unsupported encoding. Keep Julian
+  dates in the original words. Show unresolved pointers and unrepresented
+  details in the import plan. Check new and existing copies before retrying
+  an interrupted attachment.
+- The source description now retains incoming child statuses when created.
+  Hold challenged, disproven or unfamiliar links for separate assessment.
+  They cannot age the parent or occupy a parent slot in this import.
+
+The [GEDCOM import checks](docs/getting-started.md#an-interrupted-import)
+use original code and invented fixtures. The indicators for broken references
+draw on [python-gedcom7](https://github.com/DavidMStraub/python-gedcom7/tree/eb78d3c1428e212223072ad49ede90cb96054df8)
+by David Straub (MIT). The distinction between a challenge and a refutation
+draws on [gedcom4j](https://github.com/frizbog/gedcom4j/tree/e0aa5da86699cdcd5bc6be995a22a07dcbe25f7f)
+by Matthew R. Harrah (MIT for gedcom4j). We also compared the treatment of
+parent fields and encodings with [Gramps](https://github.com/gramps-project/gramps/tree/b3930eae99a8048aa8060822aef8bef9a3732723)
+by the Gramps contributors (GPL-2.0) and [GEDCOM test files](https://github.com/gedcom7code/test-files/tree/4418c40978bdf9e56bbf612558548d670c590816)
+by gedcom7code (Unlicense). The [GEDCOM 7 specification](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-FAMC-STAT)
+defines the child statuses. No external data or code are included here.
+
+### Added
+- `export gedcom --check-parents` lists the visible parent roles and types
+  that the reader cannot recover from the file. `--require-parents` can
+  stop a write before it touches an output file.
+
+### Changed
+- Check `import-gedcom --diff --json` for reused person references and
+  skipped links. Applying those choices now needs `--reviewed` with that
+  exact plan. Conflicting IDs, cyclic parent links and an unrelated
+  `--source` stop the import. A ZIP must contain only one tree. Two
+  cooperating writers cannot import together. Keep a backup as before.
+
+### Fixed
+- The archive quotation checker distinguishes an unavailable page from a
+  missing quotation. Empty replies, partial downloads and maintenance pages
+  served in place of PDFs now count as unreadable. If the checker cannot
+  establish the archive’s access rules, it skips the host.
+- A child could keep a single-parent family in the export along with
+  marriage details about an omitted spouse. Marriage and contract events
+  now require both spouses in the export.
+- `rel cite` could turn a cautious grade into a stronger one just by
+  recording a rival claim. It preserves a pre-existing, lower grade when
+  both the old and new calculations would raise it. Preview the edit with
+  `--dry-run` and review a proposed promotion with `--accept-grade`.
+- `import-files` checks the path a checksum actually names. A parent directory’s
+  file of the same name no longer supplies a child file’s checksum. Conflicting
+  entries for the same file stop the import.
+- Repeated archive paths require matching saved bytes. A changed or unverified
+  edition needs review. Unrelated files outside a repository can be imported
+  in one invocation.
+- GEDCOM preview and import use a single plan for person IDs and parent links.
+  Inspect similar spellings, reused references and skipped links separately.
+  Earlier previews could report a name match where import added a person,
+  or offer a second link that the importer would skip. Existing notebooks
+  are unchanged. The import still treats links as compiled leads.
+- The archive guide builder now works on Python 3.11 as well as newer versions.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

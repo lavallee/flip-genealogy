@@ -125,6 +125,7 @@ def fetch_bytes(site: str, url: str, *, delay: float = 1.0, timeout: float = 20.
                 ctype = resp.headers.get("Content-Type", "")
                 data = resp.read()
         except urllib.error.HTTPError as exc:
+            exc.close()
             if exc.code == 429:
                 record_cooldown(site)
                 raise ArchiveBlocked(f"{site}: HTTP 429 Too Many Requests (30-min cooldown set)") from None

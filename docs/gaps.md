@@ -14,13 +14,13 @@ flipgen gaps jean-brissette      # one person
 flipgen gaps --everyone --all --json
 ```
 
-For each person it lists the records their own dates say should exist and the
-notebook does not hold:
+It suggests records to look for using the person's dates and the links in
+the notebook.
 
 | Record | Listed when |
 | --- | --- |
 | birth or baptism | there is no such event, or it cites no original or derivative record |
-| marriage | two people share a child and neither has a marriage event |
+| marriage | two people appear as parents of one child and no marriage or contract entry explicitly links them |
 | death or burial | there is no such event |
 | census | an open census fell between two dated traces of the person, and the nearest placed trace on each side is in that country |
 
@@ -35,6 +35,46 @@ the person names the record and the year. It is `not-online` when the coverage r
 so. Both are hidden without `--all`, and so is everything after the first 40 open gaps,
 nearest generation first.
 
+### Read earlier searches
+
+Use `--search-log PATH` with an existing local Markdown log. An archive
+wrapper can opt in for an exact notebook by setting `FLIPGEN_ARCHIVE_BOOK`
+to its absolute path. Only that notebook reads `research/COVERAGE.md` in
+the archive two levels above it. `--no-search-log` skips the log.
+
+```bash
+flipgen gaps --search-log research/COVERAGE.md --with-history --all
+flipgen gaps --search-log research/COVERAGE.md --json
+flipgen search-log --search-log research/COVERAGE.md "Fern Roy"
+flipgen search-log --search-log research/COVERAGE.md --line 12 --expect "$row_sha256"
+```
+
+Inspect the subject, collection, scope, query, result, control and limits.
+A possible match starts with the person's first given name and surname,
+or their given names and surname, at the start of a target or list member.
+Spelling is compared without case, accents or punctuation. For a marriage,
+check which parent matched. Several people may share the same wording.
+A record type must appear in the target, scope or collection. For a census
+we look for the year near the census reference. Ranges are never filled in.
+The result, query, control and notes cannot supply a matching person.
+A row may still be about a different family, event, year or district.
+
+`review_searches` on each gap points by line to `search_log.rows`. Both the
+file and each selected row have SHA-256 digests. If a row moved or changed,
+rerun the report. Only `--with-history` narrows the list to linked suggestions,
+including previously searched rows. The count of suggestions by status always
+covers the whole scope. The log never changes order, search status or grades.
+
+The eight columns are date, target, source, scope, query, report, control
+and notes. The older six are date, line, target, source, report and packet.
+Use ISO dates and escape a pipe inside a cell. Keep the file private.
+`search-log` looks for all the given words anywhere in a dated row, even
+in the control or an unparsed row. Read the original if the layout is
+unfamiliar. A candidate, an interruption and a report of no match in a
+controlled check have different meanings. No label verifies a response.
+Check the original before deciding whether to search again. A lack of
+suggestions gives no assurance that the archive has never been searched.
+
 **What it leaves out.** Living people, and people who may be living, are never
 listed. People whose dates are only in a `note` are counted, not listed, because the
 records may be there; run `flipgen event suggest` first. A census is not listed when the person's country is unknown or changed
@@ -42,6 +82,60 @@ between traces. The last line says how many were left out for each reason.
 
 A gap is a place to look. Registers burn, clerks miss households, and people move
 twice in ten years: never cite a gap as evidence that a record exists.
+
+### When only one name is known
+
+A register might say that Fern married in 1847. Another entry says Pine
+married that year. Even if both are listed as parents of a child, the
+marriages could be to different people. Read the entries before looking
+for a new record. A shared child alone cannot establish a wedding.
+
+When a marriage or contract has no spouse field or the identifier cannot
+be found, the suggestion points to those entries. In JSON,
+`review_marriages` lists each person and the one-based positions in their
+current event list. Recheck after edits. There are no links inferred
+from dates, witnesses or names. The suggestion keeps its search status.
+A later explicit link on either side resolves the suggestion for that
+pair. It leaves any earlier, unlinked entry untouched.
+
+By default both GEDCOM exports omit entries without a resolved partner. The command
+warns with the number of affected entries on people in scope. Use the
+following command to stop before writing if any are found.
+
+```bash
+flipgen export gedcom --require-marriage-links -o family.ged
+```
+
+The same option works with `--gedcom-version 5.5.1` and can be combined
+with `--require-parents`. It does not test whether a wedding happened,
+whether two events describe one ceremony, whether every detail survives,
+or whether a known spouse was omitted deliberately by the sharing settings.
+The separate `--check-parents` report tests only parent links. Keep the
+original notebook. Do not fill in a spouse to make a file export.
+
+### Carry a mention without inventing a couple
+
+To make a **private** copy, use `flipgen export gedcom --marriage-mentions`.
+This adds an individual `EVEN` for each eligible mention. Its `TYPE`
+reads “Marriage mention (no partner linked)” or “Marriage contract mention
+(no partner linked)”. The copy can contain names in quotations, notes and
+source descriptions. Inspect it before sharing anything. Neither the
+default export nor this option provides a privacy review.
+
+The event must have an empty partner field. A reference to a missing or
+excluded person never becomes a mention. The option skips people marked
+private, living or potentially living unless `--include-living` was also
+requested. It keeps the event on its own person even when another entry
+explicitly names a partner. It writes a date only if the reader can recover
+its qualifications. Other date wording stays in a note.
+
+On return, the exact individual label prompts review. Flipgen can recover
+the event for a newly imported person as a compiled lead. It keeps any
+quoted reading in a note and points at the incoming file. It cannot restore
+the original citation or grade, authenticate a transcription, merge into
+an existing person, establish a spouse or prove a death. A different
+program may treat a mention as a generic event or drop it. Retain the
+original notebook and its sources.
 
 ## `flipgen associates`
 

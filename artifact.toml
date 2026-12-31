@@ -1,0 +1,28 @@
+[artifact]
+slug = "flip-genealogy"
+title = "Flip Genealogy"
+description = "Check the evidence behind a family tree, review a GEDCOM import and find an archive."
+kind = "reference-guide"
+form = "collection"
+status = "live"
+created = "2026-12-30"
+updated = "2026-12-30"
+
+[build]
+site = "docs"
+commands = ["python3 -B scripts/build_guide.py --check"]
+
+[verify]
+# The existing Pages shell uses this single analytics script.
+allow_remote = ["https://www.googletagmanager.com/gtm.js"]
+
+[deploy]
+target = "github-pages"
+
+[deploy.github-pages]
+mode = "docs"
+docs_dir = "docs"
+subpath = ""
+own_root = true
+commit = false
+push = false

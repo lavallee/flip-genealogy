@@ -41,6 +41,8 @@ def _parse_ged_point(text: str) -> str | None:
         return None
     day, mon, year, second = m.groups()
     word = re.search(r"[A-Z]+", text.upper())
+    if day and not mon:
+        return None
     if mon and (mon not in _MONTHS or word.group(0) not in _FULL_MONTHS):
         return None
     if second:
@@ -62,14 +64,16 @@ def _set_date(ev: dict, raw: str) -> None:
     date = gedcom_to_edtf(raw)
     if date:
         ev["date"] = date
-    if not date or re.search(r"/|@#DJ|JULIAN", raw.upper()):
+    if not date or re.search(r"/|@#DJ|JULIAN|^(?:INT|EST|CAL)\s", raw.strip().upper()):
         ev["note"] = f"Date in the imported file: {raw.strip()}"
 
 
 def gedcom_to_edtf(raw: str) -> str | None:
     """Convert a GEDCOM date string to flipgen's EDTF subset, or None if unparseable."""
     s = " ".join((raw or "").strip().upper().split())
-    s = re.sub(r"^@#D(?:GREGORIAN|JULIAN)@\s*|^(?:GREGORIAN|JULIAN)\s+", "", s)
+    # Removing a Julian marker would make the same figures look Gregorian.
+    # A calendar conversion needs its own evidence and a qualified date.
+    s = re.sub(r"^@#DGREGORIAN@\s*|^GREGORIAN\s+", "", s)
     s = re.sub(r"^INT\s+(.+?)\s*\(.*\)$", r"ABT \1", s)
     if not s:
         return None
@@ -109,32 +113,69 @@ def gedcom_to_edtf(raw: str) -> str | None:
 
 
 def read_gedcom_text(path: Path) -> str:
-    """Read a .ged file or the first .ged inside an Ancestry/family-tree .zip."""
+    """Read a .ged file or the only .ged inside a tree archive."""
     if path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as zf:
             geds = [n for n in zf.namelist() if n.lower().endswith(".ged")]
             if not geds:
                 raise SystemExit(f"{path}: zip archive contains no .ged file")
-            return zf.read(geds[0]).decode("utf-8-sig", errors="replace")
-    return path.read_text(encoding="utf-8-sig", errors="replace")
+            if len(geds) != 1:
+                raise SystemExit(f"{path}: multiple trees. Choose a single .ged to inspect and import.")
+            raw = zf.read(geds[0])
+    else:
+        raw = path.read_bytes()
+    # Invented controls motivated by Gramps b3930eae99a8 (GPL-2.0)
+    # and gedcom7code/test-files 4418c40978bd (Unlicense). No copied fixtures.
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise SystemExit(
+            f"{path.name}: invalid UTF-8 near byte {error.start}. Keep the original. "
+            "Check the encoding and review a separate UTF-8 copy."
+        ) from None
+    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029\ufffd]", text):
+        raise SystemExit(f"{path.name}: unexpected text separator or replacement character. "
+                         "Check the encoding and keep the original.")
+    header = re.split(r"(?m)^0 (?!HEAD\b)", text.replace("\r","\n"), maxsplit=1)[0]
+    for match in re.finditer(r"(?im)^1[ \t]+CHAR[ \t]+(\S+)", header):
+        encoding = match.group(1).upper()
+        if encoding in ("UTF-8", "UTF8") or (encoding == "ASCII" and text.isascii()):
+            continue
+        raise SystemExit(f"{path.name}: check the declared encoding. Keep the original and "
+                         "review a separate UTF-8 copy before importing.")
+    return text
 
 
 def parse_gedcom(text: str) -> dict:
     """Parse GEDCOM text into normalized {individuals, families, sources}."""
     records: list[dict] = []
+    problems: list[dict] = []
     stack: list[tuple[int, dict]] = []
     for lineno, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line:
             continue
         m = _LINE_RE.match(line)
-        if not m:
+        if not m or len(m.group(1)) > 3:
+            problems.append({"reason": "unreadable-line", "line": lineno})
             continue
         level = int(m.group(1))
+        if level > 64 or level > len(stack):
+            problems.append({"reason": "invalid-depth", "line": lineno})
+            continue
         xref = m.group(2)
         tag = m.group(3).upper()
         val = (m.group(4) or "").strip()
         node = {"level": level, "xref": xref, "tag": tag, "value": val, "children": [], "line": lineno}
+        if tag == "QUAY" and (raw != line or (m.group(4) or "") != val):
+            node["normalized"] = True
+        if level and xref:
+            problems.append({"reason": "nested-xref", "line": lineno})
+        if tag in ("CONT", "CONC") and (not stack or level != len(stack)):
+            problems.append({"reason": "orphan-continuation", "line": lineno})
+            continue
+        if tag in ("CONT", "CONC"):
+            stack[-1][1]["continued"] = True
         if tag == "CONT" and stack:
             stack[-1][1]["value"] = (stack[-1][1]["value"] + "\n" + val).strip("\n")
             continue
@@ -153,9 +194,40 @@ def parse_gedcom(text: str) -> dict:
     families: dict[str, dict] = {}
     sources: dict[str, dict] = {}
 
+    # Record ambiguous input before building any dictionary that might hide it.
+    from .gedcom_fields import inspect_fields, mention
+    fields, blockers, citations = inspect_fields(records, problems, _TAG_TO_EVENT)
+    seen, refs = {}, {}
     for rec in records:
         tag = rec["tag"]
         xref = rec["xref"]
+        if xref:
+            if xref in seen:
+                blockers.append({"reason": "duplicate-xref", "xref": xref, "line": rec["line"],
+                                 "prior_line": seen[xref]})
+            seen[xref] = rec["line"]
+        if tag == "INDI" and xref:
+            keys = [c["value"] for c in rec["children"] if c["tag"] == "REFN" and c["value"]]
+            if len(set(keys)) > 1:
+                blockers.append({"reason": "multiple-references", "xref": xref, "keys": keys})
+            pedigrees = {}
+            for entry in rec["children"]:
+                if entry["tag"] == "FAMC" and entry["value"]:
+                    codes = pedigrees.setdefault(entry["value"], set())
+                    codes.update(n["value"].upper() for n in entry["children"] if n["tag"] == "PEDI")
+            for fam_ref, codes in pedigrees.items():
+                if len(codes) > 1:
+                    blockers.append({"reason": "conflicting-pedigree", "xref": xref,
+                                     "family": fam_ref, "kinds": sorted(codes)})
+            for key in sorted(set(keys)):
+                if key in refs and refs[key] != xref:
+                    blockers.append({"reason": "duplicate-reference", "key": key, "xref": xref,
+                                     "other": refs[key]})
+                refs[key] = xref
+        if tag == "FAM" and xref:
+            for slot in ("HUSB", "WIFE"):
+                if sum(c["tag"] == slot for c in rec["children"]) > 1:
+                    blockers.append({"reason": "repeated-role", "family": xref, "slot": slot})
         if tag == "INDI" and xref:
             given, surname, variants = "", "", []
             sex = "U"
@@ -163,6 +235,8 @@ def parse_gedcom(text: str) -> dict:
             refn = None
             famc, fams = [], []
             kinds: dict[str, str] = {}
+            status: dict[str, list[dict]] = {}
+            details = []
             notes: list[str] = []
             for ch in rec["children"]:
                 t = ch["tag"]
@@ -190,6 +264,13 @@ def parse_gedcom(text: str) -> dict:
                     refn = ch["value"]
                 elif t == "FAMC" and ch["value"]:
                     famc.append(ch["value"])
+                    for field in ch["children"]:
+                        if field["tag"] == "STAT":
+                            status.setdefault(ch["value"], []).append(
+                                {"child": xref, "family": ch["value"], "line": field["line"],
+                                 "status": field["value"]})
+                        if field["tag"] in ("_FREL", "_MREL", "FREL", "MREL"):
+                            details.append(ch["value"])
                     how = next((c["value"].upper() for c in ch["children"] if c["tag"] == "PEDI"), "")
                     if how in _PEDI:
                         kinds[ch["value"]] = _PEDI[how]
@@ -197,8 +278,9 @@ def parse_gedcom(text: str) -> dict:
                     notes.append(ch["value"])
                 elif t == "FAMS" and ch["value"]:
                     fams.append(ch["value"])
-                elif t in _TAG_TO_EVENT:
-                    ev = {"type": _TAG_TO_EVENT[t]}
+                elif t in _TAG_TO_EVENT or mention(ch):
+                    unpaired = mention(ch)
+                    ev = {"type": unpaired or _TAG_TO_EVENT[t]}
                     for sub in ch["children"]:
                         if sub["tag"] == "DATE" and sub["value"]:
                             _set_date(ev, sub["value"])
@@ -208,6 +290,13 @@ def parse_gedcom(text: str) -> dict:
                             m_age = re.search(r"\d+", sub["value"])
                             if m_age:
                                 ev["age"] = int(m_age.group(0))
+                    if unpaired:
+                        # Keep reported words as notes from the incoming tree.
+                        # An attachment alone cannot authenticate a transcription.
+                        remarks = [field["value"] for field in ch["children"]
+                                   if field["tag"] == "NOTE" and field["value"]]
+                        ev["note"] = "\n".join(filter(None, ["Mention in an imported tree. No partner linked.",
+                                                            ev.get("note"), *remarks]))
                     events.append(ev)
             individuals[xref] = {
                 "xref": xref,
@@ -219,12 +308,15 @@ def parse_gedcom(text: str) -> dict:
                 "events": events,
                 "famc": famc,
                 "kinds": kinds,
+                "status": status,
+                "individual_kinds": details,
                 "notes": notes,
                 "fams": fams,
             }
         elif tag == "FAM" and xref:
             husb, wife = None, None
             children = []
+            individual_kinds = []
             events = []
             for ch in rec["children"]:
                 t = ch["tag"]
@@ -234,6 +326,8 @@ def parse_gedcom(text: str) -> dict:
                     wife = ch["value"]
                 elif t == "CHIL":
                     children.append(ch["value"])
+                    if any(s["tag"] in ("_FREL", "_MREL", "FREL", "MREL") for s in ch["children"]):
+                        individual_kinds.append(ch["value"])
                 elif t in ("MARR", "MARC"):
                     ev = {"type": _TAG_TO_EVENT[t]}
                     for sub in ch["children"]:
@@ -242,7 +336,10 @@ def parse_gedcom(text: str) -> dict:
                         elif sub["tag"] == "PLAC" and sub["value"]:
                             ev["place"] = sub["value"]
                     events.append(ev)
-            families[xref] = {"xref": xref, "husb": husb, "wife": wife, "children": children, "events": events}
+            if husb and husb == wife:
+                blockers.append({"reason": "same-spouse", "family": xref, "xref": husb})
+            families[xref] = {"xref": xref, "husb": husb, "wife": wife, "children": children,
+                              "individual_kinds": individual_kinds, "events": events}
         elif tag == "SOUR" and xref:
             title = next((c["value"] for c in rec["children"] if c["tag"] == "TITL"), xref)
             sources[xref] = {"xref": xref, "title": title}
@@ -252,10 +349,8 @@ def parse_gedcom(text: str) -> dict:
         ind["notes"] = [shared.get(n, "") if _PTR_RE.match(n) else n for n in ind["notes"]]
         ind["notes"] = [n for n in ind["notes"] if n]
 
-    def cited(node: dict) -> int:
-        return (node["level"] > 0 and node["tag"] == "SOUR") + sum(map(cited, node["children"]))
-    return {"individuals": individuals, "families": families, "sources": sources,
-            "citations": sum(cited(r) for r in records if r["tag"] in ("INDI", "FAM"))}
+    return {"individuals": individuals, "families": families, "sources": sources, "blockers": blockers,
+            "input_fields": fields, "citations": len(citations), "citation_details": citations}
 
 
 def _slug_for_indi(ind: dict, used: set[str]) -> str:
@@ -279,6 +374,28 @@ def _slug_for_indi(ind: dict, used: set[str]) -> str:
     return cand
 
 
+def family_hold(ind: dict, family: str, fam: dict, child: str) -> str | None:
+    """Assess only whether this imported link is fit even to be a lead."""
+    # Matthew R. Harrah, gedcom4j e0aa5da86699 (MIT). Idea only.
+    # A challenged link and a disproven one have different histories.
+    reports = ind.get("status", {}).get(family, ())
+    if reports and (len(reports) != 1 or reports[0]["status"].upper() != "PROVEN"):
+        return "family-status"
+    if family in ind.get("individual_kinds", ()) or child in fam.get("individual_kinds", ()):
+        return "individual-parent-kind"
+    return None
+
+
+def bound(events):
+    # An earliest possible year alone supplies no latest possible year.
+    for ev in events or ():
+        s = ev.get("date") or ""
+        if s and not s.endswith("/.."):
+            years = re.findall(r"\d{4}", s)
+            if years:
+                yield max(map(int, years))
+
+
 def born_by(parsed: dict) -> dict[str, int]:
     """The latest year each person can have been born, where the file's dates say.
 
@@ -286,16 +403,19 @@ def born_by(parsed: dict) -> dict[str, int]:
     born at least twelve years before a child."""
     out: dict[str, int] = {}
     for xref, ind in parsed["individuals"].items():
-        years = [max(map(int, re.findall(r"\d{4}", ev["date"]))) for ev in ind.get("events") or [] if ev.get("date")]
-        for fam in ind.get("fams") or []:
-            years += [max(map(int, re.findall(r"\d{4}", ev["date"])))
-                      for ev in (parsed["families"].get(fam) or {}).get("events") or [] if ev.get("date")]
+        # A marriage mentioned without a partner cannot clear a privacy flag.
+        years = list(bound(ev for ev in ind.get("events", ()) if ev.get("type") not in ("marriage", "marriage-contract")))
+        for key in ind.get("fams") or []:
+            fam = parsed["families"].get(key) or {}
+            if xref in (fam.get("husb"), fam.get("wife")):
+                years.extend(bound(fam.get("events")))
         if years:
             out[xref] = min(years)
     for _ in range(len(parsed["individuals"])):
         moved = False
-        for fam in parsed["families"].values():
-            kids = [out[c] - 12 for c in fam["children"] if c in out]
+        for key, fam in parsed["families"].items():
+            kids = [out[c] - 12 for c in fam["children"] if c in out and
+                    not family_hold(parsed["individuals"][c], key, fam, c)]
             for px in (fam.get("husb"), fam.get("wife")):
                 if kids and px in parsed["individuals"] and min(kids) < out.get(px, 9999):
                     out[px] = min(kids)
@@ -313,55 +433,83 @@ def looks_living(ind: dict, latest_birth: int | None, today: dt.date | None = No
     return latest_birth is None or (today or dt.date.today()).year - latest_birth < 100
 
 
-def diff_gedcom(nb: model.Notebook, text: str) -> dict:
-    """Compare a GEDCOM file against an existing notebook without writing anything."""
-    parsed = parse_gedcom(text)
+def plan_import(nb: model.Notebook, parsed: dict) -> dict:
+    """Describe the writes from this snapshot. A name is a prompt to look, never a match."""
+    def name_key(name):
+        return model.slugify(name.get("given", "")), model.slugify(name.get("surname", ""))
+
     used = set(nb.people)
-    existing_by_key: dict[tuple[str, str], str] = {}
-    for pid, p in nb.people.items():
-        nm = p.get("name") or {}
-        key = (model.slugify(nm.get("given", "")), model.slugify(nm.get("surname", "")))
+    existing = {}
+    for pid, person in nb.people.items():
+        key = name_key(person.get("name") or {})
         if key[0]:
-            existing_by_key[key] = pid
+            existing.setdefault(key, []).append(pid)
 
-    new_people, matched_people = [], []
-    xref_to_pid: dict[str, str] = {}
+    new_people, matched_people, candidates = [], [], []
+    people = {}
     for xref, ind in parsed["individuals"].items():
-        if ind.get("refn") and ind["refn"] in nb.people:
-            pid = ind["refn"]
-            xref_to_pid[xref] = pid
-            matched_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
+        name = f"{ind['given']} {ind['surname']}".strip()
+        ref = ind.get("refn")
+        if ref and ref in nb.people:
+            people[xref] = ref
+            matched_people.append({"xref": xref, "pid": ref, "name": name,
+                                   "existing_name": nb.display_name(ref), "by": "REFN"})
             continue
-        key = (model.slugify(ind.get("given", "")), model.slugify(ind.get("surname", "")))
-        if key in existing_by_key:
-            pid = existing_by_key[key]
-            xref_to_pid[xref] = pid
-            matched_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
-        else:
-            pid = _slug_for_indi(ind, used)
-            xref_to_pid[xref] = pid
-            new_people.append({"xref": xref, "pid": pid, "name": f"{ind['given']} {ind['surname']}".strip()})
+        people[xref] = pid = _slug_for_indi(ind, used)
+        new_people.append({"xref": xref, "pid": pid, "name": name})
+        hits = existing.get(name_key(ind))
+        if hits:
+            candidates.append({"xref": xref, "pid": pid, "existing": sorted(hits)})
 
-    existing_links = {(r.get("child"), r.get("parent"), r.get("role")) for r in nb.relationships.values()}
-    new_links = []
-    for fam in parsed["families"].values():
+    new_links, skipped = [], []
+    reserved = {}
+    occupied = {(r.get("child"), r.get("role")): r for r in nb.relationships.values()}
+    for family, fam in parsed["families"].items():
         for ch in fam["children"]:
-            cid = xref_to_pid.get(ch)
-            if not cid:
-                continue
+            cid = people.get(ch)
             for role, px in (("father", fam.get("husb")), ("mother", fam.get("wife"))):
-                if px and px in xref_to_pid:
-                    pid = xref_to_pid[px]
-                    if (cid, pid, role) not in existing_links:
-                        new_links.append({"child": cid, "parent": pid, "role": role})
-
+                if not px:
+                    continue
+                pid = people.get(px)
+                if not cid or not pid:
+                    skipped.append({"family": family, "role": role, "child_xref": ch,
+                                    "parent_xref": px, "reason": "missing-person"})
+                    continue
+                rid = f"{cid}--{role}"
+                kind = parsed["individuals"][ch]["kinds"].get(family)
+                row = {"child": cid, "parent": pid, "role": role, **({"kind": kind} if kind else {})}
+                prior = reserved.get(rid) or occupied.get((cid, role))
+                hold = family_hold(parsed["individuals"][ch], family, fam, ch)
+                if hold:
+                    detail = {"prior": {k: prior.get(k) for k in ("parent", "role", "kind")}} if prior else {}
+                    skipped.append({**row, "family": family, "reason": hold, **detail})
+                    continue
+                path = model.record_path(nb.root, "relationships", rid)
+                if prior or rid in nb.relationships or path.exists() or path.is_symlink():
+                    reason = "already-planned" if rid in reserved else "occupied"
+                    detail = {"prior": {k: prior.get(k) for k in ("parent", "role", "kind")}} if prior else {}
+                    skipped.append({**row, "family": family, "reason": reason, **detail})
+                    continue
+                reserved[rid] = row
+                new_links.append(row)
     return {
+        "family_status": [r for i in parsed["individuals"].values()
+                          for statuses in i.get("status", {}).values() for r in statuses],
+        "citations_not_imported": parsed["citations"],
+        "citation_details": parsed["citation_details"],
         "gedcom_people": len(parsed["individuals"]),
         "gedcom_families": len(parsed["families"]),
         "matched_people": matched_people,
+        "name_candidates": candidates,
         "new_people": new_people,
         "new_links": new_links,
+        "skipped_links": skipped,
     }
+
+
+def diff_gedcom(nb: model.Notebook, text: str) -> dict:
+    """Preview an import without writing to the notebook."""
+    return plan_import(nb, parse_gedcom(text))
 
 
 def to_551(text: str) -> str:
@@ -413,7 +561,7 @@ def validate_gedcom7(text: str) -> list[dict]:
     and valid SEX/QUAY values.
     """
     findings: list[dict] = []
-    lines = [(i, l.rstrip("\r\n")) for i, l in enumerate(text.splitlines(), 1) if l.strip()]
+    lines = [(i, line.rstrip("\r\n")) for i, line in enumerate(text.splitlines(), 1) if line.strip()]
     if not lines:
         return [{"level": "ERROR", "code": "empty", "line": 1, "message": "empty GEDCOM file"}]
 

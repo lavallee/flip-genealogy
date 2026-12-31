@@ -66,3 +66,31 @@ the record evidence can be direct and original and the link still derives
 *probable* until the identity record is concluded `resolved`. An identity
 record must name agreeing facts and what would break it (`identity-untestable`
 otherwise), and its `would_close` list feeds `flip next`.
+
+## Editing an existing link
+
+Suppose the link says `compiled-only`, but an earlier change to the
+classification of a source means the rule now gives `documented`. Recording
+a rival claim should keep that discrepancy visible. `flipgen rel cite`
+calculates the grade on the existing and proposed evidence. If both
+calculations are stronger than the stated grade, the command records the
+edit, keeps the stated grade and prints the proposed grade. `flipgen check`
+will still warn. A weaker result takes effect as usual. A new result from
+a previously agreed grade also takes effect as usual.
+
+```sh
+flipgen rel cite LINK --rival C2 --dry-run
+flipgen rel cite LINK --rival C2
+flipgen grade LINK
+```
+
+Read the supporting and contrary records. Check who supplied the
+information and whether the classification fits this entry. Correct
+mistakes at their source. If the stronger grade is warranted, pass the
+reviewed result explicitly, for example `flipgen rel cite LINK --accept-grade
+documented`. You can include the flag in the original edit. It must match
+the rule’s current result or the command stops before writing the claim or
+link. The check compares labels. It cannot detect a new file that yields the
+same label, determine independence or replace a review of the evidence.
+A missing identity must be resolved before this edit. The rule, importers
+and the grades stored elsewhere stay unchanged.

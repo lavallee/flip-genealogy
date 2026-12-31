@@ -1,5 +1,6 @@
 """What a GEDCOM import keeps, and what a name search matches."""
 import datetime as dt
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,14 +61,14 @@ class DateTests(unittest.TestCase):
     def test_dates_programs_write(self):
         for raw, want in {
             "11 February 1731": "1731-02-11", "3 Sept 1755": "1755-09-03", "11 FEB 1731/32": "1732-02-11",
-            "FEB 1799/00": "1800-02", "@#DJULIAN@ 5 MAR 1700": "1700-03-05", "JAN-FEB-MAR 1880": "[1880-01..1880-03]",
+            "FEB 1799/00": "1800-02", "@#DGREGORIAN@ 5 MAR 1700": "1700-03-05", "JAN-FEB-MAR 1880": "[1880-01..1880-03]",
             "Q4 1880": "[1880-10..1880-12]", "FROM 1880 TO 1890": "1880/1890", "INT 1850 (about 30)": "1850~",
             "ABT 1850": "1850~", "BET 1850 AND 1852": "[1850..1852]",
         }.items():
             self.assertEqual(gedcom_io.gedcom_to_edtf(raw), want, raw)
 
     def test_dates_it_must_not_guess(self):
-        for raw in ("after the harvest", "11 FEB 1731/45", "3 MARZO 1850", "@#DHEBREW@ 1 NSN 5600", "@#DFRENCH R@ 1 VEND 4"):
+        for raw in ("JULIAN 5 MAR 1700", "@#DJULIAN@ 5 MAR 1700", "5 1700", "after the harvest", "11 FEB 1731/45", "3 MARZO 1850", "@#DHEBREW@ 1 NSN 5600", "@#DFRENCH R@ 1 VEND 4"):
             self.assertIsNone(gedcom_io.gedcom_to_edtf(raw), raw)
 
 
@@ -93,7 +94,13 @@ class ImportTests(Copy):
         with tempfile.TemporaryDirectory() as d:
             ged = Path(d) / "in.ged"
             ged.write_text(FILE)
-            code, out, err = self.fg("import-gedcom", str(ged))
+            args = ("import-gedcom", str(ged))
+            code, preview, err = self.fg(*args, "--diff", "--json")
+            self.assertEqual(code, 0, err)
+            plan = json.loads(preview)
+            self.assertEqual(plan["citations_not_imported"], 1)
+            self.assertIn("citation-loss", plan["needs_review"])
+            code, out, err = self.fg(*args, "--reviewed", plan["plan_sha256"])
         self.assertEqual(code, 0, err)
         self.assertIn("1 source citation(s) in the file were not imported", out)
         self.assertIn("1 date(s) could not be read", out)

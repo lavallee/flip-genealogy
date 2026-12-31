@@ -107,7 +107,16 @@ def _recorded(nb: Notebook, person: dict, types: tuple[str, ...]) -> tuple[bool,
     return bool(events), any(nb.source_class(r) in gps.RECORD_CLASSES for r in refs)
 
 
-def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[list[dict], dict]:
+def unlinked_marriages(person: dict, notebook: Notebook) -> list[int]:
+    """One-based positions in this exact record. Never infer a partner from a child or a date."""
+    return [
+        n for n, event in enumerate(person.get("event") or [], 1)
+        if event.get("type") in ("marriage", "marriage-contract")
+        and (not event.get("spouse") or event["spouse"] not in notebook.people)
+    ]
+
+
+def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False, *, history=None) -> tuple[list[dict], dict]:
     """Expected records the notebook does not hold, and what could not be tested.
 
     Covers the proband's ancestors, or one person, or everyone. Living people, and
@@ -120,7 +129,7 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
     skipped = {"living_or_unstated": 0, "dates_only_in_notes": 0, "census_place_unknown": 0, "people_without_two_dates": 0}
 
     def add(who: str, record: str, when: str, why: str, words: tuple[str, ...], year: int | None = None,
-            place: str | None = None) -> None:
+            place: str | None = None, other: str | None = None) -> None:
         status, seen = _status(nb, who, words, year)
         row = {"person": who, "name": nb.display_name(who), "generation": line.get(who), "record": record,
                "when": when, "status": status, "why": why}
@@ -128,6 +137,8 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
             row["place"] = place
         if seen:
             row["searched_in"] = seen
+        if history is not None:
+            history.attach(row, other)
         out.append(row)
 
     for who in scope:
@@ -156,8 +167,28 @@ def gaps(nb: Notebook, pid: str | None = None, everyone: bool = False) -> tuple[
             couple = frozenset((who, spouse))
             if not pair and couple not in couples:  # one row per couple
                 couples.add(couple)
-                add(who, "marriage", "date unknown", f"shares a child with {nb.display_name(spouse)}, "
-                    "and neither has a marriage event", ("marriage",))
+                reason = (f"listed as a parent alongside {nb.display_name(spouse)}. "
+                          "No marriage or contract entry links these two people.")
+                # Keep each statement on the person where it was recorded. Other
+                # partners, matching dates and repeated entries prove no link.
+                review = []
+                hints = []
+                for key, label in ((who, "this person"), (spouse, "the other parent")):
+                    entry = nb.people.get(key)
+                    if not entry or entry.get("living") or key in maybe:
+                        continue
+                    positions = unlinked_marriages(entry, nb)
+                    if positions:
+                        review.append({"person": key, "events": positions})
+                        what = "event" if len(positions) == 1 else "events"
+                        hints.append(f"{what} {', '.join(map(str, positions))} on {label}")
+                if review:
+                    reason += " Check " + " and ".join(hints) + " for a missing spouse link before searching."
+                eligible = spouse in nb.people and not nb.people[spouse].get("living") and spouse not in maybe
+                add(who, "marriage", "date unknown", reason, ("marriage",),
+                    other=spouse if eligible else None)
+                if review:
+                    out[-1]["review_marriages"] = review
         if not _recorded(nb, person, ("death", "burial"))[0]:
             last = f"after {seen[-1][0]}" if seen else "date unknown"
             add(who, "death or burial", last, "no death or burial event", ("death", "burial"))

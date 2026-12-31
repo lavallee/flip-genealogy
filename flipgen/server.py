@@ -12,7 +12,6 @@ redaction follows whatever was exported into `data.json`.
 from __future__ import annotations
 
 import json
-import mimetypes
 import posixpath
 import threading
 import tomllib

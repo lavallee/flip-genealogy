@@ -722,7 +722,7 @@ def build_site_data(
             ledger_rows=ledger_rows,
         )
         p_packets = prof["packets"]
-        p_ledger = [l["id"] for l in prof["ledger"]]
+        p_ledger = [entry["id"] for entry in prof["ledger"]]
         extra_bios = bio_by_person.get(pid) or []
         narratives = []
         sidebars = []
