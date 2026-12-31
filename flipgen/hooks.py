@@ -60,7 +60,7 @@ def main(argv: list[str]) -> int:
             return 0
         print(json.dumps({"protocol": PROTOCOL, "items": frontier.items(nb)}, ensure_ascii=False))
     else:
-        print(f"usage: python3 -m flipgen.hooks check|frontier", file=sys.stderr)
+        print("usage: python3 -m flipgen.hooks check|frontier", file=sys.stderr)
         return 2
     return 0
 

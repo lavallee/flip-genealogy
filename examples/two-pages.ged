@@ -1,0 +1,15 @@
+0 HEAD
+1 SOUR FlipGenealogyExample
+1 GEDC
+2 VERS 7.0
+0 @I1@ INDI
+1 NAME Fern /Rowan/
+1 BIRT
+2 DATE 7 MAY 1874
+2 SOUR @S1@
+3 PAGE 18
+2 SOUR @S1@
+3 PAGE 42
+0 @S1@ SOUR
+1 TITL Fictional town register
+0 TRLR

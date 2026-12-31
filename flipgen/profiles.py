@@ -312,7 +312,7 @@ def synthesize_profile(
     rich_corpus = " ".join(
         [name, combined_bio]
         + [e["text"] for e in excerpts]
-        + [l["summary"] for l in ledger_hits]
+        + [entry["summary"] for entry in ledger_hits]
     )
     vitals = parse_vitals(combined_bio, events, birth_window)
     occupations = extract_occupations(rich_corpus)

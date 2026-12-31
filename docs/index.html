@@ -33,7 +33,7 @@
 <header class="lf-bar">
   <div class="lf-wrap">
    <nav class="lf-nav" aria-label="Primary">
-    <div class="lf-id"><a class="lf-brand" href="index.html"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">flip-genealogy</span></a> <span class="lf-ver">v0.7.0</span></div>
+    <div class="lf-id"><a class="lf-brand" href="index.html"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">flip-genealogy</span></a> <span class="lf-ver">v0.8.0</span></div>
     <div class="lf-links">
       <a href="index.html#quickstart">Quickstart</a>
       <a href="index.html#demo">Demo</a>
@@ -53,9 +53,9 @@
     <section class="adm-hero">
       <h1>Every link in your family tree carries its proof.</h1>
       <p class="adm-lede">
-        flip-genealogy holds a local-first family-line notebook to the Genealogical Proof Standard:
-        link grades derived by rule, explicit identity records, negative searches, and SHA-256
-        archive custody.
+        Trace a parent link back to its records. Use the Genealogical Proof Standard
+        to see what’s still in doubt and decide where to look next.
+        Your notebook stays in plain files on your computer.
       </p>
 
       <div class="adm-cta-row">
@@ -63,6 +63,8 @@
         <a class="adm-btn-primary" href="demo-tree.html" target="_blank" rel="noopener">Open the example tree</a>
         <a class="adm-btn-ghost" href="archives/index.html">Archive guide</a>
       </div>
+
+      <p class="adm-eyebrow"><a href="#preview">Try a GEDCOM import preview</a> · See which citations would stay behind.</p>
 
       <div class="adm-panel" id="demo">
         <div class="adm-panel-bar">
@@ -81,6 +83,38 @@
 </div>
 
 <main class="adm-main">
+  <section id="preview" class="section" aria-labelledby="preview-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="preview-title">One birth, two citations</h2>
+        <p class="section-lede">A fictional tree gives Fern Rowan’s birthday as 7 May 1874.
+          Someone cited pages 18 and 42 of the same town register.
+          If you import the tree, can you still tell which pages to check?</p>
+        <details class="preview-answer">
+          <summary>Show the import preview</summary>
+          <p><strong>Both citations stay in the original file.</strong>
+            Lines 9 and 11 point to the register. Lines 10 and 12 give the two pages.
+            The import would record the tree as a lead. Keep the file and read both
+            pages before deciding what supports the date.</p>
+          <p>Look for <code>citation-loss</code> in <code>needs_review</code>.
+            Review the full plan before approving a write. A changed file needs a fresh preview.</p>
+        </details>
+        <p><a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/getting-started.md#citations-left-in-the-original">How to check a citation</a>
+          · <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/getting-started.md#prepare-a-write-on-a-private-copy">Stage a private copy</a></p>
+      </div>
+      <div>
+        <h3>Try the example locally</h3>
+        <p>Run this from the <a href="#quickstart">cloned repository</a>.
+          The preview reads the <a href="https://github.com/lavallee/flip-genealogy/blob/main/examples/two-pages.ged">sample GEDCOM</a>
+          without changing the notebook.</p>
+        <div class="adm-cmdbar preview-cmd"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>flipgen --notebook examples/fixture-notebook import-gedcom examples/two-pages.ged --diff --json</span></code><button type="button" class="adm-copy-btn">Copy</button></div>
+        <p>In the result, <code>citation_details</code> lists each reference
+          separately. For a real tree, keep the preview private. It can contain names.</p>
+        <a href="https://github.com/lavallee/flip-genealogy/releases/tag/v0.8.0">Release notes and upgrade instructions</a>
+      </div>
+    </div>
+  </section>
+
   <section id="gps" class="section">
     <div class="wrap two-col">
       <div>
@@ -130,10 +164,10 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
 
   <section id="tools" class="section">
     <div class="wrap">
-      <h2>The v0.7.0 research toolkit</h2>
+      <h2>The research toolkit</h2>
       <p class="section-lede">
-        Everything runs locally over plain-text TOML and Markdown inside a <code>flip</code>
-        notebook, keeping canonical SHA-256 receipts for every scan and citation.
+        Keep the tree, evidence and search history together in a <code>flip</code> notebook.
+        Inspect the source behind a conclusion before sharing the tree.
       </p>
       <div class="adm-table-wrap"><table class="ledger">
         <thead>
@@ -151,6 +185,16 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
             <td>List the records a person's own dates say should exist and you have not found, the originals behind the copies you cite and where to get them, and the witnesses and godparents who recur beside a family.</td>
           </tr>
           <tr>
+            <th scope="row"><a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/gaps.md#read-earlier-searches">Earlier searches</a></th>
+            <td><code>gaps --search-log</code> · <code>search-log</code></td>
+            <td>Read the earlier entry alongside a suggestion. A match gives you a place to look and leaves the suggestion open.</td>
+          </tr>
+          <tr>
+            <th scope="row">Changed sources</th>
+            <td><code>import-files --stage</code></td>
+            <td>Check a repeated path against saved bytes, catch conflicting checksums and prepare the edit on a private copy on POSIX systems.</td>
+          </tr>
+          <tr>
             <th scope="row">Single-file HTML viewer</th>
             <td><code>flipgen export html</code></td>
             <td>Share a pedigree tree, 240° radial fan chart (with empty wedges for missing parents), kinship pathfinder, and GPS proof drawer in one offline file.</td>
@@ -158,7 +202,7 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
           <tr>
             <th scope="row">GEDCOM 5.5.1 / 7.0</th>
             <td><code>import-gedcom</code> · <code>validate-gedcom</code> · <code>export gedcom</code></td>
-            <td>Import existing <code>.ged</code>/<code>.zip</code> trees safely as <code>compiled-only</code> leads (with <code>--diff</code> preview), export GEDCOM 7.0 or 5.5.1, and validate structure.</td>
+            <td>Preview omitted citations and parent links before importing leads. Before exporting, check <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/getting-started.md#will-a-family-link-survive">parent roles</a> and <a href="https://github.com/lavallee/flip-genealogy/blob/main/docs/gaps.md#when-only-one-name-is-known">unpaired marriage entries</a>.</td>
           </tr>
           <tr>
             <th scope="row">Family site &amp; book</th>
@@ -198,56 +242,39 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
   <section id="compare" class="section">
     <div class="wrap">
       <h2>How flip-genealogy compares</h2>
-      <div class="adm-table-wrap"><table class="ledger wide">
+      <p class="section-lede">Start with a question you actually face. Each link opens the evidence and limits for a specific version of another tool.</p>
+      <div class="adm-table-wrap"><table class="ledger">
         <thead>
-          <tr>
-            <th>Capability</th>
-            <th>flip-genealogy</th>
-            <th>Ancestry / FamilySearch</th>
-            <th>Gramps</th>
-            <th><a href="https://github.com/pmaiorana/agentree">agentree</a></th>
-          </tr>
+          <tr><th scope="col">Question</th><th scope="col">Flip Genealogy</th><th scope="col">Another approach</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Rule-derived GPS link grades</th>
-            <td>Yes — machine-checked on every run</td>
-            <td>No — all links look equal</td>
-            <td>Manual confidence only</td>
-            <td>No grades: lead, confirmed or rejected, after a skeptic review</td>
+            <th scope="row">Did the source change?</th>
+            <td>The importer compares the saved bytes when a path is reused. It also checks which file a checksum actually names.</td>
+            <td><a href="https://genealogy.lyra-forge.com/sources/github-pmaiorana-agentree#note-9ad184e2007a">Agentree</a> checks the files listed in a manifest and looks for extra files in the archive.</td>
           </tr>
           <tr>
-            <th scope="row">Explicit identity records</th>
-            <td>Yes — with <code>would-break</code> &amp; <code>would-close</code></td>
-            <td>No</td>
-            <td>Free-text notes</td>
-            <td>In each find&rsquo;s proof and skeptic notes</td>
+            <th scope="row">What does a failed search mean?</th>
+            <td>A coverage entry records the place, years, record type and what was read. You can inspect earlier log entries before trying again.</td>
+            <td><a href="https://genealogy.lyra-forge.com/sources/github-starl3xx-ethical-genealogy-agent-kit#note-c8b7b27b6077">The ethical genealogy kit</a> checks for a known match and rejects a refusal as evidence of absence.</td>
           </tr>
           <tr>
-            <th scope="row">Negative searches &amp; coverage</th>
-            <td>First-class (<code>flip pass</code> + <code>coverage</code>)</td>
-            <td>No</td>
-            <td>Manual notes</td>
-            <td>Yes — a coverage table of every search</td>
+            <th scope="row">Which evidence supports a parent link?</th>
+            <td>The grade depends on the source, how directly it bears on the link, the identity decision and any conflicting evidence.</td>
+            <td><a href="https://genealogy.lyra-forge.com/sources/github-starl3xx-ethical-genealogy-agent-kit#note-44aa453256c6">The ethical genealogy kit</a> groups copies by origin when counting support for a parent claim.</td>
           </tr>
           <tr>
-            <th scope="row">Local Git + SHA-256 custody</th>
-            <td>Yes — plain TOML/Markdown + <code>flip</code> receipts</td>
-            <td>Cloud-hosted</td>
-            <td>Local SQLite/XML</td>
-            <td>Plain text in Git, no file hashes</td>
-          </tr>
-          <tr>
-            <th scope="row">Agent skills &amp; live SSE reviewer</th>
-            <td>Yes — <code>genealogy-notebook</code> + <code>review serve</code></td>
-            <td>No</td>
-            <td>No</td>
-            <td>Yes — the reviewer ours follows</td>
+            <th scope="row">How can I check a reading?</th>
+            <td>Make shuffled copies with random names for a second reader. Keep the key outside the reading folder.</td>
+            <td><a href="https://genealogy.lyra-forge.com/sources/github-gramps-project-gramps#note-23ae199b9d08">Gramps</a> flags an unusually long delay between birth and baptism by comparing siblings with usable dates.</td>
           </tr>
         </tbody>
       </table></div>
+      <p class="section-lede"><a href="https://genealogy.lyra-forge.com/compare?topic=miss&amp;s=github-starl3xx-ethical-genealogy-agent-kit&amp;s=github-lavallee-flip-genealogy">Compare two search methods in Genealogy with AI</a>.
+        The guide records what we saw on 29 December 2026, before this release. Its earlier file checks
+        explain why the importer changed. See the <a href="https://github.com/lavallee/flip-genealogy/blob/main/CHANGELOG.md">current fixes</a>.</p>
       <p class="section-lede">
-        Several of these tools follow <a href="https://github.com/pmaiorana/agentree">agentree</a> by Paul Maiorana. See the
+        Several of Flip Genealogy’s research methods come from <a href="https://github.com/pmaiorana/agentree">agentree</a> by Paul Maiorana. See the
         <a href="https://github.com/lavallee/flip-genealogy#credits">credits</a>.
       </p>
     </div>
@@ -260,7 +287,7 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
         <li><p>Install <code>flipgen</code>. It needs Python 3.11+ and has no dependencies.</p><div class="adm-cmdbar"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>uv tool install git+https://github.com/lavallee/flip-genealogy</span></code><button type="button" class="adm-copy-btn">Copy</button></div></li>
         <li><p>Optional: add Pillow for the paleography tools.</p><div class="adm-cmdbar"><code><span class="adm-prompt" aria-hidden="true">$ </span><span data-cmd>uv tool install "flipgen[images] @ git+https://github.com/lavallee/flip-genealogy"</span></code><button type="button" class="adm-copy-btn">Copy</button></div></li>
       </ol>
-      <p class="section-lede">Living people are excluded from all exports by default.</p>
+      <p class="section-lede">Default exports hide people marked living. Check unmarked people, notes and linked material before sharing.</p>
     </div>
     <div class="wrap two-col">
       <div>
@@ -292,11 +319,24 @@ François Brissette is Camille Brissette's great-great-grandfather (4 step(s), 0
 <script>
 document.querySelectorAll('.adm-copy-btn').forEach(function (b) {
   b.addEventListener('click', function () {
-    var text = b.parentNode.querySelector('[data-cmd]').textContent
-    navigator.clipboard.writeText(text).then(function () {
-      b.textContent = 'Copied'; b.dataset.copied = 'true'
-      setTimeout(function () { b.textContent = 'Copy'; delete b.dataset.copied }, 1500)
-    })
+    var command = b.parentNode.querySelector('[data-cmd]')
+    function showResult(label) {
+      b.textContent = label
+      setTimeout(function () { b.textContent = 'Copy'; delete b.dataset.copied }, 2000)
+    }
+    function selectCommand() {
+      var range = document.createRange()
+      range.selectNodeContents(command)
+      var selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      showResult('Selected')
+    }
+    if (!navigator.clipboard) return selectCommand()
+    navigator.clipboard.writeText(command.textContent).then(function () {
+      b.dataset.copied = 'true'
+      showResult('Copied')
+    }, selectCommand)
   })
 })
 </script>

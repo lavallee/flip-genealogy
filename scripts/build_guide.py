@@ -178,7 +178,7 @@ def controls(recs: list[dict], noun: str, total: int, *, effects: bool = False) 
     kinds = [k for k in guide.RECORDS if any(k in r["records"] for r in recs)]
     last = select("effect", "Effect", [(k, EFFECT[k]) for k in guide.EFFECTS]) if effects else \
         select("access", "Access", [(k, v) for k, v in guide.ACCESS.items() if any(r["access"] == k for r in recs)])
-    return (f'<form id="filter" class="filter"><label class="wide">Search<input name="q" type="search" placeholder="a word, a place, a record type"></label>'
+    return ('<form id="filter" class="filter"><label class="wide">Search<input name="q" type="search" placeholder="a word, a place, a record type"></label>'
             + select("place", "Place", [(c, guide.COUNTRY_NAMES.get(c, c)) for c in codes])
             + select("record", "Record", [(k, k.replace("-", " ")) for k in kinds]) + last
             + f'</form><p id="count" class="muted" data-noun="{noun}" aria-live="polite">{total} {noun}s</p>')

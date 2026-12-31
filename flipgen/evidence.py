@@ -8,7 +8,7 @@ why it cannot be had, and ``needs`` for what getting it takes.
 
 from __future__ import annotations
 
-from . import frontier, gps
+from . import frontier
 from .model import Notebook
 
 CLOSED = "original-out-of-reach"

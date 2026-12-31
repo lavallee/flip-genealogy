@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from flipgen import checks, exports, frontier, model  # noqa: E402
+from flipgen import exports, model  # noqa: E402
 
 FIXED_DAY = dt.date(2026, 11, 30)
 OUT = REPO / "examples" / "fixtures" / "expected"

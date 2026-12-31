@@ -563,12 +563,12 @@ def seed_book(
                 ref = f" [{sn}]" if sn else ""
                 lines.append(f"> {q['quote']}{ref}")
                 lines.append("")
-            for l in (pr.get("ledger") or [])[:2]:
-                sn = pkt_num.get(l.get("packet", ""))
+            for entry in (pr.get("ledger") or [])[:2]:
+                sn = pkt_num.get(entry.get("packet", ""))
                 ref = f" [{sn}]" if sn else ""
-                lines.append(f"*Research finding ({l['id']}, {l['status']}):* {l['summary']}{ref}")
-                if l.get("skeptic"):
-                    lines.append(f"*Skeptic check:* {l['skeptic']}")
+                lines.append(f"*Research finding ({entry['id']}, {entry['status']}):* {entry['summary']}{ref}")
+                if entry.get("skeptic"):
+                    lines.append(f"*Skeptic check:* {entry['skeptic']}")
                 lines.append("")
 
         if ch_figs:

@@ -109,3 +109,16 @@ table.ledger tbody th { font-weight: 600; color: var(--ink); width: 24%; }
 table.ledger { min-width: 640px; }
 table.ledger.wide { min-width: 860px; }
 .rules li { max-width: 75ch; }
+
+/* The import example works with scripting disabled. */
+#preview, #quickstart { scroll-margin-top: 6rem; }
+#preview .two-col > div { min-width: 0; }
+#preview h3 { margin-top: .2rem; }
+#preview p, #preview code { overflow-wrap: anywhere; }
+.preview-answer { border-block: 1px solid var(--rule); }
+.preview-answer summary {
+  padding: .85rem 0; cursor: pointer; color: var(--accent); font-weight: 600;
+}
+.preview-answer[open] summary { padding-bottom: 0; }
+.preview-cmd { display: flex; width: 100%; align-items: flex-start; }
+.preview-cmd code { color: var(--white); }

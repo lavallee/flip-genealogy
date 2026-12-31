@@ -1035,12 +1035,14 @@ def _import_gedcom(a, root: Path, *, review_root=None) -> None:
         if a.json:
             emit(diff, True)
         else:
-            print(f"GEDCOM: {diff['gedcom_people']} people, {diff['gedcom_families']} families")
+            people, families = diff["gedcom_people"], diff["gedcom_families"]
+            print(f"GEDCOM: {people} {'person' if people == 1 else 'people'}, "
+                  f"{families} {'family' if families == 1 else 'families'}")
             print(f"  matched: {len(diff['matched_people'])}, new people: {len(diff['new_people'])}, new links: {len(diff['new_links'])}")
             for p in diff["new_people"][:20]:
                 print(f"  + person {p['pid']} ({p['name']})")
-            for l in diff["new_links"][:20]:
-                print(f"  + link {l['child']} --{l['role']}--> {l['parent']}")
+            for link in diff["new_links"][:20]:
+                print(f"  + link {link['child']} --{link['role']}--> {link['parent']}")
             _report_import_choices(diff)
             if diff["blockers"]:
                 print("Blocked: " + ", ".join(sorted({item["reason"] for item in diff["blockers"]})))

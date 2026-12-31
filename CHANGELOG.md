@@ -4,7 +4,13 @@ All notable changes to `flip-genealogy` (`flipgen`) are documented in this file.
 
 ## Unreleased
 
-## [0.8.0] - Local integration
+## [0.8.0] - 2026-12-31
+
+**Before upgrading**, finish or discard any pending preview and back up
+the notebook. Recreate each import plan with `--diff --json`. Omitted
+citations and other choices now require explicit review. A changed input
+or notebook can invalidate a plan. The [two-page example](examples/two-pages.ged)
+shows why one birth can have two citations left in the original file.
 
 ### Search history and protected edits
 

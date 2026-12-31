@@ -561,7 +561,7 @@ def validate_gedcom7(text: str) -> list[dict]:
     and valid SEX/QUAY values.
     """
     findings: list[dict] = []
-    lines = [(i, l.rstrip("\r\n")) for i, l in enumerate(text.splitlines(), 1) if l.strip()]
+    lines = [(i, line.rstrip("\r\n")) for i, line in enumerate(text.splitlines(), 1) if line.strip()]
     if not lines:
         return [{"level": "ERROR", "code": "empty", "line": 1, "message": "empty GEDCOM file"}]
 
