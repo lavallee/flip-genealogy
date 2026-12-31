@@ -52,7 +52,9 @@ preview, copy buttons, demo tree and archive filters at phone and desktop
 widths. Install the wheel in an empty environment and run `flipgen --version`
 and `flipgen archive show freebmd` outside the repository to check package data.
 
-In a disposable copy only, save `examples/fixtures/expected`, run
+The importer records paths relative to the Git root. In a disposable
+copy only, run `git init -q` at its root if it came from `git archive`.
+Save `examples/fixtures/expected`, run
 `sh scripts/build_fixture.sh` and `python -B scripts/refresh_expected.py`,
 and compare all regenerated expectations. The first command replaces the
 fictional notebook. Keep local paths and logs out of commits.

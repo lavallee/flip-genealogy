@@ -122,3 +122,26 @@ table.ledger.wide { min-width: 860px; }
 .preview-answer[open] summary { padding-bottom: 0; }
 .preview-cmd { display: flex; width: 100%; align-items: flex-start; }
 .preview-cmd code { color: var(--white); }
+
+/* On phones keep the question, both answers and the source together. */
+@media (max-width: 720px) {
+  .adm-table-wrap table.ledger { min-width: 0; display: block; }
+  table.ledger thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  table.ledger tbody, table.ledger tr { display: block; }
+  table.ledger tbody tr { border-top: 1px solid var(--rule); padding: 1rem 0; }
+  table.ledger tbody th, table.ledger tbody td {
+    display: block; width: 100%; border: 0; padding: 0; overflow-wrap: anywhere;
+    font-size: 1rem;
+  }
+  table.ledger tbody th { font-size: 1.15rem; line-height: 1.3; }
+  table.ledger tbody td { margin-top: .6rem; }
+  #compare tbody td::before {
+    display: block; margin-bottom: .2rem; font: 500 .8rem/1.4 var(--data);
+    color: var(--muted);
+  }
+  #compare tbody td:nth-child(2)::before { content: "Flip Genealogy"; }
+  #compare tbody td:nth-child(3)::before { content: "Another approach"; }
+}

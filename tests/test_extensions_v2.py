@@ -283,6 +283,7 @@ class ReviewServerTests(unittest.TestCase):
                 # Unauthorized without token
                 with self.assertRaises(urllib.error.HTTPError) as ctx:
                     urllib.request.urlopen(f"{base}/api/queue", timeout=3)
+                ctx.exception.close()
                 self.assertEqual(ctx.exception.code, 401)
 
                 # DNS-rebinding Host header rejected
@@ -290,6 +291,7 @@ class ReviewServerTests(unittest.TestCase):
                                                       headers={"Host": "evil.example", "X-Token": srv.token})
                 with self.assertRaises(urllib.error.HTTPError) as ctx:
                     urllib.request.urlopen(req_bad_host, timeout=3)
+                ctx.exception.close()
                 self.assertEqual(ctx.exception.code, 403)
 
                 # Authorized queue read & answer post

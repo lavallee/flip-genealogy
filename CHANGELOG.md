@@ -92,6 +92,10 @@ defines the child statuses. No external data or code are included here.
   cooperating writers cannot import together. Keep a backup as before.
 
 ### Fixed
+- The archive quotation checker distinguishes an unavailable page from a
+  missing quotation. Empty replies, partial downloads and maintenance pages
+  served in place of PDFs now count as unreadable. If the checker cannot
+  establish the archive’s access rules, it skips the host.
 - A child could keep a single-parent family in the export along with
   marriage details about an omitted spouse. Marriage and contract events
   now require both spouses in the export.
